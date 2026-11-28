@@ -14,12 +14,12 @@
      "branch": "main",
      "label": null,
      "url": "https://github.com/LibreHU/LibreHU-service/releases/download/latest-main/LibreHU-service-main.apk",
-     "versionCode": 241,
-     "versionName": "8830205-main",
-     "date": "2026-11-26T06:10:11Z",
-     "size": 5799453,
-     "commit": "8830205455086ac6308a7e2282a759a4716a0b10",
-     "summary": "Front LEDs: notification blink starts with \"off\" at night"
+     "versionCode": 248,
+     "versionName": "d33f09b-main",
+     "date": "2026-11-28T19:47:32Z",
+     "size": 5899922,
+     "commit": "d33f09b7a7f18a94711100a47263174d21c75d79",
+     "summary": "feat(audio): experimental AKM AK7604 driver with Jancar's DSP program"
     }
    ]
   },
@@ -886,11 +886,11 @@
     "group": "jancar-settings",
     "group_name": "Réglages Jancar remplacés",
     "variant": "Installer le fournisseur LibreHU",
-    "version": "8830205-main",
+    "version": "d33f09b-main",
     "order": 500,
     "restore": "jancar-settings-provider-restore",
     "url": "https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/jancar-settings-provider.zip",
-    "size": 22734
+    "size": 22732
    },
    {
     "id": "jancar-settings-provider-restore",

@@ -14,12 +14,12 @@
      "branch": "main",
      "label": null,
      "url": "https://github.com/LibreHU/LibreHU-service/releases/download/latest-main/LibreHU-service-main.apk",
-     "versionCode": 252,
-     "versionName": "b62d189-main",
-     "date": "2026-11-29T00:08:49Z",
-     "size": 5942854,
-     "commit": "b62d189e8243c6cdc276506ea6a6d1d8d3fb2458",
-     "summary": "docs(api): subwoofer range and API 10 keys in the AIDL comments"
+     "versionCode": 255,
+     "versionName": "a32f474-main",
+     "date": "2026-11-29T18:07:50Z",
+     "size": 5944142,
+     "commit": "a32f4746481d1713dd92de424531cb38a3e7ba3d",
+     "summary": "fix(bt): the ringtone went on after an ignored or rejected call"
     }
    ]
   },
@@ -133,34 +133,34 @@
      "branch": "librehu-service",
      "label": null,
      "url": "https://github.com/LibreHU/LibreHU-FM-app/releases/download/latest-librehu-service/LibreHU-FM-librehu-service.apk",
-     "versionCode": 118,
-     "versionName": "aa6b122-librehu-service",
-     "date": "2026-11-18T22:36:04Z",
+     "versionCode": 124,
+     "versionName": "26d028f-librehu-service",
+     "date": "2026-11-29T12:45:28Z",
      "size": 5600277,
-     "commit": "aa6b122f1f0be7771b42c0ce5ee5534632c67ae8",
-     "summary": "Merge branch 'main' into librehu-service (web catalogue without ANR)"
+     "commit": "26d028fd1d50619ea2118ddf5a622b7896bb7c2d",
+     "summary": "Merge branch 'main' into librehu-service (revert of the SetFmVolume change: done by the ROM instead)"
     },
     {
      "branch": "ivi",
      "label": null,
      "url": "https://github.com/LibreHU/LibreHU-FM-app/releases/download/latest-ivi/LibreHU-FM-ivi.apk",
-     "versionCode": 118,
-     "versionName": "88653e4-ivi",
-     "date": "2026-11-18T22:35:02Z",
+     "versionCode": 124,
+     "versionName": "2e0d075-ivi",
+     "date": "2026-11-29T12:46:09Z",
      "size": 5600257,
-     "commit": "88653e441a764cc9bb26a584687e3f717a946d9f",
-     "summary": "Merge branch 'main' into ivi (web catalogue without ANR)"
+     "commit": "2e0d075c69a42b392c6c643ced4171e53598e023",
+     "summary": "Merge branch 'main' into ivi (revert of the SetFmVolume change: done by the ROM instead)"
     },
     {
      "branch": "main",
      "label": null,
      "url": "https://github.com/LibreHU/LibreHU-FM-app/releases/download/latest-main/LibreHU-FM-main.apk",
-     "versionCode": 65,
-     "versionName": "54b07f3-main",
-     "date": "2026-11-18T17:14:32Z",
-     "size": 5600229,
-     "commit": "54b07f39748ad78e2d50e9a0c2d9bf8a4eda9caf",
-     "summary": "Web catalogue: no ANR on a big country (regexes compiled once, lists off the main thread)"
+     "versionCode": 67,
+     "versionName": "4aa0927-main",
+     "date": "2026-11-29T12:45:56Z",
+     "size": 5600225,
+     "commit": "4aa09271d2de42f49e8bf679c2382be0707ff1be",
+     "summary": "Revert \"Hardware FM path: send SetFmVolume to MediaTek's audio HAL\""
     }
    ]
   },
@@ -604,11 +604,11 @@
     "name": "Annulation d'écho et réduction de bruit WebRTC (appels)",
     "category": "drivers",
     "subcategory": "audio",
-    "version": "1.0-r3-4007023",
+    "version": "1.0-r4-f30081a",
     "order": 200,
     "restore": "ecnr-webrtc-restore",
     "url": "https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/ecnr-webrtc.zip",
-    "size": 967877
+    "size": 967876
    },
    {
     "id": "ecnr-webrtc-restore",
@@ -678,11 +678,11 @@
     "group": "boot32",
     "group_name": "Partition boot 32 Mio",
     "variant": "Agrandir à 32 Mio",
-    "version": "20261126-c73393d9",
+    "version": "20261129-beb408e0",
     "order": 300,
     "restore": "boot32-restore",
     "url": "https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/boot32.zip",
-    "size": 16411
+    "size": 16409
    },
    {
     "id": "boot32-restore",
@@ -692,10 +692,10 @@
     "group": "boot32",
     "group_name": "Partition boot 32 Mio",
     "variant": "Revenir à 10 Mio",
-    "version": "20261126-f984738a",
+    "version": "20261129-f5cecdd4",
     "order": 301,
     "url": "https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/boot32-restore.zip",
-    "size": 16392
+    "size": 16390
    },
    {
     "id": "conn-modules-stable-4.9.337",
@@ -886,11 +886,11 @@
     "group": "jancar-settings",
     "group_name": "Réglages Jancar remplacés",
     "variant": "Installer le fournisseur LibreHU",
-    "version": "b62d189-main",
+    "version": "a32f474-main",
     "order": 500,
     "restore": "jancar-settings-provider-restore",
     "url": "https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/jancar-settings-provider.zip",
-    "size": 22734
+    "size": 22732
    },
    {
     "id": "jancar-settings-provider-restore",

@@ -20,7 +20,7 @@
   "LibreHU/LibreHU-flashablesZips@main": "2026-11-24T23:35:11Z",
   "LibreHU/LibreHU-helper-app@main": "2026-11-20T21:04:00Z",
   "LibreHU/LibreHU-open-headunit-app@main": "2026-11-08T21:06:15Z",
-  "LibreHU/LibreHU-service@main": "2026-11-28T19:42:01Z",
+  "LibreHU/LibreHU-service@main": "2026-11-29T00:02:32Z",
   "LibreHU/LibreHU-widget-app@ivi": "2026-11-12T05:29:27Z",
   "LibreHU/LibreHU-widget-app@librehu-service": "2026-11-12T05:29:29Z",
   "LibreHU/LibreHU-widget-app@main": "2026-11-12T05:29:25Z",
@@ -40,6 +40,14 @@
   "events"
  ],
  "entries": [
+{"c":"zips","d":"2026-11-29T02:16:42Z","g":"jancar-settings","id":"zip:jancar-settings:b62d189-main","k":"release","n":"Réglages Jancar remplacés","quiet":false,"u":"https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/jancar-settings-provider.zip","v":"b62d189-main"},
+{"c":"service","d":"2026-11-29T00:08:49Z","id":"app:service:main:252","k":"release","n":"b62d189-main","u":"https://github.com/LibreHU/LibreHU-service/releases/download/latest-main/LibreHU-service-main.apk","v":252},
+{"c":"viper","d":"2026-11-29T00:06:51Z","id":"app:viper:librehu-service:309","k":"release","n":"12bb8da-librehu-service","u":"https://github.com/LibreHU/LibreHU-ViPER4Android-app/releases/download/latest-librehu-service/ViPER4Android-LibreHU-librehu-service.apk","v":309},
+{"a":"2026-11-29T00:02:32Z","b":["main"],"c":"service","d":"2026-11-29T00:02:32Z","k":"commit","m":"docs(api): subwoofer range and API 10 keys in the AIDL comments","s":"b62d189e8243c6cdc276506ea6a6d1d8d3fb2458","u":"https://github.com/LibreHU/LibreHU-service/commit/b62d189e8243c6cdc276506ea6a6d1d8d3fb2458"},
+{"a":"2026-11-29T00:02:30Z","b":["librehu-service"],"c":"viper","d":"2026-11-29T00:02:30Z","k":"commit","m":"Vehicle audio: every sound processor setting of LibreHU-service API 10","s":"12bb8daed92a13fdb38359e37912761bfa55a7a5","u":"https://github.com/LibreHU/LibreHU-ViPER4Android-app/commit/12bb8daed92a13fdb38359e37912761bfa55a7a5"},
+{"a":"2026-11-28T23:49:48Z","b":["main"],"c":"service","d":"2026-11-28T23:49:48Z","k":"commit","m":"fix(audio): BD37534 as Jancar does it, BU32107 S/PDIF, boards in README","s":"44cb3771e7ddf21586b844b9b147a76c0c44c020","u":"https://github.com/LibreHU/LibreHU-service/commit/44cb3771e7ddf21586b844b9b147a76c0c44c020"},
+{"a":"2026-11-28T23:30:36Z","b":["main"],"c":"service","d":"2026-11-28T23:30:36Z","k":"commit","m":"feat(audio): Jancar's BU32107 functions in direct coefficients","s":"7d9b06226419d958c5cbb0c6d2fb853d07953d2d","u":"https://github.com/LibreHU/LibreHU-service/commit/7d9b06226419d958c5cbb0c6d2fb853d07953d2d"},
+{"a":"2026-11-28T23:10:16Z","b":["main"],"c":"service","d":"2026-11-28T23:10:16Z","k":"commit","m":"feat(audio): every AK7604 setting of Jancar's DSP program","s":"4182fa5efa4b10785055ccd76b5e199c4b826447","u":"https://github.com/LibreHU/LibreHU-service/commit/4182fa5efa4b10785055ccd76b5e199c4b826447"},
 {"c":"zips","d":"2026-11-28T21:02:47Z","g":"jancar-settings","id":"zip:jancar-settings:d33f09b-main","k":"release","n":"Réglages Jancar remplacés","quiet":false,"u":"https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/jancar-settings-provider.zip","v":"d33f09b-main"},
 {"c":"service","d":"2026-11-28T19:47:32Z","id":"app:service:main:248","k":"release","n":"d33f09b-main","u":"https://github.com/LibreHU/LibreHU-service/releases/download/latest-main/LibreHU-service-main.apk","v":248},
 {"a":"2026-11-28T19:42:01Z","b":["main"],"c":"service","d":"2026-11-28T19:42:01Z","k":"commit","m":"feat(audio): experimental AKM AK7604 driver with Jancar's DSP program","s":"d33f09b7a7f18a94711100a47263174d21c75d79","u":"https://github.com/LibreHU/LibreHU-service/commit/d33f09b7a7f18a94711100a47263174d21c75d79"},

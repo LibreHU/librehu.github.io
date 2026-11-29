@@ -14,12 +14,12 @@
      "branch": "main",
      "label": null,
      "url": "https://github.com/LibreHU/LibreHU-service/releases/download/latest-main/LibreHU-service-main.apk",
-     "versionCode": 248,
-     "versionName": "d33f09b-main",
-     "date": "2026-11-28T19:47:32Z",
-     "size": 5899922,
-     "commit": "d33f09b7a7f18a94711100a47263174d21c75d79",
-     "summary": "feat(audio): experimental AKM AK7604 driver with Jancar's DSP program"
+     "versionCode": 252,
+     "versionName": "b62d189-main",
+     "date": "2026-11-29T00:08:49Z",
+     "size": 5942854,
+     "commit": "b62d189e8243c6cdc276506ea6a6d1d8d3fb2458",
+     "summary": "docs(api): subwoofer range and API 10 keys in the AIDL comments"
     }
    ]
   },
@@ -318,12 +318,12 @@
      "branch": "librehu-service",
      "label": null,
      "url": "https://github.com/LibreHU/LibreHU-ViPER4Android-app/releases/download/latest-librehu-service/ViPER4Android-LibreHU-librehu-service.apk",
-     "versionCode": 308,
-     "versionName": "aee4ed6-librehu-service",
-     "date": "2026-11-23T22:55:48Z",
-     "size": 5352448,
-     "commit": "aee4ed66eea761818f3869a569608e04128f4c4a",
-     "summary": "Merge branch 'main' into librehu-service: upstream driver log tag fix"
+     "versionCode": 309,
+     "versionName": "12bb8da-librehu-service",
+     "date": "2026-11-29T00:06:51Z",
+     "size": 5379844,
+     "commit": "12bb8daed92a13fdb38359e37912761bfa55a7a5",
+     "summary": "Vehicle audio: every sound processor setting of LibreHU-service API 10"
     }
    ]
   },
@@ -886,11 +886,11 @@
     "group": "jancar-settings",
     "group_name": "Réglages Jancar remplacés",
     "variant": "Installer le fournisseur LibreHU",
-    "version": "d33f09b-main",
+    "version": "b62d189-main",
     "order": 500,
     "restore": "jancar-settings-provider-restore",
     "url": "https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/jancar-settings-provider.zip",
-    "size": 22732
+    "size": 22734
    },
    {
     "id": "jancar-settings-provider-restore",

@@ -14,12 +14,12 @@
      "branch": "main",
      "label": null,
      "url": "https://github.com/LibreHU/LibreHU-service/releases/download/latest-main/LibreHU-service-main.apk",
-     "versionCode": 255,
-     "versionName": "a32f474-main",
-     "date": "2026-11-29T18:07:50Z",
-     "size": 5944142,
-     "commit": "a32f4746481d1713dd92de424531cb38a3e7ba3d",
-     "summary": "fix(bt): the ringtone went on after an ignored or rejected call"
+     "versionCode": 256,
+     "versionName": "2a94f21-main",
+     "date": "2026-11-30T09:57:53Z",
+     "size": 5944194,
+     "commit": "2a94f210ee96f4f1ce36af0e0b166862b31f9da7",
+     "summary": "Vehicle broadcasts and API for the apps signed with the LibreHU apps key 2026"
     }
    ]
   },
@@ -433,12 +433,12 @@
      "branch": "main",
      "label": null,
      "url": "https://github.com/LibreHU/LibreHU-OTA-app/releases/download/latest-main/LibreHU-OTA-main.apk",
-     "versionCode": 71,
-     "versionName": "2024da0-main",
-     "date": "2026-11-17T10:53:56Z",
+     "versionCode": 72,
+     "versionName": "af682f2-main",
+     "date": "2026-11-30T09:45:48Z",
      "size": 4481376,
-     "commit": "2024da023515753d09a6af41a2aedb30e87cb817",
-     "summary": "TWRP zips made by LibreHU Apps print English messages"
+     "commit": "af682f23ab7bc47484110bf753baf386421902aa",
+     "summary": "OTA: accept the new LibreHU apps key (2026)"
     }
    ]
   },
@@ -886,11 +886,11 @@
     "group": "jancar-settings",
     "group_name": "Réglages Jancar remplacés",
     "variant": "Installer le fournisseur LibreHU",
-    "version": "a32f474-main",
+    "version": "2a94f21-main",
     "order": 500,
     "restore": "jancar-settings-provider-restore",
     "url": "https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/jancar-settings-provider.zip",
-    "size": 22732
+    "size": 22741
    },
    {
     "id": "jancar-settings-provider-restore",
@@ -1134,6 +1134,44 @@
   }
  ],
  "lineage": [
+  {
+   "tag": "lineage-16.0-20261130-0131-4e0bf94",
+   "date": "2026-11-30T03:13:41Z",
+   "commit": "4e0bf94e867acb5cff795ba71ac661e4ec8e1979",
+   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261130-0131-4e0bf94",
+   "assets": [
+    {
+     "name": "boot-librehu-bootmenu.img",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261130-0131-4e0bf94/boot-librehu-bootmenu.img",
+     "size": 10485760
+    },
+    {
+     "name": "boot-librehu.img",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261130-0131-4e0bf94/boot-librehu.img",
+     "size": 10485760
+    },
+    {
+     "name": "build.prop",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261130-0131-4e0bf94/build.prop",
+     "size": 3610
+    },
+    {
+     "name": "LibreHU-LineageOS-16.0-ac8257_demo-20261130-4e0bf94.zip",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261130-0131-4e0bf94/LibreHU-LineageOS-16.0-ac8257_demo-20261130-4e0bf94.zip",
+     "size": 722700130
+    },
+    {
+     "name": "SHA256SUMS",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261130-0131-4e0bf94/SHA256SUMS",
+     "size": 455
+    },
+    {
+     "name": "system.img.zst",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261130-0131-4e0bf94/system.img.zst",
+     "size": 635873959
+    }
+   ]
+  },
   {
    "tag": "lineage-16.0-20261129-1819-0c53a75",
    "date": "2026-11-29T20:31:47Z",
@@ -1475,47 +1513,25 @@
      "size": 635711607
     }
    ]
-  },
-  {
-   "tag": "lineage-16.0-20261118-1520-a24a929",
-   "date": "2026-11-18T15:20:43Z",
-   "commit": "a24a929cfeaa658e4d9b18c3b2b6fef9c1a56ee8",
-   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261118-1520-a24a929",
-   "assets": [
-    {
-     "name": "boot-librehu-bootmenu.img",
-     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261118-1520-a24a929/boot-librehu-bootmenu.img",
-     "size": 10485760
-    },
-    {
-     "name": "boot-librehu.img",
-     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261118-1520-a24a929/boot-librehu.img",
-     "size": 10485760
-    },
-    {
-     "name": "build.prop",
-     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261118-1520-a24a929/build.prop",
-     "size": 3576
-    },
-    {
-     "name": "LibreHU-LineageOS-16.0-ac8257_demo-20261118-a24a929.zip",
-     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261118-1520-a24a929/LibreHU-LineageOS-16.0-ac8257_demo-20261118-a24a929.zip",
-     "size": 721141434
-    },
-    {
-     "name": "SHA256SUMS",
-     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261118-1520-a24a929/SHA256SUMS",
-     "size": 455
-    },
-    {
-     "name": "system.img.zst",
-     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261118-1520-a24a929/system.img.zst",
-     "size": 635670950
-    }
-   ]
   }
  ],
  "roms": [
+  {
+   "component": "lineage",
+   "tag": "lineage-16.0-20261130-0131-4e0bf94",
+   "name": "LineageOS 16.0",
+   "commit": "4e0bf94",
+   "date": "2026-11-30T03:13:41Z",
+   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261130-0131-4e0bf94"
+  },
+  {
+   "component": "lineage",
+   "tag": "lineage-17.1-20261130-0131-f1dcb13",
+   "name": "LineageOS 17.1",
+   "commit": "f1dcb13",
+   "date": "2026-11-30T03:05:46Z",
+   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-17.1-20261130-0131-f1dcb13"
+  },
   {
    "component": "lineage",
    "tag": "lineage-16.0-20261129-1819-0c53a75",

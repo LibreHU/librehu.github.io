@@ -17,7 +17,7 @@
   "LibreHU/LibreHU-dialer-app@librehu-service": "2026-11-12T08:29:47Z",
   "LibreHU/LibreHU-dialer-app@main": "2026-11-12T08:29:39Z",
   "LibreHU/LibreHU-disc-app@main": "2026-11-14T01:39:39Z",
-  "LibreHU/LibreHU-flashablesZips@main": "2026-11-29T18:00:18Z",
+  "LibreHU/LibreHU-flashablesZips@main": "2026-11-30T13:12:35Z",
   "LibreHU/LibreHU-helper-app@main": "2026-11-20T21:04:00Z",
   "LibreHU/LibreHU-open-headunit-app@main": "2026-11-08T21:06:15Z",
   "LibreHU/LibreHU-service@main": "2026-11-30T09:52:42Z",
@@ -40,6 +40,8 @@
   "events"
  ],
  "entries": [
+{"c":"zips","d":"2026-12-01T02:36:18Z","g":"quickboot","id":"zip:quickboot:2","k":"release","n":"Veille QuickBoot","quiet":false,"u":"https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/qb-whitelist.zip","v":"2"},
+{"a":"2026-11-30T13:12:35Z","b":["main"],"c":"zips","d":"2026-11-30T13:12:35Z","k":"commit","m":"qb-whitelist: also keep LibreHU Dashcam (version 2)","s":"b007279bf226b53b8649b745aae639d7880c30a6","u":"https://github.com/LibreHU/LibreHU-flashablesZips/commit/b007279bf226b53b8649b745aae639d7880c30a6"},
 {"c":"zips","d":"2026-11-30T11:52:36Z","g":"jancar-settings","id":"zip:jancar-settings:2a94f21-main","k":"release","n":"Réglages Jancar remplacés","quiet":false,"u":"https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/jancar-settings-provider.zip","v":"2a94f21-main"},
 {"c":"service","d":"2026-11-30T09:57:53Z","id":"app:service:main:256","k":"release","n":"2a94f21-main","u":"https://github.com/LibreHU/LibreHU-service/releases/download/latest-main/LibreHU-service-main.apk","v":256},
 {"a":"2026-11-30T09:52:42Z","b":["main"],"c":"service","d":"2026-11-30T09:52:42Z","k":"commit","m":"Vehicle broadcasts and API for the apps signed with the LibreHU apps key 2026","s":"2a94f210ee96f4f1ce36af0e0b166862b31f9da7","u":"https://github.com/LibreHU/LibreHU-service/commit/2a94f210ee96f4f1ce36af0e0b166862b31f9da7"},

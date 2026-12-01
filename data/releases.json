@@ -935,11 +935,11 @@
     "group": "quickboot",
     "group_name": "Veille QuickBoot",
     "variant": "Garder les applis LibreHU",
-    "version": "1",
+    "version": "2",
     "order": 400,
     "restore": "qb-whitelist-restore",
     "url": "https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/qb-whitelist.zip",
-    "size": 4594
+    "size": 4602
    },
    {
     "id": "qb-whitelist-restore",

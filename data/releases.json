@@ -14,12 +14,12 @@
      "branch": "main",
      "label": null,
      "url": "https://github.com/LibreHU/LibreHU-service/releases/download/latest-main/LibreHU-service-main.apk",
-     "versionCode": 256,
-     "versionName": "2a94f21-main",
-     "date": "2026-11-30T09:57:53Z",
-     "size": 5944194,
-     "commit": "2a94f210ee96f4f1ce36af0e0b166862b31f9da7",
-     "summary": "Vehicle broadcasts and API for the apps signed with the LibreHU apps key 2026"
+     "versionCode": 265,
+     "versionName": "0edd12e-main",
+     "date": "2026-12-01T14:31:14Z",
+     "size": 5984198,
+     "commit": "0edd12e4b0f325712a3668c4300bd305f9498fdd",
+     "summary": "Retire the first LibreHU key: APK Signature Scheme v3 with the apps key 2026"
     }
    ]
   },
@@ -39,34 +39,34 @@
      "branch": "librehu-service",
      "label": null,
      "url": "https://github.com/LibreHU/LibreHU-Launcher-App/releases/download/latest-librehu-service/LibreHU-Launcher-librehu-service.apk",
-     "versionCode": 187,
-     "versionName": "c01dbfb-librehu-service",
-     "date": "2026-11-12T15:29:16Z",
-     "size": 5577096,
-     "commit": "c01dbfbd384f989c489745e2cb12200969f876cd",
-     "summary": "Merge main into librehu-service (18 more languages)"
+     "versionCode": 193,
+     "versionName": "129d953-librehu-service",
+     "date": "2026-12-01T14:29:34Z",
+     "size": 5581312,
+     "commit": "129d9530ea2f4c564ebb95a044ccc030001aa2be",
+     "summary": "Retire the first LibreHU key: APK Signature Scheme v3 with the apps key 2026"
     },
     {
      "branch": "ivi",
      "label": null,
      "url": "https://github.com/LibreHU/LibreHU-Launcher-App/releases/download/latest-ivi/LibreHU-Launcher-ivi.apk",
-     "versionCode": 189,
-     "versionName": "b7e5321-ivi",
-     "date": "2026-11-12T15:28:56Z",
-     "size": 5577072,
-     "commit": "b7e5321dc021014ae7fcf20b73e9c58a0e959a7f",
-     "summary": "Merge main into ivi (18 more languages)"
+     "versionCode": 195,
+     "versionName": "1bf0fed-ivi",
+     "date": "2026-12-01T14:30:05Z",
+     "size": 5581312,
+     "commit": "1bf0fed50f799b83c74c8946ecc5e4a97ae89888",
+     "summary": "Retire the first LibreHU key: APK Signature Scheme v3 with the apps key 2026"
     },
     {
      "branch": "main",
      "label": null,
      "url": "https://github.com/LibreHU/LibreHU-Launcher-App/releases/download/latest-main/LibreHU-Launcher-main.apk",
-     "versionCode": 100,
-     "versionName": "3e9c610-main",
-     "date": "2026-11-12T15:29:34Z",
-     "size": 5577068,
-     "commit": "3e9c610e8e9341ba0aff18f6569bc0d938d7323d",
-     "summary": "18 more languages: es, it, pt-PT, pt-BR, nl, cs, ro, ru, uk, tr, ko, zh-CN, zh-TW, vi, th, hi, id, ka"
+     "versionCode": 106,
+     "versionName": "ad2a444-main",
+     "date": "2026-12-01T14:29:26Z",
+     "size": 5581312,
+     "commit": "ad2a444a9e9216df4444054a9985d2391e7f19ee",
+     "summary": "Retire the first LibreHU key: APK Signature Scheme v3 with the apps key 2026"
     }
    ]
   },
@@ -86,34 +86,34 @@
      "branch": "librehu-service",
      "label": null,
      "url": "https://github.com/LibreHU/LibreHU-dialer-app/releases/download/latest-librehu-service/LibreHU-Dialer-librehu-service.apk",
-     "versionCode": 112,
-     "versionName": "3a0aefa-librehu-service",
-     "date": "2026-11-12T08:32:50Z",
-     "size": 3620028,
-     "commit": "3a0aefa6c4fda7a0b695bd861ff17bab1ea984be",
-     "summary": "Merge main into librehu-service (18 more languages)"
+     "versionCode": 118,
+     "versionName": "2dd6c3c-librehu-service",
+     "date": "2026-12-01T14:43:33Z",
+     "size": 3622864,
+     "commit": "2dd6c3c041d8ce0b3f43bc1879e010bb6600343f",
+     "summary": "Retire the first LibreHU key: APK Signature Scheme v3 with the apps key 2026"
     },
     {
      "branch": "ivi",
      "label": null,
      "url": "https://github.com/LibreHU/LibreHU-dialer-app/releases/download/latest-ivi/LibreHU-Dialer-ivi.apk",
-     "versionCode": 178,
-     "versionName": "94657ef-ivi",
-     "date": "2026-11-12T08:32:05Z",
-     "size": 3602656,
-     "commit": "94657ef82ae19fdec495f7b5b949d20bb7bb3d40",
-     "summary": "Merge main into ivi (18 more languages)"
+     "versionCode": 184,
+     "versionName": "e1a1036-ivi",
+     "date": "2026-12-01T14:42:41Z",
+     "size": 3606480,
+     "commit": "e1a103622d80fa93688839e57d9e2818aa7a88bb",
+     "summary": "Retire the first LibreHU key: APK Signature Scheme v3 with the apps key 2026"
     },
     {
      "branch": "main",
      "label": null,
      "url": "https://github.com/LibreHU/LibreHU-dialer-app/releases/download/latest-main/LibreHU-Dialer-main.apk",
-     "versionCode": 83,
-     "versionName": "320f314-main",
-     "date": "2026-11-12T08:31:42Z",
-     "size": 3611284,
-     "commit": "320f314a75e7ec177e7527117c9c559c1205f702",
-     "summary": "18 more languages: es, it, pt-PT, pt-BR, nl, cs, ro, ru, uk, tr, ko, zh-CN, zh-TW, vi, th, hi, id, ka"
+     "versionCode": 89,
+     "versionName": "97e7fa6-main",
+     "date": "2026-12-01T14:42:39Z",
+     "size": 3614672,
+     "commit": "97e7fa669c12e84110d0f055483fd1ff2c0a1281",
+     "summary": "Retire the first LibreHU key: APK Signature Scheme v3 with the apps key 2026"
     }
    ]
   },
@@ -133,34 +133,34 @@
      "branch": "librehu-service",
      "label": null,
      "url": "https://github.com/LibreHU/LibreHU-FM-app/releases/download/latest-librehu-service/LibreHU-FM-librehu-service.apk",
-     "versionCode": 124,
-     "versionName": "26d028f-librehu-service",
-     "date": "2026-11-29T12:45:28Z",
-     "size": 5600277,
-     "commit": "26d028fd1d50619ea2118ddf5a622b7896bb7c2d",
-     "summary": "Merge branch 'main' into librehu-service (revert of the SetFmVolume change: done by the ROM instead)"
+     "versionCode": 130,
+     "versionName": "ae81216-librehu-service",
+     "date": "2026-12-01T14:30:20Z",
+     "size": 5601321,
+     "commit": "ae81216df23574eb0163b11d7833d6f41773c15c",
+     "summary": "Retire the first LibreHU key: APK Signature Scheme v3 with the apps key 2026"
     },
     {
      "branch": "ivi",
      "label": null,
      "url": "https://github.com/LibreHU/LibreHU-FM-app/releases/download/latest-ivi/LibreHU-FM-ivi.apk",
-     "versionCode": 124,
-     "versionName": "2e0d075-ivi",
-     "date": "2026-11-29T12:46:09Z",
-     "size": 5600257,
-     "commit": "2e0d075c69a42b392c6c643ced4171e53598e023",
-     "summary": "Merge branch 'main' into ivi (revert of the SetFmVolume change: done by the ROM instead)"
+     "versionCode": 130,
+     "versionName": "9f17874-ivi",
+     "date": "2026-12-01T14:30:44Z",
+     "size": 5601321,
+     "commit": "9f17874cb5b67d1cb32e7ae6c3df75f6570bc25d",
+     "summary": "Retire the first LibreHU key: APK Signature Scheme v3 with the apps key 2026"
     },
     {
      "branch": "main",
      "label": null,
      "url": "https://github.com/LibreHU/LibreHU-FM-app/releases/download/latest-main/LibreHU-FM-main.apk",
-     "versionCode": 67,
-     "versionName": "4aa0927-main",
-     "date": "2026-11-29T12:45:56Z",
-     "size": 5600225,
-     "commit": "4aa09271d2de42f49e8bf679c2382be0707ff1be",
-     "summary": "Revert \"Hardware FM path: send SetFmVolume to MediaTek's audio HAL\""
+     "versionCode": 73,
+     "versionName": "bd829de-main",
+     "date": "2026-12-01T14:30:34Z",
+     "size": 5601321,
+     "commit": "bd829deb20d0a4a1865d31b0e0de1ed7a0f88920",
+     "summary": "Retire the first LibreHU key: APK Signature Scheme v3 with the apps key 2026"
     }
    ]
   },
@@ -180,34 +180,34 @@
      "branch": "librehu-service",
      "label": null,
      "url": "https://github.com/LibreHU/LibreHU-widget-app/releases/download/latest-librehu-service/LibreHU-Widgets-librehu-service.apk",
-     "versionCode": 59,
-     "versionName": "1120dfb-librehu-service",
-     "date": "2026-11-12T05:31:48Z",
-     "size": 3008576,
-     "commit": "1120dfb0bd5cdf8aa97293b843a96b25b2ff9b23",
-     "summary": "Merge main into librehu-service (18 more languages)"
+     "versionCode": 65,
+     "versionName": "bae2161-librehu-service",
+     "date": "2026-12-01T14:29:25Z",
+     "size": 3008912,
+     "commit": "bae2161f8671ba549498873faae9e394dc7e3ed1",
+     "summary": "Retire the first LibreHU key: APK Signature Scheme v3 with the apps key 2026"
     },
     {
      "branch": "ivi",
      "label": null,
      "url": "https://github.com/LibreHU/LibreHU-widget-app/releases/download/latest-ivi/LibreHU-Widgets-ivi.apk",
-     "versionCode": 58,
-     "versionName": "182a160-ivi",
-     "date": "2026-11-12T05:31:23Z",
-     "size": 3008564,
-     "commit": "182a160caba3c4fbe9cd3cf452705ee5eb8fcd2a",
-     "summary": "Merge main into ivi (18 more languages)"
+     "versionCode": 64,
+     "versionName": "710c688-ivi",
+     "date": "2026-12-01T14:29:30Z",
+     "size": 3008912,
+     "commit": "710c688f11c1e851088579b06d9110a375a8a39f",
+     "summary": "Retire the first LibreHU key: APK Signature Scheme v3 with the apps key 2026"
     },
     {
      "branch": "main",
      "label": null,
      "url": "https://github.com/LibreHU/LibreHU-widget-app/releases/download/latest-main/LibreHU-Widgets-main.apk",
-     "versionCode": 30,
-     "versionName": "c148e06-main",
-     "date": "2026-11-12T05:31:16Z",
-     "size": 3008528,
-     "commit": "c148e06da206c7b30ec9be75d4531c6f350fd2c5",
-     "summary": "18 more languages: es, it, pt-PT, pt-BR, nl, cs, ro, ru, uk, tr, ko, zh-CN, zh-TW, vi, th, hi, id, ka"
+     "versionCode": 36,
+     "versionName": "c50fb06-main",
+     "date": "2026-12-01T14:28:57Z",
+     "size": 3008912,
+     "commit": "c50fb06d148c2d18e1e97097adf0cd2cea22ce01",
+     "summary": "Retire the first LibreHU key: APK Signature Scheme v3 with the apps key 2026"
     }
    ]
   },
@@ -227,34 +227,34 @@
      "branch": "librehu-service",
      "label": null,
      "url": "https://github.com/LibreHU/LibreHU-BtnRemap-app/releases/download/latest-librehu-service/LibreHU-BtnRemap-librehu-service.apk",
-     "versionCode": 64,
-     "versionName": "ace6ab7-librehu-service",
-     "date": "2026-11-12T05:35:18Z",
-     "size": 3444360,
-     "commit": "ace6ab7561d593d78fcd868ac77ddddb122e3f85",
-     "summary": "Merge main into librehu-service (18 more languages)"
+     "versionCode": 70,
+     "versionName": "e5eba81-librehu-service",
+     "date": "2026-12-01T14:29:27Z",
+     "size": 3446176,
+     "commit": "e5eba81b9ea8764d7cd3f6d6dc4f54f8ac567c72",
+     "summary": "Retire the first LibreHU key: APK Signature Scheme v3 with the apps key 2026"
     },
     {
      "branch": "ivi",
      "label": null,
      "url": "https://github.com/LibreHU/LibreHU-BtnRemap-app/releases/download/latest-ivi/LibreHU-BtnRemap-ivi.apk",
-     "versionCode": 62,
-     "versionName": "c63ae6d-ivi",
-     "date": "2026-11-12T05:34:56Z",
-     "size": 3444472,
-     "commit": "c63ae6d98473467a6cce396246bc53ce39577cae",
-     "summary": "Merge main into ivi (18 more languages)"
+     "versionCode": 68,
+     "versionName": "67f6159-ivi",
+     "date": "2026-12-01T14:30:00Z",
+     "size": 3446176,
+     "commit": "67f61599a63218f73b059c7c73cfe1292e296d7c",
+     "summary": "Retire the first LibreHU key: APK Signature Scheme v3 with the apps key 2026"
     },
     {
      "branch": "main",
      "label": null,
      "url": "https://github.com/LibreHU/LibreHU-BtnRemap-app/releases/download/latest-main/LibreHU-BtnRemap-main.apk",
-     "versionCode": 33,
-     "versionName": "7db6701-main",
-     "date": "2026-11-12T05:34:57Z",
-     "size": 3427976,
-     "commit": "7db670117ae1fd2bff7c02412ecc8003522ef759",
-     "summary": "18 more languages: es, it, pt-PT, pt-BR, nl, cs, ro, ru, uk, tr, ko, zh-CN, zh-TW, vi, th, hi, id, ka"
+     "versionCode": 39,
+     "versionName": "e55df44-main",
+     "date": "2026-12-01T14:29:04Z",
+     "size": 3429792,
+     "commit": "e55df44616e5c58a8a80a70c0e2b955921ac43f3",
+     "summary": "Retire the first LibreHU key: APK Signature Scheme v3 with the apps key 2026"
     }
    ]
   },
@@ -272,12 +272,12 @@
      "branch": "main",
      "label": null,
      "url": "https://github.com/LibreHU/LibreHU-EasySource-app/releases/download/latest-main/LibreHU-EasySource-main.apk",
-     "versionCode": 23,
-     "versionName": "31d0fd4-main",
-     "date": "2026-11-12T05:24:42Z",
-     "size": 2970324,
-     "commit": "31d0fd4ff2bc3cf51620efaec5322b3b95f0a9ed",
-     "summary": "18 more languages: es, it, pt-PT, pt-BR, nl, cs, ro, ru, uk, tr, ko, zh-CN, zh-TW, vi, th, hi, id, ka"
+     "versionCode": 29,
+     "versionName": "7ff829d-main",
+     "date": "2026-12-01T14:30:05Z",
+     "size": 2970928,
+     "commit": "7ff829d289f4683d3679e7717746c59bb5f85d9a",
+     "summary": "Retire the first LibreHU key: APK Signature Scheme v3 with the apps key 2026"
     }
    ]
   },
@@ -295,12 +295,12 @@
      "branch": "main",
      "label": null,
      "url": "https://github.com/LibreHU/LibreHU-disc-app/releases/download/latest-main/LibreHU-Disc-main.apk",
-     "versionCode": 27,
-     "versionName": "30e90fd-main",
-     "date": "2026-11-14T01:42:40Z",
-     "size": 3196007,
-     "commit": "30e90fd7a39eaf3cfe9978722a1377d4c9a27139",
-     "summary": "Native libraries for armeabi-v7a too (head units running a 32-bit Android), besides arm64-v8a"
+     "versionCode": 33,
+     "versionName": "18f544f-main",
+     "date": "2026-12-01T14:29:28Z",
+     "size": 3196591,
+     "commit": "18f544f95662b29ccdd16ae5d0c9aefba16ee4b7",
+     "summary": "Retire the first LibreHU key: APK Signature Scheme v3 with the apps key 2026"
     }
    ]
   },
@@ -318,12 +318,12 @@
      "branch": "librehu-service",
      "label": null,
      "url": "https://github.com/LibreHU/LibreHU-ViPER4Android-app/releases/download/latest-librehu-service/ViPER4Android-LibreHU-librehu-service.apk",
-     "versionCode": 309,
-     "versionName": "12bb8da-librehu-service",
-     "date": "2026-11-29T00:06:51Z",
-     "size": 5379844,
-     "commit": "12bb8daed92a13fdb38359e37912761bfa55a7a5",
-     "summary": "Vehicle audio: every sound processor setting of LibreHU-service API 10"
+     "versionCode": 316,
+     "versionName": "610e84e-librehu-service",
+     "date": "2026-12-01T14:45:25Z",
+     "size": 5379264,
+     "commit": "610e84e30e87aeee481014a97349e10d5285d686",
+     "summary": "Retire the first LibreHU key: APK Signature Scheme v3 with the apps key 2026"
     }
    ]
   },
@@ -341,12 +341,12 @@
      "branch": "main",
      "label": null,
      "url": "https://github.com/LibreHU/MCU-tools-app/releases/download/latest-main/MCU-Toolkit-main.apk",
-     "versionCode": 25,
-     "versionName": "1.0.0-15-g9d53590",
-     "date": "2026-11-14T01:52:49Z",
-     "size": 78451,
-     "commit": "9d53590fdb25bc6d27d89989e6a4ca3e1faa3e9f",
-     "summary": "jacbridge: armv7 build next to arm64 (32-bit Android support)"
+     "versionCode": 31,
+     "versionName": "1d1c472",
+     "date": "2026-12-01T14:42:02Z",
+     "size": 82350,
+     "commit": "1d1c472f8cc8f7b52d6c8ad49a6b766cbaf5d314",
+     "summary": "Retire the first LibreHU key: APK Signature Scheme v3 with the apps key 2026"
     }
    ]
   },
@@ -364,12 +364,12 @@
      "branch": "main",
      "label": null,
      "url": "https://github.com/LibreHU/LibreHU-helper-app/releases/download/latest-main/LibreHU-Helper-main.apk",
-     "versionCode": 21,
-     "versionName": "ee9396c-main",
-     "date": "2026-11-20T21:07:18Z",
-     "size": 2659929,
-     "commit": "ee9396c315111fa712e7913a9b24f907a754c246",
-     "summary": "Report: readable device tree text (kernel/device-tree.txt)"
+     "versionCode": 27,
+     "versionName": "005f533-main",
+     "date": "2026-12-01T14:30:58Z",
+     "size": 2662333,
+     "commit": "005f533dee4e62729c6668bf6cb3ee7c4c02a31a",
+     "summary": "Retire the first LibreHU key: APK Signature Scheme v3 with the apps key 2026"
     }
    ]
   },
@@ -387,12 +387,12 @@
      "branch": "main",
      "label": null,
      "url": "https://github.com/LibreHU/LibreHU-open-headunit-app/releases/download/latest-main/OpenHeadunit-LibreHU-main.apk",
-     "versionCode": 2986,
+     "versionCode": 2992,
      "versionName": "4.1.0-beta1-main",
-     "date": "2026-11-24T13:56:01Z",
-     "size": 21757317,
-     "commit": "8dda168c22df87b5cc7068d37678b7a8c26091cd",
-     "summary": "LibreHU: no crash before the first unlock, no WiFi Direct retries without location"
+     "date": "2026-12-01T14:42:37Z",
+     "size": 38823192,
+     "commit": "a85992130aa1af376830c7a9f64bde4cab2f8471",
+     "summary": "Tests: BluetoothDefaultAdapterTest on API 28 and 35 (minSdk 28)"
     }
    ]
   },
@@ -410,12 +410,35 @@
      "branch": "master",
      "label": null,
      "url": "https://github.com/LibreHU/LibreHU-xcertplay-app/releases/download/latest-master/CarPlay-LibreHU-master.apk",
-     "versionCode": 1565,
+     "versionCode": 1570,
      "versionName": "1.4.2-master",
-     "date": "2026-11-24T11:05:41Z",
-     "size": 6914760,
-     "commit": "f61ddf83092cc3952488f0fb26a6be19b4e2f39a",
-     "summary": "LibreHU: background location, for the wireless CarPlay Wi-Fi group made without a screen on Android 10"
+     "date": "2026-12-01T14:44:34Z",
+     "size": 6916876,
+     "commit": "7282583a00880bd660e1bc4c326c8f01c96101a5",
+     "summary": "Retire the first LibreHU key: APK Signature Scheme v3 with the apps key 2026"
+    }
+   ]
+  },
+  {
+   "id": "dashcam",
+   "name": "LibreHU Dashcam",
+   "repo": "LibreHU/LibreHU-dashcam-app",
+   "branches": [
+    "main"
+   ],
+   "description": "USB cameras, continuous recording",
+   "tagged": false,
+   "builds": [
+    {
+     "branch": "main",
+     "label": null,
+     "url": "https://github.com/LibreHU/LibreHU-dashcam-app/releases/download/latest-main/LibreHU-Dashcam-main.apk",
+     "versionCode": 9,
+     "versionName": "0a25cdd-main",
+     "date": "2026-12-01T14:03:28Z",
+     "size": 3968196,
+     "commit": "0a25cdd8e0674e64895c65650501c4e62ab6e242",
+     "summary": "CI: apps key secrets accepted with a trailing new line\\n\\nA secret set through a PowerShell pipe ends with CRLF: blanks and line breaks\\nare removed before use. Also publishes this branch now that the organization\\nsecrets are set.\\n\\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\\nClaude-Session: https://claude.ai/code/session_01XRjtAUQRfPdhpQr2pgpTdm\\n"
     }
    ]
   },
@@ -433,12 +456,12 @@
      "branch": "main",
      "label": null,
      "url": "https://github.com/LibreHU/LibreHU-OTA-app/releases/download/latest-main/LibreHU-OTA-main.apk",
-     "versionCode": 72,
-     "versionName": "af682f2-main",
-     "date": "2026-11-30T09:45:48Z",
-     "size": 4481376,
-     "commit": "af682f23ab7bc47484110bf753baf386421902aa",
-     "summary": "OTA: accept the new LibreHU apps key (2026)"
+     "versionCode": 83,
+     "versionName": "a82d1ef-main",
+     "date": "2026-12-01T14:29:14Z",
+     "size": 4494640,
+     "commit": "a82d1ef82a821e7a0b9e7f1bef2100bd538c77f2",
+     "summary": "Retire the first LibreHU key: APK Signature Scheme v3 with the apps key 2026"
     }
    ]
   },
@@ -457,12 +480,12 @@
      "branch": "main",
      "label": "Android",
      "url": "https://github.com/LibreHU/LibreHU-bridge-app/releases/download/latest-main/LibreHU-Bridge-main.apk",
-     "versionCode": 20,
-     "versionName": "85e4743-main",
-     "date": "2026-11-12T08:44:41Z",
-     "size": 2117048,
-     "commit": "85e4743112668a4b990f1c69f0d49417f9e6ad26",
-     "summary": "18 more languages: es, it, pt-PT, pt-BR, nl, cs, ro, ru, uk, tr, ko, zh-CN, zh-TW, vi, th, hi, id, ka"
+     "versionCode": 26,
+     "versionName": "bf0ab4c-main",
+     "date": "2026-12-01T14:31:38Z",
+     "size": 3932392,
+     "commit": "bf0ab4cd94f1c0fd0adb38fa16b00b9f144914a1",
+     "summary": "Retire the first LibreHU key: APK Signature Scheme v3 with the apps key 2026"
     },
     {
      "branch": "ios",
@@ -678,7 +701,7 @@
     "group": "boot32",
     "group_name": "Partition boot 32 Mio",
     "variant": "Agrandir à 32 Mio",
-    "version": "20261130-66f30f28",
+    "version": "20261201-205e7fd5",
     "order": 300,
     "restore": "boot32-restore",
     "url": "https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/boot32.zip",
@@ -692,7 +715,7 @@
     "group": "boot32",
     "group_name": "Partition boot 32 Mio",
     "variant": "Revenir à 10 Mio",
-    "version": "20261130-897047e3",
+    "version": "20261201-8e10c89e",
     "order": 301,
     "url": "https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/boot32-restore.zip",
     "size": 16391
@@ -705,11 +728,11 @@
     "group": "linux-stable-4.9.337",
     "group_name": "Noyau linux-stable 4.9.337",
     "variant": "Modules seuls (noyau déjà flashé)",
-    "version": "r250-bfe4244bd",
+    "version": "r253-086ddcb8d",
     "order": 1327,
     "restore": "conn-modules-stable-restore",
     "url": "https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/conn-modules-stable-4.9.337.zip",
-    "size": 2322227
+    "size": 2322229
    },
    {
     "id": "conn-modules-stable-restore",
@@ -797,11 +820,11 @@
     "group": "linux-stable-4.9.337",
     "group_name": "Noyau linux-stable 4.9.337",
     "variant": "Noyau + modules (avec menu de démarrage)",
-    "version": "r250-bfe4244bd",
+    "version": "r253-086ddcb8d",
     "order": 1326,
     "restore": "conn-modules-stable-restore",
     "url": "https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/kernel-stable-4.9.337.zip",
-    "size": 12102134
+    "size": 12102640
    },
    {
     "id": "usb-net",
@@ -886,11 +909,11 @@
     "group": "jancar-settings",
     "group_name": "Réglages Jancar remplacés",
     "variant": "Installer le fournisseur LibreHU",
-    "version": "2a94f21-main",
+    "version": "0edd12e-main",
     "order": 500,
     "restore": "jancar-settings-provider-restore",
     "url": "https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/jancar-settings-provider.zip",
-    "size": 22741
+    "size": 25202
    },
    {
     "id": "jancar-settings-provider-restore",
@@ -1134,6 +1157,44 @@
   }
  ],
  "lineage": [
+  {
+   "tag": "lineage-16.0-20261201-1517-377ba0f",
+   "date": "2026-12-01T17:56:46Z",
+   "commit": "377ba0f9165042dc3cf4eb190afa5cb2085f91c1",
+   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261201-1517-377ba0f",
+   "assets": [
+    {
+     "name": "boot-librehu-bootmenu.img",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261201-1517-377ba0f/boot-librehu-bootmenu.img",
+     "size": 10485760
+    },
+    {
+     "name": "boot-librehu.img",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261201-1517-377ba0f/boot-librehu.img",
+     "size": 10485760
+    },
+    {
+     "name": "build.prop",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261201-1517-377ba0f/build.prop",
+     "size": 3608
+    },
+    {
+     "name": "LibreHU-LineageOS-16.0-ac8257_demo-20261201-377ba0f.zip",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261201-1517-377ba0f/LibreHU-LineageOS-16.0-ac8257_demo-20261201-377ba0f.zip",
+     "size": 719541585
+    },
+    {
+     "name": "SHA256SUMS",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261201-1517-377ba0f/SHA256SUMS",
+     "size": 455
+    },
+    {
+     "name": "system.img.zst",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261201-1517-377ba0f/system.img.zst",
+     "size": 631917251
+    }
+   ]
+  },
   {
    "tag": "lineage-16.0-20261130-0131-4e0bf94",
    "date": "2026-11-30T03:13:41Z",
@@ -1475,47 +1536,25 @@
      "size": 635713596
     }
    ]
-  },
-  {
-   "tag": "lineage-16.0-20261118-2018-c7bc310",
-   "date": "2026-11-18T20:19:07Z",
-   "commit": "c7bc310a9df2f3d518b930dec3c4b7d91ec5c838",
-   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261118-2018-c7bc310",
-   "assets": [
-    {
-     "name": "boot-librehu-bootmenu.img",
-     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261118-2018-c7bc310/boot-librehu-bootmenu.img",
-     "size": 10485760
-    },
-    {
-     "name": "boot-librehu.img",
-     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261118-2018-c7bc310/boot-librehu.img",
-     "size": 10485760
-    },
-    {
-     "name": "build.prop",
-     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261118-2018-c7bc310/build.prop",
-     "size": 3576
-    },
-    {
-     "name": "LibreHU-LineageOS-16.0-ac8257_demo-20261118-c7bc310.zip",
-     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261118-2018-c7bc310/LibreHU-LineageOS-16.0-ac8257_demo-20261118-c7bc310.zip",
-     "size": 721211006
-    },
-    {
-     "name": "SHA256SUMS",
-     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261118-2018-c7bc310/SHA256SUMS",
-     "size": 455
-    },
-    {
-     "name": "system.img.zst",
-     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261118-2018-c7bc310/system.img.zst",
-     "size": 635711607
-    }
-   ]
   }
  ],
  "roms": [
+  {
+   "component": "lineage",
+   "tag": "lineage-17.1-20261201-1521-63286bd",
+   "name": "LineageOS 17.1",
+   "commit": "63286bd",
+   "date": "2026-12-01T17:57:28Z",
+   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-17.1-20261201-1521-63286bd"
+  },
+  {
+   "component": "lineage",
+   "tag": "lineage-16.0-20261201-1517-377ba0f",
+   "name": "LineageOS 16.0",
+   "commit": "377ba0f",
+   "date": "2026-12-01T17:56:46Z",
+   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261201-1517-377ba0f"
+  },
   {
    "component": "lineage",
    "tag": "lineage-16.0-20261130-0131-4e0bf94",

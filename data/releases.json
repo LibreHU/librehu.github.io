@@ -14,12 +14,12 @@
      "branch": "main",
      "label": null,
      "url": "https://github.com/LibreHU/LibreHU-service/releases/download/latest-main/LibreHU-service-main.apk",
-     "versionCode": 265,
-     "versionName": "0edd12e-main",
-     "date": "2026-12-01T14:31:14Z",
+     "versionCode": 267,
+     "versionName": "a2cc349-main",
+     "date": "2026-12-02T10:07:19Z",
      "size": 5984198,
-     "commit": "0edd12e4b0f325712a3668c4300bd305f9498fdd",
-     "summary": "Retire the first LibreHU key: APK Signature Scheme v3 with the apps key 2026"
+     "commit": "a2cc349a47e61db258972f0e1d705d07ef02a6c8",
+     "summary": "Android 12+: no crash without the Bluetooth permissions"
     }
    ]
   },
@@ -433,12 +433,12 @@
      "branch": "main",
      "label": null,
      "url": "https://github.com/LibreHU/LibreHU-dashcam-app/releases/download/latest-main/LibreHU-Dashcam-main.apk",
-     "versionCode": 9,
-     "versionName": "0a25cdd-main",
-     "date": "2026-12-01T14:03:28Z",
-     "size": 3968196,
-     "commit": "0a25cdd8e0674e64895c65650501c4e62ab6e242",
-     "summary": "CI: apps key secrets accepted with a trailing new line\\n\\nA secret set through a PowerShell pipe ends with CRLF: blanks and line breaks\\nare removed before use. Also publishes this branch now that the organization\\nsecrets are set.\\n\\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\\nClaude-Session: https://claude.ai/code/session_01XRjtAUQRfPdhpQr2pgpTdm\\n"
+     "versionCode": 10,
+     "versionName": "74fa303-main",
+     "date": "2026-12-02T09:03:24Z",
+     "size": 4014416,
+     "commit": "74fa303a18d69beefb754688824f314bff0148c7",
+     "summary": "UX audit fixes: safe Stop and delete, TalkBack states and labels, clearer status"
     }
    ]
   },
@@ -456,12 +456,12 @@
      "branch": "main",
      "label": null,
      "url": "https://github.com/LibreHU/LibreHU-OTA-app/releases/download/latest-main/LibreHU-OTA-main.apk",
-     "versionCode": 83,
-     "versionName": "a82d1ef-main",
-     "date": "2026-12-01T14:29:14Z",
-     "size": 4494640,
-     "commit": "a82d1ef82a821e7a0b9e7f1bef2100bd538c77f2",
-     "summary": "Retire the first LibreHU key: APK Signature Scheme v3 with the apps key 2026"
+     "versionCode": 85,
+     "versionName": "f685b3c-main",
+     "date": "2026-12-02T09:38:58Z",
+     "size": 4498736,
+     "commit": "f685b3c6d1f975bcfb4dfc68c160e8b46990f40a",
+     "summary": "Catalog: beta channel of LibreHU-service (main-beta)"
     }
    ]
   },
@@ -909,11 +909,11 @@
     "group": "jancar-settings",
     "group_name": "Réglages Jancar remplacés",
     "variant": "Installer le fournisseur LibreHU",
-    "version": "0edd12e-main",
+    "version": "a2cc349-main",
     "order": 500,
     "restore": "jancar-settings-provider-restore",
     "url": "https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/jancar-settings-provider.zip",
-    "size": 25202
+    "size": 25211
    },
    {
     "id": "jancar-settings-provider-restore",

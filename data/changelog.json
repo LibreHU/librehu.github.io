@@ -28,8 +28,8 @@
   "LibreHU/LibreHU-xcertplay-app@master": "2026-12-01T14:27:47Z",
   "LibreHU/MCU-tools-app@main": "2026-12-01T14:27:49Z",
   "LibreHU/android_device_alps_ac8257_demo@ccr-eca2d7b0-vz26un": "2026-11-06T22:42:20Z",
-  "LibreHU/android_device_alps_ac8257_demo@lineage-16.0": "2026-12-01T13:59:22Z",
-  "LibreHU/android_device_alps_ac8257_demo@lineage-17.1": "2026-12-01T13:59:24Z",
+  "LibreHU/android_device_alps_ac8257_demo@lineage-16.0": "2026-12-03T00:00:48Z",
+  "LibreHU/android_device_alps_ac8257_demo@lineage-17.1": "2026-12-03T00:00:48Z",
   "LibreHU/android_device_alps_ac8257_demo@twrp": "2026-11-25T08:11:00Z",
   "LibreHU/android_kernel_autochips_ac8257_4.9@LibreHU-main": "2026-11-17T17:01:49Z",
   "LibreHU/android_kernel_autochips_ac8257_4.9@connectivity-builtin": "2026-11-17T17:01:54Z",
@@ -41,6 +41,9 @@
   "events"
  ],
  "entries": [
+{"c":"lineage","d":"2026-12-03T14:51:45Z","id":"rom:lineage-16.0-20261203-1314-faa04b1","k":"release","n":"LineageOS 16.0","u":"https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261203-1314-faa04b1","v":"faa04b1"},
+{"c":"lineage","d":"2026-12-03T14:51:34Z","id":"rom:lineage-17.1-20261203-1315-12a89d5","k":"release","n":"LineageOS 17.1","u":"https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-17.1-20261203-1315-12a89d5","v":"12a89d5"},
+{"a":"2026-12-03T00:00:48Z","b":["lineage-16.0","lineage-17.1"],"c":"lineage","d":"2026-12-03T00:00:48Z","k":"commit","m":"device: declare the LibreHU platform (ro.librehu.platform=jancar-ujc201, ro.librehu.mcu=jancar-jac-v1)","s":"faa04b170511af209f80ceeabe8c8c4a1797cafe","u":"https://github.com/LibreHU/android_device_alps_ac8257_demo/commit/faa04b170511af209f80ceeabe8c8c4a1797cafe"},
 {"c":"zips","d":"2026-12-02T17:36:13Z","g":"jancar-settings","id":"zip:jancar-settings:a2cc349-main","k":"release","n":"Réglages Jancar remplacés","quiet":false,"u":"https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/jancar-settings-provider.zip","v":"a2cc349-main"},
 {"c":"service","d":"2026-12-02T10:07:19Z","id":"app:service:main:267","k":"release","n":"a2cc349-main","u":"https://github.com/LibreHU/LibreHU-service/releases/download/latest-main/LibreHU-service-main.apk","v":267},
 {"a":"2026-12-02T10:01:15Z","b":["main"],"c":"service","d":"2026-12-02T10:01:17Z","k":"commit","m":"Android 12+: no crash without the Bluetooth permissions","s":"a2cc349a47e61db258972f0e1d705d07ef02a6c8","u":"https://github.com/LibreHU/LibreHU-service/commit/a2cc349a47e61db258972f0e1d705d07ef02a6c8"},

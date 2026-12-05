@@ -14,12 +14,12 @@
      "branch": "main",
      "label": null,
      "url": "https://github.com/LibreHU/LibreHU-service/releases/download/latest-main/LibreHU-service-main.apk",
-     "versionCode": 270,
-     "versionName": "fbf0e1d-main",
-     "date": "2026-12-05T07:26:59Z",
-     "size": 7000006,
-     "commit": "fbf0e1d78d8ace85ff971d5891511af551ca339d",
-     "summary": "i18n: translate the service into tr, uk, cs and ro"
+     "versionCode": 276,
+     "versionName": "3558520-main",
+     "date": "2026-12-05T18:50:57Z",
+     "size": 8228806,
+     "commit": "35585204f2c45ba8bedff02b2396406f03095a46",
+     "summary": "i18n: Cyrillic units in Russian and Ukrainian"
     }
    ]
   },
@@ -318,12 +318,12 @@
      "branch": "librehu-service",
      "label": null,
      "url": "https://github.com/LibreHU/LibreHU-ViPER4Android-app/releases/download/latest-librehu-service/ViPER4Android-LibreHU-librehu-service.apk",
-     "versionCode": 317,
-     "versionName": "15e9629-librehu-service",
-     "date": "2026-12-04T21:56:08Z",
+     "versionCode": 318,
+     "versionName": "a58c567-librehu-service",
+     "date": "2026-12-05T18:40:50Z",
      "size": 5424320,
-     "commit": "15e962983c431fd51b4182289128f512c139b1c6",
-     "summary": "i18n: translate the vehicle audio screen additions (input gain, subwoofer, trims, BD37534 bands) into the 18 other languages, drop a stray character in zh-rCN"
+     "commit": "a58c56738c246e2dbdea8a236d346e91c1df0bb9",
+     "summary": "i18n: add the 10 brand and model names missing from the French strings"
     }
    ]
   },
@@ -410,12 +410,12 @@
      "branch": "master",
      "label": null,
      "url": "https://github.com/LibreHU/LibreHU-xcertplay-app/releases/download/latest-master/CarPlay-LibreHU-master.apk",
-     "versionCode": 1570,
+     "versionCode": 1574,
      "versionName": "1.4.2-master",
-     "date": "2026-12-01T14:44:34Z",
-     "size": 6916876,
-     "commit": "7282583a00880bd660e1bc4c326c8f01c96101a5",
-     "summary": "Retire the first LibreHU key: APK Signature Scheme v3 with the apps key 2026"
+     "date": "2026-12-05T18:45:20Z",
+     "size": 7024090,
+     "commit": "bad72bf4c8a01c32fd2b26456e8d8e420ecdca2c",
+     "summary": "i18n: polish French, Arabic and Ukrainian CarPlay wording"
     }
    ]
   },
@@ -909,11 +909,11 @@
     "group": "jancar-settings",
     "group_name": "Réglages Jancar remplacés",
     "variant": "Installer le fournisseur LibreHU",
-    "version": "fbf0e1d-main",
+    "version": "3558520-main",
     "order": 500,
     "restore": "jancar-settings-provider-restore",
     "url": "https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/jancar-settings-provider.zip",
-    "size": 25202
+    "size": 25212
    },
    {
     "id": "jancar-settings-provider-restore",

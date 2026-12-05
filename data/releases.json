@@ -14,12 +14,12 @@
      "branch": "main",
      "label": null,
      "url": "https://github.com/LibreHU/LibreHU-service/releases/download/latest-main/LibreHU-service-main.apk",
-     "versionCode": 267,
-     "versionName": "a2cc349-main",
-     "date": "2026-12-02T10:07:19Z",
-     "size": 5984198,
-     "commit": "a2cc349a47e61db258972f0e1d705d07ef02a6c8",
-     "summary": "Android 12+: no crash without the Bluetooth permissions"
+     "versionCode": 270,
+     "versionName": "fbf0e1d-main",
+     "date": "2026-12-05T07:26:59Z",
+     "size": 7000006,
+     "commit": "fbf0e1d78d8ace85ff971d5891511af551ca339d",
+     "summary": "i18n: translate the service into tr, uk, cs and ro"
     }
    ]
   },
@@ -72,7 +72,7 @@
   },
   {
    "id": "dialer",
-   "name": "LibreHU Téléphone",
+   "name": "LibreHU Phone",
    "repo": "LibreHU/LibreHU-dialer-app",
    "branches": [
     "librehu-service",
@@ -213,7 +213,7 @@
   },
   {
    "id": "btnremap",
-   "name": "LibreHU Touches",
+   "name": "LibreHU Buttons",
    "repo": "LibreHU/LibreHU-BtnRemap-app",
    "branches": [
     "librehu-service",
@@ -334,7 +334,7 @@
    "branches": [
     "main"
    ],
-   "description": "Diagnostic MCU",
+   "description": "MCU diagnostics",
    "tagged": false,
    "builds": [
     {
@@ -357,19 +357,19 @@
    "branches": [
     "main"
    ],
-   "description": "Diagnostic et portage",
+   "description": "Diagnostics and porting",
    "tagged": false,
    "builds": [
     {
      "branch": "main",
      "label": null,
      "url": "https://github.com/LibreHU/LibreHU-helper-app/releases/download/latest-main/LibreHU-Helper-main.apk",
-     "versionCode": 27,
-     "versionName": "005f533-main",
-     "date": "2026-12-01T14:30:58Z",
-     "size": 2662333,
-     "commit": "005f533dee4e62729c6668bf6cb3ee7c4c02a31a",
-     "summary": "Retire the first LibreHU key: APK Signature Scheme v3 with the apps key 2026"
+     "versionCode": 28,
+     "versionName": "031bafd-main",
+     "date": "2026-12-05T02:22:14Z",
+     "size": 2678717,
+     "commit": "031bafd605a2c983d77ddb8e5fc8bbe69d596afd",
+     "summary": "i18n: translate vendor app roles and the Autochips platform label"
     }
    ]
   },
@@ -387,12 +387,12 @@
      "branch": "main",
      "label": null,
      "url": "https://github.com/LibreHU/LibreHU-open-headunit-app/releases/download/latest-main/OpenHeadunit-LibreHU-main.apk",
-     "versionCode": 2993,
+     "versionCode": 2994,
      "versionName": "4.1.0-beta1-main",
-     "date": "2026-12-04T21:51:50Z",
-     "size": 38827288,
-     "commit": "5e0085fe5d1541fbb1fcbcae461bca7faa27773b",
-     "summary": "i18n: translate the Native AA Bluetooth adapter option into the 19 LibreHU languages"
+     "date": "2026-12-05T02:26:26Z",
+     "size": 38838956,
+     "commit": "9d02fc6d34e7de19d4b21edb7e39ae7fda535b6b",
+     "summary": "i18n: move remaining hard-coded UI texts to resources"
     }
    ]
   },
@@ -456,12 +456,12 @@
      "branch": "main",
      "label": null,
      "url": "https://github.com/LibreHU/LibreHU-OTA-app/releases/download/latest-main/LibreHU-OTA-main.apk",
-     "versionCode": 85,
-     "versionName": "f685b3c-main",
-     "date": "2026-12-02T09:38:58Z",
-     "size": 4498736,
-     "commit": "f685b3c6d1f975bcfb4dfc68c160e8b46990f40a",
-     "summary": "Catalog: beta channel of LibreHU-service (main-beta)"
+     "versionCode": 87,
+     "versionName": "55846d0-main",
+     "date": "2026-12-05T02:20:09Z",
+     "size": 4515120,
+     "commit": "55846d01a4270028ab630b54d6d80cb8f8e07573",
+     "summary": "i18n: translate car pack errors and catalogue texts"
     }
    ]
   },
@@ -909,11 +909,11 @@
     "group": "jancar-settings",
     "group_name": "Réglages Jancar remplacés",
     "variant": "Installer le fournisseur LibreHU",
-    "version": "a2cc349-main",
+    "version": "fbf0e1d-main",
     "order": 500,
     "restore": "jancar-settings-provider-restore",
     "url": "https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/jancar-settings-provider.zip",
-    "size": 25211
+    "size": 25202
    },
    {
     "id": "jancar-settings-provider-restore",

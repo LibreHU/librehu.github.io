@@ -86,23 +86,23 @@
      "branch": "librehu-service",
      "label": null,
      "url": "https://github.com/LibreHU/LibreHU-dialer-app/releases/download/latest-librehu-service/LibreHU-Dialer-librehu-service.apk",
-     "versionCode": 118,
-     "versionName": "2dd6c3c-librehu-service",
-     "date": "2026-12-01T14:43:33Z",
-     "size": 3622864,
-     "commit": "2dd6c3c041d8ce0b3f43bc1879e010bb6600343f",
-     "summary": "Retire the first LibreHU key: APK Signature Scheme v3 with the apps key 2026"
+     "versionCode": 119,
+     "versionName": "a9b8184-librehu-service",
+     "date": "2026-12-04T21:47:48Z",
+     "size": 3631056,
+     "commit": "a9b8184b8447a1d6451da6eee7e57a635112f149",
+     "summary": "i18n: translate the librehu-service edition's service status messages into the 18 other languages"
     },
     {
      "branch": "ivi",
      "label": null,
      "url": "https://github.com/LibreHU/LibreHU-dialer-app/releases/download/latest-ivi/LibreHU-Dialer-ivi.apk",
-     "versionCode": 184,
-     "versionName": "e1a1036-ivi",
-     "date": "2026-12-01T14:42:41Z",
-     "size": 3606480,
-     "commit": "e1a103622d80fa93688839e57d9e2818aa7a88bb",
-     "summary": "Retire the first LibreHU key: APK Signature Scheme v3 with the apps key 2026"
+     "versionCode": 185,
+     "versionName": "be3b4f7-ivi",
+     "date": "2026-12-04T21:48:19Z",
+     "size": 3610576,
+     "commit": "be3b4f7ee157c3d047e44a57fadc907a99584424",
+     "summary": "i18n: translate the ivi edition's service status messages into the 18 other languages"
     },
     {
      "branch": "main",
@@ -318,12 +318,12 @@
      "branch": "librehu-service",
      "label": null,
      "url": "https://github.com/LibreHU/LibreHU-ViPER4Android-app/releases/download/latest-librehu-service/ViPER4Android-LibreHU-librehu-service.apk",
-     "versionCode": 316,
-     "versionName": "610e84e-librehu-service",
-     "date": "2026-12-01T14:45:25Z",
-     "size": 5379264,
-     "commit": "610e84e30e87aeee481014a97349e10d5285d686",
-     "summary": "Retire the first LibreHU key: APK Signature Scheme v3 with the apps key 2026"
+     "versionCode": 317,
+     "versionName": "15e9629-librehu-service",
+     "date": "2026-12-04T21:56:08Z",
+     "size": 5424320,
+     "commit": "15e962983c431fd51b4182289128f512c139b1c6",
+     "summary": "i18n: translate the vehicle audio screen additions (input gain, subwoofer, trims, BD37534 bands) into the 18 other languages, drop a stray character in zh-rCN"
     }
    ]
   },
@@ -387,12 +387,12 @@
      "branch": "main",
      "label": null,
      "url": "https://github.com/LibreHU/LibreHU-open-headunit-app/releases/download/latest-main/OpenHeadunit-LibreHU-main.apk",
-     "versionCode": 2992,
+     "versionCode": 2993,
      "versionName": "4.1.0-beta1-main",
-     "date": "2026-12-01T14:42:37Z",
-     "size": 38823192,
-     "commit": "a85992130aa1af376830c7a9f64bde4cab2f8471",
-     "summary": "Tests: BluetoothDefaultAdapterTest on API 28 and 35 (minSdk 28)"
+     "date": "2026-12-04T21:51:50Z",
+     "size": 38827288,
+     "commit": "5e0085fe5d1541fbb1fcbcae461bca7faa27773b",
+     "summary": "i18n: translate the Native AA Bluetooth adapter option into the 19 LibreHU languages"
     }
    ]
   },

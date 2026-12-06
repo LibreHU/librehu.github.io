@@ -21,7 +21,7 @@
   "LibreHU/LibreHU-flashablesZips@main": "2026-11-30T13:12:35Z",
   "LibreHU/LibreHU-helper-app@main": "2026-12-05T02:19:29Z",
   "LibreHU/LibreHU-open-headunit-app@main": "2026-11-08T21:06:15Z",
-  "LibreHU/LibreHU-service@main": "2026-12-05T18:44:19Z",
+  "LibreHU/LibreHU-service@main": "2026-12-06T04:22:09Z",
   "LibreHU/LibreHU-widget-app@ivi": "2026-12-01T14:27:15Z",
   "LibreHU/LibreHU-widget-app@librehu-service": "2026-12-01T14:27:13Z",
   "LibreHU/LibreHU-widget-app@main": "2026-12-01T14:27:11Z",
@@ -41,6 +41,9 @@
   "events"
  ],
  "entries": [
+{"c":"zips","d":"2026-12-06T08:58:33Z","g":"jancar-settings","id":"zip:jancar-settings:1cc7e71-main","k":"release","n":"Réglages Jancar remplacés","quiet":false,"u":"https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/jancar-settings-provider.zip","v":"1cc7e71-main"},
+{"c":"service","d":"2026-12-06T04:26:26Z","id":"app:service:main:278","k":"release","n":"1cc7e71-main","u":"https://github.com/LibreHU/LibreHU-service/releases/download/latest-main/LibreHU-service-main.apk","v":278},
+{"a":"2026-12-06T04:22:09Z","b":["main"],"c":"service","d":"2026-12-06T04:22:09Z","k":"commit","m":"feat(audio): TM2313 driver for Jancar AC8227L boards","s":"1cc7e71d1f1f77a0e51ad1268c9fd573545cc3c2","u":"https://github.com/LibreHU/LibreHU-service/commit/1cc7e71d1f1f77a0e51ad1268c9fd573545cc3c2"},
 {"c":"zips","d":"2026-12-05T19:23:40Z","g":"jancar-settings","id":"zip:jancar-settings:3558520-main","k":"release","n":"Réglages Jancar remplacés","quiet":false,"u":"https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/jancar-settings-provider.zip","v":"3558520-main"},
 {"c":"service","d":"2026-12-05T18:50:57Z","id":"app:service:main:276","k":"release","n":"3558520-main","u":"https://github.com/LibreHU/LibreHU-service/releases/download/latest-main/LibreHU-service-main.apk","v":276},
 {"c":"carplay","d":"2026-12-05T18:45:20Z","id":"app:carplay:master:1574","k":"release","n":"1.4.2-master","u":"https://github.com/LibreHU/LibreHU-xcertplay-app/releases/download/latest-master/CarPlay-LibreHU-master.apk","v":1574},

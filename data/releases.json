@@ -14,12 +14,12 @@
      "branch": "main",
      "label": null,
      "url": "https://github.com/LibreHU/LibreHU-service/releases/download/latest-main/LibreHU-service-main.apk",
-     "versionCode": 276,
-     "versionName": "3558520-main",
-     "date": "2026-12-05T18:50:57Z",
+     "versionCode": 278,
+     "versionName": "1cc7e71-main",
+     "date": "2026-12-06T04:26:26Z",
      "size": 8228806,
-     "commit": "35585204f2c45ba8bedff02b2396406f03095a46",
-     "summary": "i18n: Cyrillic units in Russian and Ukrainian"
+     "commit": "1cc7e71d1f1f77a0e51ad1268c9fd573545cc3c2",
+     "summary": "feat(audio): TM2313 driver for Jancar AC8227L boards"
     }
    ]
   },
@@ -909,11 +909,11 @@
     "group": "jancar-settings",
     "group_name": "Réglages Jancar remplacés",
     "variant": "Installer le fournisseur LibreHU",
-    "version": "3558520-main",
+    "version": "1cc7e71-main",
     "order": 500,
     "restore": "jancar-settings-provider-restore",
     "url": "https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/jancar-settings-provider.zip",
-    "size": 25212
+    "size": 25205
    },
    {
     "id": "jancar-settings-provider-restore",

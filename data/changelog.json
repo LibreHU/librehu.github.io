@@ -13,7 +13,7 @@
   "LibreHU/LibreHU-OTA-app@main": "2026-12-05T02:17:40Z",
   "LibreHU/LibreHU-ViPER4Android-app@librehu-service": "2026-11-12T14:28:30Z",
   "LibreHU/LibreHU-bridge-app@main": "2026-12-01T14:27:32Z",
-  "LibreHU/LibreHU-dashcam-app@main": "2026-12-02T09:00:39Z",
+  "LibreHU/LibreHU-dashcam-app@main": "2026-12-06T14:29:20Z",
   "LibreHU/LibreHU-dialer-app@ivi": "2026-12-04T21:45:19Z",
   "LibreHU/LibreHU-dialer-app@librehu-service": "2026-12-04T21:45:19Z",
   "LibreHU/LibreHU-dialer-app@main": "2026-12-01T14:27:00Z",
@@ -41,6 +41,8 @@
   "events"
  ],
  "entries": [
+{"c":"dashcam","d":"2026-12-06T14:32:13Z","id":"app:dashcam:main:11","k":"release","n":"30cb257-main","u":"https://github.com/LibreHU/LibreHU-dashcam-app/releases/download/latest-main/LibreHU-Dashcam-main.apk","v":11},
+{"a":"2026-12-06T14:29:20Z","b":["main"],"c":"dashcam","d":"2026-12-06T14:29:20Z","k":"commit","m":"Fix the crash at phone start-up on Android 14+","s":"30cb25745225537447e1a38a4251645c28846b9d","u":"https://github.com/LibreHU/LibreHU-dashcam-app/commit/30cb25745225537447e1a38a4251645c28846b9d"},
 {"c":"zips","d":"2026-12-06T08:58:33Z","g":"jancar-settings","id":"zip:jancar-settings:1cc7e71-main","k":"release","n":"Réglages Jancar remplacés","quiet":false,"u":"https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/jancar-settings-provider.zip","v":"1cc7e71-main"},
 {"c":"service","d":"2026-12-06T04:26:26Z","id":"app:service:main:278","k":"release","n":"1cc7e71-main","u":"https://github.com/LibreHU/LibreHU-service/releases/download/latest-main/LibreHU-service-main.apk","v":278},
 {"a":"2026-12-06T04:22:09Z","b":["main"],"c":"service","d":"2026-12-06T04:22:09Z","k":"commit","m":"feat(audio): TM2313 driver for Jancar AC8227L boards","s":"1cc7e71d1f1f77a0e51ad1268c9fd573545cc3c2","u":"https://github.com/LibreHU/LibreHU-service/commit/1cc7e71d1f1f77a0e51ad1268c9fd573545cc3c2"},

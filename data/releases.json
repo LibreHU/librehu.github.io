@@ -14,12 +14,12 @@
      "branch": "main",
      "label": null,
      "url": "https://github.com/LibreHU/LibreHU-service/releases/download/latest-main/LibreHU-service-main.apk",
-     "versionCode": 278,
-     "versionName": "1cc7e71-main",
-     "date": "2026-12-06T04:26:26Z",
+     "versionCode": 280,
+     "versionName": "6dcea15-main",
+     "date": "2026-12-13T12:57:38Z",
      "size": 8228806,
-     "commit": "1cc7e71d1f1f77a0e51ad1268c9fd573545cc3c2",
-     "summary": "feat(audio): TM2313 driver for Jancar AC8227L boards"
+     "commit": "6dcea15be13fc352ae00aefeea46a085da3a77ce",
+     "summary": "Headlights: ask the MCU, unknown until told, off debounced"
     }
    ]
   },
@@ -480,23 +480,23 @@
      "branch": "main",
      "label": "Android",
      "url": "https://github.com/LibreHU/LibreHU-bridge-app/releases/download/latest-main/LibreHU-Bridge-main.apk",
-     "versionCode": 26,
-     "versionName": "bf0ab4c-main",
-     "date": "2026-12-01T14:31:38Z",
+     "versionCode": 27,
+     "versionName": "3aaba21-main",
+     "date": "2026-12-13T12:53:21Z",
      "size": 3932392,
-     "commit": "bf0ab4cd94f1c0fd0adb38fa16b00b9f144914a1",
-     "summary": "Retire the first LibreHU key: APK Signature Scheme v3 with the apps key 2026"
+     "commit": "3aaba21d1a2c0fed37400aa5dcc8a1edf8d7ac98",
+     "summary": "Name the app \"LHU Bridge\" on the phone"
     },
     {
      "branch": "ios",
      "label": "iPhone (.ipa)",
      "url": "https://github.com/LibreHU/LibreHU-bridge-app/releases/download/latest-ios/LibreHU-iOS-main.ipa",
-     "versionCode": 20,
-     "versionName": "1.0.20-main",
+     "versionCode": 27,
+     "versionName": "1.0.27-main",
      "date": "",
      "size": 0,
-     "commit": "85e4743",
-     "summary": "18 more languages: es, it, pt-PT, pt-BR, nl, cs, ro, ru, uk, tr, ko, zh-CN, zh-TW, vi, th, hi, id, ka"
+     "commit": "3aaba21",
+     "summary": "Name the app \"LHU Bridge\" on the phone"
     }
    ]
   }
@@ -909,11 +909,11 @@
     "group": "jancar-settings",
     "group_name": "Réglages Jancar remplacés",
     "variant": "Installer le fournisseur LibreHU",
-    "version": "1cc7e71-main",
+    "version": "6dcea15-main",
     "order": 500,
     "restore": "jancar-settings-provider-restore",
     "url": "https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/jancar-settings-provider.zip",
-    "size": 25205
+    "size": 25204
    },
    {
     "id": "jancar-settings-provider-restore",
@@ -1029,6 +1029,15 @@
   ]
  },
  "twrp": [
+  {
+   "component": "twrp",
+   "tag": "twrp-build-22",
+   "version": "b22",
+   "stable": false,
+   "date": "2026-12-13T18:50:03Z",
+   "commit": "f36bb58cf0cc364fcbf70b0548dee3cc52a4b7a7",
+   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/twrp-build-22"
+  },
   {
    "component": "twrp",
    "tag": "twrp-build-19",

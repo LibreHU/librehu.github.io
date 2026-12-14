@@ -38,6 +38,13 @@
     var y = iso.slice(0, 4), m = iso.slice(5, 7), d = iso.slice(8, 10);
     return t(y + "-" + m + "-" + d, d + "/" + m + "/" + y);
   }
+  // Text of the current language only, for attributes (title): date() and size() give both languages in spans.
+  function plain(html) {
+    var d = document.createElement("div"), l = lang() ? "fr" : "en";
+    d.innerHTML = html;
+    d.querySelectorAll('[lang]:not([lang="' + l + '"])').forEach(function (x) { x.remove(); });
+    return d.textContent;
+  }
   function size(n) {
     if (!n) return "";
     if (n < 1e6) { var k = Math.max(1, Math.round(n / 1e3)); return t(k + " KB", k + " Ko"); }
@@ -553,7 +560,7 @@
           if (b) { url = b.url; title = b.version; }
         } else if (p[0] === "file") {
           var f = (w.files || {})[p[1]];
-          if (f) { url = f.url; title = date(f.date) + " · " + size(f.size); }
+          if (f) { url = f.url; title = plain(date(f.date) + " · " + size(f.size)); }
         } else if (p[0] === "build" && r) {
           var re = new RegExp(p[p.length - 1]);
           var bd = r.list.filter(function (x) { return x.source === p[1] && (p.length < 4 || x.version === p[2]); })[0];

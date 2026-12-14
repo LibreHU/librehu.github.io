@@ -200,9 +200,11 @@
   color-scheme: dark;
 }
 
-/* Language: both texts are in the page, only the chosen one shows (English without JavaScript). */
-html:not([data-lang="fr"]) [lang="fr"]:not(html),
-html[data-lang="fr"] [lang="en"]:not(html) {
+/* Language: both texts are in the page, only the chosen one shows (English without JavaScript).
+   .keep-lang marks text that exists in one language only (commit messages): it keeps its lang for screen readers
+   and always shows. */
+html:not([data-lang="fr"]) [lang="fr"]:not(html):not(.keep-lang),
+html[data-lang="fr"] [lang="en"]:not(html):not(.keep-lang) {
   display: none !important;
 }
 

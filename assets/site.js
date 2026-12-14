@@ -6,7 +6,7 @@
 //   GitHub API         the device builds (ROMs, TWRP, boot menu), live; the hourly copy above when it cannot be read
 //
 // Containers: <div data-dyn="apps|zips|latest|rom-summary|builds|changelog|can-bars|can-cars">, links
-// <a data-dl="zip:<id>|zip:<prefix>*|app:<id>[:<branch>]|build:<source>[:<version>]:<file regex>">, numbers
+// <a data-dl="zip:<id>|zip:<prefix>*|app:<id>[:<branch>]|build:<source>[:<version>]:<file regex>|file:<id>">, numbers
 // <span data-can="<key>" data-fmt="en|fr">. Both languages are written, CSS shows one (as in the pages).
 (function () {
   "use strict";
@@ -164,7 +164,7 @@
     }).join("");
     var commits = b.commits && b.commits.length ? "<details><summary>" + t("Changes since the build before", "Changements depuis le build d'avant") +
       " (" + b.commits.length + ')</summary><ul class="commits">' + b.commits.map(function (c) {
-        return '<li><a href="' + esc(c.u) + '">' + esc(c.m) + "</a></li>";
+        return '<li><a href="' + esc(c.u) + '" lang="en" class="keep-lang">' + esc(c.m) + "</a></li>";
       }).join("") + "</ul></details>" : "";
     var notes = b.body ? "<details><summary>" + t("Release notes", "Notes de version") + '</summary><p class="notes" style="white-space: pre-line">' +
       esc(b.body) + "</p></details>" : "";
@@ -383,7 +383,7 @@
           var n = log.names[e.c];
           var label = '<span class="tag" title="' + esc(n[2]) + '">' + both([n[0], n[1]]) + "</span>";
           if (e.r) out.push('<li class="rel">' + label + '<a class="m" href="' + esc(e.u) + '"><strong>' + both(e.r[0]) + "</strong> " + both(e.r[1]) + "</a></li>");
-          else out.push("<li>" + label + '<a class="m" href="' + esc(e.u) + '" title="' + esc(e.m) + '">' + esc(e.m) + "</a>" +
+          else out.push("<li>" + label + '<a class="m keep-lang" lang="en" href="' + esc(e.u) + '" title="' + esc(e.m) + '">' + esc(e.m) + "</a>" +
             (e.br ? ' <span class="br">(' + esc(e.br) + ")</span>" : "") + "</li>");
         });
         if (day) out.push("</ul>");
@@ -492,6 +492,9 @@
           var app = w.apps.filter(function (x) { return x.id === p[1]; })[0];
           var b = app && (app.builds.filter(function (x) { return x.branch === p[2]; })[0] || app.builds[0]);
           if (b) { url = b.url; title = b.version; }
+        } else if (p[0] === "file") {
+          var f = (w.files || {})[p[1]];
+          if (f) { url = f.url; title = date(f.date) + " · " + size(f.size); }
         } else if (p[0] === "build" && r) {
           var re = new RegExp(p[p.length - 1]);
           var bd = r.list.filter(function (x) { return x.source === p[1] && (p.length < 4 || x.version === p[2]); })[0];

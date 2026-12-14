@@ -5,7 +5,8 @@
   - release.txt of each latest-<branch> release: version, date, APK;
   - index.json of the zips release of LibreHU-flashablesZips: TWRP, kernels, mods;
   - the commits of every repository and the TWRP builds (GitHub API, GITHUB_TOKEN if set): the changelog;
-  - the builds of the device repositories (ROMs, TWRP, boot menu) described in tools/site.json "builds".
+  - the builds of the device repositories (ROMs, TWRP, boot menu) described in tools/site.json "builds";
+  - single files of a release the pages link to (tools/site.json "files").
 
 Writes data/releases.json (what is published now) and data/changelog.json (kept from run to run: the commits seen
 and each version published since the first run). tools/build.py makes data/web.json, data/log.json and
@@ -318,7 +319,7 @@ def events(state: dict, entries: dict, releases: dict):
     for r in releases.get("roms", []):
         eid = f"rom:{r['tag']}"
         entries[eid] = {"k": "release", "id": eid, "c": r["component"], "d": r["date"], "v": r["commit"],
-                        "n": r["name"], "u": r["url"]}
+                        "n": r["name"], "u": r["url"], "pre": r.get("pre", False)}
     for t in releases["twrp"]:
         eid = f"twrp:{t['tag']}"
         entries[eid] = {"k": "release", "id": eid, "c": t["component"], "d": t["date"], "v": t["version"],
@@ -380,6 +381,26 @@ def builds() -> list:
     return kept
 
 
+def files() -> dict:
+    """Single files of a release (SITE["files"]: repository, tag, file name pattern): id -> url, size, date."""
+    out = {}
+    for fid, f in SITE.get("files", {}).items():
+        if fid.startswith("_"):
+            continue
+        text = get(f"{API}/repos/{f['repo']}/releases/tags/{urllib.parse.quote(f['tag'], safe='')}", api=True)
+        if not text:
+            print(f"warning: file {fid}: no release {f['repo']}@{f['tag']}")
+            continue
+        r = json.loads(text)
+        a = next((a for a in r.get("assets", []) if re.match(f["match"], a.get("name", ""))), None)
+        if not a:
+            print(f"warning: file {fid}: nothing matches {f['match']} in {f['repo']}@{f['tag']}")
+            continue
+        out[fid] = {"url": a.get("browser_download_url", ""), "size": a.get("size", 0),
+                    "date": a.get("updated_at") or r.get("published_at") or ""}
+    return out
+
+
 def rom_builds() -> list:
     """ROM builds (lineage-<version>-<date>-<commit>) of the system components with "roms" prefixes, for the
     changelog: one entry each, the OTA feeds (lineage-<version>-ota) left out."""
@@ -400,8 +421,9 @@ def rom_builds() -> list:
                 out.append({
                     "component": s["id"],
                     "tag": tag,
-                    "name": f"{s['en']} {parts[1]}" if len(parts) > 1 else s["en"],
+                    "name": f"{s.get('rom', s['en'])} {parts[1]}" if len(parts) > 1 else s["en"],
                     "commit": parts[-1],
+                    "pre": bool(r.get("prerelease")),
                     "date": r.get("published_at") or r.get("created_at") or "",
                     "url": r.get("html_url", ""),
                 })
@@ -412,7 +434,8 @@ def rom_builds() -> list:
 
 def main() -> None:
     DATA.mkdir(exist_ok=True)
-    releases = {"apps": apps(), "zips": zips(), "twrp": twrp_builds(), "builds": builds(), "roms": rom_builds()}
+    releases = {"apps": apps(), "zips": zips(), "twrp": twrp_builds(), "builds": builds(), "roms": rom_builds(),
+                "files": files()}
     path = DATA / "changelog.json"
     old = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
     state = {"cursors": old.get("cursors", {}), "seeded": old.get("seeded", [])}

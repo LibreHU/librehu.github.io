@@ -179,6 +179,50 @@
       ]
     },
     {
+      "id": "kernel-8227l",
+      "en": "Kernel 8227L",
+      "fr": "Noyau 8227L",
+      "_": "JCAC10003 (AC8227L) kernel 3.18; the mt8127-3.10.96 branch is an imported base, not followed",
+      "repo": "LibreHU/android_kernel_autochips_AC8227L",
+      "branches": [
+        "main",
+        "ac8257-parity"
+      ],
+      "since": "2026-09-01T00:00:00Z"
+    },
+    {
+      "id": "twrp-8227l",
+      "en": "TWRP 8227L",
+      "fr": "TWRP 8227L",
+      "_": "in_apps false: the 8227L TWRP is not offered by LibreHU Apps",
+      "repo": "LibreHU/android_device_alps_8227l_demo",
+      "branches": [
+        "TWRP"
+      ],
+      "since": "2026-09-01T00:00:00Z",
+      "releases": "twrp-8227l-build-",
+      "in_apps": false
+    },
+    {
+      "id": "lineage-8227l",
+      "en": "LineageOS 8227L",
+      "fr": "LineageOS 8227L",
+      "_": "after twrp-8227l: tools/build.py takes the last component of a repository for the commits of each ROM build; rom = name of a build",
+      "rom": "LineageOS",
+      "repo": "LibreHU/android_device_alps_8227l_demo",
+      "branches": [
+        "lineage-15.1",
+        "lineage-16.0",
+        "lineage-17.1"
+      ],
+      "since": "2026-09-01T00:00:00Z",
+      "roms": [
+        "lineage-15.1-8227l-2",
+        "lineage-16.0-8227l-2",
+        "lineage-17.1-8227l-2"
+      ]
+    },
+    {
       "id": "zips",
       "en": "Zips",
       "fr": "Zips",
@@ -188,6 +232,10 @@
       ]
     }
   ],
+  "files": {
+    "_": "Single files of a release that the pages link to (<a data-dl=\"file:<id>\">): repository, release tag, regular expression on the file name (Python and JavaScript syntax)",
+    "car-tool": {"repo": "LibreHU/LibreHU-service", "tag": "latest-main", "match": "^librehu-car-tool\\.jar$"}
+  },
   "builds": {
     "_": "Builds of the device repositories shown on lineageos.html and the home page (tools/releases.py, then live from the GitHub API in assets/site.js): match = regular expression on the release tag, group 1 = the version when versions is true. keep = builds kept per source and version.",
     "keep": 8,

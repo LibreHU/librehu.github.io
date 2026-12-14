@@ -382,6 +382,9 @@ def log_data(rel: dict, log: dict, conf: dict) -> dict:
     branches = {a["id"]: a["branches"] for a in rel["apps"]}
     branches.update({s["id"]: s.get("branches", []) for s in conf["system"]})
     system = [s["id"] for s in conf["system"]]
+    # How a published version reads: TWRP builds ("releases" prefix), ROM builds ("roms" prefixes), the rest.
+    twrps = {s["id"]: s.get("in_apps", True) for s in conf["system"] if s.get("releases")}
+    roms = {s["id"] for s in conf["system"] if s.get("roms")}
     entries = [e for e in log["entries"] if not e.get("quiet") and e.get("c") in names]
     present = {e["c"] for e in entries}
     out = []
@@ -389,11 +392,13 @@ def log_data(rel: dict, log: dict, conf: dict) -> dict:
         x = {"d": e["d"][:10], "c": e["c"], "u": e.get("u", "")}
         if e["k"] == "release":
             v = str(e.get("v", ""))
-            if e["c"] == "twrp":
-                x["r"] = [two(v), two("stable, in LibreHU Apps", "stable, dans LibreHU Apps") if e.get("stable")
-                          else two("beta build", "build bêta")]
-            elif e["c"] == "lineage":
-                x["r"] = [two(f'{e.get("n", "")} ({v})'), two("build published", "build publiée")]
+            if e["c"] in twrps:
+                stable = (two("stable, in LibreHU Apps", "stable, dans LibreHU Apps") if twrps[e["c"]]
+                          else two("stable", "stable"))
+                x["r"] = [two(v), stable if e.get("stable") else two("beta build", "build bêta")]
+            elif e["c"] in roms:
+                x["r"] = [two(f'{e.get("n", "")} ({v})'), two("test build", "build de test") if e.get("pre")
+                          else two("build published", "build publiée")]
             elif e.get("g"):
                 g = conf["zip_groups"].get(e["g"])
                 n = two(g["en"], g["fr"]) if g else two(e.get("n", ""))
@@ -477,6 +482,8 @@ def web_data() -> None:
         "zips": zips_data(rel, conf),
         "builds": builds_data(rel, log, conf),
         "can": can_numbers(can),
+        "files": {k: {"url": v["url"], "size": v["size"], "date": v["date"][:10]}
+                  for k, v in sorted((rel.get("files") or {}).items())},
     })
     write_json("log.json", log_data(rel, log, conf))
     if can:

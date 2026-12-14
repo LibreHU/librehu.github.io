@@ -851,3 +851,13 @@ ul.plain li + li { margin-top: 6px; }
 .changes details { background: var(--md-surface-container); margin: 12px 0 0; }
 /* Long file names (scatter, images) in steps and notes: cut where needed rather than widen the page on phones */
 .steps a, .steps code, p a, p code { overflow-wrap: anywhere; }
+/* Steps per head unit (tutorials): the picker, then the chosen unit's steps; its title stays for screen readers */
+.by-device { margin: 16px 0; }
+.by-device > section { padding: 0; }
+.by-device > section[hidden] { display: none; }
+ol.steps > li { min-width: 0; }
+ol.steps > li > .table, ol.steps > li > pre { margin-top: 12px; }
+.by-device .dev-pick { margin: 0 0 16px; }
+.by-device > section + section { margin-top: 24px; }
+.by-device.picked > section > h4 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.by-device > section > .table, .by-device > section > pre, .by-device > section > .note { margin-top: 16px; }

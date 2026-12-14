@@ -601,6 +601,46 @@
     }).catch(function () {});
   }
 
+  // ---- Steps per head unit: <div class="by-device"><section data-device="…"><h4>name</h4>…</section>…</div> ----------
+  // One section shown, picked with segmented buttons (same choice as the home page's "Does it work on my head unit?").
+  // Without JavaScript every section stays visible, each under its own title.
+
+  function byDevice() {
+    var groups = document.querySelectorAll(".by-device");
+    if (!groups.length) return;
+    var cur = store("localStorage", "check-device");
+    function show(id) {
+      groups.forEach(function (g) {
+        var secs = g.querySelectorAll(":scope > section[data-device]");
+        var has = Array.prototype.some.call(secs, function (x) { return x.getAttribute("data-device") === id; });
+        var pick = has ? id : secs[0].getAttribute("data-device");
+        secs.forEach(function (x) { x.hidden = x.getAttribute("data-device") !== pick; });
+        g.querySelectorAll("[data-dev]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-dev") === pick)); });
+      });
+    }
+    groups.forEach(function (g) {
+      var secs = g.querySelectorAll(":scope > section[data-device]");
+      if (secs.length < 2) return;
+      var items = Array.prototype.map.call(secs, function (x) {
+        var h = x.querySelector("h4");
+        return [x.getAttribute("data-device"), h ? h.innerHTML : x.getAttribute("data-device")];
+      });
+      var bar = document.createElement("div");
+      bar.className = "dev-pick";
+      bar.innerHTML = seg(t("Head unit", "Autoradio"), items, items[0][0], "data-dev");
+      g.insertBefore(bar, g.firstChild);
+      g.classList.add("picked");
+      bar.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-dev]");
+        if (!b) return;
+        cur = b.getAttribute("data-dev");
+        store("localStorage", "check-device", cur);
+        show(cur);
+      });
+    });
+    show(cur);
+  }
+
   // ---- Start --------------------------------------------------------------------------------------------------------------
 
   var RENDER = { apps: renderApps, zips: renderZips, latest: renderLatest, "rom-summary": renderRomSummary, builds: renderBuilds,
@@ -615,4 +655,5 @@
   resolveLinks();
   fillCanNumbers();
   heroPicker();
+  byDevice();
 })();

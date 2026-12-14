@@ -236,6 +236,126 @@
     "_": "Single files of a release that the pages link to (<a data-dl=\"file:<id>\">): repository, release tag, regular expression on the file name (Python and JavaScript syntax)",
     "car-tool": {"repo": "LibreHU/LibreHU-service", "tag": "latest-main", "match": "^librehu-car-tool\\.jar$"}
   },
+  "status": {
+    "_": "Home page, 'Does it work on my head unit?': one answer per kind of head unit, plain words, no date (assets/site.js renderDeviceCheck). Update it when a device's state changes.",
+    "devices": [
+      {
+        "id": "ujc201",
+        "name": [
+          "Jancar UJC201 (AC8257)",
+          "Jancar UJC201 (AC8257)"
+        ],
+        "state": "done",
+        "label": [
+          "Works",
+          "Ça marche"
+        ],
+        "how": [
+          "Settings › About shows an ac8257_demo board.",
+          "Paramètres › À propos montre une carte ac8257_demo."
+        ],
+        "yes": [
+          [
+            "Every LibreHU app, on the stock Android 9",
+            "Toutes les applis LibreHU, sur l'Android 9 d'origine"
+          ],
+          [
+            "Android Auto, CarPlay, steering wheel keys and car data",
+            "Android Auto, CarPlay, touches au volant et infos de la voiture"
+          ],
+          [
+            "TWRP and a modified kernel, if you want them",
+            "TWRP et un noyau modifié, si vous le voulez"
+          ]
+        ],
+        "no": [
+          [
+            "LineageOS 16.0 and 17.1: test builds",
+            "LineageOS 16.0 et 17.1 : builds de test"
+          ]
+        ],
+        "link": [
+          "#start",
+          "Get started",
+          "Commencer"
+        ]
+      },
+      {
+        "id": "jcac10003",
+        "name": [
+          "Jancar JCAC10003 (AC8227L)",
+          "Jancar JCAC10003 (AC8227L)"
+        ],
+        "state": "wip",
+        "label": [
+          "In progress",
+          "En cours"
+        ],
+        "how": [
+          "Settings › About shows an AC8227L board with Android 8.1.",
+          "Paramètres › À propos montre une carte AC8227L avec Android 8.1."
+        ],
+        "yes": [
+          [
+            "TWRP recovery: being tested",
+            "Recovery TWRP : en essai"
+          ],
+          [
+            "LibreHU kernel: starts the stock Android (screen, touch, Wi-Fi, Bluetooth)",
+            "Noyau LibreHU : démarre l'Android d'origine (écran, tactile, Wi-Fi, Bluetooth)"
+          ]
+        ],
+        "no": [
+          [
+            "LineageOS 15.1 to 17.1: built, not started on a unit yet",
+            "LineageOS 15.1 à 17.1 : construites, pas encore démarrées sur un autoradio"
+          ],
+          [
+            "LibreHU apps need Android 9: they come with LineageOS 16.0 or 17.1",
+            "Les applis LibreHU demandent Android 9 : elles viendront avec LineageOS 16.0 ou 17.1"
+          ]
+        ],
+        "link": [
+          "lineageos.html",
+          "Follow the LineageOS work",
+          "Suivre les ROM LineageOS"
+        ]
+      },
+      {
+        "id": "other",
+        "name": [
+          "Another Android head unit",
+          "Un autre autoradio Android"
+        ],
+        "state": "plan",
+        "label": [
+          "Maybe",
+          "À voir"
+        ],
+        "how": [
+          "Check the real Android version (API level) with AIDA64 or CPU-Z: the number shown is often fake.",
+          "Vérifiez la vraie version d'Android (niveau d'API) avec AIDA64 ou CPU-Z : le numéro affiché est souvent faux."
+        ],
+        "yes": [
+          [
+            "The generic edition apps: any real Android 9 or later",
+            "Les applis de l'édition générique : tout vrai Android 9 ou plus"
+          ]
+        ],
+        "no": [
+          [
+            "Car data, MCU and audio chip need a port: LibreHU Helper gathers what it takes",
+            "Infos de la voiture, MCU et puce audio demandent un portage : LibreHU Helper rassemble ce qu'il faut"
+          ]
+        ],
+        "link": [
+          "headunits.html",
+          "Head unit list",
+          "Liste des autoradios"
+        ]
+      }
+    ]
+  },
   "builds": {
     "_": "Builds of the device repositories shown on lineageos.html and the home page (tools/releases.py, then live from the GitHub API in assets/site.js): match = regular expression on the release tag, group 1 = the version when versions is true. keep = builds kept per source and version.",
     "keep": 8,

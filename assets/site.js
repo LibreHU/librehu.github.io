@@ -52,6 +52,7 @@
   function done(el, html) {
     el.innerHTML = html;
     el.removeAttribute("aria-busy");
+    el.classList.add("dyn-in");
   }
   function failed(el, href, what) {
     done(el, '<p class="dyn-state error">' + t("Could not read the list. ", "Impossible de lire la liste. ") +
@@ -320,7 +321,7 @@
     Promise.all([getWeb(), getBuilds()]).then(function (x) {
       var w = x[0], r = x[1], chips = [];
       var svc = w.apps.filter(function (a) { return a.id === "service"; })[0];
-      if (svc && svc.builds[0]) chips.push(['index.html#download', "LibreHU service " + esc(svc.builds[0].version), svc.builds[0].date]);
+      if (svc && svc.builds[0]) chips.push(['download.html', "LibreHU service " + esc(svc.builds[0].version), svc.builds[0].date]);
       var firstOf = function (kind) {
         return r.list.filter(function (b) { var s = sourceOf(r.conf, b.source); return s.kind === kind && s.device === "ujc201"; })[0];
       };
@@ -472,6 +473,64 @@
     }).catch(function () { failed(el, "https://github.com/LibreHU/LibreHU-car-profiles", ["LibreHU-car-profiles on GitHub", "LibreHU-car-profiles sur GitHub"]); });
   }
 
+  // ---- Home: "Does it work on my head unit?" (site.json "status", no date written in the page) ------------------------
+
+  function renderDeviceCheck(el) {
+    getWeb().then(function (w) {
+      var list = (w.status && w.status.devices) || [];
+      if (!list.length) throw new Error("no status");
+      var cur = store("localStorage", "check-device");
+      if (!list.some(function (d) { return d.id === cur; })) cur = list[0].id;
+      function answer(d) {
+        var li = function (cls) { return function (x) { return '<li class="' + cls + '">' + both(x) + "</li>"; }; };
+        var href = d.link[0];
+        return '<div class="answer" aria-live="polite"><h3>' + both(d.name) + ' <span class="status ' + esc(d.state) + '">' + both(d.label) + "</span></h3>" +
+          '<p class="how">' + both(d.how) + "</p><ul>" + (d.yes || []).map(li("yes")).join("") + (d.no || []).map(li("no")).join("") + "</ul>" +
+          '<a class="btn tonal" href="' + esc(href) + '">' + t(d.link[1], d.link[2]) + "</a></div>";
+      }
+      function draw() {
+        var d = list.filter(function (x) { return x.id === cur; })[0];
+        done(el, '<div class="check"><div>' + seg(t("Head unit", "Autoradio"), list.map(function (x) { return [x.id, both(x.name)]; }), cur, "data-check") +
+          "</div>" + answer(d) + "</div>");
+      }
+      draw();
+      el.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-check]");
+        if (!b || b.getAttribute("data-check") === cur) return;
+        cur = b.getAttribute("data-check");
+        store("localStorage", "check-device", cur);
+        draw();
+        var again = el.querySelector('[data-check="' + cur + '"]');
+        if (again) again.focus();
+      });
+    }).catch(function () { failed(el, "headunits.html", ["Head units and what works", "Autoradios et ce qui marche"]); });
+  }
+
+  // ---- Home: hero screen picker (the shape behind the screen morphs with the choice) ----------------------------------
+
+  function heroPicker() {
+    var art = document.querySelector(".hx-art");
+    if (!art) return;
+    var img = art.querySelector(".hx-screen img"), shape = art.querySelector(".hx-shape");
+    document.querySelectorAll("[data-shot]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        if (b.getAttribute("aria-pressed") === "true") return;
+        document.querySelectorAll("[data-shot]").forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); });
+        shape.className = "hx-shape " + (b.getAttribute("data-shape") || "");
+        img.classList.add("swap");
+        setTimeout(function () {
+          img.src = b.getAttribute("data-shot");
+          img.alt = b.getAttribute("data-alt-" + (lang() ? "fr" : "en"));
+          img.classList.remove("swap");
+        }, 160);
+      });
+    });
+    document.addEventListener("librehu:lang", function () {
+      var b = document.querySelector('[data-shot][aria-pressed="true"]');
+      if (b) img.alt = b.getAttribute("data-alt-" + (lang() ? "fr" : "en"));
+    });
+  }
+
   // ---- Links that follow the releases ----------------------------------------------------------------------------------
 
   function resolveLinks() {
@@ -512,7 +571,7 @@
   // ---- Start --------------------------------------------------------------------------------------------------------------
 
   var RENDER = { apps: renderApps, zips: renderZips, latest: renderLatest, "rom-summary": renderRomSummary, builds: renderBuilds,
-    changelog: renderChangelog, "can-bars": renderCanBars, "can-cars": renderCanCars };
+    changelog: renderChangelog, "can-bars": renderCanBars, "can-cars": renderCanCars, "device-check": renderDeviceCheck };
   if (!window.fetch || !window.Promise) return;
   document.querySelectorAll("[data-dyn]").forEach(function (el) {
     var f = RENDER[el.getAttribute("data-dyn")];
@@ -520,4 +579,5 @@
   });
   resolveLinks();
   fillCanNumbers();
+  heroPicker();
 })();

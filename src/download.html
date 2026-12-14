@@ -1,0 +1,91 @@
+{{head:Download – LibreHU|Télécharger – LibreHU|Every LibreHU download: apps (APK), TWRP, kernels and flashable zips, LineageOS ROMs, detailed installation and compatibility of each app.}}
+{{bar:download.html}}
+
+
+<main>
+<div class="hero">
+  <div class="wrap">
+    <h1 bi>Download<fr>Télécharger</h1>
+    <p class="lead" bi>Everything LibreHU publishes, always the latest build, read from GitHub. New here? Install only <strong>LibreHU Apps</strong>: it installs the rest for you. The technical details (editions, zips, ROMs, compatibility) are on this page.<fr>Tout ce que LibreHU publie, toujours la dernière build, relue sur GitHub. Première fois ? Installez seulement <strong>LibreHU Apps</strong> : il installe le reste pour vous. Les détails techniques (éditions, zips, ROM, compatibilité) sont sur cette page.</p>
+    <p class="actions"><a class="btn lg" data-dl="app:ota" href="https://github.com/LibreHU/LibreHU-OTA-app/releases/latest"><t>LibreHU Apps (APK)<fr>LibreHU Apps (APK)</t></a> <a class="btn lg tonal" href="#install"><t>How to install<fr>Comment installer</t></a></p>
+    <nav class="chips" aria-label="Contents / Sommaire">
+      <a href="#download"><t>Apps<fr>Applis</t></a>
+      <a href="#system"><t>TWRP, kernels, zips<fr>TWRP, noyaux, zips</t></a>
+      <a href="#roms"><t>LineageOS<fr>LineageOS</t></a>
+      <a href="#install"><t>Install<fr>Installer</t></a>
+      <a href="#compat"><t>Compatibility<fr>Compatibilité</t></a>
+    </nav>
+  </div>
+</div>
+
+<section id="download">
+  <div class="wrap">
+    <h2 bi>Apps<fr>Applis</h2>
+    <p class="sub" lang="en">Easiest: install <strong>LibreHU Apps</strong> only, it installs the others for your edition. Every link below is the latest build of its branch, signed with the LibreHU key; versions are read from GitHub every hour, what changed is in the <a href="changelog.html">changelog</a>.</p>
+    <p class="sub" lang="fr">Le plus simple : installer seulement <strong>LibreHU Apps</strong>, qui installe les autres pour votre édition. Chaque lien ci-dessous est la dernière build de sa branche, signée avec la clé LibreHU ; les versions sont relues sur GitHub toutes les heures, ce qui a changé est dans les <a href="changelog.html">nouveautés</a>.</p>
+    <p class="note info" lang="en"><strong>Editions.</strong> <em>LibreHU service</em>: with LibreHU service, which replaces Jancar's ivi-services (recommended). <em>ivi</em>: on the stock Jancar ROM, with ivi-services. <em>generic</em>: any Android 9+ device, without head unit integration. TWRP, kernel and mods: <a href="https://github.com/LibreHU/LibreHU-flashablesZips/releases/tag/zips">flashable zips</a> (also listed in LibreHU Apps → Zips).</p>
+    <p class="note info" lang="fr"><strong>Éditions.</strong> <em>LibreHU service</em> : avec LibreHU service, qui remplace ivi-services de Jancar (recommandée). <em>ivi</em> : sur la ROM Jancar d'origine, avec ivi-services. <em>générique</em> : tout appareil Android 9 ou plus, sans intégration à l'autoradio. TWRP, noyau et mods : <a href="https://github.com/LibreHU/LibreHU-flashablesZips/releases/tag/zips">zips flashables</a> (aussi dans LibreHU Apps → Zips).</p>
+    <div data-dyn="apps"></div>
+    <h3 id="system" bi>System: TWRP, kernels and zips<fr>Système : TWRP, noyaux et zips</h3>
+    <p class="sub" lang="en">Flashable zips (from TWRP, or LibreHU Apps → Zips, which checks them and installs them for you). Each one backs up the partition it replaces to <code>/sdcard/LibreHU/backup</code> first; read its warning before flashing. What each one does: <a href="docs.html#system">Docs</a>.</p>
+    <p class="sub" lang="fr">Zips flashables (depuis TWRP, ou LibreHU Apps → Zips, qui les vérifie et les installe pour vous). Chacun sauvegarde d'abord la partition qu'il remplace dans <code>/sdcard/LibreHU/backup</code> ; lire son avertissement avant de flasher. Le rôle de chacun : <a href="docs.html#system">Docs</a>.</p>
+    <div data-dyn="zips"></div>
+    <h3 id="roms" bi>ROMs: LineageOS (test builds)<fr>ROM : LineageOS (builds de test)</h3>
+    <p class="sub" bi>Real ROMs (LineageOS 16.0 / 17.1 for the UJC201, 15.1 to 17.1 for the JCAC10003), LibreHU apps built in, published at every build; the latest of each: Downloads, vbmeta, installation with TWRP, updates and troubleshooting: <a href="lineageos.html"><strong>LineageOS page</strong></a>.<fr>De vraies ROM (LineageOS 16.0 / 17.1 pour l'UJC201, 15.1 à 17.1 pour le JCAC10003), applis LibreHU intégrées, publiées à chaque build ; la dernière de chacune : Téléchargements, vbmeta, installation avec TWRP, mises à jour et dépannage : <a href="lineageos.html"><strong>page LineageOS</strong></a>.</p>
+    <div data-dyn="rom-summary"></div>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <h2 lang="en">Install</h2>
+    <h2 lang="fr">Installer</h2>
+    <p class="sub" lang="en">Nothing here changes the system partitions by itself: apps install like any APK, and anything written to boot or recovery is a step you choose, with a backup first.</p>
+    <p class="sub" lang="fr">Rien ici ne modifie les partitions système tout seul : les applis s'installent comme n'importe quel APK, et tout ce qui touche boot ou recovery est une étape que vous choisissez, avec sauvegarde avant.</p>
+    <ol class="steps">
+      <li><span lang="en"><strong>Check your unit.</strong> Settings → About should show an AC8257 board (<code>ac8257_demo</code>). The displayed Android version is often fake: read the real one (API level) with AIDA64 or CPU-Z, see <a href="headunits.html">head units</a>.</span><span lang="fr"><strong>Vérifier l'autoradio.</strong> Paramètres → À propos doit montrer une carte AC8257 (<code>ac8257_demo</code>). La version d'Android affichée est souvent fausse : lire la vraie (niveau d'API) avec AIDA64 ou CPU-Z, voir <a href="headunits.html">autoradios</a>.</span></li>
+      <li><span lang="en"><strong>Install LibreHU Apps.</strong> Download its APK on a USB stick (or directly on the unit) and open it with a file manager. Allow installs from this source when Android asks.</span><span lang="fr"><strong>Installer LibreHU Apps.</strong> Télécharger son APK sur une clé USB (ou directement sur l'autoradio) et l'ouvrir avec un gestionnaire de fichiers. Autoriser l'installation depuis cette source quand Android le demande.</span></li>
+      <li><span lang="en"><strong>Quick setup.</strong> At first launch, pick the edition (LibreHU service, ivi or generic) and, if the unit is rooted, allow silent installs. The apps of the edition are ticked: install them in one go.</span><span lang="fr"><strong>Configuration rapide.</strong> Au premier lancement, choisir l'édition (LibreHU service, ivi ou générique) et, si l'autoradio est rooté, autoriser les installations silencieuses. Les applis de l'édition sont cochées : les installer d'un coup.</span></li>
+      <li><span lang="en"><strong>Set LibreHU Launcher as home</strong> and follow its setup assistant (permissions, Bluetooth, QR code to pair the phone app).</span><span lang="fr"><strong>Choisir LibreHU Launcher comme écran d'accueil</strong> et suivre son assistant (autorisations, Bluetooth, QR code pour associer l'appli téléphone).</span></li>
+      <li><span lang="en"><strong>Optional: root, TWRP, kernel.</strong> From LibreHU Apps → Zips. Each zip backs up the current partition to <code>/sdcard/LibreHU/backup</code> first. Read each zip's warning before flashing.</span><span lang="fr"><strong>En option : root, TWRP, noyau.</strong> Depuis LibreHU Apps → Zips. Chaque zip sauvegarde d'abord la partition actuelle dans <code>/sdcard/LibreHU/backup</code>. Lire l'avertissement de chaque zip avant de flasher.</span></li>
+    </ol>
+    <p class="note" lang="en"><strong>Verified boot.</strong> LibreHU never disables dm-verity or rewrites vbmeta for you. If a change of yours needs it, that is a manual decision, made knowingly, on your own unit.</p>
+    <p class="note" lang="fr"><strong>Démarrage vérifié.</strong> LibreHU ne désactive jamais dm-verity et ne réécrit jamais vbmeta à votre place. Si une modification de votre part l'exige, c'est une décision manuelle, prise en connaissance de cause, sur votre propre autoradio.</p>
+  </div>
+</section>
+
+<section id="compat">
+  <div class="wrap">
+    <h2 lang="en">Compatibility</h2>
+    <h2 lang="fr">Compatibilité</h2>
+    <p class="sub" lang="en">Developed and tested on the <strong>Jancar UJC201</strong> (Autochips AC8257, 4× Cortex-A53, PowerVR GE8300, real Android 9 shown as "12"), sold under several brands, in a Renault Clio 3 with a Hiworld CAN box. Installable is not the same as working: most features need this hardware.</p>
+    <p class="sub" lang="fr">Développé et testé sur le <strong>Jancar UJC201</strong> (Autochips AC8257, 4× Cortex-A53, PowerVR GE8300, vrai Android 9 affiché « 12 »), vendu sous plusieurs marques, dans une Renault Clio 3 avec boîtier CAN Hiworld. Installable ne veut pas dire fonctionnel : la plupart des fonctions demandent ce matériel.</p>
+    <div class="table">
+      <table>
+        <thead><tr>
+          <th lang="en">App</th><th lang="fr">Appli</th>
+          <th lang="en">Minimum Android</th><th lang="fr">Android minimum</th>
+          <th lang="en">CPU architecture</th><th lang="fr">Architecture</th>
+          <th lang="en">Needs</th><th lang="fr">Demande</th>
+        </tr></thead>
+        <tbody>
+          <tr><td>Launcher, Apps, Dialer, Widgets, BtnRemap, EasySource</td><td class="nowrap">9 (API 28)</td><td lang="en">any</td><td lang="fr">toutes</td><td><span lang="en">LibreHU service or ivi-services for car data (generic edition: none)</span><span lang="fr">LibreHU service ou ivi-services pour les données de la voiture (édition générique : rien)</span></td></tr>
+          <tr><td>ViPER4Android, CarPlay</td><td class="nowrap">9 (API 28)</td><td lang="en">any</td><td lang="fr">toutes</td><td><span lang="en">ViPER: root and its ViPERFX_RE audio module; CarPlay: the unit's MFi chip (or a CH341 adapter)</span><span lang="fr">ViPER : root et son module audio ViPERFX_RE ; CarPlay : la puce MFi de l'autoradio (ou un adaptateur CH341)</span></td></tr>
+          <tr><td>LibreHU service</td><td class="nowrap">9 (API 28)</td><td>arm64, armv7</td><td><span lang="en">AC8257 hardware (MCU, GPIO, audio chip), root</span><span lang="fr">matériel AC8257 (MCU, GPIO, puce audio), root</span></td></tr>
+          <tr><td>LibreHU Disc</td><td class="nowrap">9 (API 28)</td><td>arm64, armv7</td><td><span lang="en">USB optical drive, root</span><span lang="fr">lecteur optique USB, root</span></td></tr>
+          <tr><td>LibreHU FM</td><td class="nowrap">9 (API 28)</td><td>armv7 <span class="muted" lang="en">(runs on arm64)</span><span class="muted" lang="fr">(tourne sur arm64)</span></td><td><span lang="en">MediaTek FM chip (<code>/dev/fm</code>)</span><span lang="fr">puce FM MediaTek (<code>/dev/fm</code>)</span></td></tr>
+          <tr><td>MCU Toolkit</td><td class="nowrap">6.0 (API 23)</td><td>arm64, armv7</td><td><span lang="en">Jancar MCU: stock ivi-services, or root (<code>/dev/ttyS1</code>)</span><span lang="fr">MCU Jancar : ivi-services d'origine, ou root (<code>/dev/ttyS1</code>)</span></td></tr>
+          <tr><td>LibreHU Helper</td><td class="nowrap">9 (API 28)</td><td>arm64, armv7, x86, x86_64</td><td><span lang="en">nothing (read-only)</span><span lang="fr">rien (lecture seule)</span></td></tr>
+          <tr><td>Android Auto (Open Headunit)</td><td class="nowrap">4.1 (API 16)</td><td>arm64, armv7, x86, x86_64</td><td>—</td></tr>
+          <tr><td lang="en">LibreHU Bridge (phone)</td><td lang="fr">LibreHU Bridge (téléphone)</td><td class="nowrap">Android 8.0 · iOS 16</td><td lang="en">any</td><td lang="fr">toutes</td><td><span lang="en">iPhone: sideload the .ipa (AltStore, Sideloadly), Wi-Fi only</span><span lang="fr">iPhone : installer le .ipa soi-même (AltStore, Sideloadly), Wi-Fi seulement</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note info" lang="en">Other head unit? See the <a href="headunits.html">head unit list</a> (chip, architecture, real and faked Android version) and run <strong>LibreHU Helper</strong>: its report is what porting needs.</p>
+    <p class="note info" lang="fr">Un autre autoradio ? Voir la <a href="headunits.html">liste des autoradios</a> (puce, architecture, vraie et fausse version d'Android) et lancer <strong>LibreHU Helper</strong> : son rapport est ce qu'il faut pour un portage.</p>
+  </div>
+</section>
+
+</main>
+
+{{foot}}

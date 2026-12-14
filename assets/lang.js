@@ -4,6 +4,14 @@
   var html = document.documentElement;
   function save(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 
+  // Old links to sections that left the home page (14/12/2026): send them to their new page.
+  var MOVED = { "#download": "download.html", "#install": "download.html#install", "#compat": "download.html#compat",
+    "#roadmap": "roadmap.html", "#features": "#what" };
+  if (/(^|\/)(index\.html)?$/.test(location.pathname) && MOVED[location.hash]) {
+    var to = MOVED[location.hash];
+    if (to.charAt(0) === "#") location.hash = to; else location.replace(to);
+  }
+
   // Language (EN / FR segmented buttons, in the bar and in the drawer).
   function setLang(lang) {
     html.setAttribute("data-lang", lang);
@@ -31,9 +39,15 @@
   if (themeBtn) {
     themeBtn.addEventListener("click", function () {
       var next = dark() ? "light" : "dark";
-      html.setAttribute("data-theme", next);
-      save("theme", next);
-      showTheme();
+      var apply = function () { html.setAttribute("data-theme", next); save("theme", next); showTheme(); };
+      var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!document.startViewTransition || still) { apply(); return; }
+      // The new theme grows as a circle from the button (M3 Expressive: slow spatial movement, standard scheme).
+      var r = themeBtn.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+      html.style.setProperty("--vt-x", x + "px");
+      html.style.setProperty("--vt-y", y + "px");
+      html.style.setProperty("--vt-r", Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + "px");
+      document.startViewTransition(apply);
     });
   }
   if (system && system.addEventListener) system.addEventListener("change", showTheme);

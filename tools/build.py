@@ -59,13 +59,14 @@ HEAD = """<!doctype html>
     if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
   }})();
 </script>
+<link rel="stylesheet" href="{up}assets/shapes.css">
 <link rel="stylesheet" href="{up}assets/style.css">
 </head>
 <body>"""
 
 # Top app bar: the five main places; the others in the "More" menu (wide screens) and in the drawer (small screens).
 NAV = [
-    ("index.html#download", "Download", "Télécharger"),
+    ("download.html", "Download", "Télécharger"),
     ("lineageos.html", "LineageOS", "LineageOS"),
     ("changelog.html", "Changelog", "Nouveautés"),
     ("docs.html", "Docs", "Docs"),
@@ -76,7 +77,7 @@ MORE = [
     ("developers.html", "Developers", "Développeurs"),
     ("screenshots/index.html", "Screenshots", "Captures"),
     ("headunits.html", "Head units", "Autoradios"),
-    ("index.html#roadmap", "Roadmap", "Feuille de route"),
+    ("roadmap.html", "Roadmap", "Feuille de route"),
     ("thanks.html", "Thanks", "Remerciements"),
 ]
 
@@ -482,6 +483,7 @@ def web_data() -> None:
         "zips": zips_data(rel, conf),
         "builds": builds_data(rel, log, conf),
         "can": can_numbers(can),
+        "status": conf.get("status", {}),
         "files": {k: {"url": v["url"], "size": v["size"], "date": v["date"][:10]}
                   for k, v in sorted((rel.get("files") or {}).items())},
     })
@@ -497,6 +499,7 @@ DYN_FALLBACK = {
     "builds": (f"{WEB}/LibreHU/android_device_alps_ac8257_demo/releases", "The builds on GitHub", "Les builds sur GitHub"),
     "rom-summary": (f"{WEB}/LibreHU/android_device_alps_ac8257_demo/releases", "The builds on GitHub", "Les builds sur GitHub"),
     "changelog": ("https://github.com/LibreHU", "Commits on GitHub", "Commits sur GitHub"),
+    "device-check": ("headunits.html", "Head units and what works", "Autoradios et ce qui marche"),
     "can-cars": (f"{WEB}/LibreHU/LibreHU-car-profiles", "LibreHU-car-profiles on GitHub", "LibreHU-car-profiles sur GitHub"),
     "can-bars": (f"{WEB}/LibreHU/LibreHU-car-profiles", "LibreHU-car-profiles on GitHub", "LibreHU-car-profiles sur GitHub"),
 }
@@ -510,7 +513,8 @@ def dynamic(text: str) -> str:
         kind = m.group(1)
         href, en, fr = DYN_FALLBACK.get(kind, ("https://github.com/LibreHU", "GitHub", "GitHub"))
         return (f'<div data-dyn="{kind}"{m.group(2)} aria-busy="true" aria-live="polite">'
-                '<div class="skeleton" aria-hidden="true"><span></span><span></span><span></span></div>'
+                '<div class="dyn-loading"><span class="m3-loader" role="progressbar" aria-label="Loading / Chargement"></span>'
+                f'{both("Loading…", "Chargement…")}</div>'
                 f'<noscript><p class="dyn-state"><a href="{href}">{both(en, fr)}</a></p></noscript></div>')
 
     text = DYN.sub(box, text)

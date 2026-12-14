@@ -31,6 +31,7 @@
     if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
   })();
 </script>
+<link rel="stylesheet" href="assets/shapes.css">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -41,7 +42,7 @@
     <button class="icon-btn menu-btn" type="button" aria-controls="drawer" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="sr">Menu</span></button>
     <a class="brand" href="index.html"><img src="assets/favicon.svg" alt="" width="32" height="32"> LibreHU</a>
     <nav class="primary" aria-label="Sections">
-      <a class="navlink" href="index.html#download"><span lang="en">Download</span><span lang="fr">Télécharger</span></a>
+      <a class="navlink" href="download.html"><span lang="en">Download</span><span lang="fr">Télécharger</span></a>
       <a class="navlink" href="lineageos.html"><span lang="en">LineageOS</span><span lang="fr">LineageOS</span></a>
       <a class="navlink" href="changelog.html" aria-current="page"><span lang="en">Changelog</span><span lang="fr">Nouveautés</span></a>
       <a class="navlink" href="docs.html"><span lang="en">Docs</span><span lang="fr">Docs</span></a>
@@ -53,7 +54,7 @@
         <li><a class="item" href="developers.html"><span lang="en">Developers</span><span lang="fr">Développeurs</span></a></li>
         <li><a class="item" href="screenshots/index.html"><span lang="en">Screenshots</span><span lang="fr">Captures</span></a></li>
         <li><a class="item" href="headunits.html"><span lang="en">Head units</span><span lang="fr">Autoradios</span></a></li>
-        <li><a class="item" href="index.html#roadmap"><span lang="en">Roadmap</span><span lang="fr">Feuille de route</span></a></li>
+        <li><a class="item" href="roadmap.html"><span lang="en">Roadmap</span><span lang="fr">Feuille de route</span></a></li>
         <li><a class="item" href="thanks.html"><span lang="en">Thanks</span><span lang="fr">Remerciements</span></a></li>
         </ul>
       </div>
@@ -67,7 +68,7 @@
 <div class="scrim" hidden></div>
 <nav class="drawer" id="drawer" aria-label="Menu" aria-hidden="true">
   <div class="drawer-head"><a class="brand" href="index.html"><img src="assets/favicon.svg" alt="" width="32" height="32"> LibreHU</a><button class="icon-btn drawer-close" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="sr"><span lang="en">Close the menu</span><span lang="fr">Fermer le menu</span></span></button></div>
-    <a class="navlink" href="index.html#download"><span lang="en">Download</span><span lang="fr">Télécharger</span></a>
+    <a class="navlink" href="download.html"><span lang="en">Download</span><span lang="fr">Télécharger</span></a>
     <a class="navlink" href="lineageos.html"><span lang="en">LineageOS</span><span lang="fr">LineageOS</span></a>
     <a class="navlink" href="changelog.html" aria-current="page"><span lang="en">Changelog</span><span lang="fr">Nouveautés</span></a>
     <a class="navlink" href="docs.html"><span lang="en">Docs</span><span lang="fr">Docs</span></a>
@@ -76,7 +77,7 @@
     <a class="navlink" href="developers.html"><span lang="en">Developers</span><span lang="fr">Développeurs</span></a>
     <a class="navlink" href="screenshots/index.html"><span lang="en">Screenshots</span><span lang="fr">Captures</span></a>
     <a class="navlink" href="headunits.html"><span lang="en">Head units</span><span lang="fr">Autoradios</span></a>
-    <a class="navlink" href="index.html#roadmap"><span lang="en">Roadmap</span><span lang="fr">Feuille de route</span></a>
+    <a class="navlink" href="roadmap.html"><span lang="en">Roadmap</span><span lang="fr">Feuille de route</span></a>
     <a class="navlink" href="thanks.html"><span lang="en">Thanks</span><span lang="fr">Remerciements</span></a>
   <div class="drawer-foot"><div class="seg" role="group" aria-label="Language / Langue"><button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="fr" aria-pressed="false">FR</button></div></div>
 </nav>
@@ -91,7 +92,7 @@
 
 <section id="log">
   <div class="wrap">
-<div data-dyn="changelog" aria-busy="true" aria-live="polite"><div class="skeleton" aria-hidden="true"><span></span><span></span><span></span></div><noscript><p class="dyn-state"><a href="https://github.com/LibreHU"><span lang="en">Commits on GitHub</span><span lang="fr">Commits sur GitHub</span></a></p></noscript></div>
+<div data-dyn="changelog" aria-busy="true" aria-live="polite"><div class="dyn-loading"><span class="m3-loader" role="progressbar" aria-label="Loading / Chargement"></span><span lang="en">Loading…</span><span lang="fr">Chargement…</span></div><noscript><p class="dyn-state"><a href="https://github.com/LibreHU"><span lang="en">Commits on GitHub</span><span lang="fr">Commits sur GitHub</span></a></p></noscript></div>
   </div>
 </section>
 </main>

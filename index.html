@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LibreHU – new software for Android head units</title>
-<meta name="title-en" content="LibreHU – new software for Android head units">
-<meta name="title-fr" content="LibreHU – de nouveaux logiciels pour autoradios Android">
-<meta name="description" content="LibreHU replaces the software of Jancar / Autochips AC8257 (UJC201) Android head units: service, launcher, radio, phone, Android Auto, CarPlay, TWRP, a custom kernel, and LineageOS (test builds).">
+<title>LibreHU – your Android head unit, made better</title>
+<meta name="title-en" content="LibreHU – your Android head unit, made better">
+<meta name="title-fr" content="LibreHU – votre autoradio Android, en mieux">
+<meta name="description" content="Free and open apps for Jancar Android head units: a home screen made for the road, Android Auto, CarPlay, radio and your car's information. Downloads, LineageOS ROMs, docs.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#fef7ff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141218" media="(prefers-color-scheme: dark)">
@@ -31,6 +31,7 @@
     if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
   })();
 </script>
+<link rel="stylesheet" href="assets/shapes.css">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -41,7 +42,7 @@
     <button class="icon-btn menu-btn" type="button" aria-controls="drawer" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="sr">Menu</span></button>
     <a class="brand" href="index.html"><img src="assets/favicon.svg" alt="" width="32" height="32"> LibreHU</a>
     <nav class="primary" aria-label="Sections">
-      <a class="navlink" href="index.html#download"><span lang="en">Download</span><span lang="fr">Télécharger</span></a>
+      <a class="navlink" href="download.html"><span lang="en">Download</span><span lang="fr">Télécharger</span></a>
       <a class="navlink" href="lineageos.html"><span lang="en">LineageOS</span><span lang="fr">LineageOS</span></a>
       <a class="navlink" href="changelog.html"><span lang="en">Changelog</span><span lang="fr">Nouveautés</span></a>
       <a class="navlink" href="docs.html"><span lang="en">Docs</span><span lang="fr">Docs</span></a>
@@ -53,7 +54,7 @@
         <li><a class="item" href="developers.html"><span lang="en">Developers</span><span lang="fr">Développeurs</span></a></li>
         <li><a class="item" href="screenshots/index.html"><span lang="en">Screenshots</span><span lang="fr">Captures</span></a></li>
         <li><a class="item" href="headunits.html"><span lang="en">Head units</span><span lang="fr">Autoradios</span></a></li>
-        <li><a class="item" href="index.html#roadmap"><span lang="en">Roadmap</span><span lang="fr">Feuille de route</span></a></li>
+        <li><a class="item" href="roadmap.html"><span lang="en">Roadmap</span><span lang="fr">Feuille de route</span></a></li>
         <li><a class="item" href="thanks.html"><span lang="en">Thanks</span><span lang="fr">Remerciements</span></a></li>
         </ul>
       </div>
@@ -67,7 +68,7 @@
 <div class="scrim" hidden></div>
 <nav class="drawer" id="drawer" aria-label="Menu" aria-hidden="true">
   <div class="drawer-head"><a class="brand" href="index.html"><img src="assets/favicon.svg" alt="" width="32" height="32"> LibreHU</a><button class="icon-btn drawer-close" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="sr"><span lang="en">Close the menu</span><span lang="fr">Fermer le menu</span></span></button></div>
-    <a class="navlink" href="index.html#download"><span lang="en">Download</span><span lang="fr">Télécharger</span></a>
+    <a class="navlink" href="download.html"><span lang="en">Download</span><span lang="fr">Télécharger</span></a>
     <a class="navlink" href="lineageos.html"><span lang="en">LineageOS</span><span lang="fr">LineageOS</span></a>
     <a class="navlink" href="changelog.html"><span lang="en">Changelog</span><span lang="fr">Nouveautés</span></a>
     <a class="navlink" href="docs.html"><span lang="en">Docs</span><span lang="fr">Docs</span></a>
@@ -76,171 +77,101 @@
     <a class="navlink" href="developers.html"><span lang="en">Developers</span><span lang="fr">Développeurs</span></a>
     <a class="navlink" href="screenshots/index.html"><span lang="en">Screenshots</span><span lang="fr">Captures</span></a>
     <a class="navlink" href="headunits.html"><span lang="en">Head units</span><span lang="fr">Autoradios</span></a>
-    <a class="navlink" href="index.html#roadmap"><span lang="en">Roadmap</span><span lang="fr">Feuille de route</span></a>
+    <a class="navlink" href="roadmap.html"><span lang="en">Roadmap</span><span lang="fr">Feuille de route</span></a>
     <a class="navlink" href="thanks.html"><span lang="en">Thanks</span><span lang="fr">Remerciements</span></a>
   <div class="drawer-foot"><div class="seg" role="group" aria-label="Language / Langue"><button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="fr" aria-pressed="false">FR</button></div></div>
 </nav>
 
 
 <main id="main">
-<div class="hero">
+<section class="hx hx-load" aria-labelledby="hx-title">
   <div class="wrap">
-  <div class="panel">
-    <h1 lang="en">New software for your Android head unit</h1>
-    <h1 lang="fr">De nouveaux logiciels pour votre autoradio Android</h1>
-    <p class="lead" lang="en">LibreHU replaces the stock software of Jancar / Autochips AC8257 (UJC201) head units, piece by piece: a service that talks to the MCU, audio chip and CAN box, a car launcher, radio, phone, Android Auto, CarPlay, a phone app to set everything up, TWRP and a kernel built from source. All the source code is public on GitHub.</p>
-    <p class="lead" lang="fr">LibreHU remplace, morceau par morceau, les logiciels d'origine des autoradios Jancar / Autochips AC8257 (UJC201) : un service qui parle à la MCU, à la puce audio et au boîtier CAN, un launcher pensé pour la voiture, radio, téléphone, Android Auto, CarPlay, une appli téléphone pour tout régler, TWRP et un noyau recompilé. Tout le code source est public sur GitHub.</p>
-    <div class="actions">
-      <a class="btn lg" href="#download"><span lang="en">Download</span><span lang="fr">Télécharger</span></a>
-      <a class="btn lg tonal" href="#install"><span lang="en">How to install</span><span lang="fr">Comment installer</span></a>
-      <a class="btn text" href="tutorials.html"><span lang="en">Tutorials</span><span lang="fr">Tutos</span></a>
-      <a class="btn text" href="https://github.com/LibreHU"><span lang="en">Source code</span><span lang="fr">Code source</span></a>
+  <div class="hx-grid">
+    <div class="hx-text">
+      <h1 id="hx-title"><span lang="en">Your Android head unit, made better</span><span lang="fr">Votre autoradio Android, en mieux</span></h1>
+      <p class="lead"><span lang="en">Free and open apps for Jancar head units: a home screen made for the road, Android Auto, CarPlay, radio and your car's information. They install in a few minutes and come off just as easily.</span><span lang="fr">Des applis gratuites et libres pour les autoradios Jancar : un écran d'accueil fait pour la route, Android Auto, CarPlay, la radio et les infos de votre voiture. Elles s'installent en quelques minutes et se retirent aussi facilement.</span></p>
+      <div class="actions">
+        <a class="btn lg" href="#start"><span lang="en">Get started</span><span lang="fr">Commencer</span></a>
+        <a class="btn lg tonal" href="#check"><span lang="en">Does it work on mine?</span><span lang="fr">Ça marche sur le mien ?</span></a>
+      </div>
+      <div data-dyn="latest" aria-busy="true" aria-live="polite"><div class="dyn-loading"><span class="m3-loader" role="progressbar" aria-label="Loading / Chargement"></span><span lang="en">Loading…</span><span lang="fr">Chargement…</span></div><noscript><p class="dyn-state"><a href="https://github.com/LibreHU">GitHub</a></p></noscript></div>
     </div>
-    <div data-dyn="latest" aria-busy="true" aria-live="polite"><div class="skeleton" aria-hidden="true"><span></span><span></span><span></span></div><noscript><p class="dyn-state"><a href="https://github.com/LibreHU">GitHub</a></p></noscript></div>
-    <div class="shots">
-      <figure><img src="assets/img/launcher-home.png" width="1280" height="720" alt="LibreHU Launcher dashboard"><figcaption><span lang="en">Launcher: dashboard</span><span lang="fr">Launcher : tableau de bord</span></figcaption></figure>
-      <figure><img src="assets/img/launcher-drawer.png" width="1280" height="720" alt="LibreHU Launcher app drawer" loading="lazy"><figcaption><span lang="en">Launcher: all apps</span><span lang="fr">Launcher : toutes les applis</span></figcaption></figure>
-      <figure><img src="assets/img/service-vehicle.png" width="1280" height="720" alt="LibreHU service vehicle settings" loading="lazy"><figcaption><span lang="en">Service: vehicle settings</span><span lang="fr">Service : réglages du véhicule</span></figcaption></figure>
+    <div>
+      <div class="hx-art">
+        <div class="hx-shape" aria-hidden="true"></div>
+        <div class="hx-dot" aria-hidden="true"></div>
+        <figure class="hx-screen"><img src="assets/img/launcher-home.png" width="1280" height="720" alt="LibreHU Launcher home screen"></figure>
+      </div>
+      <div class="hx-pick">
+        <div class="seg" role="group" aria-label="Screen shown / Écran montré">
+          <button type="button" aria-pressed="true" data-shot="assets/img/launcher-home.png" data-shape="" data-alt-en="LibreHU Launcher home screen" data-alt-fr="Écran d'accueil de LibreHU Launcher"><span lang="en">Home</span><span lang="fr">Accueil</span></button>
+          <button type="button" aria-pressed="false" data-shot="assets/img/launcher-drawer.png" data-shape="s1" data-alt-en="LibreHU Launcher, all apps" data-alt-fr="LibreHU Launcher, toutes les applis"><span lang="en">Apps</span><span lang="fr">Applis</span></button>
+          <button type="button" aria-pressed="false" data-shot="assets/img/service-vehicle.png" data-shape="s2" data-alt-en="LibreHU service, vehicle settings" data-alt-fr="LibreHU service, réglages du véhicule"><span lang="en">Car</span><span lang="fr">Voiture</span></button>
+        </div>
+      </div>
     </div>
   </div>
   </div>
-</div>
+</section>
 
-<section id="features">
+<section id="what">
   <div class="wrap">
-    <h2 lang="en">What is in it</h2>
-    <h2 lang="fr">Ce qu'il y a dedans</h2>
-    <p class="sub" lang="en">Each app is its own GitHub repository, built and signed by its CI. They share one signing key, one look (light / dark, accent colour, retro styles) and talk to each other.</p>
-    <p class="sub" lang="fr">Chaque appli a son dépôt GitHub, compilé et signé par sa CI. Elles partagent la même clé de signature, le même style (clair / sombre, couleur d'accent, styles rétro) et communiquent entre elles.</p>
-    <div class="grid">
-      <div class="card"><span class="tag" lang="en">Core</span><span class="tag" lang="fr">Cœur</span><h3>LibreHU service</h3>
-        <p lang="en">Replaces Jancar's ivi-services: MCU (JAC_V1 profile), BD37534 audio chip, Hiworld CAN box, OBD (USB / Bluetooth), standby, touch panel, rear view camera with guide lines and parking radar, Bluetooth, kernel tweaks.</p>
-        <p lang="fr">Remplace ivi-services de Jancar : MCU (profil JAC_V1), puce audio BD37534, boîtier CAN Hiworld, OBD (USB / Bluetooth), veille, dalle tactile, caméra de recul avec lignes de guidage et radars, Bluetooth, réglages du noyau.</p></div>
-      <div class="card"><span class="tag">Launcher</span><h3>LibreHU Launcher</h3>
-        <p lang="en">Car dashboard home screen: widgets, now playing, Android Auto card, tyre pressure (USB TPMS), standby clock, lock screen, retro car-stereo styles with a segment display font and animated wallpapers (optionally on the GPU).</p>
-        <p lang="fr">Écran d'accueil façon tableau de bord : widgets, lecture en cours, carte Android Auto, pression des pneus (TPMS USB), horloge de veille, écran de verrouillage, styles d'autoradio rétro avec police à segments et fonds animés (sur le GPU au choix).</p></div>
-      <div class="card"><span class="tag" lang="en">Phone</span><span class="tag" lang="fr">Téléphone</span><h3>LibreHU Bridge</h3>
-        <p lang="en">Android and iPhone app: every setting of the head unit and of each LibreHU app, battery, OBD, GPS status, files, logs, reboot. End-to-end encrypted link over Wi-Fi or Bluetooth. Android Auto screen on Android.</p>
-        <p lang="fr">Appli Android et iPhone : tous les réglages de l'autoradio et de chaque appli LibreHU, batterie, OBD, état du GPS, fichiers, journaux, redémarrage. Liaison chiffrée de bout en bout en Wi-Fi ou Bluetooth. Écran Android Auto sur Android.</p></div>
-      <div class="card"><span class="tag" lang="en">Media</span><span class="tag" lang="fr">Médias</span><h3 lang="en">Radio, Disc, ViPER4Android</h3><h3 lang="fr">Radio, Disc, ViPER4Android</h3>
-        <p lang="en">FM radio on the MediaTek FM chip and internet radio (Radio Browser catalogue by region, M3U / PLS, switch from FM to the station's stream); audio CD, data discs and unprotected DVD video from a USB optical drive; ViPER4Android sound effects adapted to the head unit.</p>
-        <p lang="fr">Radio FM sur la puce FM MediaTek et radio internet (catalogue Radio Browser par région, M3U / PLS, passage de la FM au flux de la station) ; CD audio, disques de données et DVD vidéo non protégés depuis un lecteur optique USB ; effets sonores ViPER4Android adaptés à l'autoradio.</p></div>
-      <div class="card"><span class="tag" lang="en">Projection</span><span class="tag" lang="fr">Projection</span><h3>Android Auto · CarPlay</h3>
-        <p lang="en">Forks of Open Headunit (Android Auto) and xcertplay (CarPlay, with the unit's MFi chip) tied to the service and the launcher: steering wheel keys, day / night from the headlights, next turn on the dashboard.</p>
-        <p lang="fr">Forks d'Open Headunit (Android Auto) et de xcertplay (CarPlay, avec la puce MFi de l'autoradio) reliés au service et au launcher : touches au volant, jour / nuit selon les phares, prochaine manœuvre sur le tableau de bord.</p></div>
-      <div class="card"><span class="tag" lang="en">Everyday</span><span class="tag" lang="fr">Au quotidien</span><h3 lang="en">Phone, widgets, keys, sources</h3><h3 lang="fr">Téléphone, widgets, touches, sources</h3>
-        <p lang="en">Bluetooth dialer, home screen widgets (warning lights, OBD, battery…), steering wheel key remapping (short and long press), source switcher for the MODE / SRC key.</p>
-        <p lang="fr">Téléphone Bluetooth, widgets d'écran d'accueil (voyants, OBD, batterie…), commandes au volant réglables (appui court et long), sélecteur de sources pour la touche MODE / SRC.</p></div>
-      <div class="card"><span class="tag" lang="en">Updates</span><span class="tag" lang="fr">Mises à jour</span><h3>LibreHU Apps</h3>
-        <p lang="en">Installs and updates every app from GitHub, checks the SHA-256 and the signing key, works offline from a USB stick, flashes zips (TWRP, kernel, mods).</p>
-        <p lang="fr">Installe et met à jour toutes les applis depuis GitHub, vérifie le SHA-256 et la clé de signature, fonctionne hors ligne depuis une clé USB, flashe les zips (TWRP, noyau, mods).</p></div>
-      <div class="card"><span class="tag" lang="en">System</span><span class="tag" lang="fr">Système</span><h3 lang="en">Custom kernel and TWRP</h3><h3 lang="fr">Noyau modifié et TWRP</h3>
-        <p lang="en">A kernel rebuilt from the Autochips GPL sources (Linux 4.9.117) with root (KernelSU Next), CPU up to 2.3 GHz at boot (2.6 GHz possible), GPU 730 MHz, USB CD/DVD and Ethernet drivers, rebuilt camera and touch drivers, optional boot menu. TWRP recovery with steering wheel and CAN box keys.</p>
-        <p lang="fr">Un noyau recompilé depuis les sources GPL d'Autochips (Linux 4.9.117) avec root (KernelSU Next), CPU jusqu'à 2,3 GHz au démarrage (2,6 GHz possibles), GPU à 730 MHz, pilotes CD/DVD et Ethernet USB, pilotes caméra et tactile reconstruits, menu de démarrage en option. Recovery TWRP avec les touches du volant et du boîtier CAN.</p></div>
-      <div class="card"><span class="tag" lang="en">Porting</span><span class="tag" lang="fr">Portage</span><h3>LibreHU Helper</h3>
-        <p lang="en">Read-only diagnostic app that gathers everything needed to port LibreHU to another head unit, MCU or CAN box into one zip report.</p>
-        <p lang="fr">Appli de diagnostic en lecture seule : rassemble dans un rapport zip tout ce qu'il faut pour porter LibreHU sur un autre autoradio, une autre MCU ou un autre boîtier CAN.</p></div>
+    <h2 class="hs"><span lang="en">What it changes in your car</span><span lang="fr">Ce que ça change dans votre voiture</span></h2>
+    <p class="sub"><span lang="en">Each piece is an app: take only what you need. The details are in the <a href="docs.html">docs</a>.</span><span lang="fr">Chaque pièce est une appli : prenez seulement ce qu'il vous faut. Les détails sont dans les <a href="docs.html">docs</a>.</span></p>
+    <div class="bento">
+      <a class="tile wide c1" href="docs.html#launcher"><span class="ico "><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M520-640v-160q0-17 11.5-28.5T560-840h240q17 0 28.5 11.5T840-800v160q0 17-11.5 28.5T800-600H560q-17 0-28.5-11.5T520-640ZM120-480v-320q0-17 11.5-28.5T160-840h240q17 0 28.5 11.5T440-800v320q0 17-11.5 28.5T400-440H160q-17 0-28.5-11.5T120-480Zm400 320v-320q0-17 11.5-28.5T560-520h240q17 0 28.5 11.5T840-480v320q0 17-11.5 28.5T800-120H560q-17 0-28.5-11.5T520-160Zm-400 0v-160q0-17 11.5-28.5T160-360h240q17 0 28.5 11.5T440-320v160q0 17-11.5 28.5T400-120H160q-17 0-28.5-11.5T120-160Zm80-360h160v-240H200v240Zm400 320h160v-240H600v240Zm0-480h160v-80H600v80ZM200-200h160v-80H200v80Zm160-320Zm240-160Zm0 240ZM360-280Z"/></svg></span>
+        <h3><span lang="en">A home screen made for the road</span><span lang="fr">Un écran d'accueil fait pour la route</span></h3>
+        <p><span lang="en">Big tiles, music, navigation and the time, readable at a glance. Day and night follow your headlights.</span><span lang="fr">Grandes tuiles, musique, navigation et heure, lisibles d'un coup d'œil. Le jour et la nuit suivent vos phares.</span></p><span class="more"><span lang="en">Learn more</span><span lang="fr">En savoir plus</span></span></a>
+      <a class="tile c3" href="docs.html#projection"><span class="ico k4"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M480-480Zm400-240v480q0 33-23.5 56.5T800-160H638q-17 0-28.5-11.5T598-200q0-17 11.5-28.5T638-240h162v-480H160v6q0 17-11.5 28.5T120-674q-17 0-28.5-11.5T80-714v-6q0-33 23.5-56.5T160-800h640q33 0 56.5 23.5T880-720ZM320-160q-16 0-28-9.5T277-195q-11-63-56.5-107T112-357q-15-2-23.5-14.5T80-400q0-17 11-28.5t26-9.5q94 12 160.5 79T357-198q2 16-9 27t-28 11Zm160 0q-17 0-28.5-11T438-199q-14-128-104.5-217T115-518q-16-2-25.5-14T80-560q0-17 10.5-29t25.5-10q161 13 274 125t128 273q2 17-9.5 29T480-160Zm-350 0q-21 0-35.5-14.5T80-210q0-21 14.5-35.5T130-260q21 0 35.5 14.5T180-210q0 21-14.5 35.5T130-160Z"/></svg></span>
+        <h3><span lang="en">Android Auto and CarPlay</span><span lang="fr">Android Auto et CarPlay</span></h3>
+        <p><span lang="en">Plug in your phone: your maps and music on the big screen, steering wheel keys included.</span><span lang="fr">Branchez votre téléphone : vos cartes et votre musique sur le grand écran, touches au volant comprises.</span></p><span class="more"><span lang="en">Learn more</span><span lang="fr">En savoir plus</span></span></a>
+      <a class="tile " href="docs.html#apps"><span class="ico sun"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M160-80q-33 0-56.5-23.5T80-160v-480q0-25 13.5-45t36.5-29l473-193q14-5 27.5.5T649-887q5 14-.5 27.5T629-841L332-720h468q33 0 56.5 23.5T880-640v480q0 33-23.5 56.5T800-80H160Zm0-80h640v-280H160v280Zm160-40q42 0 71-29t29-71q0-42-29-71t-71-29q-42 0-71 29t-29 71q0 42 29 71t71 29ZM160-520h480v-40q0-17 11.5-28.5T680-600q17 0 28.5 11.5T720-560v40h80v-120H160v120Zm0 360v-280 280Z"/></svg></span>
+        <h3><span lang="en">Radio and music</span><span lang="fr">Radio et musique</span></h3>
+        <p><span lang="en">FM and internet radio, CDs and DVDs from a USB drive, sound effects.</span><span lang="fr">Radio FM et internet, CD et DVD par un lecteur USB, effets sonores.</span></p><span class="more"><span lang="en">Learn more</span><span lang="fr">En savoir plus</span></span></a>
+      <a class="tile " href="docs.html#svc-vehicle"><span class="ico clo"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M240-200v20q0 25-17.5 42.5T180-120q-25 0-42.5-17.5T120-180v-286q0-7 1-14t3-13l75-213q8-24 29-39t47-15h410q26 0 47 15t29 39l75 213q2 6 3 13t1 14v286q0 25-17.5 42.5T780-120q-25 0-42.5-17.5T720-180v-20H240Zm-8-360h496l-42-120H274l-42 120Zm-32 80v200-200Zm100 160q25 0 42.5-17.5T360-380q0-25-17.5-42.5T300-440q-25 0-42.5 17.5T240-380q0 25 17.5 42.5T300-320Zm360 0q25 0 42.5-17.5T720-380q0-25-17.5-42.5T660-440q-25 0-42.5 17.5T600-380q0 25 17.5 42.5T660-320Zm-460 40h560v-200H200v200Z"/></svg></span>
+        <h3><span lang="en">Your car on screen</span><span lang="fr">Votre voiture à l'écran</span></h3>
+        <p><span lang="en">Doors, air conditioning, speed and warning lights, read from the car's CAN box or OBD plug.</span><span lang="fr">Portes, clim, vitesse et voyants, lus par le boîtier CAN ou la prise OBD de la voiture.</span></p><span class="more"><span lang="en">Learn more</span><span lang="fr">En savoir plus</span></span></a>
+      <a class="tile c2" href="docs.html#bridge"><span class="ico pen"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M280-40q-33 0-56.5-23.5T200-120v-720q0-33 23.5-56.5T280-920h400q33 0 56.5 23.5T760-840v720q0 33-23.5 56.5T680-40H280Zm0-120v40h400v-40H280Zm0-80h400v-480H280v480Zm0-560h400v-40H280v40Zm0 0v-40 40Zm0 640v40-40Z"/></svg></span>
+        <h3><span lang="en">Your phone as a remote</span><span lang="fr">Votre téléphone comme télécommande</span></h3>
+        <p><span lang="en">The LibreHU Bridge app sets up the head unit over Wi-Fi or Bluetooth, on Android and iPhone.</span><span lang="fr">L'appli LibreHU Bridge règle l'autoradio en Wi-Fi ou Bluetooth, sur Android et iPhone.</span></p><span class="more"><span lang="en">Learn more</span><span lang="fr">En savoir plus</span></span></a>
+      <a class="tile wide c4" href="docs.html#ota"><span class="ico bur"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M280-40q-33 0-56.5-23.5T200-120v-720q0-33 23.5-56.5T280-920h400q33 0 56.5 23.5T760-840v720q0 33-23.5 56.5T680-40H280Zm0-120v40h400v-40H280Zm0-80h400v-480H280v480Zm160-234v-126q0-17 11.5-28.5T480-640q17 0 28.5 11.5T520-600v126l36-35q11-11 27.5-11t28.5 12q11 11 11 28t-11 28L508-348q-12 12-28 12t-28-12L348-452q-11-11-11.5-27.5T348-508q11-11 27.5-11.5T404-509l36 35ZM280-800h400v-40H280v40Zm0 0v-40 40Zm0 640v40-40Z"/></svg></span>
+        <h3><span lang="en">Updates in one tap</span><span lang="fr">Mises à jour en un appui</span></h3>
+        <p><span lang="en">LibreHU Apps installs and updates every app, and checks each one before installing it.</span><span lang="fr">LibreHU Apps installe et met à jour toutes les applis, et vérifie chacune avant de l'installer.</span></p><span class="more"><span lang="en">Learn more</span><span lang="fr">En savoir plus</span></span></a>
+      <a class="tile wide c2" href="https://github.com/LibreHU"><span class="ico pil"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="m558-144 238-74q-5-9-14.5-15.5T760-240H558q-27 0-43-2t-33-8l-57-19q-16-5-23-20t-2-31q5-16 19.5-23.5T450-346l42 14q17 5 38.5 8t58.5 4h11q0-11-6.5-21T578-354l-234-86h-64v220l278 76Zm-21 78-257-72q-8 26-31.5 42T200-80h-80q-33 0-56.5-23.5T40-160v-280q0-33 23.5-56.5T120-520h224q7 0 14 1.5t13 3.5l235 87q33 12 53.5 42t20.5 66h80q50 0 85 33t35 87q0 22-11.5 34.5T833-145L583-67q-11 4-23 4t-23-3Zm-417-94h80v-280h-80v280Zm520-312q-15 0-29.5-5.5T584-494L474-602q-31-30-52.5-66.5T400-748q0-55 38.5-93.5T532-880q32 0 60 13.5t48 36.5q20-23 48-36.5t60-13.5q55 0 93.5 38.5T880-748q0 43-21 79.5T807-602L696-494q-12 11-26.5 16.5T640-472Zm0-80 109-107q19-19 35-40.5t16-48.5q0-22-15-37t-37-15q-14 0-26.5 5.5T700-778l-29 35q-12 14-31 14t-31-14l-29-35q-9-11-21.5-16.5T532-800q-22 0-37 15t-15 37q0 27 16 48.5t35 40.5l109 107Zm0-154Z"/></svg></span>
+        <h3><span lang="en">Free, open, no account</span><span lang="fr">Gratuit, libre, sans compte</span></h3>
+        <p><span lang="en">No ads, no sign-in. All the code is public on GitHub, and every app uninstalls like any other.</span><span lang="fr">Pas de pub, pas de connexion. Tout le code est public sur GitHub, et chaque appli se désinstalle comme une autre.</span></p><span class="more"><span lang="en">Learn more</span><span lang="fr">En savoir plus</span></span></a>
+      <a class="tile wide" href="download.html#system"><span class="ico "><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M480-337q-8 0-15-2.5t-13-8.5L308-492q-12-12-11.5-28t11.5-28q12-12 28.5-12.5T365-549l75 75v-286q0-17 11.5-28.5T480-800q17 0 28.5 11.5T520-760v286l75-75q12-12 28.5-11.5T652-548q11 12 11.5 28T652-492L508-348q-6 6-13 8.5t-15 2.5ZM240-160q-33 0-56.5-23.5T160-240v-80q0-17 11.5-28.5T200-360q17 0 28.5 11.5T240-320v80h480v-80q0-17 11.5-28.5T760-360q17 0 28.5 11.5T800-320v80q0 33-23.5 56.5T720-160H240Z"/></svg></span>
+        <h3><span lang="en">Going further</span><span lang="fr">Pour aller plus loin</span></h3>
+        <p><span lang="en">A recovery (TWRP), a faster kernel and LineageOS ROMs, for those who want them. Always with a backup first.</span><span lang="fr">Une recovery (TWRP), un noyau plus rapide et des ROM LineageOS, pour qui le veut. Toujours avec une sauvegarde avant.</span></p><span class="more"><span lang="en">Learn more</span><span lang="fr">En savoir plus</span></span></a>
     </div>
   </div>
 </section>
 
-<section id="download">
+<section id="check">
   <div class="wrap">
-    <h2 lang="en">Download</h2>
-    <h2 lang="fr">Télécharger</h2>
-    <p class="sub" lang="en">Easiest: install <strong>LibreHU Apps</strong> only, it installs the others for your edition. Every link below is the latest build of its branch, signed with the LibreHU key; versions are read from GitHub every hour, what changed is in the <a href="changelog.html">changelog</a>.</p>
-    <p class="sub" lang="fr">Le plus simple : installer seulement <strong>LibreHU Apps</strong>, qui installe les autres pour votre édition. Chaque lien ci-dessous est la dernière build de sa branche, signée avec la clé LibreHU ; les versions sont relues sur GitHub toutes les heures, ce qui a changé est dans les <a href="changelog.html">nouveautés</a>.</p>
-    <p class="note info" lang="en"><strong>Editions.</strong> <em>LibreHU service</em>: with LibreHU service, which replaces Jancar's ivi-services (recommended). <em>ivi</em>: on the stock Jancar ROM, with ivi-services. <em>generic</em>: any Android 9+ device, without head unit integration. TWRP, kernel and mods: <a href="https://github.com/LibreHU/LibreHU-flashablesZips/releases/tag/zips">flashable zips</a> (also listed in LibreHU Apps → Zips).</p>
-    <p class="note info" lang="fr"><strong>Éditions.</strong> <em>LibreHU service</em> : avec LibreHU service, qui remplace ivi-services de Jancar (recommandée). <em>ivi</em> : sur la ROM Jancar d'origine, avec ivi-services. <em>générique</em> : tout appareil Android 9 ou plus, sans intégration à l'autoradio. TWRP, noyau et mods : <a href="https://github.com/LibreHU/LibreHU-flashablesZips/releases/tag/zips">zips flashables</a> (aussi dans LibreHU Apps → Zips).</p>
-    <div data-dyn="apps" aria-busy="true" aria-live="polite"><div class="skeleton" aria-hidden="true"><span></span><span></span><span></span></div><noscript><p class="dyn-state"><a href="https://github.com/LibreHU"><span lang="en">The apps on GitHub</span><span lang="fr">Les applis sur GitHub</span></a></p></noscript></div>
-    <h3 lang="en">System: TWRP, kernels and zips</h3>
-    <h3 lang="fr">Système : TWRP, noyaux et zips</h3>
-    <p class="sub" lang="en">Flashable zips (from TWRP, or LibreHU Apps → Zips, which checks them and installs them for you). Each one backs up the partition it replaces to <code>/sdcard/LibreHU/backup</code> first; read its warning before flashing. What each one does: <a href="docs.html#system">Docs</a>.</p>
-    <p class="sub" lang="fr">Zips flashables (depuis TWRP, ou LibreHU Apps → Zips, qui les vérifie et les installe pour vous). Chacun sauvegarde d'abord la partition qu'il remplace dans <code>/sdcard/LibreHU/backup</code> ; lire son avertissement avant de flasher. Le rôle de chacun : <a href="docs.html#system">Docs</a>.</p>
-    <div data-dyn="zips" aria-busy="true" aria-live="polite"><div class="skeleton" aria-hidden="true"><span></span><span></span><span></span></div><noscript><p class="dyn-state"><a href="https://github.com/LibreHU/LibreHU-flashablesZips/releases/tag/zips"><span lang="en">The zips on GitHub</span><span lang="fr">Les zips sur GitHub</span></a></p></noscript></div>
-    <h3><span lang="en">ROMs: LineageOS (test builds)</span><span lang="fr">ROM : LineageOS (builds de test)</span></h3>
-    <p class="sub"><span lang="en">Real ROMs (LineageOS 16.0 / 17.1 for the UJC201, 15.1 to 17.1 for the JCAC10003), LibreHU apps built in, published at every build; the latest of each: Downloads, vbmeta, installation with TWRP, updates and troubleshooting: <a href="lineageos.html"><strong>LineageOS page</strong></a>.</span><span lang="fr">De vraies ROM (LineageOS 16.0 / 17.1 pour l'UJC201, 15.1 à 17.1 pour le JCAC10003), applis LibreHU intégrées, publiées à chaque build ; la dernière de chacune : Téléchargements, vbmeta, installation avec TWRP, mises à jour et dépannage : <a href="lineageos.html"><strong>page LineageOS</strong></a>.</span></p>
-    <div data-dyn="rom-summary" aria-busy="true" aria-live="polite"><div class="skeleton" aria-hidden="true"><span></span><span></span><span></span></div><noscript><p class="dyn-state"><a href="https://github.com/LibreHU/android_device_alps_ac8257_demo/releases"><span lang="en">The builds on GitHub</span><span lang="fr">Les builds sur GitHub</span></a></p></noscript></div>
+    <h2 class="hs"><span lang="en">Does it work on my head unit?</span><span lang="fr">Ça marche sur mon autoradio ?</span></h2>
+    <p class="sub"><span lang="en">Pick yours to see what works today.</span><span lang="fr">Choisissez le vôtre pour voir ce qui marche aujourd'hui.</span></p>
+    <div data-dyn="device-check" aria-busy="true" aria-live="polite"><div class="dyn-loading"><span class="m3-loader" role="progressbar" aria-label="Loading / Chargement"></span><span lang="en">Loading…</span><span lang="fr">Chargement…</span></div><noscript><p class="dyn-state"><a href="headunits.html"><span lang="en">Head units and what works</span><span lang="fr">Autoradios et ce qui marche</span></a></p></noscript></div>
   </div>
 </section>
 
-<section id="install">
+<section id="start">
   <div class="wrap">
-    <h2 lang="en">Install</h2>
-    <h2 lang="fr">Installer</h2>
-    <p class="sub" lang="en">Nothing here changes the system partitions by itself: apps install like any APK, and anything written to boot or recovery is a step you choose, with a backup first.</p>
-    <p class="sub" lang="fr">Rien ici ne modifie les partitions système tout seul : les applis s'installent comme n'importe quel APK, et tout ce qui touche boot ou recovery est une étape que vous choisissez, avec sauvegarde avant.</p>
-    <ol class="steps">
-      <li><span lang="en"><strong>Check your unit.</strong> Settings → About should show an AC8257 board (<code>ac8257_demo</code>). The displayed Android version is often fake: read the real one (API level) with AIDA64 or CPU-Z, see <a href="headunits.html">head units</a>.</span><span lang="fr"><strong>Vérifier l'autoradio.</strong> Paramètres → À propos doit montrer une carte AC8257 (<code>ac8257_demo</code>). La version d'Android affichée est souvent fausse : lire la vraie (niveau d'API) avec AIDA64 ou CPU-Z, voir <a href="headunits.html">autoradios</a>.</span></li>
-      <li><span lang="en"><strong>Install LibreHU Apps.</strong> Download its APK on a USB stick (or directly on the unit) and open it with a file manager. Allow installs from this source when Android asks.</span><span lang="fr"><strong>Installer LibreHU Apps.</strong> Télécharger son APK sur une clé USB (ou directement sur l'autoradio) et l'ouvrir avec un gestionnaire de fichiers. Autoriser l'installation depuis cette source quand Android le demande.</span></li>
-      <li><span lang="en"><strong>Quick setup.</strong> At first launch, pick the edition (LibreHU service, ivi or generic) and, if the unit is rooted, allow silent installs. The apps of the edition are ticked: install them in one go.</span><span lang="fr"><strong>Configuration rapide.</strong> Au premier lancement, choisir l'édition (LibreHU service, ivi ou générique) et, si l'autoradio est rooté, autoriser les installations silencieuses. Les applis de l'édition sont cochées : les installer d'un coup.</span></li>
-      <li><span lang="en"><strong>Set LibreHU Launcher as home</strong> and follow its setup assistant (permissions, Bluetooth, QR code to pair the phone app).</span><span lang="fr"><strong>Choisir LibreHU Launcher comme écran d'accueil</strong> et suivre son assistant (autorisations, Bluetooth, QR code pour associer l'appli téléphone).</span></li>
-      <li><span lang="en"><strong>Optional: root, TWRP, kernel.</strong> From LibreHU Apps → Zips. Each zip backs up the current partition to <code>/sdcard/LibreHU/backup</code> first. Read each zip's warning before flashing.</span><span lang="fr"><strong>En option : root, TWRP, noyau.</strong> Depuis LibreHU Apps → Zips. Chaque zip sauvegarde d'abord la partition actuelle dans <code>/sdcard/LibreHU/backup</code>. Lire l'avertissement de chaque zip avant de flasher.</span></li>
+    <h2 class="hs"><span lang="en">Get started in 3 steps</span><span lang="fr">Commencer en 3 étapes</span></h2>
+    <p class="sub"><span lang="en">For the Jancar UJC201 with its stock Android 9. A few minutes, no computer needed.</span><span lang="fr">Pour le Jancar UJC201 avec son Android 9 d'origine. Quelques minutes, sans ordinateur.</span></p>
+    <ol class="go">
+      <li><h3><span lang="en">Download LibreHU Apps</span><span lang="fr">Téléchargez LibreHU Apps</span></h3>
+        <p><span lang="en">On the head unit directly, or on a USB stick.</span><span lang="fr">Directement sur l'autoradio, ou sur une clé USB.</span></p>
+        <a class="btn" data-dl="app:ota" href="https://github.com/LibreHU/LibreHU-OTA-app/releases"><span lang="en">Download the APK</span><span lang="fr">Télécharger l'APK</span></a></li>
+      <li><h3><span lang="en">Open it on the head unit</span><span lang="fr">Ouvrez-le sur l'autoradio</span></h3>
+        <p><span lang="en">It suggests the apps for your unit and installs them in one go.</span><span lang="fr">Il propose les applis adaptées à votre autoradio et les installe d'un coup.</span></p></li>
+      <li><h3><span lang="en">Pick LibreHU Launcher</span><span lang="fr">Choisissez LibreHU Launcher</span></h3>
+        <p><span lang="en">Make it your home screen: its assistant sets up Bluetooth and pairs your phone.</span><span lang="fr">Faites-en votre écran d'accueil : son assistant règle le Bluetooth et associe votre téléphone.</span></p></li>
     </ol>
-    <p class="note" lang="en"><strong>Verified boot.</strong> LibreHU never disables dm-verity or rewrites vbmeta for you. If a change of yours needs it, that is a manual decision, made knowingly, on your own unit.</p>
-    <p class="note" lang="fr"><strong>Démarrage vérifié.</strong> LibreHU ne désactive jamais dm-verity et ne réécrit jamais vbmeta à votre place. Si une modification de votre part l'exige, c'est une décision manuelle, prise en connaissance de cause, sur votre propre autoradio.</p>
-  </div>
-</section>
-
-<section id="compat">
-  <div class="wrap">
-    <h2 lang="en">Compatibility</h2>
-    <h2 lang="fr">Compatibilité</h2>
-    <p class="sub" lang="en">Developed and tested on the <strong>Jancar UJC201</strong> (Autochips AC8257, 4× Cortex-A53, PowerVR GE8300, real Android 9 shown as "12"), sold under several brands, in a Renault Clio 3 with a Hiworld CAN box. Installable is not the same as working: most features need this hardware.</p>
-    <p class="sub" lang="fr">Développé et testé sur le <strong>Jancar UJC201</strong> (Autochips AC8257, 4× Cortex-A53, PowerVR GE8300, vrai Android 9 affiché « 12 »), vendu sous plusieurs marques, dans une Renault Clio 3 avec boîtier CAN Hiworld. Installable ne veut pas dire fonctionnel : la plupart des fonctions demandent ce matériel.</p>
-    <div class="table" tabindex="0" role="region" aria-label="Table / Tableau: Compatibilité">
-      <table>
-        <thead><tr>
-          <th lang="en">App</th><th lang="fr">Appli</th>
-          <th lang="en">Minimum Android</th><th lang="fr">Android minimum</th>
-          <th lang="en">CPU architecture</th><th lang="fr">Architecture</th>
-          <th lang="en">Needs</th><th lang="fr">Demande</th>
-        </tr></thead>
-        <tbody>
-          <tr><td>Launcher, Apps, Dialer, Widgets, BtnRemap, EasySource</td><td class="nowrap">9 (API 28)</td><td lang="en">any</td><td lang="fr">toutes</td><td><span lang="en">LibreHU service or ivi-services for car data (generic edition: none)</span><span lang="fr">LibreHU service ou ivi-services pour les données de la voiture (édition générique : rien)</span></td></tr>
-          <tr><td>ViPER4Android, CarPlay</td><td class="nowrap">9 (API 28)</td><td lang="en">any</td><td lang="fr">toutes</td><td><span lang="en">ViPER: root and its ViPERFX_RE audio module; CarPlay: the unit's MFi chip (or a CH341 adapter)</span><span lang="fr">ViPER : root et son module audio ViPERFX_RE ; CarPlay : la puce MFi de l'autoradio (ou un adaptateur CH341)</span></td></tr>
-          <tr><td>LibreHU service</td><td class="nowrap">9 (API 28)</td><td>arm64, armv7</td><td><span lang="en">AC8257 hardware (MCU, GPIO, audio chip), root</span><span lang="fr">matériel AC8257 (MCU, GPIO, puce audio), root</span></td></tr>
-          <tr><td>LibreHU Disc</td><td class="nowrap">9 (API 28)</td><td>arm64, armv7</td><td><span lang="en">USB optical drive, root</span><span lang="fr">lecteur optique USB, root</span></td></tr>
-          <tr><td>LibreHU FM</td><td class="nowrap">9 (API 28)</td><td>armv7 <span class="muted" lang="en">(runs on arm64)</span><span class="muted" lang="fr">(tourne sur arm64)</span></td><td><span lang="en">MediaTek FM chip (<code>/dev/fm</code>)</span><span lang="fr">puce FM MediaTek (<code>/dev/fm</code>)</span></td></tr>
-          <tr><td>MCU Toolkit</td><td class="nowrap">6.0 (API 23)</td><td>arm64, armv7</td><td><span lang="en">Jancar MCU: stock ivi-services, or root (<code>/dev/ttyS1</code>)</span><span lang="fr">MCU Jancar : ivi-services d'origine, ou root (<code>/dev/ttyS1</code>)</span></td></tr>
-          <tr><td>LibreHU Helper</td><td class="nowrap">9 (API 28)</td><td>arm64, armv7, x86, x86_64</td><td><span lang="en">nothing (read-only)</span><span lang="fr">rien (lecture seule)</span></td></tr>
-          <tr><td>Android Auto (Open Headunit)</td><td class="nowrap">4.1 (API 16)</td><td>arm64, armv7, x86, x86_64</td><td>—</td></tr>
-          <tr><td lang="en">LibreHU Bridge (phone)</td><td lang="fr">LibreHU Bridge (téléphone)</td><td class="nowrap">Android 8.0 · iOS 16</td><td lang="en">any</td><td lang="fr">toutes</td><td><span lang="en">iPhone: sideload the .ipa (AltStore, Sideloadly), Wi-Fi only</span><span lang="fr">iPhone : installer le .ipa soi-même (AltStore, Sideloadly), Wi-Fi seulement</span></td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="note info" lang="en">Other head unit? See the <a href="headunits.html">head unit list</a> (chip, architecture, real and faked Android version) and run <strong>LibreHU Helper</strong>: its report is what porting needs.</p>
-    <p class="note info" lang="fr">Un autre autoradio ? Voir la <a href="headunits.html">liste des autoradios</a> (puce, architecture, vraie et fausse version d'Android) et lancer <strong>LibreHU Helper</strong> : son rapport est ce qu'il faut pour un portage.</p>
-  </div>
-</section>
-
-<section id="roadmap">
-  <div class="wrap">
-    <h2 lang="en">Roadmap</h2>
-    <h2 lang="fr">Feuille de route</h2>
-    <p class="sub" lang="en">Where the project is going. Dates are not promised: things ship when they work on the unit.</p>
-    <p class="sub" lang="fr">Où va le projet. Pas de dates promises : chaque pièce sort quand elle marche sur l'autoradio.</p>
-    <div class="grid">
-      <div class="card"><span class="status done"><span lang="en">available</span><span lang="fr">disponible</span></span><h3 lang="en">Apps and service</h3><h3 lang="fr">Applis et service</h3>
-        <p lang="en">Every app above, replacing Jancar's ivi-services on the stock Android 9 ROM; settings from the phone.</p>
-        <p lang="fr">Toutes les applis ci-dessus, à la place d'ivi-services de Jancar sur la ROM Android 9 d'origine ; réglages depuis le téléphone.</p></div>
-      <div class="card"><span class="status done"><span lang="en">stable</span><span lang="fr">stable</span></span><h3 lang="en">Custom kernel 4.9.337</h3><h3 lang="fr">Noyau modifié 4.9.337</h3>
-        <p lang="en"><code>stable-4.9.337</code> is the <strong>stable kernel</strong>: used daily on the unit without problems (04/11/2026). Boots the stock ROM from <code>boot</code> at parity with the stock kernel (Wi-Fi, BT, GPS, FM, audio, touch, MCU, cameras), real standby (panel back after waking since r143), overclock up to 2.6 GHz. Still to check: AHD camera, IR remote, fast reverse at boot. The variant with the connectivity drivers built in stays experimental. <a href="#download">Download</a>.</p>
-        <p lang="fr"><code>stable-4.9.337</code> est le <strong>noyau stable</strong> : utilisé tous les jours sur l'autoradio sans problème (04/11/2026). Démarre la ROM d'origine depuis <code>boot</code> à parité avec le noyau d'origine (Wi-Fi, BT, GPS, FM, audio, tactile, MCU, caméras), vraie veille (dalle revenue au réveil depuis r143), overclock jusqu'à 2,6 GHz. Reste à vérifier : caméra AHD, télécommande IR, recul rapide au démarrage. La variante avec les pilotes de connectivité intégrés reste expérimentale. <a href="#download">Télécharger</a>.</p></div>
-      <div class="card"><span class="status done"><span lang="en">done</span><span lang="fr">terminé</span></span><h3 lang="en">Kernel security updates</h3><h3 lang="fr">Mises à jour de sécurité du noyau</h3>
-        <p lang="en">The official linux-stable fixes from 4.9.117 to 4.9.337 (the last 4.9 release, about 3,400 fixes touching code built for the unit) are all in, in 7 batches; the last one, 4.9.337, is the stable kernel (validated on the unit: USB, MCU, Bluetooth, Wi-Fi, hotspot, root, FM, video inputs, camera, standby). The earlier batches are kept as <code>legacy-4.9.*</code>, only to find which batch broke something.</p>
-        <p lang="fr">Les correctifs officiels linux-stable de 4.9.117 à 4.9.337 (dernière version 4.9, environ 3 400 correctifs touchant le code compilé pour l'autoradio) sont tous appliqués, en 7 lots ; le dernier, 4.9.337, est le noyau stable (validé sur l'autoradio : USB, MCU, Bluetooth, Wi-Fi, point d'accès, root, FM, entrées vidéo, caméra, veille). Les lots précédents sont gardés en <code>legacy-4.9.*</code>, seulement pour retrouver celui qui aurait cassé quelque chose.</p></div>
-      <div class="card"><span class="status wip"><span lang="en">in progress</span><span lang="fr">en cours</span></span><h3 lang="en">Compatible cars (CAN)</h3><h3 lang="fr">Voitures compatibles (CAN)</h3>
-        <div data-dyn="can-bars" aria-busy="true" aria-live="polite"><div class="skeleton" aria-hidden="true"><span></span><span></span><span></span></div><noscript><p class="dyn-state"><a href="https://github.com/LibreHU/LibreHU-car-profiles"><span lang="en">LibreHU-car-profiles on GitHub</span><span lang="fr">LibreHU-car-profiles sur GitHub</span></a></p></noscript></div></div>
-      <div class="card"><span class="status wip"><span lang="en">test builds</span><span lang="fr">builds de test</span></span><h3 lang="en">LineageOS ROMs</h3><h3 lang="fr">ROM LineageOS</h3>
-        <p lang="en">Real ROMs, not GSIs, with the LibreHU apps built in and precompiled. UJC201 (AC8257): LineageOS 16.0 (Android 9) <strong>boots</strong> since 12/11/2026, updates through the LineageOS app; 17.1 (Android 10) experimental. JCAC10003 (AC8227L): 15.1, 16.0 and 17.1 first builds, not tried on a unit yet. The vendor partition stays the one of your unit, never published. <a href="lineageos.html">Builds, status and install</a>.</p>
-        <p lang="fr">De vraies ROM, pas des GSI, avec les applis LibreHU intégrées et précompilées. UJC201 (AC8257) : LineageOS 16.0 (Android 9) <strong>démarre</strong> depuis le 12/11/2026, mises à jour par l'appli de LineageOS ; 17.1 (Android 10) expérimentale. JCAC10003 (AC8227L) : premiers builds 15.1, 16.0 et 17.1, pas encore essayés sur un autoradio. La partition vendor reste celle de votre autoradio, jamais publiée. <a href="lineageos.html">Builds, état et installation</a>.</p></div>
-      <div class="card"><span class="status wip"><span lang="en">in progress</span><span lang="fr">en cours</span></span><h3 lang="en">Calls and other boards</h3><h3 lang="fr">Appels et autres cartes</h3>
-        <p lang="en">Open-source echo canceller for calls (WebRTC) in place of the licensed uVoice library; incoming calls on boards with a 4G modem (experimental, in the service); boards with a ROHM BU32107 or AKM AK7604 sound processor (detected, not driven yet); VoLTE later.</p>
-        <p lang="fr">Annulation d'écho open source pour les appels (WebRTC) à la place de la bibliothèque uVoice sous licence ; appels entrants sur les cartes avec modem 4G (expérimental, dans le service) ; cartes à processeur de son ROHM BU32107 ou AKM AK7604 (détectées, pas encore pilotées) ; VoLTE plus tard.</p></div>
-      <div class="card"><span class="status plan"><span lang="en">planned</span><span lang="fr">prévu</span></span><h3 lang="en">Other platforms</h3><h3 lang="fr">Autres plateformes</h3>
-        <p lang="en">Once mature, LibreHU will be adapted to other head units. The groundwork is there: MCU protocols and car CAN decoding are JSON profiles, the generic edition runs on any Android 9+ device, and LibreHU Helper collects what a port needs. <a href="developers.html#porting">Porting notes</a> · <a href="headunits.html">head unit chips</a>.</p>
-        <p lang="fr">Une fois mûr, LibreHU sera adapté à d'autres autoradios. Les bases sont là : les protocoles MCU et le décodage CAN des voitures sont des profils JSON, l'édition générique tourne sur tout appareil Android 9 ou plus, et LibreHU Helper rassemble ce qu'il faut pour un portage. <a href="developers.html#porting">Notes de portage</a> · <a href="headunits.html">puces d'autoradios</a>.</p></div>
+    <p class="note info after-go"><span lang="en">Nothing in the system changes without you: the apps install and uninstall like any other. TWRP, kernel and LineageOS ROMs are on the <a href="download.html">download page</a>, with their own instructions.</span><span lang="fr">Rien ne change dans le système sans vous : les applis s'installent et se désinstallent comme les autres. TWRP, noyau et ROM LineageOS sont sur la <a href="download.html">page Télécharger</a>, avec leurs instructions.</span></p>
+    <div class="actions" style="margin-top: 20px">
+      <a class="btn tonal" href="download.html"><span lang="en">All downloads</span><span lang="fr">Tous les téléchargements</span></a>
+      <a class="btn text" href="tutorials.html"><span lang="en">Step-by-step tutorials</span><span lang="fr">Tutoriels pas à pas</span></a>
     </div>
   </div>
 </section>
@@ -275,8 +206,8 @@
   <div class="wrap">
     <h2>FAQ</h2>
     <details><summary><span lang="en">Is it a custom ROM?</span><span lang="fr">Est-ce une ROM ?</span></summary>
-      <p lang="en">Not a GSI and not a full ROM image: LibreHU replaces the software of the stock Android 9 ROM piece by piece (apps, service, recovery, kernel), each one installable and removable on its own.</p>
-      <p lang="fr">Ni une GSI ni une image de ROM complète : LibreHU remplace les logiciels de la ROM Android 9 d'origine morceau par morceau (applis, service, recovery, noyau), chacun installable et désinstallable séparément.</p></details>
+      <p lang="en">No. LibreHU is a set of apps you install on the Android of your head unit, one by one, and remove the same way. For those who want a whole new system, there are also LineageOS ROMs (test builds): see <a href="lineageos.html">LineageOS</a>.</p>
+      <p lang="fr">Non. LibreHU est un ensemble d'applis qui s'installent sur l'Android de votre autoradio, une par une, et se retirent de la même façon. Pour qui veut un tout nouveau système, il existe aussi des ROM LineageOS (builds de test) : voir <a href="lineageos.html">LineageOS</a>.</p></details>
     <details><summary><span lang="en">Android refuses to update an app: why?</span><span lang="fr">Android refuse de mettre à jour une appli : pourquoi ?</span></summary>
       <p lang="en">Android only updates an app signed with the same key. All LibreHU apps share one public key; an old build signed with another key (the phone app's debug builds before October 2026) has to be uninstalled once.</p>
       <p lang="fr">Android ne met à jour qu'une appli signée avec la même clé. Toutes les applis LibreHU partagent une même clé publique ; une ancienne build signée avec une autre clé (builds debug de l'appli téléphone d'avant octobre 2026) doit être désinstallée une fois.</p></details>

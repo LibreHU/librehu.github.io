@@ -90,14 +90,18 @@
   --md-shape-xxl: 48px;
   --md-shape-full: 9999px;
 
-  /* Expressive springs (damping ratio / stiffness) and standard easing */
-  --md-spring-fast-spatial: linear(0, 0.053, 0.183, 0.349, 0.523, 0.685, 0.823, 0.931, 1.008, 1.058, 1.085, 1.095, 1.091, 1.08, 1.064, 1.048, 1.032, 1.019, 1.008, 1, 0.995, 0.992, 0.991, 0.991, 0.992, 0.994, 0.995, 0.997, 1);
-  --md-spring-fast-spatial-ms: 348ms;    /* 0.6 / 800 */
-  --md-spring-default-spatial: linear(0, 0.035, 0.121, 0.232, 0.353, 0.472, 0.582, 0.678, 0.761, 0.828, 0.882, 0.924, 0.955, 0.978, 0.994, 1.004, 1.011, 1.014, 1.015, 1.015, 1.014, 1.012, 1.01, 1.008, 1.007, 1.005, 1.004, 1.003, 1);
-  --md-spring-default-spatial-ms: 412ms; /* 0.8 / 380 */
-  --md-spring-fast-effects: linear(0, 0.038, 0.124, 0.231, 0.341, 0.447, 0.542, 0.625, 0.696, 0.756, 0.805, 0.845, 0.877, 0.904, 0.924, 0.941, 0.954, 0.964, 0.972, 0.979, 0.983, 0.987, 0.99, 0.992, 0.994, 0.996, 0.997, 0.997, 1);
-  --md-spring-fast-effects-ms: 138ms;    /* 1.0 / 3800 */
-  --md-spring-default-effects-ms: 212ms; /* 1.0 / 1600 */
+  /* Motion: M3 Expressive springs as the official web curves (m3.material.io, Motion > Specs, "Web: Convert springs to
+     curves"; springs: androidx ExpressiveMotionTokens.kt). Spatial = position, size, rotation, corners (overshoots);
+     effects = colour and opacity (never overshoots). Fast = small parts, default = most, slow = full screen. */
+  --md-motion-fast-spatial: cubic-bezier(.42, 1.67, .21, .9);     --md-motion-fast-spatial-ms: 350ms;    /* 0.6 / 800 */
+  --md-motion-default-spatial: cubic-bezier(.38, 1.21, .22, 1);   --md-motion-default-spatial-ms: 500ms; /* 0.8 / 380 */
+  --md-motion-slow-spatial: cubic-bezier(.39, 1.29, .35, .98);    --md-motion-slow-spatial-ms: 650ms;    /* 0.8 / 200 */
+  --md-motion-fast-effects: cubic-bezier(.31, .94, .34, 1);       --md-motion-fast-effects-ms: 150ms;    /* 1 / 3800 */
+  --md-motion-default-effects: cubic-bezier(.34, .8, .34, 1);     --md-motion-default-effects-ms: 200ms; /* 1 / 1600 */
+  --md-motion-slow-effects: cubic-bezier(.34, .88, .34, 1);       --md-motion-slow-effects-ms: 300ms;    /* 1 / 800 */
+  /* Standard scheme (minimal bounce), for long or functional movements */
+  --md-motion-standard-spatial: cubic-bezier(.27, 1.06, .18, 1);
+  /* Legacy easing (M3 transitions), kept for the few enter / exit transitions */
   --md-easing-standard: cubic-bezier(.2, 0, 0, 1);
 
   /* Type */
@@ -241,7 +245,7 @@ img { max-width: 100%; height: auto; }
 .skip {
   position: fixed; left: 16px; top: 8px; z-index: 100; transform: translateY(-160%);
   background: var(--md-inverse-surface); color: var(--md-inverse-on-surface); padding: 12px 20px; border-radius: var(--md-shape-full);
-  font-weight: 600; text-decoration: none; transition: transform var(--md-spring-fast-spatial-ms) var(--md-spring-fast-spatial);
+  font-weight: 600; text-decoration: none; transition: transform var(--md-motion-fast-spatial-ms) var(--md-motion-fast-spatial);
 }
 .skip:focus { transform: none; color: var(--md-surface); }
 
@@ -250,7 +254,7 @@ img { max-width: 100%; height: auto; }
 .appbar {
   position: sticky; top: 0; z-index: 20;
   background: var(--md-surface);
-  transition: background-color var(--md-spring-default-effects-ms) var(--md-easing-standard), box-shadow var(--md-spring-default-effects-ms) var(--md-easing-standard);
+  transition: background-color var(--md-motion-default-effects-ms) var(--md-motion-default-effects), box-shadow var(--md-motion-default-effects-ms) var(--md-motion-default-effects);
 }
 .appbar.scrolled { background: var(--md-surface-container); box-shadow: var(--md-elevation-2); }
 .appbar .wrap { display: flex; align-items: center; gap: 8px; height: var(--bar-h); }
@@ -262,7 +266,7 @@ img { max-width: 100%; height: auto; }
   display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: var(--md-shape-full);
   color: var(--md-on-surface-variant); text-decoration: none; white-space: nowrap;
   font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: .1px;
-  transition: background-color var(--md-spring-fast-effects-ms) var(--md-easing-standard), color var(--md-spring-fast-effects-ms) var(--md-easing-standard);
+  transition: background-color var(--md-motion-fast-effects-ms) var(--md-motion-fast-effects), color var(--md-motion-fast-effects-ms) var(--md-motion-fast-effects);
 }
 .navlink:hover { background: color-mix(in srgb, var(--md-on-surface) 8%, transparent); color: var(--md-on-surface); text-decoration: none; }
 .navlink[aria-current="page"] { background: var(--md-secondary-container); color: var(--md-on-secondary-container); font-weight: 700; }
@@ -270,7 +274,7 @@ img { max-width: 100%; height: auto; }
 .icon-btn {
   position: relative; display: inline-grid; place-items: center; flex: none; width: 48px; height: 48px; border: 0; border-radius: var(--md-shape-full);
   background: transparent; color: var(--md-on-surface-variant); cursor: pointer; text-decoration: none; padding: 0;
-  transition: background-color var(--md-spring-fast-effects-ms) var(--md-easing-standard), border-radius var(--md-spring-fast-spatial-ms) var(--md-spring-fast-spatial);
+  transition: background-color var(--md-motion-fast-effects-ms) var(--md-motion-fast-effects), border-radius var(--md-motion-fast-spatial-ms) var(--md-motion-fast-spatial);
 }
 .icon-btn:hover { background: color-mix(in srgb, var(--md-on-surface) 8%, transparent); }
 .icon-btn:active { border-radius: var(--md-shape-md); }
@@ -281,7 +285,7 @@ img { max-width: 100%; height: auto; }
 /* "More" menu (wide screens): M3 menu */
 .more { position: relative; }
 .more > button { gap: 4px; border: 0; background: transparent; cursor: pointer; font-family: inherit; }
-.more > button svg { width: 18px; height: 18px; transition: transform var(--md-spring-fast-spatial-ms) var(--md-spring-fast-spatial); }
+.more > button svg { width: 18px; height: 18px; transition: transform var(--md-motion-fast-spatial-ms) var(--md-motion-fast-spatial); }
 .more > button[aria-expanded="true"] svg { transform: rotate(180deg); }
 .menu-surface {
   position: absolute; top: calc(100% + 8px); left: 0; min-width: 220px; padding: 8px 0; margin: 0; list-style: none;
@@ -289,7 +293,7 @@ img { max-width: 100%; height: auto; }
   transform-origin: top left; z-index: 30;
 }
 .menu-surface[hidden] { display: none; }
-.menu-surface.open { animation: menu-in var(--md-spring-default-spatial-ms) var(--md-spring-default-spatial); }
+.menu-surface.open { animation: menu-in var(--md-motion-default-spatial-ms) var(--md-motion-default-spatial); }
 @keyframes menu-in { from { transform: scaleY(.6); opacity: 0; } to { transform: none; opacity: 1; } }
 .menu-surface a { display: flex; align-items: center; min-height: 48px; padding: 0 16px; color: var(--md-on-surface); text-decoration: none;
   font-size: 14px; font-weight: 500; letter-spacing: .1px; }
@@ -302,7 +306,7 @@ img { max-width: 100%; height: auto; }
   min-height: 40px; min-width: 48px; padding: 0 14px; border: 0; cursor: pointer; font: inherit;
   font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: .1px;
   background: var(--md-surface-container-highest); color: var(--md-on-surface-variant);
-  transition: border-radius var(--md-spring-fast-spatial-ms) var(--md-spring-fast-spatial), background-color var(--md-spring-fast-effects-ms) var(--md-easing-standard);
+  transition: border-radius var(--md-motion-fast-spatial-ms) var(--md-motion-fast-spatial), background-color var(--md-motion-fast-effects-ms) var(--md-motion-fast-effects);
 }
 .seg button:first-child { border-radius: var(--md-shape-full) var(--md-shape-sm) var(--md-shape-sm) var(--md-shape-full); }
 .seg button:last-child { border-radius: var(--md-shape-sm) var(--md-shape-full) var(--md-shape-full) var(--md-shape-sm); }
@@ -314,16 +318,16 @@ img { max-width: 100%; height: auto; }
 
 /* Navigation drawer (modal, < 1100 px) */
 .scrim { position: fixed; inset: 0; z-index: 40; background: color-mix(in srgb, var(--md-scrim) 32%, transparent); opacity: 0;
-  transition: opacity var(--md-spring-default-effects-ms) var(--md-easing-standard); }
+  transition: opacity var(--md-motion-default-effects-ms) var(--md-motion-default-effects); }
 .scrim.open { opacity: 1; }
 .scrim[hidden] { display: none; }
 .drawer {
   position: fixed; inset: 0 auto 0 0; z-index: 50; width: min(360px, 86vw); overflow-y: auto;
   background: var(--md-surface-container-low); border-radius: 0 var(--md-shape-lg) var(--md-shape-lg) 0; padding: 12px;
   transform: translateX(-105%); visibility: hidden;
-  transition: transform var(--md-spring-default-spatial-ms) var(--md-spring-default-spatial), visibility 0s linear var(--md-spring-default-spatial-ms);
+  transition: transform var(--md-motion-default-spatial-ms) var(--md-motion-default-spatial), visibility 0s linear var(--md-motion-default-spatial-ms);
 }
-.drawer.open { transform: none; visibility: visible; transition: transform var(--md-spring-default-spatial-ms) var(--md-spring-default-spatial), visibility 0s; }
+.drawer.open { transform: none; visibility: visible; transition: transform var(--md-motion-default-spatial-ms) var(--md-motion-default-spatial), visibility 0s; }
 .drawer .drawer-head { display: flex; align-items: center; justify-content: space-between; padding: 4px 4px 12px 16px; }
 .drawer .drawer-head .brand { margin: 0; }
 .drawer h2 { font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: .1px; color: var(--md-on-surface-variant); margin: 16px 16px 8px; }
@@ -344,9 +348,9 @@ img { max-width: 100%; height: auto; }
   min-height: 40px; padding: 0 24px; border: 0; border-radius: var(--md-shape-full); cursor: pointer;
   font: inherit; font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: .1px; text-decoration: none; white-space: nowrap;
   background: var(--md-primary); color: var(--md-on-primary);
-  transition: border-radius var(--md-spring-fast-spatial-ms) var(--md-spring-fast-spatial),
-              background-color var(--md-spring-fast-effects-ms) var(--md-easing-standard),
-              box-shadow var(--md-spring-fast-effects-ms) var(--md-easing-standard);
+  transition: border-radius var(--md-motion-fast-spatial-ms) var(--md-motion-fast-spatial),
+              background-color var(--md-motion-fast-effects-ms) var(--md-motion-fast-effects),
+              box-shadow var(--md-motion-fast-effects-ms) var(--md-motion-fast-effects);
 }
 .btn:hover { box-shadow: var(--md-elevation-1); background: color-mix(in srgb, var(--md-on-primary) 8%, var(--md-primary)); text-decoration: none; }
 .btn:active { border-radius: var(--md-shape-md); }
@@ -400,7 +404,7 @@ h4 { font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: .15px
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
 .card {
   background: var(--md-surface-container-low); border-radius: var(--md-shape-xl); padding: 24px;
-  transition: border-radius var(--md-spring-default-spatial-ms) var(--md-spring-default-spatial), background-color var(--md-spring-fast-effects-ms) var(--md-easing-standard);
+  transition: border-radius var(--md-motion-default-spatial-ms) var(--md-motion-default-spatial), background-color var(--md-motion-fast-effects-ms) var(--md-motion-fast-effects);
 }
 .grid > .card:hover { border-radius: var(--md-shape-xxl); background: var(--md-surface-container); }
 .card p { margin: 0; color: var(--md-on-surface-variant); font-size: 14px; line-height: 20px; letter-spacing: .25px; }
@@ -461,13 +465,13 @@ ol.steps > li:nth-child(even)::before { background: var(--md-tertiary-container)
 .note code { background: color-mix(in srgb, currentColor 12%, transparent); }
 
 details { background: var(--md-surface-container-low); border-radius: var(--md-shape-lg-inc); padding: 0 20px; margin-bottom: 8px;
-  transition: border-radius var(--md-spring-default-spatial-ms) var(--md-spring-default-spatial); }
+  transition: border-radius var(--md-motion-default-spatial-ms) var(--md-motion-default-spatial); }
 details[open] { border-radius: var(--md-shape-xl); padding-bottom: 16px; }
 details > summary { cursor: pointer; font-weight: 600; min-height: 56px; display: flex; align-items: center; gap: 12px; list-style: none; }
 details > summary::-webkit-details-marker { display: none; }
 details > summary::after {
   content: ""; margin-left: auto; flex: none; width: 10px; height: 10px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
-  transform: rotate(45deg) translateY(-3px); transition: transform var(--md-spring-fast-spatial-ms) var(--md-spring-fast-spatial);
+  transform: rotate(45deg) translateY(-3px); transition: transform var(--md-motion-fast-spatial-ms) var(--md-motion-fast-spatial);
 }
 details[open] > summary::after { transform: rotate(225deg) translateY(-3px); }
 details p { color: var(--md-on-surface-variant); margin: 8px 0 0; }
@@ -478,7 +482,7 @@ nav.chips { display: flex; flex-wrap: wrap; gap: 8px; }
   display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: var(--md-shape-sm);
   box-shadow: inset 0 0 0 1px var(--md-outline-variant); color: var(--md-on-surface-variant); background: transparent;
   font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: .1px; text-decoration: none; cursor: pointer; font-family: inherit; border: 0;
-  transition: border-radius var(--md-spring-fast-spatial-ms) var(--md-spring-fast-spatial), background-color var(--md-spring-fast-effects-ms) var(--md-easing-standard);
+  transition: border-radius var(--md-motion-fast-spatial-ms) var(--md-motion-fast-spatial), background-color var(--md-motion-fast-effects-ms) var(--md-motion-fast-effects);
 }
 .chip:hover, nav.chips a:hover { background: color-mix(in srgb, var(--md-on-surface-variant) 8%, transparent); border-radius: var(--md-shape-md); text-decoration: none; }
 .chip[aria-pressed="true"], .chip[aria-selected="true"] { background: var(--md-secondary-container); color: var(--md-on-secondary-container); box-shadow: none; }
@@ -593,7 +597,7 @@ pre code { background: none; padding: 0; font-size: inherit; }
 .gallery figcaption { font-size: 14px; line-height: 20px; color: var(--md-on-surface-variant); margin-top: 8px; padding-left: 8px; }
 .shot-card { display: block; text-decoration: none; color: inherit; border-radius: var(--md-shape-xl); }
 .shot-card h3, .shot-card h2 { margin: 12px 0 4px 8px; font-size: 22px; line-height: 28px; }
-.shot-card img { transition: border-radius var(--md-spring-default-spatial-ms) var(--md-spring-default-spatial); }
+.shot-card img { transition: border-radius var(--md-motion-default-spatial-ms) var(--md-motion-default-spatial); }
 .shot-card:hover img { border-radius: var(--md-shape-xxl); }
 
 /* ---- Changelog ---------------------------------------------------------------------------------------------------------- */
@@ -692,3 +696,148 @@ table.cars .ok { color: var(--md-success); font-weight: 700; }
 /* Tap area of at least 44 px around 36 / 40 px controls (M3: 48 dp touch target around a smaller visual) */
 .btn, .seg button, .chip, nav.chips a { position: relative; }
 .btn::before, .seg button::before, .chip::before, nav.chips a::before { content: ""; position: absolute; inset: -4px 0; }
+
+/* ==== Home page and shared Expressive parts (skill m3-expressive: springs, shape library, loading indicator) ========= */
+
+/* Hero: one hero moment (M3 Expressive tactic 7): big emphasized type + a morphing shape behind the screen.
+   The shape morphs when the reader picks another screen (user-triggered), and once at load. */
+.hx { padding: 24px 0 40px; }
+.hx-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 40px; align-items: center;
+  background: var(--md-surface-container-low); border-radius: var(--md-shape-xxl); padding: 56px 48px; overflow: hidden; }
+.hx h1 { font-size: clamp(44px, 6.4vw, 72px); line-height: 1.04; font-weight: 700; letter-spacing: -.5px; margin: 0 0 20px;
+  font-stretch: 112%; font-variation-settings: "opsz" 72; text-wrap: balance; max-width: 13ch; }
+.hx p.lead { font-size: 20px; line-height: 30px; color: var(--md-on-surface-variant); margin: 0 0 32px; max-width: 46ch; }
+.hx .actions { margin-bottom: 20px; }
+.hx-art { position: relative; aspect-ratio: 1 / .86; display: grid; place-items: center; }
+.hx-shape { position: absolute; inset: 0 6% 2% 6%; background: var(--md-primary-container);
+  clip-path: var(--shape-cookie12); transition: clip-path var(--md-motion-slow-spatial-ms) var(--md-motion-slow-spatial),
+  background-color var(--md-motion-slow-effects-ms) var(--md-motion-slow-effects); }
+.hx-shape.s1 { clip-path: var(--shape-clover4); background: var(--md-tertiary-container); }
+.hx-shape.s2 { clip-path: var(--shape-sunny); background: var(--md-secondary-container); }
+.hx-dot { position: absolute; right: 2%; top: 4%; width: 22%; aspect-ratio: 1; background: var(--md-tertiary);
+  clip-path: var(--shape-softburst); animation: hx-spin 24s linear infinite; }
+@keyframes hx-spin { to { transform: rotate(1turn); } }
+.hx-screen { position: relative; margin: 0; width: 88%; }
+.hx-screen img { display: block; width: 100%; height: auto; border-radius: var(--md-shape-xl); background: #000;
+  box-shadow: 0 0 0 10px var(--md-inverse-surface); transition: opacity var(--md-motion-default-effects-ms) var(--md-motion-default-effects); }
+.hx-screen img.swap { opacity: 0; }
+.hx-pick { margin-top: 28px; display: flex; justify-content: center; }
+.hx-load .hx-shape { animation: hx-in var(--md-motion-slow-spatial-ms) var(--md-motion-slow-spatial) both; }
+.hx-load .hx-screen { animation: hx-up var(--md-motion-default-spatial-ms) var(--md-motion-default-spatial) 120ms both; }
+@keyframes hx-in { from { clip-path: var(--shape-circle); transform: scale(.7) rotate(-30deg); } }
+@keyframes hx-up { from { transform: translateY(24px) scale(.96); opacity: 0; } }
+@media (max-width: 900px) {
+  .hx-grid { grid-template-columns: 1fr; padding: 32px 20px 28px; border-radius: var(--md-shape-xl); gap: 24px; }
+  .hx h1 { font-size: 44px; }
+  .hx p.lead { font-size: 18px; line-height: 28px; }
+}
+
+/* Section titles of the home page: emphasized headline */
+.hs { font-size: clamp(32px, 4.4vw, 45px); line-height: 1.12; font-weight: 700; letter-spacing: -.25px; margin: 0 0 12px; text-wrap: balance; }
+
+/* "What it changes": tiles of different sizes and colours (not one repeated card), icon in a shape of the library */
+.bento { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.tile { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 28px; min-height: 230px;
+  border-radius: var(--md-shape-xl); background: var(--md-surface-container-high); color: var(--md-on-surface); text-decoration: none;
+  transition: border-radius var(--md-motion-default-spatial-ms) var(--md-motion-default-spatial),
+              background-color var(--md-motion-default-effects-ms) var(--md-motion-default-effects); }
+.tile.wide { grid-column: span 2; }
+.tile.tall { grid-row: span 2; }
+.tile.c1 { background: var(--md-primary-container); color: var(--md-on-primary-container); }
+.tile.c2 { background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
+.tile.c3 { background: var(--md-tertiary-container); color: var(--md-on-tertiary-container); }
+.tile.c4 { background: var(--md-primary); color: var(--md-on-primary); }
+.tile h3 { font-size: 24px; line-height: 32px; font-weight: 700; margin: 6px 0 0; }
+.tile p { margin: 0; font-size: 16px; line-height: 24px; color: inherit; opacity: .92; max-width: 40ch; }
+.tile .more { margin-top: auto; font-weight: 600; font-size: 14px; display: inline-flex; align-items: center; gap: 6px; }
+.tile .more::after { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-top: 2px solid currentColor;
+  transform: rotate(45deg); transition: transform var(--md-motion-fast-spatial-ms) var(--md-motion-fast-spatial); }
+a.tile:hover { border-radius: var(--md-shape-xxl); text-decoration: none; }
+a.tile:hover .more::after { transform: translateX(4px) rotate(45deg); }
+.ico { width: 64px; height: 64px; display: grid; place-items: center; flex: none;
+  background: var(--md-surface); color: var(--md-primary); clip-path: var(--shape-cookie9);
+  transition: clip-path var(--md-motion-default-spatial-ms) var(--md-motion-default-spatial),
+              transform var(--md-motion-default-spatial-ms) var(--md-motion-default-spatial); }
+.ico svg { width: 30px; height: 30px; fill: currentColor; }
+.ico.k4 { clip-path: var(--shape-cookie4); } .ico.sun { clip-path: var(--shape-sunny); } .ico.clo { clip-path: var(--shape-clover4); }
+.ico.pen { clip-path: var(--shape-pentagon); } .ico.pil { clip-path: var(--shape-pill); width: 84px; } .ico.bur { clip-path: var(--shape-softburst); }
+a.tile:hover .ico, a.tile:focus-visible .ico { clip-path: var(--shape-circle); transform: rotate(-12deg); }
+.tile .shot { margin: 8px -8px -8px; border-radius: var(--md-shape-lg); overflow: hidden; background: #000; }
+.tile .shot img { display: block; width: 100%; height: auto; }
+@media (max-width: 1099px) { .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tile.tall { grid-row: auto; } }
+@media (max-width: 600px) { .bento { grid-template-columns: 1fr; } .tile.wide { grid-column: auto; } .tile { min-height: 0; padding: 24px; } }
+
+/* "Does it work on my head unit?": connected button group + answer panel */
+.check { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 24px; align-items: start; }
+/* Vertical choice list: one large button a row, round when chosen (connected group shape when not) */
+.check .seg { display: flex; flex-direction: column; gap: 4px; width: 100%; }
+.check .seg button { min-height: 64px; padding: 0 24px; font-size: 16px; text-align: left; justify-content: flex-start; display: flex; align-items: center; }
+.check .seg button:first-child { border-radius: var(--md-shape-xl) var(--md-shape-xl) var(--md-shape-sm) var(--md-shape-sm); }
+.check .seg button:last-child { border-radius: var(--md-shape-sm) var(--md-shape-sm) var(--md-shape-xl) var(--md-shape-xl); }
+.check .seg button:not(:first-child):not(:last-child) { border-radius: var(--md-shape-sm); }
+.check .seg button[aria-pressed="true"], .check .seg button[aria-pressed="true"]:not(:first-child):not(:last-child) { border-radius: var(--md-shape-full); }
+.answer { background: var(--md-surface-container); border-radius: var(--md-shape-xl); padding: 28px; min-height: 220px;
+  animation: menu-fade var(--md-motion-default-effects-ms) var(--md-motion-default-effects); }
+.answer h3 { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 24px; line-height: 32px; }
+.answer ul { margin: 12px 0 16px; padding: 0; list-style: none; display: grid; gap: 10px; }
+.answer li { display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: start; font-size: 16px; line-height: 24px; }
+.answer li::before { content: ""; width: 20px; height: 20px; margin-top: 2px; background: var(--md-primary); clip-path: var(--shape-cookie4); }
+.answer li.no::before { background: var(--md-outline); clip-path: var(--shape-circle); transform: scale(.6); }
+.answer .how { font-size: 14px; line-height: 20px; color: var(--md-on-surface-variant); margin: 0 0 16px; }
+@media (max-width: 900px) { .check { grid-template-columns: 1fr; } }
+
+/* Start in 3 steps: numbers in shapes, a real sequence */
+.go { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; counter-reset: go; }
+.go > li { counter-increment: go; background: var(--md-surface-container-low); border-radius: var(--md-shape-xl); padding: 28px; display: flex; flex-direction: column; gap: 12px; }
+.go > li::before { content: counter(go); width: 64px; height: 64px; display: grid; place-items: center; font-size: 28px; font-weight: 800;
+  background: var(--md-primary); color: var(--md-on-primary); clip-path: var(--shape-cookie9); }
+.go > li:nth-child(2)::before { clip-path: var(--shape-clover4); background: var(--md-tertiary); color: var(--md-on-tertiary); }
+.go > li:nth-child(3)::before { clip-path: var(--shape-sunny); background: var(--md-secondary); color: var(--md-on-secondary); }
+.go h3 { margin: 0; font-size: 22px; line-height: 28px; }
+.go p { margin: 0; color: var(--md-on-surface-variant); }
+.go .btn { align-self: flex-start; margin-top: auto; }
+@media (max-width: 900px) { .go { grid-template-columns: 1fr; } }
+.after-go { margin-top: 20px; }
+
+/* M3 Expressive loading indicator (LoadingIndicator.kt): SoftBurst > Cookie9 > Pentagon > Pill > Sunny > Cookie4 > Oval,
+   one shape every 650 ms with a spring and a quarter turn, the whole indicator turning once in 4,666 ms. */
+.m3-loader { display: grid; place-items: center; width: 48px; height: 48px; margin: 8px 0; animation: m3-turn 4666ms linear infinite; }
+.m3-loader::before { content: ""; width: 38px; height: 38px; background: var(--md-primary);
+  animation: m3-morph 4550ms var(--md-motion-fast-spatial) infinite; }
+@keyframes m3-turn { to { transform: rotate(1turn); } }
+@keyframes m3-morph {
+  0% { clip-path: var(--shape-softburst); transform: rotate(0); }
+  14.3% { clip-path: var(--shape-cookie9); transform: rotate(90deg); }
+  28.6% { clip-path: var(--shape-pentagon); transform: rotate(180deg); }
+  42.9% { clip-path: var(--shape-pill); transform: rotate(270deg); }
+  57.1% { clip-path: var(--shape-sunny); transform: rotate(360deg); }
+  71.4% { clip-path: var(--shape-cookie4); transform: rotate(450deg); }
+  85.7% { clip-path: var(--shape-oval); transform: rotate(540deg); }
+  100% { clip-path: var(--shape-softburst); transform: rotate(630deg); }
+}
+.dyn-loading { display: flex; align-items: center; gap: 16px; padding: 12px 4px; color: var(--md-on-surface-variant); }
+
+/* Data drawn after loading: fades in (effects spring, no overshoot) */
+.dyn-in { animation: menu-fade var(--md-motion-default-effects-ms) var(--md-motion-default-effects); }
+
+/* FAQ and other <details>: the content opens with the default spatial spring where the browser can animate sizes */
+@supports (interpolate-size: allow-keywords) {
+  :root { interpolate-size: allow-keywords; }
+  details::details-content { block-size: 0; overflow: hidden;
+    transition: block-size var(--md-motion-default-spatial-ms) var(--md-motion-standard-spatial), content-visibility var(--md-motion-default-spatial-ms) allow-discrete; }
+  details[open]::details-content { block-size: auto; }
+}
+
+/* Theme change: the new theme grows from the theme button (View Transitions, when available) */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) { animation: theme-in var(--md-motion-slow-spatial-ms) var(--md-motion-standard-spatial); }
+@keyframes theme-in { from { clip-path: circle(0 at var(--vt-x, 90%) var(--vt-y, 0)); } to { clip-path: circle(var(--vt-r, 150vmax) at var(--vt-x, 90%) var(--vt-y, 0)); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .hx-dot, .m3-loader, .m3-loader::before { animation: none !important; }
+  .m3-loader::before { clip-path: var(--shape-cookie9); }
+  ::view-transition-new(root) { animation: none; }
+}
+
+/* Connected button groups wrap on small screens instead of widening the page (LineageOS head unit picker) */
+@media (max-width: 600px) { .seg { flex-wrap: wrap; row-gap: 4px; flex: 0 1 auto; min-width: 0; max-width: 100%; } .seg button { white-space: normal; } }

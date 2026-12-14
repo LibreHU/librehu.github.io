@@ -31,6 +31,7 @@
     if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
   })();
 </script>
+<link rel="stylesheet" href="assets/shapes.css">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -41,7 +42,7 @@
     <button class="icon-btn menu-btn" type="button" aria-controls="drawer" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="sr">Menu</span></button>
     <a class="brand" href="index.html"><img src="assets/favicon.svg" alt="" width="32" height="32"> LibreHU</a>
     <nav class="primary" aria-label="Sections">
-      <a class="navlink" href="index.html#download"><span lang="en">Download</span><span lang="fr">Télécharger</span></a>
+      <a class="navlink" href="download.html"><span lang="en">Download</span><span lang="fr">Télécharger</span></a>
       <a class="navlink" href="lineageos.html"><span lang="en">LineageOS</span><span lang="fr">LineageOS</span></a>
       <a class="navlink" href="changelog.html"><span lang="en">Changelog</span><span lang="fr">Nouveautés</span></a>
       <a class="navlink" href="docs.html" aria-current="page"><span lang="en">Docs</span><span lang="fr">Docs</span></a>
@@ -53,7 +54,7 @@
         <li><a class="item" href="developers.html"><span lang="en">Developers</span><span lang="fr">Développeurs</span></a></li>
         <li><a class="item" href="screenshots/index.html"><span lang="en">Screenshots</span><span lang="fr">Captures</span></a></li>
         <li><a class="item" href="headunits.html"><span lang="en">Head units</span><span lang="fr">Autoradios</span></a></li>
-        <li><a class="item" href="index.html#roadmap"><span lang="en">Roadmap</span><span lang="fr">Feuille de route</span></a></li>
+        <li><a class="item" href="roadmap.html"><span lang="en">Roadmap</span><span lang="fr">Feuille de route</span></a></li>
         <li><a class="item" href="thanks.html"><span lang="en">Thanks</span><span lang="fr">Remerciements</span></a></li>
         </ul>
       </div>
@@ -67,7 +68,7 @@
 <div class="scrim" hidden></div>
 <nav class="drawer" id="drawer" aria-label="Menu" aria-hidden="true">
   <div class="drawer-head"><a class="brand" href="index.html"><img src="assets/favicon.svg" alt="" width="32" height="32"> LibreHU</a><button class="icon-btn drawer-close" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="sr"><span lang="en">Close the menu</span><span lang="fr">Fermer le menu</span></span></button></div>
-    <a class="navlink" href="index.html#download"><span lang="en">Download</span><span lang="fr">Télécharger</span></a>
+    <a class="navlink" href="download.html"><span lang="en">Download</span><span lang="fr">Télécharger</span></a>
     <a class="navlink" href="lineageos.html"><span lang="en">LineageOS</span><span lang="fr">LineageOS</span></a>
     <a class="navlink" href="changelog.html"><span lang="en">Changelog</span><span lang="fr">Nouveautés</span></a>
     <a class="navlink" href="docs.html" aria-current="page"><span lang="en">Docs</span><span lang="fr">Docs</span></a>
@@ -76,7 +77,7 @@
     <a class="navlink" href="developers.html"><span lang="en">Developers</span><span lang="fr">Développeurs</span></a>
     <a class="navlink" href="screenshots/index.html"><span lang="en">Screenshots</span><span lang="fr">Captures</span></a>
     <a class="navlink" href="headunits.html"><span lang="en">Head units</span><span lang="fr">Autoradios</span></a>
-    <a class="navlink" href="index.html#roadmap"><span lang="en">Roadmap</span><span lang="fr">Feuille de route</span></a>
+    <a class="navlink" href="roadmap.html"><span lang="en">Roadmap</span><span lang="fr">Feuille de route</span></a>
     <a class="navlink" href="thanks.html"><span lang="en">Thanks</span><span lang="fr">Remerciements</span></a>
   <div class="drawer-foot"><div class="seg" role="group" aria-label="Language / Langue"><button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="fr" aria-pressed="false">FR</button></div></div>
 </nav>
@@ -203,7 +204,7 @@ adb shell pm enable com.jancar.services</code></pre>
 </ul>
 <h4 id="can-cars"><span lang="en">Cars decoded with a CAN box</span><span lang="fr">Voitures décodées avec un boîtier CAN</span></h4>
 <p><span lang="en">The car profiles published by <a href="https://github.com/LibreHU/LibreHU-car-profiles">LibreHU-car-profiles</a>, read from its packs by make (this table follows each new batch by itself); none is built into the service since v184. Install your make's pack in LibreHU service → CAN → <em>Car profiles to download</em> (or LibreHU Apps → Cars), then choose your car in CAN → <em>Car</em>: its box needs its car type. Since = service version when the car was first published.</span><span lang="fr">Les profils de voiture publiés par <a href="https://github.com/LibreHU/LibreHU-car-profiles">LibreHU-car-profiles</a>, relus dans ses paquets par marque (ce tableau suit seul chaque nouveau lot) ; aucun n'est intégré au service depuis la v184. Installer le paquet de sa marque dans LibreHU service → CAN → <em>Profils voiture à télécharger</em> (ou LibreHU Apps → Voitures), puis choisir sa voiture dans CAN → <em>Voiture</em> : son boîtier a besoin de son type de voiture. Depuis = version du service quand la voiture a été publiée.</span></p>
-<div data-dyn="can-cars" aria-busy="true" aria-live="polite"><div class="skeleton" aria-hidden="true"><span></span><span></span><span></span></div><noscript><p class="dyn-state"><a href="https://github.com/LibreHU/LibreHU-car-profiles"><span lang="en">LibreHU-car-profiles on GitHub</span><span lang="fr">LibreHU-car-profiles sur GitHub</span></a></p></noscript></div>
+<div data-dyn="can-cars" aria-busy="true" aria-live="polite"><div class="dyn-loading"><span class="m3-loader" role="progressbar" aria-label="Loading / Chargement"></span><span lang="en">Loading…</span><span lang="fr">Chargement…</span></div><noscript><p class="dyn-state"><a href="https://github.com/LibreHU/LibreHU-car-profiles"><span lang="en">LibreHU-car-profiles on GitHub</span><span lang="fr">LibreHU-car-profiles sur GitHub</span></a></p></noscript></div>
 <p class="note"><span lang="en"><span class="ok">✓</span> tried on a car. The others are decoded as Hiworld's own app does, not tried yet: captures and feedback welcome. A Hiworld box sends the steering wheel keys only with service v144 or later (dialogue with the box). Duster, Logan, Sandero, Lodgy and Jogger are also sold as Dacia.</span><span lang="fr"><span class="ok">✓</span> essayée sur une voiture. Les autres sont décodées comme le fait l'appli de Hiworld, pas encore essayées : captures et retours bienvenus. Un boîtier Hiworld n'envoie les touches du volant qu'avec le service v144 ou plus (dialogue avec le boîtier). Duster, Logan, Sandero, Lodgy et Jogger sont aussi vendues sous la marque Dacia.</span></p>
 
 <h3 id="svc-reverse"><span lang="en">Rear view camera</span><span lang="fr">Caméra de recul</span></h3>

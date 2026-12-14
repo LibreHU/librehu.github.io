@@ -869,10 +869,10 @@
     "group": "twrp",
     "group_name": "TWRP UJC201",
     "variant": "Bêta (touches au volant)",
-    "version": "b19",
+    "version": "b22",
     "order": 101,
     "url": "https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/twrp-ujc201-beta.zip",
-    "size": 29702184
+    "size": 29733852
    },
    {
     "id": "gapps-remove",
@@ -1175,6 +1175,44 @@
   }
  ],
  "lineage": [
+  {
+   "tag": "lineage-16.0-20261213-2118-5396164",
+   "date": "2026-12-13T23:22:17Z",
+   "commit": "539616405a6b067f1b59e8694889d3f93a1f817a",
+   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261213-2118-5396164",
+   "assets": [
+    {
+     "name": "boot-librehu-bootmenu.img",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261213-2118-5396164/boot-librehu-bootmenu.img",
+     "size": 10485760
+    },
+    {
+     "name": "boot-librehu.img",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261213-2118-5396164/boot-librehu.img",
+     "size": 10485760
+    },
+    {
+     "name": "build.prop",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261213-2118-5396164/build.prop",
+     "size": 3640
+    },
+    {
+     "name": "LibreHU-LineageOS-16.0-ac8257_demo-20261213-5396164.zip",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261213-2118-5396164/LibreHU-LineageOS-16.0-ac8257_demo-20261213-5396164.zip",
+     "size": 750162693
+    },
+    {
+     "name": "SHA256SUMS",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261213-2118-5396164/SHA256SUMS",
+     "size": 455
+    },
+    {
+     "name": "system.img.zst",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261213-2118-5396164/system.img.zst",
+     "size": 632247810
+    }
+   ]
+  },
   {
    "tag": "lineage-16.0-20261203-1314-faa04b1",
    "date": "2026-12-03T14:51:45Z",
@@ -1516,47 +1554,25 @@
      "size": 635766609
     }
    ]
-  },
-  {
-   "tag": "lineage-16.0-20261121-1427-1ded95b",
-   "date": "2026-11-21T15:42:41Z",
-   "commit": "1ded95bf212204ad7056bfaefe61e43a3e24a4f1",
-   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261121-1427-1ded95b",
-   "assets": [
-    {
-     "name": "boot-librehu-bootmenu.img",
-     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261121-1427-1ded95b/boot-librehu-bootmenu.img",
-     "size": 10485760
-    },
-    {
-     "name": "boot-librehu.img",
-     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261121-1427-1ded95b/boot-librehu.img",
-     "size": 10485760
-    },
-    {
-     "name": "build.prop",
-     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261121-1427-1ded95b/build.prop",
-     "size": 3576
-    },
-    {
-     "name": "LibreHU-LineageOS-16.0-ac8257_demo-20261121-1ded95b.zip",
-     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261121-1427-1ded95b/LibreHU-LineageOS-16.0-ac8257_demo-20261121-1ded95b.zip",
-     "size": 721292858
-    },
-    {
-     "name": "SHA256SUMS",
-     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261121-1427-1ded95b/SHA256SUMS",
-     "size": 455
-    },
-    {
-     "name": "system.img.zst",
-     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261121-1427-1ded95b/system.img.zst",
-     "size": 635710212
-    }
-   ]
   }
  ],
  "roms": [
+  {
+   "component": "lineage",
+   "tag": "lineage-17.1-20261213-2120-bc407e5",
+   "name": "LineageOS 17.1",
+   "commit": "bc407e5",
+   "date": "2026-12-14T00:44:53Z",
+   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-17.1-20261213-2120-bc407e5"
+  },
+  {
+   "component": "lineage",
+   "tag": "lineage-16.0-20261213-2118-5396164",
+   "name": "LineageOS 16.0",
+   "commit": "5396164",
+   "date": "2026-12-13T23:22:17Z",
+   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261213-2118-5396164"
+  },
   {
    "component": "lineage",
    "tag": "lineage-16.0-20261203-1314-faa04b1",

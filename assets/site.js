@@ -480,6 +480,29 @@
     }).catch(function () { failed(el, "https://github.com/LibreHU/LibreHU-car-profiles", ["LibreHU-car-profiles on GitHub", "LibreHU-car-profiles sur GitHub"]); });
   }
 
+  // ---- LineageOS: what's new, from the published ROM builds (release notes + changes since the build before) --------
+
+  function renderRomChanges(el) {
+    getBuilds().then(function (r) {
+      var roms = r.list.filter(function (b) { return sourceOf(r.conf, b.source).kind === "rom"; })
+        .sort(function (a, b) { return a.date < b.date ? 1 : -1; }).slice(0, 12);
+      if (!roms.length) throw new Error("no ROM build");
+      done(el, '<div class="changes">' + roms.map(function (b) {
+        var src = sourceOf(r.conf, b.source), dev = r.conf.devices[src.device];
+        var commits = (b.commits || []).map(function (c) {
+          return '<li><a href="' + esc(c.u) + '" lang="en" class="keep-lang">' + esc(c.m) + "</a></li>";
+        }).join("");
+        // Release notes are written in French by the ROM CI: marked so, and always shown.
+        var notes = b.body ? "<details><summary>" + t("Release notes", "Notes de version") + '</summary><p class="notes keep-lang" lang="fr" style="white-space: pre-line">' +
+          esc(b.body) + "</p></details>" : "";
+        return '<div class="card"><span class="tag">' + both(dev.name) + "</span>" +
+          "<h3>LineageOS " + esc(b.version) + " · " + date(b.date) + "</h3>" +
+          '<p class="meta">' + (b.pre ? t("Test build", "Build de test") + " · " : "") + '<a href="' + esc(b.url) + '"><code>' + esc(b.tag) + "</code></a></p>" +
+          (commits ? "<ul>" + commits + "</ul>" : "") + notes + "</div>";
+      }).join("") + "</div>" + liveNote(r.live));
+    }).catch(function () { failed(el, "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases", ["The builds on GitHub", "Les builds sur GitHub"]); });
+  }
+
   // ---- Home: "Does it work on my head unit?" (site.json "status", no date written in the page) ------------------------
 
   function renderDeviceCheck(el) {
@@ -578,7 +601,7 @@
   // ---- Start --------------------------------------------------------------------------------------------------------------
 
   var RENDER = { apps: renderApps, zips: renderZips, latest: renderLatest, "rom-summary": renderRomSummary, builds: renderBuilds,
-    changelog: renderChangelog, "can-bars": renderCanBars, "can-cars": renderCanCars, "device-check": renderDeviceCheck };
+    changelog: renderChangelog, "can-bars": renderCanBars, "can-cars": renderCanCars, "device-check": renderDeviceCheck, "rom-changes": renderRomChanges };
   if (!window.fetch || !window.Promise) return;
   document.querySelectorAll("[data-dyn]").forEach(function (el) {
     var f = RENDER[el.getAttribute("data-dyn")];

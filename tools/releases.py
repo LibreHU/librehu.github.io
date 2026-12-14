@@ -116,6 +116,7 @@ def apps() -> list:
             "id": a["id"],
             "name": a["name"],
             "repo": a["repo"],
+            "package": a.get("package", ""),
             "branches": branches,
             "description": a.get("description", ""),
             "tagged": bool(a.get("tagged")),

@@ -72,13 +72,18 @@
       "en": "CarPlay receiver (MFi chip)",
       "fr": "Récepteur CarPlay (puce MFi)"
     },
-    "helper": {
+    "dashcam": {
       "order": 12,
+      "en": "Dashcam: loop recording, protected clips, GPS track",
+      "fr": "Dashcam : enregistrement en boucle, séquences protégées, trace GPS"
+    },
+    "helper": {
+      "order": 13,
       "en": "Diagnostics for porting",
       "fr": "Diagnostic pour le portage"
     },
     "bridge": {
-      "order": 13,
+      "order": 14,
       "note_en": "phone",
       "note_fr": "téléphone",
       "en": "Set up the head unit from your phone",
@@ -236,6 +241,12 @@
     "_": "Single files of a release that the pages link to (<a data-dl=\"file:<id>\">): repository, release tag, regular expression on the file name (Python and JavaScript syntax)",
     "car-tool": {"repo": "LibreHU/LibreHU-service", "tag": "latest-main", "match": "^librehu-car-tool\\.jar$"}
   },
+  "repos": [
+    {"_": "developers.html#repos: the repositories that are neither in the OTA catalogue nor in \"system\" (those two are listed from their own data)"},
+    {"repo": "LibreHU/android_vendor_jancar_ac8257_demo", "what": ["UJC201 LineageOS proprietary files (<code>/system</code> side)", "fichiers propriétaires LineageOS de l'UJC201 (côté <code>/system</code>)"], "branches": ["lineage-16.0", "lineage-17.1"]},
+    {"repo": "LibreHU/android_vendor_jancar_8227l_demo", "what": ["JCAC10003 LineageOS proprietary files", "fichiers propriétaires LineageOS de la JCAC10003"], "branches": ["main"]},
+    {"repo": "LibreHU/LibreHU-car-profiles", "what": ["car profiles for CAN boxes (packs read by LibreHU Apps)", "profils de voitures pour boîtiers CAN (paquets lus par LibreHU Apps)"], "branches": ["main"]}
+  ],
   "thanks": {
     "_": "thanks.html, drawn by tools/build.py at build time ({{thanks}}). A person or a donor is listed only with their agreement (gserra: confirmed by the user on 14/12/2026, \"R8 ok\"). done / tags / credit: [English, French], HTML allowed.",
     "people": [
@@ -382,7 +393,7 @@
     "_donors": "Donors who agreed to be named: {\"name\": \"…\", \"note\": [en, fr] or null}. Empty: the page says the list is coming."
   },
   "status": {
-    "_": "Home page, 'Does it work on my head unit?': one answer per kind of head unit, plain words, no date (assets/site.js renderDeviceCheck). Update it when a device's state changes.",
+    "_": "One place for every state the site shows, in plain words and without dates: devices (home page, drawn by assets/site.js), rom (lineageos.html#status) and roadmap (roadmap.html), drawn by tools/build.py. Update it when something changes; nothing else in the pages needs editing.",
     "devices": [
       {
         "id": "ujc201",
@@ -497,6 +508,189 @@
           "headunits.html",
           "Head unit list",
           "Liste des autoradios"
+        ]
+      }
+    ],
+    "rom": [
+      {
+        "device": "ujc201",
+        "name": [
+          "Jancar UJC201 (AC8257)",
+          "Jancar UJC201 (AC8257)"
+        ],
+        "works": [
+          [
+            "Boot (boot menu, TWRP, Android), adb, MTP, USB host / device switch, microphone",
+            "Démarrage (menu de démarrage, TWRP, Android), adb, MTP, bascule USB hôte / périphérique, micro"
+          ],
+          [
+            "MCU, steering wheel keys and car data through LibreHU service, most LibreHU apps",
+            "MCU, touches au volant et infos de la voiture par LibreHU service, la plupart des applis LibreHU"
+          ]
+        ],
+        "totry": [
+          [
+            "Updates through the Updates app between builds signed with the LibreHU keys (from a build of 01/12/2026 or later)",
+            "Mises à jour par l'appli Mises à jour entre builds signés avec les clés LibreHU (depuis un build du 01/12/2026 ou plus récent)"
+          ],
+          [
+            "17.1 in the car: Android Auto, Bluetooth OBD adapters",
+            "17.1 en voiture : Android Auto, adaptateurs OBD Bluetooth"
+          ],
+          [
+            "1024 × 600 and 800 × 480 screens: picture and touch set at boot from the panel",
+            "Écrans 1024 × 600 et 800 × 480 : image et tactile réglés au démarrage d'après la dalle"
+          ],
+          [
+            "17.1: Vulkan of the GPU (package in the zip)",
+            "17.1 : Vulkan du GPU (paquet dans le zip)"
+          ]
+        ],
+        "issues": [
+          [
+            "Bluetooth streaming and settings, AV IN 1 and 2, audio routing: being analysed",
+            "Streaming et réglages Bluetooth, AV IN 1 et 2, routage audio : en analyse"
+          ],
+          [
+            "5 GHz Wi-Fi: some access points (channel 100, DFS) are missing or refuse the link, and one 17.1 unit sees no 5 GHz network (being checked): see <a href=\"#trouble\">Troubleshooting</a>",
+            "Wi-Fi 5 GHz : certains points d'accès (canal 100, DFS) absents ou refusés, et une unité en 17.1 ne voit aucun réseau 5 GHz (en vérification) : voir <a href=\"#trouble\">Dépannage</a>"
+          ],
+          [
+            "YouTube in VP9 1080p60 stutters, like on the stock ROM (hardware decoder limit): play 720p, 1080p30 or H.264",
+            "YouTube en VP9 1080p60 saccade, comme sous la ROM d'origine (limite du décodeur matériel) : lire en 720p, 1080p30 ou H.264"
+          ],
+          [
+            "Car standby not reliable yet; the touch may not wake after the screen goes off",
+            "Veille de la voiture pas encore fiable ; le tactile peut ne pas se réveiller après l'extinction de l'écran"
+          ]
+        ]
+      },
+      {
+        "device": "jcac10003",
+        "name": [
+          "Jancar JCAC10003 (AC8227L)",
+          "Jancar JCAC10003 (AC8227L)"
+        ],
+        "works": [],
+        "totry": [
+          [
+            "LineageOS 15.1, 16.0 and 17.1 on the LibreHU kernel, with the TWRP of this unit",
+            "LineageOS 15.1, 16.0 et 17.1 sur le noyau LibreHU, avec la TWRP de cet autoradio"
+          ]
+        ],
+        "issues": [
+          [
+            "Not started on a unit yet: keep a full SP Flash Tool backup before trying",
+            "Pas encore démarrées sur un autoradio : gardez une sauvegarde complète SP Flash Tool avant d'essayer"
+          ],
+          [
+            "system.img alone does not start (the stock boot stays): flash the zip, or boot.img with system.img",
+            "system.img seul ne démarre pas (le boot d'origine reste) : flashez le zip, ou boot.img avec system.img"
+          ]
+        ]
+      }
+    ],
+    "roadmap": [
+      {
+        "state": "done",
+        "label": [
+          "available",
+          "disponible"
+        ],
+        "title": [
+          "Apps and service",
+          "Applis et service"
+        ],
+        "text": [
+          "Every LibreHU app, in place of Jancar's ivi-services on the stock Android 9 of the UJC201; settings from the phone with LHU Bridge. A beta channel (LibreHU Service Beta) brings the next features first.",
+          "Toutes les applis LibreHU, à la place d'ivi-services de Jancar sur l'Android 9 d'origine de l'UJC201 ; réglages depuis le téléphone avec LHU Bridge. Un canal bêta (LibreHU Service Beta) reçoit les prochaines fonctions en premier."
+        ]
+      },
+      {
+        "state": "done",
+        "label": [
+          "stable",
+          "stable"
+        ],
+        "title": [
+          "Custom kernel (UJC201)",
+          "Noyau modifié (UJC201)"
+        ],
+        "text": [
+          "<code>stable-4.9.337</code> (the last 4.9, with every linux-stable fix) is the stable kernel, used daily: it starts the stock ROM at parity with the stock kernel (Wi-Fi, BT, GPS, FM, audio, touch, MCU, cameras), real standby, overclock up to 2.6 GHz. A 4.19 kernel runs LineageOS 17.1. Still to check: AHD camera, IR remote, fast reverse at boot. <a href=\"download.html#system\">Download</a>.",
+          "<code>stable-4.9.337</code> (la dernière 4.9, avec tous les correctifs linux-stable) est le noyau stable, utilisé tous les jours : il démarre la ROM d'origine à parité avec le noyau d'origine (Wi-Fi, BT, GPS, FM, audio, tactile, MCU, caméras), vraie veille, overclock jusqu'à 2,6 GHz. Un noyau 4.19 fait tourner LineageOS 17.1. Reste à vérifier : caméra AHD, télécommande IR, recul rapide au démarrage. <a href=\"download.html#system\">Télécharger</a>."
+        ]
+      },
+      {
+        "state": "wip",
+        "label": [
+          "test builds",
+          "builds de test"
+        ],
+        "title": [
+          "LineageOS ROMs",
+          "ROM LineageOS"
+        ],
+        "text": [
+          "Real ROMs, not GSIs, with the LibreHU apps built in, signed with the LibreHU keys and updated by the Updates app. UJC201: 16.0 (Android 9) and 17.1 (Android 10, experimental). JCAC10003: 15.1 to 17.1 built, not started on a unit yet. The vendor partition stays the one of your unit. <a href=\"lineageos.html\">Builds, status and install</a>.",
+          "De vraies ROM, pas des GSI, avec les applis LibreHU intégrées, signées avec les clés LibreHU et mises à jour par l'appli Mises à jour. UJC201 : 16.0 (Android 9) et 17.1 (Android 10, expérimentale). JCAC10003 : 15.1 à 17.1 construites, pas encore démarrées sur un autoradio. La partition vendor reste celle de votre autoradio. <a href=\"lineageos.html\">Builds, état et installation</a>."
+        ]
+      },
+      {
+        "state": "wip",
+        "label": [
+          "in progress",
+          "en cours"
+        ],
+        "title": [
+          "Second head unit: JCAC10003 (AC8227L)",
+          "Deuxième autoradio : JCAC10003 (AC8227L)"
+        ],
+        "text": [
+          "A 32-bit Jancar unit with Android 8.1: a LibreHU 3.18 kernel that starts the stock Android (screen, touch, MCU, Wi-Fi, Bluetooth), its own TWRP (front panel and steering wheel keys, two USB sticks; being tested), LineageOS builds. The LibreHU apps need Android 9: they come with LineageOS 16.0 / 17.1. A second kernel branch brings the UJC201 additions (KernelSU, network modules).",
+          "Un autoradio Jancar 32 bits sous Android 8.1 : un noyau LibreHU 3.18 qui démarre l'Android d'origine (écran, tactile, MCU, Wi-Fi, Bluetooth), sa propre TWRP (touches de façade et du volant, deux clés USB ; en essai), des builds LineageOS. Les applis LibreHU demandent Android 9 : elles viendront avec LineageOS 16.0 / 17.1. Une deuxième branche du noyau reprend les ajouts de l'UJC201 (KernelSU, modules réseau)."
+        ]
+      },
+      {
+        "state": "wip",
+        "label": [
+          "in progress",
+          "en cours"
+        ],
+        "title": [
+          "Compatible cars (CAN)",
+          "Voitures compatibles (CAN)"
+        ],
+        "dyn": "can-bars"
+      },
+      {
+        "state": "wip",
+        "label": [
+          "in progress",
+          "en cours"
+        ],
+        "title": [
+          "Calls and sound chips",
+          "Appels et puces de son"
+        ],
+        "text": [
+          "Open-source echo canceller for calls (WebRTC) in place of the licensed uVoice library; incoming calls on boards with a 4G modem (experimental); experimental drivers for the ROHM BU32107 and AKM AK7604 sound processors, and the TM2313 of AC8227L boards.",
+          "Annulation d'écho open source pour les appels (WebRTC) à la place de la bibliothèque uVoice sous licence ; appels entrants sur les cartes avec modem 4G (expérimental) ; pilotes expérimentaux des processeurs de son ROHM BU32107 et AKM AK7604, et du TM2313 des cartes AC8227L."
+        ]
+      },
+      {
+        "state": "wip",
+        "label": [
+          "beta",
+          "bêta"
+        ],
+        "title": [
+          "Other head units",
+          "Autres autoradios"
+        ],
+        "text": [
+          "LibreHU Service Beta recognises the head unit it runs on: Jancar UJC201 and JCAC10003, and experimental profiles for FYT, QF (UIS7862) and Junsun boards. The generic edition runs on any real Android 9 or later, and LibreHU Helper collects what a port needs. <a href=\"developers.html#porting\">Porting notes</a> · <a href=\"headunits.html\">head unit chips</a>.",
+          "LibreHU Service Beta reconnaît l'autoradio sur lequel il tourne : Jancar UJC201 et JCAC10003, et profils expérimentaux pour les cartes FYT, QF (UIS7862) et Junsun. L'édition générique tourne sur tout vrai Android 9 ou plus, et LibreHU Helper rassemble ce qu'il faut pour un portage. <a href=\"developers.html#porting\">Notes de portage</a> · <a href=\"headunits.html\">puces d'autoradios</a>."
         ]
       }
     ]

@@ -196,8 +196,69 @@ def thanks_html(kind: str) -> str:
     return "\n".join(out)
 
 
+def status_html(kind: str) -> str:
+    """lineageos.html#status ("rom") and roadmap.html ("roadmap") from tools/site.json "status" (plain words, no date)."""
+    st = json.loads((ROOT / "tools" / "site.json").read_text(encoding="utf-8")).get("status", {})
+    if kind == "roadmap":
+        cards = []
+        for c in st.get("roadmap", []):
+            body = f'<div data-dyn="{c["dyn"]}"></div>' if c.get("dyn") else f'<p>{both(*c["text"])}</p>'
+            cards.append(f'<div class="card"><span class="status {c["state"]}">{both(*c["label"])}</span>'
+                         f'<h3>{both(*c["title"])}</h3>{body}</div>')
+        return '<div class="grid">' + "".join(cards) + "</div>"
+    kinds = (("works", "done", ("works", "marche"), ("Tried on a unit", "Essayé sur un autoradio")),
+             ("totry", "wip", ("to try", "à essayer"), ("In the builds, not confirmed yet", "Dans les builds, pas encore confirmé")),
+             ("issues", "plan", ("known issues", "problèmes connus"), ("Still open", "Encore ouvert")))
+    out = []
+    for r in st.get("rom", []):
+        cards = []
+        for key, cls, chip, title in kinds:
+            items = r.get(key) or []
+            if not items:
+                continue
+            lis = "".join(f"<li>{both(*x)}</li>" for x in items)
+            cards.append(f'<div class="card"><span class="status {cls}">{both(*chip)}</span><h4>{both(*title)}</h4>'
+                         f'<ul class="plain">{lis}</ul></div>')
+        out.append(f'<h3 id="status-{r["device"]}">{both(*r["name"])}</h3><div class="grid">' + "".join(cards) + "</div>")
+    return "\n".join(out)
+
+
+def repos_html() -> str:
+    """developers.html#repos from the OTA catalogue (data/releases.json, refreshed hourly), tools/site.json "system"
+    and "repos": a new app or system repository appears without editing the page."""
+    conf = json.loads((ROOT / "tools" / "site.json").read_text(encoding="utf-8"))
+    path = ROOT / "data" / "releases.json"
+    rel = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    rows = {}
+
+    def add(repo, what, branches):
+        r = rows.setdefault(repo, {"what": [], "branches": []})
+        if what and what not in r["what"]:
+            r["what"].append(what)
+        r["branches"] += [b for b in branches if b not in r["branches"] and not re.match(r"(ccr|claude)[-/]", b)]
+
+    for a in rel.get("apps", []):
+        if a["repo"].startswith("LibreHU/"):
+            add(a["repo"], f'<code>{a["package"]}</code>' if a.get("package") else a["name"], a.get("branches", []))
+    for s in conf.get("system", []):
+        add(s["repo"], both(s["en"], s["fr"]), s.get("branches", []))
+    for x in conf.get("repos", []):
+        if "repo" in x:
+            add(x["repo"], both(*x["what"]), x.get("branches", []))
+    out = []
+    for repo, r in rows.items():
+        name = repo.split("/", 1)[1]
+        branches = ", ".join(f"<code>{b}</code>" for b in r["branches"])
+        out.append(f'<tr><td><a href="{WEB}/{repo}">{name}</a></td><td>{" · ".join(r["what"])}</td><td>{branches}</td></tr>')
+    return "\n".join(out)
+
+
 def expand(text: str, page: str) -> str:
     up = "../" * page.count("/")
+    if "{{status_" in text:
+        text = text.replace("{{status_rom}}", status_html("rom")).replace("{{status_roadmap}}", status_html("roadmap"))
+    if "{{repos}}" in text:
+        text = text.replace("{{repos}}", repos_html())
     if "{{thanks_" in text:
         text = text.replace("{{thanks_people}}", thanks_html("people")).replace("{{thanks_donors}}", thanks_html("donors"))
 
@@ -530,6 +591,7 @@ DYN_FALLBACK = {
     "rom-summary": (f"{WEB}/LibreHU/android_device_alps_ac8257_demo/releases", "The builds on GitHub", "Les builds sur GitHub"),
     "changelog": ("https://github.com/LibreHU", "Commits on GitHub", "Commits sur GitHub"),
     "device-check": ("headunits.html", "Head units and what works", "Autoradios et ce qui marche"),
+    "rom-changes": (f"{WEB}/LibreHU/android_device_alps_ac8257_demo/releases", "The builds on GitHub", "Les builds sur GitHub"),
     "can-cars": (f"{WEB}/LibreHU/LibreHU-car-profiles", "LibreHU-car-profiles on GitHub", "LibreHU-car-profiles sur GitHub"),
     "can-bars": (f"{WEB}/LibreHU/LibreHU-car-profiles", "LibreHU-car-profiles on GitHub", "LibreHU-car-profiles sur GitHub"),
 }

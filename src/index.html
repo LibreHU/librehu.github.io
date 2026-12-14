@@ -52,7 +52,7 @@
         <p bi>Doors, air conditioning, speed and warning lights, read from the car's CAN box or OBD plug.<fr>Portes, clim, vitesse et voyants, lus par le boîtier CAN ou la prise OBD de la voiture.</p><span class="more"><t>Learn more<fr>En savoir plus</t></span></a>
       <a class="tile c2" href="docs.html#bridge"><span class="ico pen"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M280-40q-33 0-56.5-23.5T200-120v-720q0-33 23.5-56.5T280-920h400q33 0 56.5 23.5T760-840v720q0 33-23.5 56.5T680-40H280Zm0-120v40h400v-40H280Zm0-80h400v-480H280v480Zm0-560h400v-40H280v40Zm0 0v-40 40Zm0 640v40-40Z"/></svg></span>
         <h3 bi>Your phone as a remote<fr>Votre téléphone comme télécommande</h3>
-        <p bi>The LibreHU Bridge app sets up the head unit over Wi-Fi or Bluetooth, on Android and iPhone.<fr>L'appli LibreHU Bridge règle l'autoradio en Wi-Fi ou Bluetooth, sur Android et iPhone.</p><span class="more"><t>Learn more<fr>En savoir plus</t></span></a>
+        <p bi>The LHU Bridge app sets up the head unit over Wi-Fi or Bluetooth, on Android and iPhone.<fr>L'appli LHU Bridge règle l'autoradio en Wi-Fi ou Bluetooth, sur Android et iPhone.</p><span class="more"><t>Learn more<fr>En savoir plus</t></span></a>
       <a class="tile wide c4" href="docs.html#ota"><span class="ico bur"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M280-40q-33 0-56.5-23.5T200-120v-720q0-33 23.5-56.5T280-920h400q33 0 56.5 23.5T760-840v720q0 33-23.5 56.5T680-40H280Zm0-120v40h400v-40H280Zm0-80h400v-480H280v480Zm160-234v-126q0-17 11.5-28.5T480-640q17 0 28.5 11.5T520-600v126l36-35q11-11 27.5-11t28.5 12q11 11 11 28t-11 28L508-348q-12 12-28 12t-28-12L348-452q-11-11-11.5-27.5T348-508q11-11 27.5-11.5T404-509l36 35ZM280-800h400v-40H280v40Zm0 0v-40 40Zm0 640v40-40Z"/></svg></span>
         <h3 bi>Updates in one tap<fr>Mises à jour en un appui</h3>
         <p bi>LibreHU Apps installs and updates every app, and checks each one before installing it.<fr>LibreHU Apps installe et met à jour toutes les applis, et vérifie chacune avant de l'installer.</p><span class="more"><t>Learn more<fr>En savoir plus</t></span></a>
@@ -128,8 +128,8 @@
       <p lang="en">No. LibreHU is a set of apps you install on the Android of your head unit, one by one, and remove the same way. For those who want a whole new system, there are also LineageOS ROMs (test builds): see <a href="lineageos.html">LineageOS</a>.</p>
       <p lang="fr">Non. LibreHU est un ensemble d'applis qui s'installent sur l'Android de votre autoradio, une par une, et se retirent de la même façon. Pour qui veut un tout nouveau système, il existe aussi des ROM LineageOS (builds de test) : voir <a href="lineageos.html">LineageOS</a>.</p></details>
     <details><summary bi>Android refuses to update an app: why?<fr>Android refuse de mettre à jour une appli : pourquoi ?</summary>
-      <p lang="en">Android only updates an app signed with the same key. All LibreHU apps share one public key; an old build signed with another key (the phone app's debug builds before October 2026) has to be uninstalled once.</p>
-      <p lang="fr">Android ne met à jour qu'une appli signée avec la même clé. Toutes les applis LibreHU partagent une même clé publique ; une ancienne build signée avec une autre clé (builds debug de l'appli téléphone d'avant octobre 2026) doit être désinstallée une fois.</p></details>
+      <p lang="en">Android only updates an app signed with the same key. The published LibreHU apps are signed with the LibreHU Apps key; an APK built by yourself, or an old build signed with another key, has to be uninstalled once before installing the published one.</p>
+      <p lang="fr">Android ne met à jour qu'une appli signée avec la même clé. Les applis LibreHU publiées sont signées avec la clé LibreHU Apps ; un APK compilé par vous-même, ou une ancienne build signée avec une autre clé, doit être désinstallé une fois avant d'installer celui publié.</p></details>
     <details><summary bi>My unit says Android 12 / 13. Will it work?<fr>Mon autoradio affiche Android 12 / 13. Est-ce que ça marchera ?</summary>
       <p lang="en">Probably a fake number: manufacturers change the displayed version, not the API level. The apps need real Android 9 (API 28) or later; check with AIDA64 or CPU-Z and see the <a href="headunits.html">head unit list</a>.</p>
       <p lang="fr">Probablement un faux numéro : les fabricants changent la version affichée, pas le niveau d'API. Les applis demandent un vrai Android 9 (API 28) ou plus ; vérifier avec AIDA64 ou CPU-Z et voir la <a href="headunits.html">liste des autoradios</a>.</p></details>
@@ -137,8 +137,8 @@
       <p lang="en">No. The CI publishes an unsigned .ipa that you sign yourself with AltStore or Sideloadly (every 7 days with a free Apple ID). It works over Wi-Fi only: iOS reserves Bluetooth serial links to MFi accessories.</p>
       <p lang="fr">Non. La CI publie un .ipa non signé à signer soi-même avec AltStore ou Sideloadly (tous les 7 jours avec un identifiant Apple gratuit). Il marche en Wi-Fi seulement : iOS réserve les liaisons série Bluetooth aux accessoires MFi.</p></details>
     <details><summary bi>Where do I report a bug?<fr>Où signaler un bug ?</summary>
-      <p lang="en">In the issues of the app's repository on <a href="https://github.com/LibreHU">GitHub</a>, with the logs from LibreHU Bridge → Tools → Logs or from LibreHU Helper.</p>
-      <p lang="fr">Dans les issues du dépôt de l'appli sur <a href="https://github.com/LibreHU">GitHub</a>, avec les journaux de LibreHU Bridge → Outils → Journaux ou de LibreHU Helper.</p></details>
+      <p lang="en">In the issues of the app's repository on <a href="https://github.com/LibreHU">GitHub</a>, with the logs from LHU Bridge → Tools → Logs or from LibreHU Helper.</p>
+      <p lang="fr">Dans les issues du dépôt de l'appli sur <a href="https://github.com/LibreHU">GitHub</a>, avec les journaux de LHU Bridge → Outils → Journaux ou de LibreHU Helper.</p></details>
   </div>
 </section>
 </main>

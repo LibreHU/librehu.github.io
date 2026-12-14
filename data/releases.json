@@ -1174,384 +1174,6 @@
    "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/twrp-build-1"
   }
  ],
- "roms": [
-  {
-   "component": "lineage",
-   "tag": "lineage-17.1-20261213-2120-bc407e5",
-   "name": "LineageOS 17.1",
-   "commit": "bc407e5",
-   "date": "2026-12-14T00:44:53Z",
-   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-17.1-20261213-2120-bc407e5"
-  },
-  {
-   "component": "lineage",
-   "tag": "lineage-16.0-20261213-2118-5396164",
-   "name": "LineageOS 16.0",
-   "commit": "5396164",
-   "date": "2026-12-13T23:22:17Z",
-   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261213-2118-5396164"
-  },
-  {
-   "component": "lineage",
-   "tag": "lineage-16.0-20261203-1314-faa04b1",
-   "name": "LineageOS 16.0",
-   "commit": "faa04b1",
-   "date": "2026-12-03T14:51:45Z",
-   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261203-1314-faa04b1"
-  },
-  {
-   "component": "lineage",
-   "tag": "lineage-17.1-20261203-1315-12a89d5",
-   "name": "LineageOS 17.1",
-   "commit": "12a89d5",
-   "date": "2026-12-03T14:51:34Z",
-   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-17.1-20261203-1315-12a89d5"
-  },
-  {
-   "component": "lineage",
-   "tag": "lineage-17.1-20261201-1521-63286bd",
-   "name": "LineageOS 17.1",
-   "commit": "63286bd",
-   "date": "2026-12-01T17:57:28Z",
-   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-17.1-20261201-1521-63286bd"
-  },
-  {
-   "component": "lineage",
-   "tag": "lineage-16.0-20261201-1517-377ba0f",
-   "name": "LineageOS 16.0",
-   "commit": "377ba0f",
-   "date": "2026-12-01T17:56:46Z",
-   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261201-1517-377ba0f"
-  },
-  {
-   "component": "lineage",
-   "tag": "lineage-16.0-20261130-0131-4e0bf94",
-   "name": "LineageOS 16.0",
-   "commit": "4e0bf94",
-   "date": "2026-11-30T03:13:41Z",
-   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261130-0131-4e0bf94"
-  },
-  {
-   "component": "lineage",
-   "tag": "lineage-17.1-20261130-0131-f1dcb13",
-   "name": "LineageOS 17.1",
-   "commit": "f1dcb13",
-   "date": "2026-11-30T03:05:46Z",
-   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-17.1-20261130-0131-f1dcb13"
-  },
-  {
-   "component": "lineage",
-   "tag": "lineage-16.0-20261129-1819-0c53a75",
-   "name": "LineageOS 16.0",
-   "commit": "0c53a75",
-   "date": "2026-11-29T20:31:47Z",
-   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261129-1819-0c53a75"
-  },
-  {
-   "component": "lineage",
-   "tag": "lineage-17.1-20261129-1847-7ed9b13",
-   "name": "LineageOS 17.1",
-   "commit": "7ed9b13",
-   "date": "2026-11-29T20:13:36Z",
-   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-17.1-20261129-1847-7ed9b13"
-  },
-  {
-   "component": "lineage",
-   "tag": "lineage-17.1-20261126-0935-d283ea8",
-   "name": "LineageOS 17.1",
-   "commit": "d283ea8",
-   "date": "2026-11-26T11:09:06Z",
-   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-17.1-20261126-0935-d283ea8"
-  },
-  {
-   "component": "lineage",
-   "tag": "lineage-16.0-20261126-0900-78b20ae",
-   "name": "LineageOS 16.0",
-   "commit": "78b20ae",
-   "date": "2026-11-26T10:51:33Z",
-   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261126-0900-78b20ae"
-  },
-  {
-   "component": "lineage",
-   "tag": "lineage-17.1-20261126-0630-1a4e3c0",
-   "name": "LineageOS 17.1",
-   "commit": "1a4e3c0",
-   "date": "2026-11-26T08:06:29Z",
-   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-17.1-20261126-0630-1a4e3c0"
-  },
-  {
-   "component": "lineage",
-   "tag": "lineage-16.0-20261126-0633-85c902a",
-   "name": "LineageOS 16.0",
-   "commit": "85c902a",
-   "date": "2026-11-26T08:03:35Z",
-   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261126-0633-85c902a"
-  },
-  {
-   "component": "lineage",
-   "tag": "lineage-17.1-20261125-0841-d15b580",
-   "name": "LineageOS 17.1",
-   "commit": "d15b580",
-   "date": "2026-11-25T09:46:42Z",
-   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-17.1-20261125-0841-d15b580"
-  },
-  {
-   "component": "lineage",
-   "tag": "lineage-16.0-20261124-2348-25cc210",
-   "name": "LineageOS 16.0",
-   "commit": "25cc210",
-   "date": "2026-11-25T01:46:17Z",
-   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261124-2348-25cc210"
-  },
-  {
-   "component": "lineage",
-   "tag": "lineage-17.1-20261124-0057-009223b",
-   "name": "LineageOS 17.1",
-   "commit": "009223b",
-   "date": "2026-11-24T02:28:39Z",
-   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-17.1-20261124-0057-009223b"
-  },
-  {
-   "component": "lineage",
-   "tag": "lineage-16.0-20261124-0055-a5e9b22",
-   "name": "LineageOS 16.0",
-   "commit": "a5e9b22",
-   "date": "2026-11-24T02:16:13Z",
-   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261124-0055-a5e9b22"
-  },
-  {
-   "component": "lineage",
-   "tag": "lineage-17.1-20261121-2229-d54fe5c",
-   "name": "LineageOS 17.1",
-   "commit": "d54fe5c",
-   "date": "2026-11-21T23:33:43Z",
-   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-17.1-20261121-2229-d54fe5c"
-  },
-  {
-   "component": "lineage",
-   "tag": "lineage-16.0-20261121-1646-dd5b0e8",
-   "name": "LineageOS 16.0",
-   "commit": "dd5b0e8",
-   "date": "2026-11-21T18:13:38Z",
-   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261121-1646-dd5b0e8"
-  },
-  {
-   "component": "lineage",
-   "tag": "lineage-17.1-20261121-1429-f9859e6",
-   "name": "LineageOS 17.1",
-   "commit": "f9859e6",
-   "date": "2026-11-21T16:05:18Z",
-   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-17.1-20261121-1429-f9859e6"
-  },
-  {
-   "component": "lineage",
-   "tag": "lineage-16.0-20261121-1427-1ded95b",
-   "name": "LineageOS 16.0",
-   "commit": "1ded95b",
-   "date": "2026-11-21T15:42:41Z",
-   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261121-1427-1ded95b"
-  },
-  {
-   "component": "lineage",
-   "tag": "lineage-17.1-20261121-1132-8027ca6",
-   "name": "LineageOS 17.1",
-   "commit": "8027ca6",
-   "date": "2026-11-21T13:08:30Z",
-   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-17.1-20261121-1132-8027ca6"
-  },
-  {
-   "component": "lineage",
-   "tag": "lineage-17.1-20261121-0145-4716bf9",
-   "name": "LineageOS 17.1",
-   "commit": "4716bf9",
-   "date": "2026-11-21T03:20:57Z",
-   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-17.1-20261121-0145-4716bf9"
-  },
-  {
-   "component": "lineage",
-   "tag": "lineage-17.1-20261120-0641-2d4292e",
-   "name": "LineageOS 17.1",
-   "commit": "2d4292e",
-   "date": "2026-11-20T19:40:55Z",
-   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-17.1-20261120-0641-2d4292e"
-  },
-  {
-   "component": "lineage",
-   "tag": "lineage-17.1-20261119-1129-c81fa57",
-   "name": "LineageOS 17.1",
-   "commit": "c81fa57",
-   "date": "2026-11-19T11:30:50Z",
-   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-17.1-20261119-1129-c81fa57"
-  },
-  {
-   "component": "lineage",
-   "tag": "lineage-17.1-20261119-0023-693f93f",
-   "name": "LineageOS 17.1",
-   "commit": "693f93f",
-   "date": "2026-11-19T00:23:57Z",
-   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-17.1-20261119-0023-693f93f"
-  },
-  {
-   "component": "lineage",
-   "tag": "lineage-16.0-20261118-2323-c7bc310",
-   "name": "LineageOS 16.0",
-   "commit": "c7bc310",
-   "date": "2026-11-18T23:23:49Z",
-   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261118-2323-c7bc310"
-  },
-  {
-   "component": "lineage",
-   "tag": "lineage-17.1-20261118-2106-693f93f",
-   "name": "LineageOS 17.1",
-   "commit": "693f93f",
-   "date": "2026-11-18T21:06:33Z",
-   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-17.1-20261118-2106-693f93f"
-  },
-  {
-   "component": "lineage",
-   "tag": "lineage-16.0-20261118-2018-c7bc310",
-   "name": "LineageOS 16.0",
-   "commit": "c7bc310",
-   "date": "2026-11-18T20:19:07Z",
-   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261118-2018-c7bc310"
-  },
-  {
-   "component": "lineage",
-   "tag": "lineage-17.1-20261118-1933-38db87a",
-   "name": "LineageOS 17.1",
-   "commit": "38db87a",
-   "date": "2026-11-18T19:33:42Z",
-   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-17.1-20261118-1933-38db87a"
-  },
-  {
-   "component": "lineage",
-   "tag": "lineage-17.1-20261118-1604-a9d54f8",
-   "name": "LineageOS 17.1",
-   "commit": "a9d54f8",
-   "date": "2026-11-18T16:04:53Z",
-   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-17.1-20261118-1604-a9d54f8"
-  },
-  {
-   "component": "lineage",
-   "tag": "lineage-16.0-20261118-1520-a24a929",
-   "name": "LineageOS 16.0",
-   "commit": "a24a929",
-   "date": "2026-11-18T15:20:43Z",
-   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261118-1520-a24a929"
-  },
-  {
-   "component": "lineage",
-   "tag": "lineage-16.0-20261118-1352-212fa90",
-   "name": "LineageOS 16.0",
-   "commit": "212fa90",
-   "date": "2026-11-18T13:53:30Z",
-   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261118-1352-212fa90"
-  },
-  {
-   "component": "lineage",
-   "tag": "lineage-17.1-20261118-0959-dc4d922",
-   "name": "LineageOS 17.1",
-   "commit": "dc4d922",
-   "date": "2026-11-18T10:00:29Z",
-   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-17.1-20261118-0959-dc4d922"
-  },
-  {
-   "component": "lineage",
-   "tag": "lineage-16.0-20261118-0931-84e8373",
-   "name": "LineageOS 16.0",
-   "commit": "84e8373",
-   "date": "2026-11-18T09:31:30Z",
-   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261118-0931-84e8373"
-  },
-  {
-   "component": "lineage",
-   "tag": "lineage-16.0-20261117-2236-7466460",
-   "name": "LineageOS 16.0",
-   "commit": "7466460",
-   "date": "2026-11-17T22:36:56Z",
-   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261117-2236-7466460"
-  },
-  {
-   "component": "lineage",
-   "tag": "lineage-17.1-20261117-1855-96d1296",
-   "name": "LineageOS 17.1",
-   "commit": "96d1296",
-   "date": "2026-11-17T18:56:13Z",
-   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-17.1-20261117-1855-96d1296"
-  },
-  {
-   "component": "lineage",
-   "tag": "lineage-17.1-20261116-0546-c686953",
-   "name": "LineageOS 17.1",
-   "commit": "c686953",
-   "date": "2026-11-16T05:47:10Z",
-   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-17.1-20261116-0546-c686953"
-  },
-  {
-   "component": "lineage",
-   "tag": "lineage-17.1-20261115-1842-215b33c",
-   "name": "LineageOS 17.1",
-   "commit": "215b33c",
-   "date": "2026-11-15T18:43:12Z",
-   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-17.1-20261115-1842-215b33c"
-  },
-  {
-   "component": "lineage",
-   "tag": "lineage-16.0-20261115-0130-3e6c62f",
-   "name": "LineageOS 16.0",
-   "commit": "3e6c62f",
-   "date": "2026-11-15T01:31:20Z",
-   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261115-0130-3e6c62f"
-  },
-  {
-   "component": "lineage",
-   "tag": "lineage-16.0-20261114-1058-fc917b8",
-   "name": "LineageOS 16.0",
-   "commit": "fc917b8",
-   "date": "2026-11-14T10:58:27Z",
-   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261114-1058-fc917b8"
-  },
-  {
-   "component": "lineage",
-   "tag": "lineage-16.0-20261113-1737-845e87b",
-   "name": "LineageOS 16.0",
-   "commit": "845e87b",
-   "date": "2026-11-13T17:38:28Z",
-   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261113-1737-845e87b"
-  },
-  {
-   "component": "lineage",
-   "tag": "lineage-16.0-20261113-0848-171f952",
-   "name": "LineageOS 16.0",
-   "commit": "171f952",
-   "date": "2026-11-13T08:48:34Z",
-   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261113-0848-171f952"
-  },
-  {
-   "component": "lineage",
-   "tag": "lineage-16.0-20261113-0614-96472d7",
-   "name": "LineageOS 16.0",
-   "commit": "96472d7",
-   "date": "2026-11-13T06:14:33Z",
-   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261113-0614-96472d7"
-  },
-  {
-   "component": "lineage",
-   "tag": "lineage-16.0-20261113-0508-1ec65bc",
-   "name": "LineageOS 16.0",
-   "commit": "1ec65bc",
-   "date": "2026-11-13T05:08:49Z",
-   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261113-0508-1ec65bc"
-  },
-  {
-   "component": "lineage",
-   "tag": "lineage-16.0-20261113-0343-befe5a3",
-   "name": "LineageOS 16.0",
-   "commit": "befe5a3",
-   "date": "2026-11-13T03:43:47Z",
-   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261113-0343-befe5a3"
-  }
- ],
  "builds": [
   {
    "source": "rom-ujc201",
@@ -2801,6 +2423,384 @@
      "size": 33554432
     }
    ]
+  }
+ ],
+ "roms": [
+  {
+   "component": "lineage",
+   "tag": "lineage-17.1-20261213-2120-bc407e5",
+   "name": "LineageOS 17.1",
+   "commit": "bc407e5",
+   "date": "2026-12-14T00:44:53Z",
+   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-17.1-20261213-2120-bc407e5"
+  },
+  {
+   "component": "lineage",
+   "tag": "lineage-16.0-20261213-2118-5396164",
+   "name": "LineageOS 16.0",
+   "commit": "5396164",
+   "date": "2026-12-13T23:22:17Z",
+   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261213-2118-5396164"
+  },
+  {
+   "component": "lineage",
+   "tag": "lineage-16.0-20261203-1314-faa04b1",
+   "name": "LineageOS 16.0",
+   "commit": "faa04b1",
+   "date": "2026-12-03T14:51:45Z",
+   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261203-1314-faa04b1"
+  },
+  {
+   "component": "lineage",
+   "tag": "lineage-17.1-20261203-1315-12a89d5",
+   "name": "LineageOS 17.1",
+   "commit": "12a89d5",
+   "date": "2026-12-03T14:51:34Z",
+   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-17.1-20261203-1315-12a89d5"
+  },
+  {
+   "component": "lineage",
+   "tag": "lineage-17.1-20261201-1521-63286bd",
+   "name": "LineageOS 17.1",
+   "commit": "63286bd",
+   "date": "2026-12-01T17:57:28Z",
+   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-17.1-20261201-1521-63286bd"
+  },
+  {
+   "component": "lineage",
+   "tag": "lineage-16.0-20261201-1517-377ba0f",
+   "name": "LineageOS 16.0",
+   "commit": "377ba0f",
+   "date": "2026-12-01T17:56:46Z",
+   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261201-1517-377ba0f"
+  },
+  {
+   "component": "lineage",
+   "tag": "lineage-16.0-20261130-0131-4e0bf94",
+   "name": "LineageOS 16.0",
+   "commit": "4e0bf94",
+   "date": "2026-11-30T03:13:41Z",
+   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261130-0131-4e0bf94"
+  },
+  {
+   "component": "lineage",
+   "tag": "lineage-17.1-20261130-0131-f1dcb13",
+   "name": "LineageOS 17.1",
+   "commit": "f1dcb13",
+   "date": "2026-11-30T03:05:46Z",
+   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-17.1-20261130-0131-f1dcb13"
+  },
+  {
+   "component": "lineage",
+   "tag": "lineage-16.0-20261129-1819-0c53a75",
+   "name": "LineageOS 16.0",
+   "commit": "0c53a75",
+   "date": "2026-11-29T20:31:47Z",
+   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261129-1819-0c53a75"
+  },
+  {
+   "component": "lineage",
+   "tag": "lineage-17.1-20261129-1847-7ed9b13",
+   "name": "LineageOS 17.1",
+   "commit": "7ed9b13",
+   "date": "2026-11-29T20:13:36Z",
+   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-17.1-20261129-1847-7ed9b13"
+  },
+  {
+   "component": "lineage",
+   "tag": "lineage-17.1-20261126-0935-d283ea8",
+   "name": "LineageOS 17.1",
+   "commit": "d283ea8",
+   "date": "2026-11-26T11:09:06Z",
+   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-17.1-20261126-0935-d283ea8"
+  },
+  {
+   "component": "lineage",
+   "tag": "lineage-16.0-20261126-0900-78b20ae",
+   "name": "LineageOS 16.0",
+   "commit": "78b20ae",
+   "date": "2026-11-26T10:51:33Z",
+   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261126-0900-78b20ae"
+  },
+  {
+   "component": "lineage",
+   "tag": "lineage-17.1-20261126-0630-1a4e3c0",
+   "name": "LineageOS 17.1",
+   "commit": "1a4e3c0",
+   "date": "2026-11-26T08:06:29Z",
+   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-17.1-20261126-0630-1a4e3c0"
+  },
+  {
+   "component": "lineage",
+   "tag": "lineage-16.0-20261126-0633-85c902a",
+   "name": "LineageOS 16.0",
+   "commit": "85c902a",
+   "date": "2026-11-26T08:03:35Z",
+   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261126-0633-85c902a"
+  },
+  {
+   "component": "lineage",
+   "tag": "lineage-17.1-20261125-0841-d15b580",
+   "name": "LineageOS 17.1",
+   "commit": "d15b580",
+   "date": "2026-11-25T09:46:42Z",
+   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-17.1-20261125-0841-d15b580"
+  },
+  {
+   "component": "lineage",
+   "tag": "lineage-16.0-20261124-2348-25cc210",
+   "name": "LineageOS 16.0",
+   "commit": "25cc210",
+   "date": "2026-11-25T01:46:17Z",
+   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261124-2348-25cc210"
+  },
+  {
+   "component": "lineage",
+   "tag": "lineage-17.1-20261124-0057-009223b",
+   "name": "LineageOS 17.1",
+   "commit": "009223b",
+   "date": "2026-11-24T02:28:39Z",
+   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-17.1-20261124-0057-009223b"
+  },
+  {
+   "component": "lineage",
+   "tag": "lineage-16.0-20261124-0055-a5e9b22",
+   "name": "LineageOS 16.0",
+   "commit": "a5e9b22",
+   "date": "2026-11-24T02:16:13Z",
+   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261124-0055-a5e9b22"
+  },
+  {
+   "component": "lineage",
+   "tag": "lineage-17.1-20261121-2229-d54fe5c",
+   "name": "LineageOS 17.1",
+   "commit": "d54fe5c",
+   "date": "2026-11-21T23:33:43Z",
+   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-17.1-20261121-2229-d54fe5c"
+  },
+  {
+   "component": "lineage",
+   "tag": "lineage-16.0-20261121-1646-dd5b0e8",
+   "name": "LineageOS 16.0",
+   "commit": "dd5b0e8",
+   "date": "2026-11-21T18:13:38Z",
+   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261121-1646-dd5b0e8"
+  },
+  {
+   "component": "lineage",
+   "tag": "lineage-17.1-20261121-1429-f9859e6",
+   "name": "LineageOS 17.1",
+   "commit": "f9859e6",
+   "date": "2026-11-21T16:05:18Z",
+   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-17.1-20261121-1429-f9859e6"
+  },
+  {
+   "component": "lineage",
+   "tag": "lineage-16.0-20261121-1427-1ded95b",
+   "name": "LineageOS 16.0",
+   "commit": "1ded95b",
+   "date": "2026-11-21T15:42:41Z",
+   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261121-1427-1ded95b"
+  },
+  {
+   "component": "lineage",
+   "tag": "lineage-17.1-20261121-1132-8027ca6",
+   "name": "LineageOS 17.1",
+   "commit": "8027ca6",
+   "date": "2026-11-21T13:08:30Z",
+   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-17.1-20261121-1132-8027ca6"
+  },
+  {
+   "component": "lineage",
+   "tag": "lineage-17.1-20261121-0145-4716bf9",
+   "name": "LineageOS 17.1",
+   "commit": "4716bf9",
+   "date": "2026-11-21T03:20:57Z",
+   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-17.1-20261121-0145-4716bf9"
+  },
+  {
+   "component": "lineage",
+   "tag": "lineage-17.1-20261120-0641-2d4292e",
+   "name": "LineageOS 17.1",
+   "commit": "2d4292e",
+   "date": "2026-11-20T19:40:55Z",
+   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-17.1-20261120-0641-2d4292e"
+  },
+  {
+   "component": "lineage",
+   "tag": "lineage-17.1-20261119-1129-c81fa57",
+   "name": "LineageOS 17.1",
+   "commit": "c81fa57",
+   "date": "2026-11-19T11:30:50Z",
+   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-17.1-20261119-1129-c81fa57"
+  },
+  {
+   "component": "lineage",
+   "tag": "lineage-17.1-20261119-0023-693f93f",
+   "name": "LineageOS 17.1",
+   "commit": "693f93f",
+   "date": "2026-11-19T00:23:57Z",
+   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-17.1-20261119-0023-693f93f"
+  },
+  {
+   "component": "lineage",
+   "tag": "lineage-16.0-20261118-2323-c7bc310",
+   "name": "LineageOS 16.0",
+   "commit": "c7bc310",
+   "date": "2026-11-18T23:23:49Z",
+   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261118-2323-c7bc310"
+  },
+  {
+   "component": "lineage",
+   "tag": "lineage-17.1-20261118-2106-693f93f",
+   "name": "LineageOS 17.1",
+   "commit": "693f93f",
+   "date": "2026-11-18T21:06:33Z",
+   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-17.1-20261118-2106-693f93f"
+  },
+  {
+   "component": "lineage",
+   "tag": "lineage-16.0-20261118-2018-c7bc310",
+   "name": "LineageOS 16.0",
+   "commit": "c7bc310",
+   "date": "2026-11-18T20:19:07Z",
+   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261118-2018-c7bc310"
+  },
+  {
+   "component": "lineage",
+   "tag": "lineage-17.1-20261118-1933-38db87a",
+   "name": "LineageOS 17.1",
+   "commit": "38db87a",
+   "date": "2026-11-18T19:33:42Z",
+   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-17.1-20261118-1933-38db87a"
+  },
+  {
+   "component": "lineage",
+   "tag": "lineage-17.1-20261118-1604-a9d54f8",
+   "name": "LineageOS 17.1",
+   "commit": "a9d54f8",
+   "date": "2026-11-18T16:04:53Z",
+   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-17.1-20261118-1604-a9d54f8"
+  },
+  {
+   "component": "lineage",
+   "tag": "lineage-16.0-20261118-1520-a24a929",
+   "name": "LineageOS 16.0",
+   "commit": "a24a929",
+   "date": "2026-11-18T15:20:43Z",
+   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261118-1520-a24a929"
+  },
+  {
+   "component": "lineage",
+   "tag": "lineage-16.0-20261118-1352-212fa90",
+   "name": "LineageOS 16.0",
+   "commit": "212fa90",
+   "date": "2026-11-18T13:53:30Z",
+   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261118-1352-212fa90"
+  },
+  {
+   "component": "lineage",
+   "tag": "lineage-17.1-20261118-0959-dc4d922",
+   "name": "LineageOS 17.1",
+   "commit": "dc4d922",
+   "date": "2026-11-18T10:00:29Z",
+   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-17.1-20261118-0959-dc4d922"
+  },
+  {
+   "component": "lineage",
+   "tag": "lineage-16.0-20261118-0931-84e8373",
+   "name": "LineageOS 16.0",
+   "commit": "84e8373",
+   "date": "2026-11-18T09:31:30Z",
+   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261118-0931-84e8373"
+  },
+  {
+   "component": "lineage",
+   "tag": "lineage-16.0-20261117-2236-7466460",
+   "name": "LineageOS 16.0",
+   "commit": "7466460",
+   "date": "2026-11-17T22:36:56Z",
+   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261117-2236-7466460"
+  },
+  {
+   "component": "lineage",
+   "tag": "lineage-17.1-20261117-1855-96d1296",
+   "name": "LineageOS 17.1",
+   "commit": "96d1296",
+   "date": "2026-11-17T18:56:13Z",
+   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-17.1-20261117-1855-96d1296"
+  },
+  {
+   "component": "lineage",
+   "tag": "lineage-17.1-20261116-0546-c686953",
+   "name": "LineageOS 17.1",
+   "commit": "c686953",
+   "date": "2026-11-16T05:47:10Z",
+   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-17.1-20261116-0546-c686953"
+  },
+  {
+   "component": "lineage",
+   "tag": "lineage-17.1-20261115-1842-215b33c",
+   "name": "LineageOS 17.1",
+   "commit": "215b33c",
+   "date": "2026-11-15T18:43:12Z",
+   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-17.1-20261115-1842-215b33c"
+  },
+  {
+   "component": "lineage",
+   "tag": "lineage-16.0-20261115-0130-3e6c62f",
+   "name": "LineageOS 16.0",
+   "commit": "3e6c62f",
+   "date": "2026-11-15T01:31:20Z",
+   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261115-0130-3e6c62f"
+  },
+  {
+   "component": "lineage",
+   "tag": "lineage-16.0-20261114-1058-fc917b8",
+   "name": "LineageOS 16.0",
+   "commit": "fc917b8",
+   "date": "2026-11-14T10:58:27Z",
+   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261114-1058-fc917b8"
+  },
+  {
+   "component": "lineage",
+   "tag": "lineage-16.0-20261113-1737-845e87b",
+   "name": "LineageOS 16.0",
+   "commit": "845e87b",
+   "date": "2026-11-13T17:38:28Z",
+   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261113-1737-845e87b"
+  },
+  {
+   "component": "lineage",
+   "tag": "lineage-16.0-20261113-0848-171f952",
+   "name": "LineageOS 16.0",
+   "commit": "171f952",
+   "date": "2026-11-13T08:48:34Z",
+   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261113-0848-171f952"
+  },
+  {
+   "component": "lineage",
+   "tag": "lineage-16.0-20261113-0614-96472d7",
+   "name": "LineageOS 16.0",
+   "commit": "96472d7",
+   "date": "2026-11-13T06:14:33Z",
+   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261113-0614-96472d7"
+  },
+  {
+   "component": "lineage",
+   "tag": "lineage-16.0-20261113-0508-1ec65bc",
+   "name": "LineageOS 16.0",
+   "commit": "1ec65bc",
+   "date": "2026-11-13T05:08:49Z",
+   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261113-0508-1ec65bc"
+  },
+  {
+   "component": "lineage",
+   "tag": "lineage-16.0-20261113-0343-befe5a3",
+   "name": "LineageOS 16.0",
+   "commit": "befe5a3",
+   "date": "2026-11-13T03:43:47Z",
+   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261113-0343-befe5a3"
   }
  ]
 }

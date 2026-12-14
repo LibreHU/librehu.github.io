@@ -684,3 +684,7 @@ table.cars .ok { color: var(--md-success); font-weight: 700; }
 .build-card header h3, .build-card header h4 { font-size: 16px; line-height: 24px; letter-spacing: .15px; overflow-wrap: anywhere; }
 .build-card details { background: var(--md-surface-container); margin: 12px 0 0; }
 .card .meta { font-size: 14px; color: var(--md-on-surface-variant); margin-top: 4px; }
+
+/* Tap area of at least 44 px around 36 / 40 px controls (M3: 48 dp touch target around a smaller visual) */
+.btn, .seg button, .chip, nav.chips a { position: relative; }
+.btn::before, .seg button::before, .chip::before, nav.chips a::before { content: ""; position: absolute; inset: -4px 0; }

@@ -4,6 +4,7 @@
    "id": "service",
    "name": "LibreHU service",
    "repo": "LibreHU/LibreHU-service",
+   "package": "org.librehu.service",
    "branches": [
     "main"
    ],
@@ -27,6 +28,7 @@
    "id": "launcher",
    "name": "LibreHU Launcher",
    "repo": "LibreHU/LibreHU-Launcher-App",
+   "package": "org.librehu.launcher",
    "branches": [
     "librehu-service",
     "ivi",
@@ -74,6 +76,7 @@
    "id": "dialer",
    "name": "LibreHU Phone",
    "repo": "LibreHU/LibreHU-dialer-app",
+   "package": "org.librehu.dialer",
    "branches": [
     "librehu-service",
     "ivi",
@@ -121,6 +124,7 @@
    "id": "fm",
    "name": "LibreHU FM",
    "repo": "LibreHU/LibreHU-FM-app",
+   "package": "org.librehu.fm",
    "branches": [
     "librehu-service",
     "ivi",
@@ -168,6 +172,7 @@
    "id": "widgets",
    "name": "LibreHU Widgets",
    "repo": "LibreHU/LibreHU-widget-app",
+   "package": "org.librehu.widgets",
    "branches": [
     "librehu-service",
     "ivi",
@@ -215,6 +220,7 @@
    "id": "btnremap",
    "name": "LibreHU Buttons",
    "repo": "LibreHU/LibreHU-BtnRemap-app",
+   "package": "org.librehu.btnremap",
    "branches": [
     "librehu-service",
     "ivi",
@@ -262,6 +268,7 @@
    "id": "easysource",
    "name": "LibreHU EasySource",
    "repo": "LibreHU/LibreHU-EasySource-app",
+   "package": "org.librehu.easysource",
    "branches": [
     "main"
    ],
@@ -285,6 +292,7 @@
    "id": "disc",
    "name": "LibreHU Disc",
    "repo": "LibreHU/LibreHU-disc-app",
+   "package": "org.librehu.disc",
    "branches": [
     "main"
    ],
@@ -308,6 +316,7 @@
    "id": "viper",
    "name": "ViPER4Android LibreHU",
    "repo": "LibreHU/LibreHU-ViPER4Android-app",
+   "package": "com.llsl.viper4android",
    "branches": [
     "librehu-service"
    ],
@@ -331,6 +340,7 @@
    "id": "mcutools",
    "name": "MCU Toolkit",
    "repo": "LibreHU/MCU-tools-app",
+   "package": "com.dokt.jacmcu",
    "branches": [
     "main"
    ],
@@ -354,6 +364,7 @@
    "id": "helper",
    "name": "LibreHU Helper",
    "repo": "LibreHU/LibreHU-helper-app",
+   "package": "org.librehu.helper",
    "branches": [
     "main"
    ],
@@ -377,6 +388,7 @@
    "id": "headunit",
    "name": "Android Auto (Open Headunit LibreHU)",
    "repo": "LibreHU/LibreHU-open-headunit-app",
+   "package": "org.librehu.headunit",
    "branches": [
     "main"
    ],
@@ -400,6 +412,7 @@
    "id": "carplay",
    "name": "CarPlay (xcertplay LibreHU)",
    "repo": "LibreHU/LibreHU-xcertplay-app",
+   "package": "org.librehu.carplay",
    "branches": [
     "master"
    ],
@@ -423,6 +436,7 @@
    "id": "dashcam",
    "name": "LibreHU Dashcam",
    "repo": "LibreHU/LibreHU-dashcam-app",
+   "package": "org.librehu.dashcam",
    "branches": [
     "main"
    ],
@@ -446,6 +460,7 @@
    "id": "ota",
    "name": "LibreHU Apps (OTA)",
    "repo": "LibreHU/LibreHU-OTA-app",
+   "package": "org.librehu.ota",
    "branches": [
     "main"
    ],
@@ -469,6 +484,7 @@
    "id": "bridge",
    "name": "LibreHU Bridge",
    "repo": "LibreHU/LibreHU-bridge-app",
+   "package": "",
    "branches": [
     "main",
     "ios"

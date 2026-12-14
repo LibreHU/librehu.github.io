@@ -8,8 +8,8 @@
 <meta name="title-fr" content="Remerciements – LibreHU">
 <meta name="description" content="The people who help LibreHU: contributors, testers and donors.">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f7f5ff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#030a2f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fef7ff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141218" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/roboto-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>
@@ -103,8 +103,8 @@
         </figure>
         <div class="who">
           <h3>Reo Au In</h3>
-          <p class="handle">@reoauin <span class="muted">· Discord</span></p>
-          <p class="tags"><span lang="en">Tester</span><span lang="fr">Testeur</span> · <span lang="en">Fixes</span><span lang="fr">Correctifs</span> · <span lang="en">Bug reports</span><span lang="fr">Rapports de bugs</span></p>
+          <p class="handle">@reoauin <span class="muted">· Discord</span> · <a href="https://github.com/reo-auin">@reo-auin</a> <span class="muted">· GitHub</span></p>
+          <p class="tags"><span lang="en">Tester</span><span lang="fr">Testeur</span> · <span lang="en">Fixes</span><span lang="fr">Correctifs</span> · <span lang="en">AC8227L kernel</span><span lang="fr">Noyau AC8227L</span> · <span lang="en">Bug reports</span><span lang="fr">Rapports de bugs</span></p>
         </div>
         <ul class="done">
           <li><span lang="en"><strong>LineageOS 16.0</strong>: found why the sound stayed off (LibreHU service could not open <code>/dev/gpios_ioctl</code>).</span><span lang="fr"><strong>LineageOS 16.0</strong> : a trouvé pourquoi le son restait coupé (LibreHU service ne pouvait pas ouvrir <code>/dev/gpios_ioctl</code>).</span></li>
@@ -112,6 +112,10 @@
           <li><span lang="en"><strong>Old Android <code>su</code></strong> of some Jancar ROMs: fix in LibreHU service (versionCode 134).</span><span lang="fr"><strong>Vieux <code>su</code> d'Android</strong> de certaines ROM Jancar : correctif dans LibreHU service (versionCode 134).</span></li>
           <li><span lang="en"><strong>Green video</strong> without <code>com.jancar.hd2cam</code>: report, fixes and tests of the ARM2 handover.</span><span lang="fr"><strong>Vidéo verte</strong> sans <code>com.jancar.hd2cam</code> : rapport, correctifs et essais de la passation à l'ARM2.</span></li>
           <li><span lang="en"><strong>Wi-Fi boot loop</strong> (chip id saved as 0x0000): report and fix on their unit, now handled by the kernel.</span><span lang="fr"><strong>Redémarrages en boucle avec le Wi-Fi</strong> (identifiant de puce enregistré à 0x0000) : rapport et réparation sur son unité, désormais gérés par le noyau.</span></li>
+          <li><span lang="en"><strong>AC8227L kernel</strong>: 13 pull requests merged (USB host and OTG switch guards, drivers of the stock firmware), checked on their own AC8227L unit.</span><span lang="fr"><strong>Noyau AC8227L</strong> : 13 pull requests fusionnées (protections de l'hôte USB et de la bascule OTG, pilotes du firmware d'origine), vérifiées sur sa propre unité AC8227L.</span></li>
+          <li><span lang="en"><strong>TWRP on the AC8227L</strong>: their own recovery for an AC8227L unit showed that TWRP needs the stock init to start; LibreHU's TWRP for the JCAC10003 now takes it.</span><span lang="fr"><strong>TWRP sur l'AC8227L</strong> : sa propre recovery pour une unité AC8227L a montré que TWRP doit démarrer avec l'init d'origine ; le TWRP LibreHU du JCAC10003 la reprend désormais.</span></li>
+          <li><span lang="en"><strong>LineageOS 16.0 stuck on the boot animation</strong> and <strong>17.1 boot partition upgrade stopped</strong> (26/11/2026): reports that led to both fixes.</span><span lang="fr"><strong>LineageOS 16.0 bloquée sur l'animation de démarrage</strong> et <strong>passage de la 17.1 à la partition boot de 32 Mio arrêté</strong> (26/11/2026) : rapports qui ont mené aux deux correctifs.</span></li>
+          <li><span lang="en"><strong>Vendor image of their unit</strong>, used to check the Bluetooth libraries LineageOS relies on.</span><span lang="fr"><strong>Image vendor de son unité</strong>, utilisée pour vérifier les bibliothèques Bluetooth dont LineageOS dépend.</span></li>
         </ul>
         <p class="credit muted"><span lang="en">Picture: @artivoxarts</span><span lang="fr">Illustration : @artivoxarts</span></p>
       </article>
@@ -122,14 +126,28 @@
         <div class="who">
           <h3>TalikTheVampire</h3>
           <p class="handle"><a href="https://github.com/TalikTheVampire">@TalikTheVampire</a> <span class="muted">· GitHub</span></p>
-          <p class="tags"><span lang="en">Contributor</span><span lang="fr">Contributeur</span> · <span lang="en">Tester</span><span lang="fr">Testeur</span></p>
+          <p class="tags"><span lang="en">Contributor</span><span lang="fr">Contributeur</span> · <span lang="en">Tester</span><span lang="fr">Testeur</span> · <span lang="en">Fixes</span><span lang="fr">Correctifs</span></p>
         </div>
         <ul class="done">
           <li><span lang="en"><strong>Steering wheel keys of Raise CAN boxes</strong> (Clio 4): volume that repeats while held, every click of the stalk wheel, and <strong>Learn a button</strong> in the CAN tab (car data engine 2.9, LibreHU service v237).</span><span lang="fr"><strong>Touches du volant des boîtiers CAN Raise</strong> (Clio 4) : volume qui se répète quand on le tient, chaque cran de la molette du commodo, et <strong>Apprendre un bouton</strong> dans l'onglet CAN (moteur des données voiture 2.9, LibreHU service v237).</span></li>
           <li><span lang="en"><strong>Tests on a 2 GB / 64 GB head unit</strong> and LibreHU Helper reports of its stock system.</span><span lang="fr"><strong>Essais sur un autoradio 2 Go / 64 Go</strong> et rapports LibreHU Helper de son système d'origine.</span></li>
           <li><span lang="en"><strong>Call audio</strong>: files of their unit that confirmed how the stock echo canceller is driven, used for LibreHU's own (WebRTC ECNR).</span><span lang="fr"><strong>Son des appels</strong> : fichiers de son unité qui ont confirmé comment l'annulation d'écho d'origine est pilotée, base de celle de LibreHU (WebRTC ECNR).</span></li>
+          <li><span lang="en"><strong>Fix in LibreHU service (beta)</strong>: a checked button of a connected button group keeps its rounded corners (12/2026).</span><span lang="fr"><strong>Correctif dans LibreHU service (bêta)</strong> : le bouton coché d'un groupe de boutons liés garde ses coins arrondis (12/2026).</span></li>
+          <li><span lang="en"><strong>Vendor files of their 2 GB unit</strong>, used to check the GPU and Bluetooth libraries of the LineageOS builds.</span><span lang="fr"><strong>Fichiers vendor de son autoradio 2 Go</strong>, utilisés pour vérifier les bibliothèques GPU et Bluetooth des builds LineageOS.</span></li>
         </ul>
         <p class="credit muted"><span lang="en">Picture: GitHub profile</span><span lang="fr">Photo : profil GitHub</span></p>
+      </article>
+      <article class="card person" id="gserra">
+        <figure class="avatar letter" aria-hidden="true"><span>G</span></figure>
+        <div class="who">
+          <h3>gserra</h3>
+          <p class="handle">gserra <span class="muted">· Discord</span></p>
+          <p class="tags"><span lang="en">Tester</span><span lang="fr">Testeur</span> · <span lang="en">Bug reports</span><span lang="fr">Rapports de bugs</span></p>
+        </div>
+        <ul class="done">
+          <li><span lang="en"><strong>Screens of every size</strong>: the backup of their UJC201 with a 1024 × 600 screen (VW Passat) showed why TWRP and LineageOS were turned by 90° on it; the LineageOS builds of 13/12/2026 now set the picture and the touch for 1024 × 600, 800 × 480 and 1280 × 720 screens.</span><span lang="fr"><strong>Écrans de toutes tailles</strong> : la sauvegarde de son UJC201 à écran 1024 × 600 (VW Passat) a montré pourquoi TWRP et LineageOS y étaient tournés de 90° ; les builds LineageOS du 13/12/2026 règlent l'image et le tactile pour les écrans 1024 × 600, 800 × 480 et 1280 × 720.</span></li>
+          <li><span lang="en"><strong>LineageOS 17.1 tests</strong> in the car: Android Auto, Bluetooth OBD adapters, 5 GHz Wi-Fi.</span><span lang="fr"><strong>Essais de LineageOS 17.1</strong> en voiture : Android Auto, adaptateurs OBD Bluetooth, Wi-Fi 5 GHz.</span></li>
+        </ul>
       </article>
     </div>
   </div>

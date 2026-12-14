@@ -1,8 +1,9 @@
 /* LibreHU site: Material 3 Expressive, one stylesheet, light / dark from the system (or the theme button).
  *
  * Tokens (sources, checked 14/12/2026):
- * - colour roles: @material/material-color-utilities 0.4.0, SchemeVibrant, spec 2025, seed #1a66d9 (LibreHU blue);
- *   success / warning: customColor() harmonised with the seed (#1e8e3e, #b26a00).
+ * - colour roles: Material 3 baseline scheme, Google's default theme (primary #6750A4), exact values of
+ *   ColorLightTokens.kt / ColorDarkTokens.kt / PaletteTokens.kt (androidx compose material3, androidx-main);
+ *   success / warning: @material/material-color-utilities 0.4.0 customColor() harmonised with #6750A4 (#1e8e3e, #b26a00).
  * - type scale, shape scale, springs: androidx compose material3 tokens (TypeScaleTokens.kt, ShapeTokens.kt,
  *   ExpressiveMotionTokens.kt, MotionTokens.kt, TypefaceTokens.kt: Roboto Flex), androidx-main.
  * - springs written as CSS linear() curves sampled from the spring equation (damping ratio, stiffness, mass 1).
@@ -30,35 +31,35 @@
 
 :root {
   /* Colour roles, light */
-  --md-primary: #0056c2;
-  --md-on-primary: #f0f2ff;
-  --md-primary-container: #719eff;
-  --md-on-primary-container: #002052;
-  --md-secondary: #3d52b7;
-  --md-on-secondary: #f2f1ff;
-  --md-secondary-container: #c8cfff;
-  --md-on-secondary-container: #263da2;
-  --md-tertiary: #8a3b90;
-  --md-on-tertiary: #ffeefa;
-  --md-tertiary-container: #f99efb;
-  --md-on-tertiary-container: #63156c;
-  --md-error: #b31b25;
-  --md-on-error: #ffefee;
-  --md-error-container: #fb5151;
-  --md-on-error-container: #570008;
-  --md-surface: #f7f5ff;
-  --md-on-surface: #252c51;
-  --md-on-surface-variant: #525981;
+  --md-primary: #6750a4;
+  --md-on-primary: #ffffff;
+  --md-primary-container: #eaddff;
+  --md-on-primary-container: #21005d;
+  --md-secondary: #625b71;
+  --md-on-secondary: #ffffff;
+  --md-secondary-container: #e8def8;
+  --md-on-secondary-container: #1d192b;
+  --md-tertiary: #7d5260;
+  --md-on-tertiary: #ffffff;
+  --md-tertiary-container: #ffd8e4;
+  --md-on-tertiary-container: #31111d;
+  --md-error: #b3261e;
+  --md-on-error: #ffffff;
+  --md-error-container: #f9dedc;
+  --md-on-error-container: #410e0b;
+  --md-surface: #fef7ff;
+  --md-on-surface: #1d1b20;
+  --md-on-surface-variant: #49454f;
   --md-surface-container-lowest: #ffffff;
-  --md-surface-container-low: #f0efff;
-  --md-surface-container: #e5e6ff;
-  --md-surface-container-high: #dee1ff;
-  --md-surface-container-highest: #d6dbff;
-  --md-inverse-surface: #030a2f;
-  --md-inverse-on-surface: #939ac6;
-  --md-inverse-primary: #528dff;
-  --md-outline: #6d749e;
-  --md-outline-variant: #a4abd7;
+  --md-surface-container-low: #f7f2fa;
+  --md-surface-container: #f3edf7;
+  --md-surface-container-high: #ece6f0;
+  --md-surface-container-highest: #e6e0e9;
+  --md-inverse-surface: #322f35;
+  --md-inverse-on-surface: #f5eff7;
+  --md-inverse-primary: #d0bcff;
+  --md-outline: #79747e;
+  --md-outline-variant: #cac4d0;
   --md-scrim: #000000;
   --md-success: #006c49;
   --md-on-success: #ffffff;
@@ -112,35 +113,35 @@
 /* Colour roles, dark (system choice, unless the page is forced light) */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --md-primary: #88adff;
-    --md-on-primary: #002b69;
-    --md-primary-container: #719eff;
-    --md-on-primary-container: #002052;
-    --md-secondary: #8397ff;
-    --md-on-secondary: #001564;
-    --md-secondary-container: #253ca1;
-    --md-on-secondary-container: #c6ceff;
-    --md-tertiary: #ffb2ff;
-    --md-on-tertiary: #6e2176;
-    --md-tertiary-container: #f99efb;
-    --md-on-tertiary-container: #63156c;
-    --md-error: #ff716c;
-    --md-on-error: #490006;
-    --md-error-container: #9f0519;
-    --md-on-error-container: #ffa8a3;
-    --md-surface: #030a2f;
-    --md-on-surface: #e1e4ff;
-    --md-on-surface-variant: #a2a9d5;
-    --md-surface-container-lowest: #000000;
-    --md-surface-container-low: #060f38;
-    --md-surface-container: #0b1542;
-    --md-surface-container-high: #101b4c;
-    --md-surface-container-highest: #162156;
-    --md-inverse-surface: #fbf8ff;
-    --md-inverse-on-surface: #4c537a;
-    --md-inverse-primary: #0059c8;
-    --md-outline: #6c739d;
-    --md-outline-variant: #3e466c;
+    --md-primary: #d0bcff;
+    --md-on-primary: #381e72;
+    --md-primary-container: #4f378b;
+    --md-on-primary-container: #eaddff;
+    --md-secondary: #ccc2dc;
+    --md-on-secondary: #332d41;
+    --md-secondary-container: #4a4458;
+    --md-on-secondary-container: #e8def8;
+    --md-tertiary: #efb8c8;
+    --md-on-tertiary: #492532;
+    --md-tertiary-container: #633b48;
+    --md-on-tertiary-container: #ffd8e4;
+    --md-error: #f2b8b5;
+    --md-on-error: #601410;
+    --md-error-container: #8c1d18;
+    --md-on-error-container: #f9dedc;
+    --md-surface: #141218;
+    --md-on-surface: #e6e0e9;
+    --md-on-surface-variant: #cac4d0;
+    --md-surface-container-lowest: #0f0d13;
+    --md-surface-container-low: #1d1b20;
+    --md-surface-container: #211f26;
+    --md-surface-container-high: #2b2930;
+    --md-surface-container-highest: #36343b;
+    --md-inverse-surface: #e6e0e9;
+    --md-inverse-on-surface: #322f35;
+    --md-inverse-primary: #6750a4;
+    --md-outline: #938f99;
+    --md-outline-variant: #49454f;
     --md-success: #6ddba7;
     --md-on-success: #003824;
     --md-success-container: #005236;
@@ -156,35 +157,35 @@
   }
 }
 :root[data-theme="dark"] {
-  --md-primary: #88adff;
-  --md-on-primary: #002b69;
-  --md-primary-container: #719eff;
-  --md-on-primary-container: #002052;
-  --md-secondary: #8397ff;
-  --md-on-secondary: #001564;
-  --md-secondary-container: #253ca1;
-  --md-on-secondary-container: #c6ceff;
-  --md-tertiary: #ffb2ff;
-  --md-on-tertiary: #6e2176;
-  --md-tertiary-container: #f99efb;
-  --md-on-tertiary-container: #63156c;
-  --md-error: #ff716c;
-  --md-on-error: #490006;
-  --md-error-container: #9f0519;
-  --md-on-error-container: #ffa8a3;
-  --md-surface: #030a2f;
-  --md-on-surface: #e1e4ff;
-  --md-on-surface-variant: #a2a9d5;
-  --md-surface-container-lowest: #000000;
-  --md-surface-container-low: #060f38;
-  --md-surface-container: #0b1542;
-  --md-surface-container-high: #101b4c;
-  --md-surface-container-highest: #162156;
-  --md-inverse-surface: #fbf8ff;
-  --md-inverse-on-surface: #4c537a;
-  --md-inverse-primary: #0059c8;
-  --md-outline: #6c739d;
-  --md-outline-variant: #3e466c;
+  --md-primary: #d0bcff;
+  --md-on-primary: #381e72;
+  --md-primary-container: #4f378b;
+  --md-on-primary-container: #eaddff;
+  --md-secondary: #ccc2dc;
+  --md-on-secondary: #332d41;
+  --md-secondary-container: #4a4458;
+  --md-on-secondary-container: #e8def8;
+  --md-tertiary: #efb8c8;
+  --md-on-tertiary: #492532;
+  --md-tertiary-container: #633b48;
+  --md-on-tertiary-container: #ffd8e4;
+  --md-error: #f2b8b5;
+  --md-on-error: #601410;
+  --md-error-container: #8c1d18;
+  --md-on-error-container: #f9dedc;
+  --md-surface: #141218;
+  --md-on-surface: #e6e0e9;
+  --md-on-surface-variant: #cac4d0;
+  --md-surface-container-lowest: #0f0d13;
+  --md-surface-container-low: #1d1b20;
+  --md-surface-container: #211f26;
+  --md-surface-container-high: #2b2930;
+  --md-surface-container-highest: #36343b;
+  --md-inverse-surface: #e6e0e9;
+  --md-inverse-on-surface: #322f35;
+  --md-inverse-primary: #6750a4;
+  --md-outline: #938f99;
+  --md-outline-variant: #49454f;
   --md-success: #6ddba7;
   --md-on-success: #003824;
   --md-success-container: #005236;
@@ -565,10 +566,11 @@ pre code { background: none; padding: 0; font-size: inherit; }
 /* ---- Thanks page ------------------------------------------------------------------------------------------------------ */
 
 .people { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
-.person { display: grid; grid-template-columns: 96px minmax(0, 1fr); column-gap: 20px; align-items: center; }
+.person { display: grid; grid-template-columns: 96px minmax(0, 1fr); column-gap: 20px; align-items: center; align-content: start; }
 .person .avatar { margin: 0; width: 96px; height: 96px; overflow: hidden; background: var(--md-primary-container);
   border-radius: 42% 58% 55% 45% / 45% 45% 55% 55%; }
 .person .avatar img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.person .avatar.letter { display: grid; place-items: center; font-size: 40px; font-weight: 700; background: var(--md-tertiary-container); color: var(--md-on-tertiary-container); }
 .person .who h3 { margin: 0; font-size: 22px; }
 .person .handle { margin: 2px 0 6px; font-weight: 600; color: var(--md-primary); }
 .person .tags { margin: 0; font-size: 14px; color: var(--md-on-surface-variant); }

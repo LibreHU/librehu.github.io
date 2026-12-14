@@ -36,8 +36,8 @@ HEAD = """<!doctype html>
 <meta name="title-fr" content="{fr}">
 <meta name="description" content="{desc}">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f7f5ff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#030a2f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fef7ff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141218" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="{up}assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="{up}assets/fonts/roboto-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>

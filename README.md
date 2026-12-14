@@ -79,9 +79,10 @@ says so.
 
 Material 3 Expressive, in one stylesheet (`assets/style.css`, no framework):
 
-- colour roles generated with Google's `@material/material-color-utilities` 0.4.0 (scheme *Vibrant*, spec 2025) from
-  the LibreHU blue `#1a66d9`, light and dark; *success* / *warning* roles harmonised with it. The theme follows the
-  system until the theme button is used (`localStorage` `theme`);
+- colours: Google's **Material 3 baseline scheme** (the default theme, primary `#6750A4`), exact values of the
+  androidx tokens (`ColorLightTokens.kt`, `ColorDarkTokens.kt`, `PaletteTokens.kt`), light and dark; *success* /
+  *warning* roles harmonised with it (`@material/material-color-utilities` 0.4.0). The theme follows the system until
+  the theme button is used (`localStorage` `theme`);
 - type scale, shape scale (4 to 48 px, full) and expressive spring motion from the Compose Material 3 tokens
   (androidx), springs written as CSS `linear()` curves; `prefers-reduced-motion` turns them off;
 - font **Roboto Flex** (variable, SIL OFL 1.1, `LICENSES/OFL-1.1-RobotoFlex.txt`), served from `assets/fonts/` (no

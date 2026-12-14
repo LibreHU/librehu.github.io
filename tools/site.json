@@ -453,12 +453,12 @@
         ],
         "yes": [
           [
-            "TWRP recovery: being tested",
-            "Recovery TWRP : en essai"
+            "TWRP recovery: starts on the unit",
+            "Recovery TWRP : démarre sur l'autoradio"
           ],
           [
-            "LibreHU kernel: starts the stock Android (screen, touch, Wi-Fi, Bluetooth)",
-            "Noyau LibreHU : démarre l'Android d'origine (écran, tactile, Wi-Fi, Bluetooth)"
+            "LibreHU kernel: starts the stock Android (screen, touch, brightness, MCU, Wi-Fi, Bluetooth)",
+            "Noyau LibreHU : démarre l'Android d'origine (écran, tactile, luminosité, MCU, Wi-Fi, Bluetooth)"
           ]
         ],
         "no": [
@@ -571,7 +571,16 @@
           "Jancar JCAC10003 (AC8227L)",
           "Jancar JCAC10003 (AC8227L)"
         ],
-        "works": [],
+        "works": [
+          [
+            "LibreHU kernel under the stock Android: display, touch, brightness, MCU, Wi-Fi, Bluetooth",
+            "Noyau LibreHU sous l'Android d'origine : affichage, tactile, luminosité, MCU, Wi-Fi, Bluetooth"
+          ],
+          [
+            "TWRP of this unit, from the recovery partition",
+            "TWRP de cet autoradio, depuis la partition recovery"
+          ]
+        ],
         "totry": [
           [
             "LineageOS 15.1, 16.0 and 17.1 on the LibreHU kernel, with the TWRP of this unit",
@@ -580,8 +589,8 @@
         ],
         "issues": [
           [
-            "Not started on a unit yet: keep a full SP Flash Tool backup before trying",
-            "Pas encore démarrées sur un autoradio : gardez une sauvegarde complète SP Flash Tool avant d'essayer"
+            "LineageOS not started on a unit yet: keep a full SP Flash Tool backup before trying (<a href=\"https://github.com/LibreHU/android_device_alps_8227l_demo/blob/TWRP/scatter/README.en.md\">scatter and Readback list</a>)",
+            "LineageOS pas encore démarré sur un autoradio : gardez une sauvegarde complète SP Flash Tool avant d'essayer (<a href=\"https://github.com/LibreHU/android_device_alps_8227l_demo/blob/TWRP/scatter/README.md\">scatter et liste Readback</a>)"
           ],
           [
             "system.img alone does not start (the stock boot stays): flash the zip, or boot.img with system.img",

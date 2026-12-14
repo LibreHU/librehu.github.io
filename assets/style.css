@@ -849,3 +849,5 @@ ul.plain li + li { margin-top: 6px; }
 .changes .card .meta a { color: inherit; }
 .changes .notes { margin: 8px 0 0; font-size: 14px; line-height: 20px; color: var(--md-on-surface-variant); }
 .changes details { background: var(--md-surface-container); margin: 12px 0 0; }
+/* Long file names (scatter, images) in steps and notes: cut where needed rather than widen the page on phones */
+.steps a, .steps code, p a, p code { overflow-wrap: anywhere; }

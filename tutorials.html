@@ -32,7 +32,7 @@
   })();
 </script>
 <link rel="stylesheet" href="assets/shapes.css?v=2a7f8e7188">
-<link rel="stylesheet" href="assets/style.css?v=493483572b">
+<link rel="stylesheet" href="assets/style.css?v=47cdfbbe96">
 </head>
 <body>
 
@@ -192,11 +192,31 @@
 <h2 id="system"><span lang="en">System</span><span lang="fr">Système</span></h2>
 
 <h3 id="t-backup"><span lang="en">5. Back up the eMMC (SP Flash Tool)</span><span lang="fr">5. Sauvegarder l'eMMC (SP Flash Tool)</span></h3>
+<p><span lang="en">A copy of the whole memory of the unit except <code>userdata</code> (your apps and files, very big): the way back if anything goes wrong. Keep it on your PC and private: it holds the serial number, MAC addresses and calibration of your unit.</span><span lang="fr">Une copie de toute la mémoire de l'autoradio sauf <code>userdata</code> (vos applis et fichiers, très gros) : le retour en arrière si quelque chose se passe mal. Gardez-la sur votre PC et pour vous : elle contient le numéro de série, les adresses MAC et la calibration de votre autoradio.</span></p>
 <ol class="steps">
-  <li><span lang="en">Install SP Flash Tool and the MediaTek USB VCOM driver on a Windows or Linux PC; load the unit's scatter file (<code>MT6761_Android_scatter.txt</code>).</span><span lang="fr">Installer SP Flash Tool et le pilote USB VCOM MediaTek sur un PC Windows ou Linux ; charger le fichier scatter de l'appareil (<code>MT6761_Android_scatter.txt</code>).</span></li>
-  <li><span lang="en">Readback tab: add one line per region, with the addresses of the <a href="https://github.com/LibreHU/android_device_alps_ac8257_demo#installer">TWRP README</a> (preloader, user area up to cache, end of disk; userdata optional).</span><span lang="fr">Onglet Readback : ajouter une ligne par zone, avec les adresses du <a href="https://github.com/LibreHU/android_device_alps_ac8257_demo#installer">README de TWRP</a> (preloader, zone utilisateur jusqu'au cache, fin de disque ; userdata en option).</span></li>
-  <li><span lang="en">Start Readback, then connect the powered-off unit by USB. Keep the files private: they contain your unit's calibration and identifiers.</span><span lang="fr">Lancer Readback, puis brancher l'autoradio éteint en USB. Garder les fichiers privés : ils contiennent la calibration et les identifiants de votre autoradio.</span></li>
+  <li><span lang="en">Install SP Flash Tool v5 and the MediaTek USB VCOM driver on a Windows or Linux PC.</span><span lang="fr">Installer SP Flash Tool v5 et le pilote USB VCOM MediaTek sur un PC Windows ou Linux.</span></li>
+  <li><span lang="en">Download tab: load the scatter of your unit. UJC201: the one of its eMMC size in <a href="https://github.com/LibreHU/android_device_alps_ac8257_demo/tree/twrp/scatter">scatter/</a> (<code>boot10MiB</code> = stock table, <code>boot32MiB</code> after <code>librehu_boot32_twrp.zip</code>). JCAC10003: <a href="https://github.com/LibreHU/android_device_alps_8227l_demo/tree/TWRP/scatter">AC8227L_JCAC10003_64GB_Android_scatter.txt</a>, with the <code>preloader.bin</code> of your unit in the same folder. Never Format All nor Firmware Upgrade.</span><span lang="fr">Onglet Download : charger le scatter de votre autoradio. UJC201 : celui de sa taille d'eMMC dans <a href="https://github.com/LibreHU/android_device_alps_ac8257_demo/tree/twrp/scatter">scatter/</a> (<code>boot10MiB</code> = table d'origine, <code>boot32MiB</code> après <code>librehu_boot32_twrp.zip</code>). JCAC10003 : <a href="https://github.com/LibreHU/android_device_alps_8227l_demo/tree/TWRP/scatter">AC8227L_JCAC10003_64GB_Android_scatter.txt</a>, avec le <code>preloader.bin</code> de votre autoradio dans le même dossier. Jamais Format All ni Firmware Upgrade.</span></li>
+  <li><span lang="en">Readback tab: <strong>Add</strong> one line per row of the table of your unit below, then double-click each line to set its file, region, start and length. Add them in the tab: SP Flash Tool can ignore a hand-made <code>readback_ui_bak.xml</code>.</span><span lang="fr">Onglet Readback : <strong>Add</strong> une ligne par rangée du tableau de votre autoradio ci-dessous, puis double-cliquer chaque ligne pour régler fichier, région, début et longueur. Les ajouter dans l'onglet : SP Flash Tool peut ignorer un <code>readback_ui_bak.xml</code> fait à la main.</span></li>
+  <li><span lang="en">Click <strong>Read Back</strong>, then connect the powered-off unit by USB.</span><span lang="fr">Cliquer <strong>Read Back</strong>, puis brancher l'autoradio éteint en USB.</span></li>
 </ol>
+<h4><span lang="en">Jancar UJC201 (AC8257): 4 lines</span><span lang="fr">Jancar UJC201 (AC8257) : 4 lignes</span></h4>
+<div class="table" tabindex="0" role="region" aria-label="Table / Tableau: Jancar UJC201 (AC8257): 4 lines"><table>
+<thead><tr><th><span lang="en">Content</span><span lang="fr">Contenu</span></th><th><span lang="en">Region</span><span lang="fr">Région</span></th><th><span lang="en">Start</span><span lang="fr">Début</span></th><th><span lang="en">Length</span><span lang="fr">Longueur</span></th></tr></thead>
+<tbody>
+<tr><td><span lang="en">preloader</span><span lang="fr">preloader</span></td><td><code>EMMC_BOOT_1</code></td><td><code>0x0</code></td><td><code>0x400000</code></td></tr>
+<tr><td><span lang="en">every partition up to <code>cache</code> (all but <code>userdata</code>)</span><span lang="fr">toutes les partitions jusqu'à <code>cache</code> (toutes sauf <code>userdata</code>)</span></td><td><code>EMMC_USER</code></td><td><code>0x0</code></td><td><code>0x1A0000000</code></td></tr>
+<tr><td><span lang="en">second boot area (often empty)</span><span lang="fr">2e zone de boot (souvent vide)</span></td><td><code>EMMC_BOOT_2</code></td><td><code>0x0</code></td><td><code>0x400000</code></td></tr>
+<tr><td><span lang="en">end of the disk (otp, flashinfo, secondary GPT), 128 GB eMMC</span><span lang="fr">fin du disque (otp, flashinfo, GPT secondaire), eMMC 128 Go</span></td><td><code>EMMC_USER</code></td><td><code>0x1D1A000000</code></td><td><code>0x4000000</code></td></tr>
+</tbody></table></div>
+<h4><span lang="en">Jancar JCAC10003 (AC8227L): 3 lines</span><span lang="fr">Jancar JCAC10003 (AC8227L) : 3 lignes</span></h4>
+<div class="table" tabindex="0" role="region" aria-label="Table / Tableau: Jancar JCAC10003 (AC8227L): 3 lines"><table>
+<thead><tr><th><span lang="en">Content</span><span lang="fr">Contenu</span></th><th><span lang="en">Region</span><span lang="fr">Région</span></th><th><span lang="en">Start</span><span lang="fr">Début</span></th><th><span lang="en">Length</span><span lang="fr">Longueur</span></th></tr></thead>
+<tbody>
+<tr><td><span lang="en">preloader</span><span lang="fr">preloader</span></td><td><code>EMMC_BOOT_1</code></td><td><code>0x0</code></td><td><code>0x40000</code></td></tr>
+<tr><td><span lang="en">every partition up to <code>cache</code> (all but <code>userdata</code>)</span><span lang="fr">toutes les partitions jusqu'à <code>cache</code> (toutes sauf <code>userdata</code>)</span></td><td><code>EMMC_USER</code></td><td><code>0x0</code></td><td><code>0xB6300000</code></td></tr>
+<tr><td><span lang="en">secondary GPT (end of the disk), 64 GB eMMC</span><span lang="fr">GPT secondaire (fin du disque), eMMC 64 Go</span></td><td><code>EMMC_USER</code></td><td><code>0xE8FF80000</code></td><td><code>0x80000</code></td></tr>
+</tbody></table></div>
+<p><span lang="en">Other eMMC size: only the last line moves. Its start = number of sectors × 512 − its length; the number of sectors is given by <code>adb shell cat /sys/block/mmcblk0/size</code>. The other lines are the same for every size.</span><span lang="fr">Autre taille d'eMMC : seule la dernière ligne bouge. Son début = nombre de secteurs × 512 − sa longueur ; le nombre de secteurs est donné par <code>adb shell cat /sys/block/mmcblk0/size</code>. Les autres lignes sont les mêmes pour toutes les tailles.</span></p>
 
 <h3 id="t-twrp"><span lang="en">6. Install TWRP</span><span lang="fr">6. Installer TWRP</span></h3>
 <ol class="steps">

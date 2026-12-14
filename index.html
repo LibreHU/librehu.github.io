@@ -6,13 +6,18 @@
 <title>LibreHU – new software for Android head units</title>
 <meta name="title-en" content="LibreHU – new software for Android head units">
 <meta name="title-fr" content="LibreHU – de nouveaux logiciels pour autoradios Android">
-<meta name="description" content="LibreHU replaces the software of Jancar / Autochips AC8257 (UJC201) Android head units: service, launcher, radio, phone, Android Auto, CarPlay, TWRP, a custom kernel, and LineageOS 16.0 (test builds).">
+<meta name="description" content="LibreHU replaces the software of Jancar / Autochips AC8257 (UJC201) Android head units: service, launcher, radio, phone, Android Auto, CarPlay, TWRP, a custom kernel, and LineageOS (test builds).">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f7f5ff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#030a2f" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/roboto-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>
-  // Language before drawing: saved choice, else the browser's first French or English language, else English.
+  // Language and theme before drawing. Language: saved choice, else the browser's first French or English language,
+  // else English. Theme: saved choice (light / dark), else the system's.
   (function () {
-    var l = null;
-    try { l = localStorage.getItem("lang"); } catch (e) {}
+    var l = null, t = null;
+    try { l = localStorage.getItem("lang"); t = localStorage.getItem("theme"); } catch (e) {}
     if (l !== "fr" && l !== "en") {
       l = "en";
       var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"];
@@ -23,56 +28,81 @@
     }
     document.documentElement.setAttribute("data-lang", l);
     document.documentElement.lang = l;
+    if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
   })();
 </script>
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 
-<header class="bar">
+<a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="fr">Aller au contenu</span></a>
+<header class="appbar">
   <div class="wrap">
-    <a class="brand" href="index.html"><img src="assets/favicon.svg" alt="" width="28" height="28"> LibreHU</a>
-    <nav id="nav" aria-label="Sections">
-      <a href="index.html#download"><span lang="en">Download</span><span lang="fr">Télécharger</span></a>
-      <a href="lineageos.html"><span lang="en">LineageOS</span><span lang="fr">LineageOS</span></a>
-      <a href="changelog.html"><span lang="en">Changelog</span><span lang="fr">Nouveautés</span></a>
-      <a href="docs.html"><span lang="en">Docs</span><span lang="fr">Docs</span></a>
-      <a href="engine.html"><span lang="en">Engine</span><span lang="fr">Moteur</span></a>
-      <a href="tutorials.html"><span lang="en">Tutorials</span><span lang="fr">Tutos</span></a>
-      <a href="developers.html"><span lang="en">Developers</span><span lang="fr">Développeurs</span></a>
-      <a href="screenshots/index.html"><span lang="en">Screenshots</span><span lang="fr">Captures</span></a>
-      <a href="headunits.html"><span lang="en">Head units</span><span lang="fr">Autoradios</span></a>
-      <a href="index.html#roadmap"><span lang="en">Roadmap</span><span lang="fr">Feuille de route</span></a>
+    <button class="icon-btn menu-btn" type="button" aria-controls="drawer" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="sr">Menu</span></button>
+    <a class="brand" href="index.html"><img src="assets/favicon.svg" alt="" width="32" height="32"> LibreHU</a>
+    <nav class="primary" aria-label="Sections">
+      <a class="navlink" href="index.html#download"><span lang="en">Download</span><span lang="fr">Télécharger</span></a>
+      <a class="navlink" href="lineageos.html"><span lang="en">LineageOS</span><span lang="fr">LineageOS</span></a>
+      <a class="navlink" href="changelog.html"><span lang="en">Changelog</span><span lang="fr">Nouveautés</span></a>
+      <a class="navlink" href="docs.html"><span lang="en">Docs</span><span lang="fr">Docs</span></a>
+      <a class="navlink" href="tutorials.html"><span lang="en">Tutorials</span><span lang="fr">Tutos</span></a>
+      <div class="more">
+        <button class="navlink" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="more-menu"><span lang="en">More</span><span lang="fr">Plus</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <ul class="menu-surface" id="more-menu" hidden>
+        <li><a class="item" href="engine.html"><span lang="en">Engine</span><span lang="fr">Moteur</span></a></li>
+        <li><a class="item" href="developers.html"><span lang="en">Developers</span><span lang="fr">Développeurs</span></a></li>
+        <li><a class="item" href="screenshots/index.html"><span lang="en">Screenshots</span><span lang="fr">Captures</span></a></li>
+        <li><a class="item" href="headunits.html"><span lang="en">Head units</span><span lang="fr">Autoradios</span></a></li>
+        <li><a class="item" href="index.html#roadmap"><span lang="en">Roadmap</span><span lang="fr">Feuille de route</span></a></li>
+        <li><a class="item" href="thanks.html"><span lang="en">Thanks</span><span lang="fr">Remerciements</span></a></li>
+        </ul>
+      </div>
     </nav>
-    <a class="liberapay-link" href="https://liberapay.com/DokT/donate" rel="noopener" title="Liberapay"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M2.32 0A2.321 2.321 0 0 0 0 2.32v19.36A2.321 2.321 0 0 0 2.32 24h19.36A2.32 2.32 0 0 0 24 21.68V2.32A2.32 2.32 0 0 0 21.68 0zm9.208 3.98l-2.27 9.405a2.953 2.953 0 0 0-.073.539.853.853 0 0 0 .09.432.7.7 0 0 0 .334.302c.157.077.378.126.661.147l-.49 2.008c-.772 0-1.38-.1-1.82-.3-.441-.203-.757-.477-.947-.826a2.391 2.391 0 0 1-.278-1.2c.005-.452.068-.933.188-1.445l2.074-8.67zm3.9 3.888c.61 0 1.135.092 1.576.277.44.185.802.438 1.085.76.283.32.493.696.629 1.126.136.43.204.89.204 1.379v.001c0 .794-.13 1.52-.392 2.179a5.16 5.16 0 0 1-1.086 1.706 4.84 4.84 0 0 1-1.665 1.118c-.648.267-1.353.4-2.114.4-.37 0-.74-.033-1.11-.098l-.735 2.956H9.403l2.71-11.298c.435-.13.934-.248 1.494-.351a10.045 10.045 0 0 1 1.821-.155zm-.31 2.041a4.67 4.67 0 0 0-.98.098l-1.143 4.752c.185.044.413.065.685.065.425 0 .812-.079 1.16-.237a2.556 2.556 0 0 0 .89-.661c.244-.283.435-.623.571-1.02a4.03 4.03 0 0 0 .204-1.315c0-.468-.104-.865-.31-1.192-.207-.326-.566-.49-1.077-.49z"/></svg><span class="sr"><span lang="en">Donate (Liberapay)</span><span lang="fr">Faire un don (Liberapay)</span></span></a>
-    <a class="discord-link" href="https://discord.gg/aP4JZMavxB" rel="noopener" title="Discord"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg><span class="sr">Discord</span></a>
-    <div class="lang" role="group" aria-label="Language / Langue">
-      <button type="button" data-lang="en" aria-pressed="false">EN</button>
-      <button type="button" data-lang="fr" aria-pressed="false">FR</button>
-    </div>
-    <button class="menu" type="button" aria-controls="nav" aria-expanded="false"><span class="sr">Menu</span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <div class="seg" role="group" aria-label="Language / Langue"><button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="fr" aria-pressed="false">FR</button></div>
+    <button class="icon-btn theme-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 0 18V3z"/><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="sr"><span lang="en">Dark theme</span><span lang="fr">Thème sombre</span></span></button>
+    <a class="icon-btn liberapay-link" href="https://liberapay.com/DokT/donate" rel="noopener" title="Liberapay"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2.32 0A2.321 2.321 0 0 0 0 2.32v19.36A2.321 2.321 0 0 0 2.32 24h19.36A2.32 2.32 0 0 0 24 21.68V2.32A2.32 2.32 0 0 0 21.68 0zm9.208 3.98l-2.27 9.405a2.953 2.953 0 0 0-.073.539.853.853 0 0 0 .09.432.7.7 0 0 0 .334.302c.157.077.378.126.661.147l-.49 2.008c-.772 0-1.38-.1-1.82-.3-.441-.203-.757-.477-.947-.826a2.391 2.391 0 0 1-.278-1.2c.005-.452.068-.933.188-1.445l2.074-8.67zm3.9 3.888c.61 0 1.135.092 1.576.277.44.185.802.438 1.085.76.283.32.493.696.629 1.126.136.43.204.89.204 1.379v.001c0 .794-.13 1.52-.392 2.179a5.16 5.16 0 0 1-1.086 1.706 4.84 4.84 0 0 1-1.665 1.118c-.648.267-1.353.4-2.114.4-.37 0-.74-.033-1.11-.098l-.735 2.956H9.403l2.71-11.298c.435-.13.934-.248 1.494-.351a10.045 10.045 0 0 1 1.821-.155zm-.31 2.041a4.67 4.67 0 0 0-.98.098l-1.143 4.752c.185.044.413.065.685.065.425 0 .812-.079 1.16-.237a2.556 2.556 0 0 0 .89-.661c.244-.283.435-.623.571-1.02a4.03 4.03 0 0 0 .204-1.315c0-.468-.104-.865-.31-1.192-.207-.326-.566-.49-1.077-.49z"/></svg><span class="sr"><span lang="en">Donate (Liberapay)</span><span lang="fr">Faire un don (Liberapay)</span></span></a>
+    <a class="icon-btn discord-link" href="https://discord.gg/aP4JZMavxB" rel="noopener" title="Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg><span class="sr">Discord</span></a>
   </div>
 </header>
+<div class="scrim" hidden></div>
+<nav class="drawer" id="drawer" aria-label="Menu" aria-hidden="true">
+  <div class="drawer-head"><a class="brand" href="index.html"><img src="assets/favicon.svg" alt="" width="32" height="32"> LibreHU</a><button class="icon-btn drawer-close" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="sr"><span lang="en">Close the menu</span><span lang="fr">Fermer le menu</span></span></button></div>
+    <a class="navlink" href="index.html#download"><span lang="en">Download</span><span lang="fr">Télécharger</span></a>
+    <a class="navlink" href="lineageos.html"><span lang="en">LineageOS</span><span lang="fr">LineageOS</span></a>
+    <a class="navlink" href="changelog.html"><span lang="en">Changelog</span><span lang="fr">Nouveautés</span></a>
+    <a class="navlink" href="docs.html"><span lang="en">Docs</span><span lang="fr">Docs</span></a>
+    <a class="navlink" href="tutorials.html"><span lang="en">Tutorials</span><span lang="fr">Tutos</span></a>
+    <a class="navlink" href="engine.html"><span lang="en">Engine</span><span lang="fr">Moteur</span></a>
+    <a class="navlink" href="developers.html"><span lang="en">Developers</span><span lang="fr">Développeurs</span></a>
+    <a class="navlink" href="screenshots/index.html"><span lang="en">Screenshots</span><span lang="fr">Captures</span></a>
+    <a class="navlink" href="headunits.html"><span lang="en">Head units</span><span lang="fr">Autoradios</span></a>
+    <a class="navlink" href="index.html#roadmap"><span lang="en">Roadmap</span><span lang="fr">Feuille de route</span></a>
+    <a class="navlink" href="thanks.html"><span lang="en">Thanks</span><span lang="fr">Remerciements</span></a>
+  <div class="drawer-foot"><div class="seg" role="group" aria-label="Language / Langue"><button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="fr" aria-pressed="false">FR</button></div></div>
+</nav>
 
 
-<main>
+<main id="main">
 <div class="hero">
   <div class="wrap">
+  <div class="panel">
     <h1 lang="en">New software for your Android head unit</h1>
     <h1 lang="fr">De nouveaux logiciels pour votre autoradio Android</h1>
     <p class="lead" lang="en">LibreHU replaces the stock software of Jancar / Autochips AC8257 (UJC201) head units, piece by piece: a service that talks to the MCU, audio chip and CAN box, a car launcher, radio, phone, Android Auto, CarPlay, a phone app to set everything up, TWRP and a kernel built from source. All the source code is public on GitHub.</p>
     <p class="lead" lang="fr">LibreHU remplace, morceau par morceau, les logiciels d'origine des autoradios Jancar / Autochips AC8257 (UJC201) : un service qui parle à la MCU, à la puce audio et au boîtier CAN, un launcher pensé pour la voiture, radio, téléphone, Android Auto, CarPlay, une appli téléphone pour tout régler, TWRP et un noyau recompilé. Tout le code source est public sur GitHub.</p>
     <div class="actions">
-      <a class="btn" href="#install"><span lang="en">Get started</span><span lang="fr">Commencer</span></a>
-      <a class="btn ghost" href="tutorials.html"><span lang="en">Tutorials</span><span lang="fr">Tutos</span></a>
-      <a class="btn ghost" href="https://github.com/LibreHU"><span lang="en">Source code on GitHub</span><span lang="fr">Code source sur GitHub</span></a>
-      <a class="btn discord" href="https://discord.gg/aP4JZMavxB" rel="noopener">Discord</a>
+      <a class="btn lg" href="#download"><span lang="en">Download</span><span lang="fr">Télécharger</span></a>
+      <a class="btn lg tonal" href="#install"><span lang="en">How to install</span><span lang="fr">Comment installer</span></a>
+      <a class="btn text" href="tutorials.html"><span lang="en">Tutorials</span><span lang="fr">Tutos</span></a>
+      <a class="btn text" href="https://github.com/LibreHU"><span lang="en">Source code</span><span lang="fr">Code source</span></a>
     </div>
+    <div data-dyn="latest" aria-busy="true" aria-live="polite"><div class="skeleton" aria-hidden="true"><span></span><span></span><span></span></div><noscript><p class="dyn-state"><a href="https://github.com/LibreHU">GitHub</a></p></noscript></div>
     <div class="shots">
       <figure><img src="assets/img/launcher-home.png" width="1280" height="720" alt="LibreHU Launcher dashboard"><figcaption><span lang="en">Launcher: dashboard</span><span lang="fr">Launcher : tableau de bord</span></figcaption></figure>
       <figure><img src="assets/img/launcher-drawer.png" width="1280" height="720" alt="LibreHU Launcher app drawer" loading="lazy"><figcaption><span lang="en">Launcher: all apps</span><span lang="fr">Launcher : toutes les applis</span></figcaption></figure>
       <figure><img src="assets/img/service-vehicle.png" width="1280" height="720" alt="LibreHU service vehicle settings" loading="lazy"><figcaption><span lang="en">Service: vehicle settings</span><span lang="fr">Service : réglages du véhicule</span></figcaption></figure>
     </div>
+  </div>
   </div>
 </div>
 
@@ -120,103 +150,17 @@
     <h2 lang="fr">Télécharger</h2>
     <p class="sub" lang="en">Easiest: install <strong>LibreHU Apps</strong> only, it installs the others for your edition. Every link below is the latest build of its branch, signed with the LibreHU key; versions are read from GitHub every hour, what changed is in the <a href="changelog.html">changelog</a>.</p>
     <p class="sub" lang="fr">Le plus simple : installer seulement <strong>LibreHU Apps</strong>, qui installe les autres pour votre édition. Chaque lien ci-dessous est la dernière build de sa branche, signée avec la clé LibreHU ; les versions sont relues sur GitHub toutes les heures, ce qui a changé est dans les <a href="changelog.html">nouveautés</a>.</p>
-    <div class="table">
-      <table>
-        <thead><tr>
-          <th lang="en">App</th><th lang="fr">Appli</th>
-          <th lang="en">What it does</th><th lang="fr">Rôle</th>
-          <th lang="en">Download (APK)</th><th lang="fr">Télécharger (APK)</th>
-        </tr></thead>
-        <tbody>
-          <tr><td><strong>LibreHU Apps</strong><a class="ver" href="changelog.html#ota">v87 · <span lang="en">2026-12-05</span><span lang="fr">05/12/2026</span></a></td>
-            <td><span lang="en">Installer and updater (start here)</span><span lang="fr">Installation et mises à jour (commencer ici)</span></td>
-            <td><div class="dl"><a class="btn small" href="https://github.com/LibreHU/LibreHU-OTA-app/releases/download/latest-main/LibreHU-OTA-main.apk">APK</a></div></td></tr>
-          <tr><td><strong>LibreHU service</strong><a class="ver" href="changelog.html#service">v280 · <span lang="en">2026-12-13</span><span lang="fr">13/12/2026</span></a></td>
-            <td><span lang="en">MCU, audio, CAN, OBD, camera, standby</span><span lang="fr">MCU, audio, CAN, OBD, caméra, veille</span></td>
-            <td><div class="dl"><a class="btn small" href="https://github.com/LibreHU/LibreHU-service/releases/download/latest-main/LibreHU-service-main.apk">APK</a></div></td></tr>
-          <tr><td><strong>LibreHU Launcher</strong><a class="ver" href="changelog.html#launcher">v193 · <span lang="en">2026-12-01</span><span lang="fr">01/12/2026</span></a></td>
-            <td><span lang="en">Home screen</span><span lang="fr">Écran d&#x27;accueil</span></td>
-            <td><div class="dl"><a class="btn small" href="https://github.com/LibreHU/LibreHU-Launcher-App/releases/download/latest-librehu-service/LibreHU-Launcher-librehu-service.apk">LibreHU service</a> <a class="btn small ghost" href="https://github.com/LibreHU/LibreHU-Launcher-App/releases/download/latest-ivi/LibreHU-Launcher-ivi.apk">ivi</a> <a class="btn small ghost" href="https://github.com/LibreHU/LibreHU-Launcher-App/releases/download/latest-main/LibreHU-Launcher-main.apk"><span lang="en">generic</span><span lang="fr">générique</span></a></div></td></tr>
-          <tr><td><strong>LibreHU FM</strong><a class="ver" href="changelog.html#fm">v130 · <span lang="en">2026-12-01</span><span lang="fr">01/12/2026</span></a></td>
-            <td><span lang="en">FM and internet radio + widget</span><span lang="fr">Radio FM et internet + widget</span></td>
-            <td><div class="dl"><a class="btn small" href="https://github.com/LibreHU/LibreHU-FM-app/releases/download/latest-librehu-service/LibreHU-FM-librehu-service.apk">LibreHU service</a> <a class="btn small ghost" href="https://github.com/LibreHU/LibreHU-FM-app/releases/download/latest-ivi/LibreHU-FM-ivi.apk">ivi</a> <a class="btn small ghost" href="https://github.com/LibreHU/LibreHU-FM-app/releases/download/latest-main/LibreHU-FM-main.apk"><span lang="en">generic</span><span lang="fr">générique</span></a></div></td></tr>
-          <tr><td><strong>LibreHU Dialer</strong><a class="ver" href="changelog.html#dialer">v119 · <span lang="en">2026-12-04</span><span lang="fr">04/12/2026</span></a></td>
-            <td><span lang="en">Bluetooth phone</span><span lang="fr">Téléphone Bluetooth</span></td>
-            <td><div class="dl"><a class="btn small" href="https://github.com/LibreHU/LibreHU-dialer-app/releases/download/latest-librehu-service/LibreHU-Dialer-librehu-service.apk">LibreHU service</a> <a class="btn small ghost" href="https://github.com/LibreHU/LibreHU-dialer-app/releases/download/latest-ivi/LibreHU-Dialer-ivi.apk">ivi</a> <a class="btn small ghost" href="https://github.com/LibreHU/LibreHU-dialer-app/releases/download/latest-main/LibreHU-Dialer-main.apk"><span lang="en">generic</span><span lang="fr">générique</span></a></div></td></tr>
-          <tr><td><strong>LibreHU Widgets</strong><a class="ver" href="changelog.html#widgets">v65 · <span lang="en">2026-12-01</span><span lang="fr">01/12/2026</span></a></td>
-            <td><span lang="en">Warning lights, OBD, battery widgets</span><span lang="fr">Widgets voyants, OBD, batterie</span></td>
-            <td><div class="dl"><a class="btn small" href="https://github.com/LibreHU/LibreHU-widget-app/releases/download/latest-librehu-service/LibreHU-Widgets-librehu-service.apk">LibreHU service</a> <a class="btn small ghost" href="https://github.com/LibreHU/LibreHU-widget-app/releases/download/latest-ivi/LibreHU-Widgets-ivi.apk">ivi</a> <a class="btn small ghost" href="https://github.com/LibreHU/LibreHU-widget-app/releases/download/latest-main/LibreHU-Widgets-main.apk"><span lang="en">generic</span><span lang="fr">générique</span></a></div></td></tr>
-          <tr><td><strong>LibreHU BtnRemap</strong><a class="ver" href="changelog.html#btnremap">v70 · <span lang="en">2026-12-01</span><span lang="fr">01/12/2026</span></a></td>
-            <td><span lang="en">Steering wheel keys</span><span lang="fr">Commandes au volant</span></td>
-            <td><div class="dl"><a class="btn small" href="https://github.com/LibreHU/LibreHU-BtnRemap-app/releases/download/latest-librehu-service/LibreHU-BtnRemap-librehu-service.apk">LibreHU service</a> <a class="btn small ghost" href="https://github.com/LibreHU/LibreHU-BtnRemap-app/releases/download/latest-ivi/LibreHU-BtnRemap-ivi.apk">ivi</a> <a class="btn small ghost" href="https://github.com/LibreHU/LibreHU-BtnRemap-app/releases/download/latest-main/LibreHU-BtnRemap-main.apk"><span lang="en">generic</span><span lang="fr">générique</span></a></div></td></tr>
-          <tr><td><strong>LibreHU EasySource</strong><a class="ver" href="changelog.html#easysource">v29 · <span lang="en">2026-12-01</span><span lang="fr">01/12/2026</span></a></td>
-            <td><span lang="en">Source switcher (MODE / SRC key)</span><span lang="fr">Sélecteur de sources (touche MODE / SRC)</span></td>
-            <td><div class="dl"><a class="btn small" href="https://github.com/LibreHU/LibreHU-EasySource-app/releases/download/latest-main/LibreHU-EasySource-main.apk">APK</a></div></td></tr>
-          <tr><td><strong>LibreHU Disc</strong><a class="ver" href="changelog.html#disc">v33 · <span lang="en">2026-12-01</span><span lang="fr">01/12/2026</span></a></td>
-            <td><span lang="en">CD / DVD from a USB drive</span><span lang="fr">CD / DVD depuis un lecteur USB</span></td>
-            <td><div class="dl"><a class="btn small" href="https://github.com/LibreHU/LibreHU-disc-app/releases/download/latest-main/LibreHU-Disc-main.apk">APK</a></div></td></tr>
-          <tr><td><strong>ViPER4Android LibreHU</strong><a class="ver" href="changelog.html#viper">v318 · <span lang="en">2026-12-05</span><span lang="fr">05/12/2026</span></a></td>
-            <td><span lang="en">Sound effects</span><span lang="fr">Effets sonores</span></td>
-            <td><div class="dl"><a class="btn small" href="https://github.com/LibreHU/LibreHU-ViPER4Android-app/releases/download/latest-librehu-service/ViPER4Android-LibreHU-librehu-service.apk">APK</a></div></td></tr>
-          <tr><td><strong>Android Auto <span class="muted">(Open Headunit LibreHU)</span></strong><a class="ver" href="changelog.html#headunit">4.1.0-beta1 · <span lang="en">2026-12-05</span><span lang="fr">05/12/2026</span></a></td>
-            <td><span lang="en">Android Auto receiver</span><span lang="fr">Récepteur Android Auto</span></td>
-            <td><div class="dl"><a class="btn small" href="https://github.com/LibreHU/LibreHU-open-headunit-app/releases/download/latest-main/OpenHeadunit-LibreHU-main.apk">APK</a></div></td></tr>
-          <tr><td><strong>CarPlay <span class="muted">(xcertplay LibreHU)</span></strong><a class="ver" href="changelog.html#carplay">1.4.2 · <span lang="en">2026-12-05</span><span lang="fr">05/12/2026</span></a></td>
-            <td><span lang="en">CarPlay receiver (MFi chip)</span><span lang="fr">Récepteur CarPlay (puce MFi)</span></td>
-            <td><div class="dl"><a class="btn small" href="https://github.com/LibreHU/LibreHU-xcertplay-app/releases/download/latest-master/CarPlay-LibreHU-master.apk">APK</a></div></td></tr>
-          <tr><td><strong>LibreHU Helper</strong><a class="ver" href="changelog.html#helper">v28 · <span lang="en">2026-12-05</span><span lang="fr">05/12/2026</span></a></td>
-            <td><span lang="en">Diagnostics for porting</span><span lang="fr">Diagnostic pour le portage</span></td>
-            <td><div class="dl"><a class="btn small" href="https://github.com/LibreHU/LibreHU-helper-app/releases/download/latest-main/LibreHU-Helper-main.apk">APK</a></div></td></tr>
-          <tr><td><strong>LibreHU Bridge <span class="muted" lang="en">(phone)</span><span class="muted" lang="fr">(téléphone)</span></strong><a class="ver" href="changelog.html#bridge">v27 · <span lang="en">2026-12-13</span><span lang="fr">13/12/2026</span></a></td>
-            <td><span lang="en">Set up the head unit from your phone</span><span lang="fr">Régler l&#x27;autoradio depuis le téléphone</span></td>
-            <td><div class="dl"><a class="btn small" href="https://github.com/LibreHU/LibreHU-bridge-app/releases/download/latest-main/LibreHU-Bridge-main.apk">Android</a> <a class="btn small ghost" href="https://github.com/LibreHU/LibreHU-bridge-app/releases/download/latest-ios/LibreHU-iOS-main.ipa">iPhone (.ipa)</a></div></td></tr>
-          <tr><td><strong>LibreHU Dashcam</strong><a class="ver" href="changelog.html#dashcam">v11 · <span lang="en">2026-12-06</span><span lang="fr">06/12/2026</span></a></td>
-            <td>USB cameras, continuous recording</td>
-            <td><div class="dl"><a class="btn small" href="https://github.com/LibreHU/LibreHU-dashcam-app/releases/download/latest-main/LibreHU-Dashcam-main.apk">APK</a></div></td></tr>
-          <tr><td><strong>MCU Toolkit <span class="muted">(legacy)</span></strong><a class="ver" href="changelog.html#mcutools">v31 · <span lang="en">2026-12-01</span><span lang="fr">01/12/2026</span></a></td>
-            <td><span lang="en">Old MCU diagnostic app</span><span lang="fr">Ancienne appli de diagnostic MCU</span></td>
-            <td><div class="dl"><a class="btn small ghost" href="https://github.com/LibreHU/MCU-tools-app/releases/download/latest-main/MCU-Toolkit-main.apk">APK</a></div></td></tr>
-        </tbody>
-      </table>
-    </div>
+    <p class="note info" lang="en"><strong>Editions.</strong> <em>LibreHU service</em>: with LibreHU service, which replaces Jancar's ivi-services (recommended). <em>ivi</em>: on the stock Jancar ROM, with ivi-services. <em>generic</em>: any Android 9+ device, without head unit integration. TWRP, kernel and mods: <a href="https://github.com/LibreHU/LibreHU-flashablesZips/releases/tag/zips">flashable zips</a> (also listed in LibreHU Apps → Zips).</p>
+    <p class="note info" lang="fr"><strong>Éditions.</strong> <em>LibreHU service</em> : avec LibreHU service, qui remplace ivi-services de Jancar (recommandée). <em>ivi</em> : sur la ROM Jancar d'origine, avec ivi-services. <em>générique</em> : tout appareil Android 9 ou plus, sans intégration à l'autoradio. TWRP, noyau et mods : <a href="https://github.com/LibreHU/LibreHU-flashablesZips/releases/tag/zips">zips flashables</a> (aussi dans LibreHU Apps → Zips).</p>
+    <div data-dyn="apps" aria-busy="true" aria-live="polite"><div class="skeleton" aria-hidden="true"><span></span><span></span><span></span></div><noscript><p class="dyn-state"><a href="https://github.com/LibreHU"><span lang="en">The apps on GitHub</span><span lang="fr">Les applis sur GitHub</span></a></p></noscript></div>
     <h3 lang="en">System: TWRP, kernels and zips</h3>
     <h3 lang="fr">Système : TWRP, noyaux et zips</h3>
     <p class="sub" lang="en">Flashable zips (from TWRP, or LibreHU Apps → Zips, which checks them and installs them for you). Each one backs up the partition it replaces to <code>/sdcard/LibreHU/backup</code> first; read its warning before flashing. What each one does: <a href="docs.html#system">Docs</a>.</p>
     <p class="sub" lang="fr">Zips flashables (depuis TWRP, ou LibreHU Apps → Zips, qui les vérifie et les installe pour vous). Chacun sauvegarde d'abord la partition qu'il remplace dans <code>/sdcard/LibreHU/backup</code> ; lire son avertissement avant de flasher. Le rôle de chacun : <a href="docs.html#system">Docs</a>.</p>
-    <div class="table">
-      <table class="zips">
-        <thead><tr>
-          <th lang="en">Zip</th><th lang="fr">Zip</th>
-          <th lang="en">Download</th><th lang="fr">Télécharger</th>
-        </tr></thead>
-        <tbody>
-          <tr class="cat"><th colspan="2">Recovery</th></tr>
-          <tr><td><strong>TWRP UJC201</strong></td><td><div class="dl"><a class="btn small" href="https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/twrp-ujc201.zip">stable <small>v18</small></a> <a class="btn small ghost" href="https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/twrp-ujc201-beta.zip"><span lang="en">beta</span><span lang="fr">bêta</span> <small>b22</small></a></div></td></tr>
-          <tr class="cat"><th colspan="2"><span lang="en">Kernel</span><span lang="fr">Noyau</span></th></tr>
-          <tr><td><strong><span lang="en">Kernel 4.9.337 (stable)</span><span lang="fr">Noyau 4.9.337 (stable)</span></strong></td><td><div class="dl"><a class="btn small" href="https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/kernel-stable-4.9.337.zip"><span lang="en">kernel + modules</span><span lang="fr">noyau + modules</span> <small>r253</small></a> <a class="btn small ghost" href="https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/conn-modules-stable-4.9.337.zip"><span lang="en">modules only</span><span lang="fr">modules seuls</span> <small>r253</small></a></div></td></tr>
-          <tr><td><strong><span lang="en">LibreHU kernel 4.9.117</span><span lang="fr">Noyau LibreHU 4.9.117</span></strong></td><td><div class="dl"><a class="btn small" href="https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/kernel-librehu.zip"><span lang="en">kernel</span><span lang="fr">noyau</span> <small>r105</small></a> <a class="btn small ghost" href="https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/kernel-librehu-bootmenu.zip"><span lang="en">with boot menu</span><span lang="fr">avec menu de démarrage</span> <small>r105</small></a></div></td></tr>
-          <tr><td><strong><span lang="en">LibreHU kernel 4.9.117, connectivity built in (experimental)</span><span lang="fr">Noyau LibreHU 4.9.117, connectivité intégrée (expérimental)</span></strong></td><td><div class="dl"><a class="btn small" href="https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/kernel-connectivity.zip"><span lang="en">kernel</span><span lang="fr">noyau</span> <small>r106</small></a> <a class="btn small ghost" href="https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/kernel-connectivity-bootmenu.zip"><span lang="en">with boot menu</span><span lang="fr">avec menu de démarrage</span> <small>r106</small></a></div></td></tr>
-          <tr><td><strong><span lang="en">Back to kernel 4.9.117</span><span lang="fr">Retour au noyau 4.9.117</span></strong></td><td><div class="dl"><a class="btn small" href="https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/conn-modules-stable-restore.zip"><span lang="en">from the backup</span><span lang="fr">depuis la sauvegarde</span></a> <a class="btn small ghost" href="https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/conn-modules-stock-4.9.117.zip"><span lang="en">stock modules</span><span lang="fr">modules stock</span></a></div></td></tr>
-          <tr><td><strong><span lang="en">USB Ethernet drivers</span><span lang="fr">Pilotes Ethernet USB</span></strong></td><td><div class="dl"><a class="btn small" href="https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/usb-net.zip">zip</a> <a class="btn small ghost" href="https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/usb-net-restore.zip"><span lang="en">undo</span><span lang="fr">retour</span></a></div></td></tr>
-          <tr><td><strong>Partition boot 32 Mio</strong></td><td><div class="dl"><a class="btn small" href="https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/boot32.zip">Agrandir à 32 Mio</a> <a class="btn small ghost" href="https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/boot32-restore.zip">Revenir à 10 Mio</a></div></td></tr>
-          <tr class="cat"><th colspan="2"><span lang="en">Drivers</span><span lang="fr">Pilotes</span></th></tr>
-          <tr><td><strong><span lang="en">ViPER4Android driver (ViPERFX_RE)</span><span lang="fr">Pilote ViPER4Android (ViPERFX_RE)</span></strong></td><td><div class="dl"><a class="btn small" href="https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/viper4android-re.zip">zip <small>v2.1.2</small></a> <a class="btn small ghost" href="https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/viper4android-re-restore.zip"><span lang="en">undo</span><span lang="fr">retour</span></a></div></td></tr>
-          <tr><td><strong>Annulation d&#x27;écho et réduction de bruit WebRTC (appels)</strong></td><td><div class="dl"><a class="btn small" href="https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/ecnr-webrtc.zip">zip</a> <a class="btn small ghost" href="https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/ecnr-webrtc-restore.zip"><span lang="en">undo</span><span lang="fr">retour</span></a></div></td></tr>
-          <tr><td><strong>WPA3 (LineageOS 17.1)</strong></td><td><div class="dl"><a class="btn small" href="https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/wifi-wpa3.zip">Installer</a> <a class="btn small ghost" href="https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/wifi-wpa3-restore.zip">Revenir au supplicant d&#x27;origine</a></div></td></tr>
-          <tr class="cat"><th colspan="2"><span lang="en">Tweaks</span><span lang="fr">Réglages</span></th></tr>
-          <tr><td><strong><span lang="en">Audio: deep buffer off</span><span lang="fr">Audio : deep buffer coupé</span></strong></td><td><div class="dl"><a class="btn small" href="https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/no-deep-buffer.zip">zip</a> <a class="btn small ghost" href="https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/no-deep-buffer-restore.zip"><span lang="en">undo</span><span lang="fr">retour</span></a></div></td></tr>
-          <tr><td><strong>SuperSU</strong></td><td><div class="dl"><a class="btn small" href="https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/supersu-remove.zip"><span lang="en">remove</span><span lang="fr">retirer</span></a> <a class="btn small ghost" href="https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/supersu-restore.zip"><span lang="en">put back</span><span lang="fr">remettre</span></a></div></td></tr>
-          <tr><td><strong>Google Apps</strong></td><td><div class="dl"><a class="btn small" href="https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/gapps-remove.zip"><span lang="en">remove</span><span lang="fr">retirer</span></a> <a class="btn small ghost" href="https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/gapps-restore.zip"><span lang="en">put back</span><span lang="fr">remettre</span></a></div></td></tr>
-          <tr><td><strong><span lang="en">QuickBoot standby whitelist</span><span lang="fr">Liste blanche de la veille QuickBoot</span></strong></td><td><div class="dl"><a class="btn small" href="https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/qb-whitelist.zip"><span lang="en">keep LibreHU apps</span><span lang="fr">garder les applis LibreHU</span></a> <a class="btn small ghost" href="https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/qb-whitelist-restore.zip"><span lang="en">original list</span><span lang="fr">liste d&#x27;origine</span></a></div></td></tr>
-          <tr><td><strong><span lang="en">Jancar settings provider</span><span lang="fr">Fournisseur des réglages Jancar</span></strong></td><td><div class="dl"><a class="btn small" href="https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/jancar-settings-provider.zip"><span lang="en">install</span><span lang="fr">installer</span></a> <a class="btn small ghost" href="https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/jancar-settings-provider-restore.zip"><span lang="en">remove</span><span lang="fr">retirer</span></a></div></td></tr>
-          <tr><td><strong>Partage de connexion USB d&#x27;un téléphone Android</strong></td><td><div class="dl"><a class="btn small" href="https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/usb-tethering.zip">zip</a> <a class="btn small ghost" href="https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/usb-tethering-restore.zip"><span lang="en">undo</span><span lang="fr">retour</span></a></div></td></tr>
-        </tbody>
-      </table>
-    </div>
-    <h3><span lang="en">ROM: LineageOS 16.0 (test builds)</span><span lang="fr">ROM : LineageOS 16.0 (builds de test)</span></h3>
-    <p class="sub"><span lang="en">A real ROM for the UJC201 (Android 9, LibreHU apps built in), published at every build. Downloads, vbmeta, installation with TWRP, updates and troubleshooting: <a href="lineageos.html"><strong>LineageOS page</strong></a>.</span><span lang="fr">Une vraie ROM pour l'UJC201 (Android 9, applis LibreHU intégrées), publiée à chaque build. Téléchargements, vbmeta, installation avec TWRP, mises à jour et dépannage : <a href="lineageos.html"><strong>page LineageOS</strong></a>.</span></p>
-    <p class="note info" lang="en"><strong>Editions.</strong> <em>LibreHU service</em>: with LibreHU service, which replaces Jancar's ivi-services (recommended). <em>ivi</em>: on the stock Jancar ROM, with ivi-services. <em>generic</em>: any Android 9+ device, without head unit integration. TWRP, kernel and mods: <a href="https://github.com/LibreHU/LibreHU-flashablesZips/releases/tag/zips">flashable zips</a> (also listed in LibreHU Apps → Zips).</p>
-    <p class="note info" lang="fr"><strong>Éditions.</strong> <em>LibreHU service</em> : avec LibreHU service, qui remplace ivi-services de Jancar (recommandée). <em>ivi</em> : sur la ROM Jancar d'origine, avec ivi-services. <em>générique</em> : tout appareil Android 9 ou plus, sans intégration à l'autoradio. TWRP, noyau et mods : <a href="https://github.com/LibreHU/LibreHU-flashablesZips/releases/tag/zips">zips flashables</a> (aussi dans LibreHU Apps → Zips).</p>
+    <div data-dyn="zips" aria-busy="true" aria-live="polite"><div class="skeleton" aria-hidden="true"><span></span><span></span><span></span></div><noscript><p class="dyn-state"><a href="https://github.com/LibreHU/LibreHU-flashablesZips/releases/tag/zips"><span lang="en">The zips on GitHub</span><span lang="fr">Les zips sur GitHub</span></a></p></noscript></div>
+    <h3><span lang="en">ROMs: LineageOS (test builds)</span><span lang="fr">ROM : LineageOS (builds de test)</span></h3>
+    <p class="sub"><span lang="en">Real ROMs (LineageOS 16.0 / 17.1 for the UJC201, 15.1 to 17.1 for the JCAC10003), LibreHU apps built in, published at every build; the latest of each: Downloads, vbmeta, installation with TWRP, updates and troubleshooting: <a href="lineageos.html"><strong>LineageOS page</strong></a>.</span><span lang="fr">De vraies ROM (LineageOS 16.0 / 17.1 pour l'UJC201, 15.1 à 17.1 pour le JCAC10003), applis LibreHU intégrées, publiées à chaque build ; la dernière de chacune : Téléchargements, vbmeta, installation avec TWRP, mises à jour et dépannage : <a href="lineageos.html"><strong>page LineageOS</strong></a>.</span></p>
+    <div data-dyn="rom-summary" aria-busy="true" aria-live="polite"><div class="skeleton" aria-hidden="true"><span></span><span></span><span></span></div><noscript><p class="dyn-state"><a href="https://github.com/LibreHU/android_device_alps_ac8257_demo/releases"><span lang="en">The builds on GitHub</span><span lang="fr">Les builds sur GitHub</span></a></p></noscript></div>
   </div>
 </section>
 
@@ -244,7 +188,7 @@
     <h2 lang="fr">Compatibilité</h2>
     <p class="sub" lang="en">Developed and tested on the <strong>Jancar UJC201</strong> (Autochips AC8257, 4× Cortex-A53, PowerVR GE8300, real Android 9 shown as "12"), sold under several brands, in a Renault Clio 3 with a Hiworld CAN box. Installable is not the same as working: most features need this hardware.</p>
     <p class="sub" lang="fr">Développé et testé sur le <strong>Jancar UJC201</strong> (Autochips AC8257, 4× Cortex-A53, PowerVR GE8300, vrai Android 9 affiché « 12 »), vendu sous plusieurs marques, dans une Renault Clio 3 avec boîtier CAN Hiworld. Installable ne veut pas dire fonctionnel : la plupart des fonctions demandent ce matériel.</p>
-    <div class="table">
+    <div class="table" tabindex="0" role="region" aria-label="Table / Tableau: Compatibilité">
       <table>
         <thead><tr>
           <th lang="en">App</th><th lang="fr">Appli</th>
@@ -287,14 +231,10 @@
         <p lang="en">The official linux-stable fixes from 4.9.117 to 4.9.337 (the last 4.9 release, about 3,400 fixes touching code built for the unit) are all in, in 7 batches; the last one, 4.9.337, is the stable kernel (validated on the unit: USB, MCU, Bluetooth, Wi-Fi, hotspot, root, FM, video inputs, camera, standby). The earlier batches are kept as <code>legacy-4.9.*</code>, only to find which batch broke something.</p>
         <p lang="fr">Les correctifs officiels linux-stable de 4.9.117 à 4.9.337 (dernière version 4.9, environ 3 400 correctifs touchant le code compilé pour l'autoradio) sont tous appliqués, en 7 lots ; le dernier, 4.9.337, est le noyau stable (validé sur l'autoradio : USB, MCU, Bluetooth, Wi-Fi, point d'accès, root, FM, entrées vidéo, caméra, veille). Les lots précédents sont gardés en <code>legacy-4.9.*</code>, seulement pour retrouver celui qui aurait cassé quelque chose.</p></div>
       <div class="card"><span class="status wip"><span lang="en">in progress</span><span lang="fr">en cours</span></span><h3 lang="en">Compatible cars (CAN)</h3><h3 lang="fr">Voitures compatibles (CAN)</h3>
-        <div class="progress"><div class="label"><span lang="en">Link with the box</span><span lang="fr">Liaison avec le boîtier</span><strong><span lang="en">100%</span><span lang="fr">100 %</span></strong></div><div class="bar ok"><span style="width: 100.0%"></span></div></div>
-        <div class="progress"><div class="label"><span lang="en">Car decoded</span><span lang="fr">Voiture décodée</span><strong><span lang="en">100%</span><span lang="fr">100 %</span></strong></div><div class="bar"><span style="width: 100.0%"></span></div></div>
-        <div class="progress"><div class="label"><span lang="en">Tried on a car</span><span lang="fr">Essayée sur une voiture</span><strong><span lang="en">0.1%</span><span lang="fr">0,1 %</span></strong></div><div class="bar"><span style="width: 0.1%"></span></div></div>
-        <p class="muted" lang="en">Of the 1,785 car models of Hiworld's catalogue (Car Info 1.0.3991): 1,690 decoded by the car's own decoder, 95 by the decoder of their box maker's protocol document; tried on a car: Clio 3. 6,416 cars in 522 profiles, 511 generated. <a href="docs.html#can-cars">Which cars?</a> <a href="engine.html">How it works</a></p>
-        <p class="muted" lang="fr">Sur les 1 785 modèles de voitures du catalogue Hiworld (Car Info 1.0.3991) : 1 690 décodés par le décodeur de la voiture, 95 par celui du document de protocole de leur boîtier ; essayés sur une voiture : Clio 3. 6 416 voitures dans 522 profils, dont 511 générés. <a href="docs.html#can-cars">Quelles voitures ?</a> <a href="engine.html">Comment ça marche</a></p></div>
+        <div data-dyn="can-bars" aria-busy="true" aria-live="polite"><div class="skeleton" aria-hidden="true"><span></span><span></span><span></span></div><noscript><p class="dyn-state"><a href="https://github.com/LibreHU/LibreHU-car-profiles"><span lang="en">LibreHU-car-profiles on GitHub</span><span lang="fr">LibreHU-car-profiles sur GitHub</span></a></p></noscript></div></div>
       <div class="card"><span class="status wip"><span lang="en">test builds</span><span lang="fr">builds de test</span></span><h3 lang="en">LineageOS ROMs</h3><h3 lang="fr">ROM LineageOS</h3>
-        <p lang="en">A real ROM, not a GSI: LineageOS 16.0 (Android 9) for the UJC201, with the LibreHU apps built in and precompiled, on the kernel above. <strong>It boots</strong> since 12/11/2026: test builds published at every build, with updates through the LineageOS app; standby and touch wake-up still being fixed (green hardware video fixed in the build after <code>1ec65bc</code>). Later LineageOS versions are planned once it is complete. The vendor partition stays the one of your unit, never published. <a href="lineageos.html">Download and install</a>.</p>
-        <p lang="fr">Une vraie ROM, pas une GSI : LineageOS 16.0 (Android 9) pour l'UJC201, avec les applis LibreHU intégrées et précompilées, sur le noyau ci-dessus. <strong>Elle démarre</strong> depuis le 12/11/2026 : builds de test publiés à chaque build, avec mises à jour par l'appli de LineageOS ; veille et réveil du tactile encore en correction (vidéo matérielle verte corrigée dans le build d'après <code>1ec65bc</code>). Des versions plus récentes de LineageOS sont prévues une fois celle-ci complète. La partition vendor reste celle de votre autoradio, jamais publiée. <a href="lineageos.html">Télécharger et installer</a>.</p></div>
+        <p lang="en">Real ROMs, not GSIs, with the LibreHU apps built in and precompiled. UJC201 (AC8257): LineageOS 16.0 (Android 9) <strong>boots</strong> since 12/11/2026, updates through the LineageOS app; 17.1 (Android 10) experimental. JCAC10003 (AC8227L): 15.1, 16.0 and 17.1 first builds, not tried on a unit yet. The vendor partition stays the one of your unit, never published. <a href="lineageos.html">Builds, status and install</a>.</p>
+        <p lang="fr">De vraies ROM, pas des GSI, avec les applis LibreHU intégrées et précompilées. UJC201 (AC8257) : LineageOS 16.0 (Android 9) <strong>démarre</strong> depuis le 12/11/2026, mises à jour par l'appli de LineageOS ; 17.1 (Android 10) expérimentale. JCAC10003 (AC8227L) : premiers builds 15.1, 16.0 et 17.1, pas encore essayés sur un autoradio. La partition vendor reste celle de votre autoradio, jamais publiée. <a href="lineageos.html">Builds, état et installation</a>.</p></div>
       <div class="card"><span class="status wip"><span lang="en">in progress</span><span lang="fr">en cours</span></span><h3 lang="en">Calls and other boards</h3><h3 lang="fr">Appels et autres cartes</h3>
         <p lang="en">Open-source echo canceller for calls (WebRTC) in place of the licensed uVoice library; incoming calls on boards with a 4G modem (experimental, in the service); boards with a ROHM BU32107 or AKM AK7604 sound processor (detected, not driven yet); VoLTE later.</p>
         <p lang="fr">Annulation d'écho open source pour les appels (WebRTC) à la place de la bibliothèque uVoice sous licence ; appels entrants sur les cartes avec modem 4G (expérimental, dans le service) ; cartes à processeur de son ROHM BU32107 ou AKM AK7604 (détectées, pas encore pilotées) ; VoLTE plus tard.</p></div>
@@ -356,13 +296,23 @@
 
 <footer>
   <div class="wrap">
-    <span lang="en">LibreHU — independent project, not affiliated with Jancar, Autochips, Google or Apple.</span>
-    <span lang="fr">LibreHU — projet indépendant, sans lien avec Jancar, Autochips, Google ou Apple.</span>
-    <span><a href="https://github.com/LibreHU">GitHub</a> · <a href="https://discord.gg/aP4JZMavxB">Discord</a> · <a href="mailto:librehu@proton.me">Contact</a> · <a href="https://liberapay.com/DokT/donate"><span lang="en">Donate</span><span lang="fr">Faire un don</span></a> · <a href="docs.html">Docs</a> · <a href="tutorials.html"><span lang="en">Tutorials</span><span lang="fr">Tutos</span></a> · <a href="developers.html"><span lang="en">Developers</span><span lang="fr">Développeurs</span></a> · <a href="thanks.html"><span lang="en">Thanks</span><span lang="fr">Remerciements</span></a> · <a href="developers.html#licences">Licence</a></span>
+    <p><span lang="en">LibreHU — independent project, not affiliated with Jancar, Autochips, Google or Apple.</span><span lang="fr">LibreHU — projet indépendant, sans lien avec Jancar, Autochips, Google ou Apple.</span></p>
+    <nav aria-label="Links / Liens">
+      <a href="https://github.com/LibreHU">GitHub</a>
+      <a href="https://discord.gg/aP4JZMavxB">Discord</a>
+      <a href="mailto:librehu@proton.me">Contact</a>
+      <a href="https://liberapay.com/DokT/donate"><span lang="en">Donate</span><span lang="fr">Faire un don</span></a>
+      <a href="docs.html">Docs</a>
+      <a href="tutorials.html"><span lang="en">Tutorials</span><span lang="fr">Tutos</span></a>
+      <a href="developers.html"><span lang="en">Developers</span><span lang="fr">Développeurs</span></a>
+      <a href="thanks.html"><span lang="en">Thanks</span><span lang="fr">Remerciements</span></a>
+      <a href="developers.html#licences">Licence</a>
+    </nav>
   </div>
 </footer>
 
 <script src="assets/lang.js"></script>
+<script src="assets/site.js"></script>
 </body>
 </html>
 

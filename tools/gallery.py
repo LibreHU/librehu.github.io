@@ -57,7 +57,7 @@ def main() -> None:
         cover = next((c for c in ("home", "main", "apps", "report", "favorites", "settings") if c in names), names[0])
         cards.append(
             f'<a class="card shot-card" href="{app}.html"><img src="../assets/shots/{app}/{cover}.png" width="1280" height="720" '
-            f'loading="lazy" alt="{html.escape(en_name)}"><h3>{t(en_name, fr_name)}</h3><p>{t(en_blurb, fr_blurb)} '
+            f'loading="lazy" alt="{html.escape(en_name)}"><h2>{t(en_name, fr_name)}</h2><p>{t(en_blurb, fr_blurb)} '
             f'· {len(names)} <t>screens<fr>écrans</t></p></a>'
         )
         figs = []

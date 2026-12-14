@@ -6,13 +6,13 @@ Site de LibreHU, publié par GitHub Pages sur <https://librehu.github.io>.
 | Page | Content |
 |---|---|
 | `index.html` | features, downloads (latest build of each app and edition), install, compatibility, roadmap (custom kernel, LineageOS, other platforms), Discord, FAQ |
-| `lineageos.html` | LineageOS 16.0 ROM: status, latest builds (from the GitHub releases of the device tree), vbmeta, installation with TWRP, updates, troubleshooting, back to stock |
+| `lineageos.html` | LineageOS ROMs (UJC201: 16.0, 17.1; JCAC10003: 15.1 to 17.1): status, builds of each head unit and version, TWRP and boot menu builds (read live from GitHub), vbmeta, installation with TWRP, updates, troubleshooting, back to stock |
 | `docs.html` | user documentation of every app |
 | `tutorials.html` | step-by-step tutorials |
 | `developers.html` | technical reference: hardware, MCU and CAN protocols, service API, Bridge protocol, build, CI, kernel, TWRP, LineageOS, porting |
 | `screenshots/` | gallery: one page per app |
 | `headunits.html` | Android head unit chips, real and displayed Android versions, sources |
-| `changelog.html` | every change of the apps, kernel, TWRP and zips (commits, versions published), generated |
+| `changelog.html` | every change of the apps, kernel, TWRP, ROMs and zips (commits, versions published), with a filter and a search |
 
 ## Sources and build
 
@@ -25,7 +25,9 @@ python3 tools/build.py     # src/**/*.html -> *.html
 ```
 
 Shorthand in `src/` (see `tools/build.py`): `<t>English<fr>Français</t>` for inline text, `<p bi>English<fr>Français</p>`
-for any element, `{{head:…}}`, `{{bar:<page>}}`, `{{foot}}` for the shared head, top bar and footer.
+for any element, `{{head:…}}`, `{{bar:<page>}}`, `{{foot}}` for the shared head, top app bar and footer. `build.py` also
+makes every box that scrolls sideways (tables, diagrams, code) reachable with the keyboard, named after the heading
+above it.
 
 ## Versions and changelog, updated every hour / Versions et nouveautés, mises à jour toutes les heures
 
@@ -41,13 +43,52 @@ a kernel or a zip updates the site with nothing to do by hand:
 - The same run reads the built-in car profiles of LibreHU service at its published commit into `data/can.json`
   (protocol, messages decoded, cars, the first service version of each car, kept from run to run; seeds in
   `tools/site.json` → `can` for the cars older than the table): the table of `docs.html#can-cars`.
-- `tools/build.py` fills `{{apps}}`, `{{zips}}`, `{{changelog}}` and `{{can_cars}}` from them; `tools/site.json` adds what the site
+- The same run reads the builds of the device repositories (ROMs, TWRP, boot menu of the UJC201 and the JCAC10003),
+  as `tools/site.json` → `builds` describes them (a regular expression on the release tag; group 1 = the LineageOS
+  version), into `data/releases.json` → `builds`. A new head unit or ROM version is one line there.
+- `tools/build.py` writes from them the small files the pages read: `data/web.json` (apps, zips, device builds, CAN
+  numbers), `data/log.json` (changelog) and `data/can-web.json` (cars table); `tools/site.json` adds what the site
   shows on top (English / French roles, order, editions, short names of the zips). An app added to the catalog appears
   with its catalog name until it gets a line there.
-- `.github/workflows/releases.yml` runs both every hour (and on a push of `src/`, `tools/`), then commits the pages
-  if something changed. GitHub may delay scheduled runs and disables them after 60 days without activity in the
+
+### Nothing written by hand in the pages / Rien d'écrit à la main dans les pages
+
+Downloads, builds, versions, the changelog and the CAN numbers are **not in the HTML**: `assets/site.js` draws them
+when the page opens.
+
+| In `src/` | Drawn from |
+|---|---|
+| `<div data-dyn="apps">`, `"zips"` | `data/web.json` (download tables of `index.html`, edition picker kept in `localStorage`) |
+| `<div data-dyn="builds" data-kind="rom">`, `"twrp,bootmenu"` | the **GitHub API, live** (`/repos/<device repo>/releases`, kept 15 min in `sessionStorage`), else `data/web.json`; head unit and version picker |
+| `<div data-dyn="rom-summary">`, `"latest"` | same: the latest build of each head unit and version, the latest releases in the hero |
+| `<div data-dyn="changelog">` | `data/log.json`: months, days, filter by component (`changelog.html#<id>`), search |
+| `<div data-dyn="can-bars">`, `"can-cars">`, `{{can_n_<key>_<en\|fr>}}` | `data/web.json`, `data/can-web.json` |
+| `<a data-dl="zip:<id>">`, `zip:<prefix>*`, `app:<id>[:<branch>]`, `build:<source>[:<version>]:<file regex>` | the current file; the `href` written in the page stays when the data cannot be read |
+
+Each container shows a loading placeholder, then the data, an empty state or an error with a link to GitHub; readers
+without JavaScript get that link (`<noscript>`). The live GitHub API is unauthenticated (60 requests an hour per
+visitor's IP, one per device repository per 15 minutes here): when it refuses, the hourly copy is shown and the page
+says so.
+
+- `.github/workflows/releases.yml` runs both every hour (and on a push of `src/`, `tools/`), then commits `data/`
+  (and the pages) if something changed. GitHub may delay scheduled runs and disables them after 60 days without activity in the
   repository ([docs](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows)):
   *Actions → Releases → Run workflow* starts one by hand.
+
+## Theme / Thème
+
+Material 3 Expressive, in one stylesheet (`assets/style.css`, no framework):
+
+- colour roles generated with Google's `@material/material-color-utilities` 0.4.0 (scheme *Vibrant*, spec 2025) from
+  the LibreHU blue `#1a66d9`, light and dark; *success* / *warning* roles harmonised with it. The theme follows the
+  system until the theme button is used (`localStorage` `theme`);
+- type scale, shape scale (4 to 48 px, full) and expressive spring motion from the Compose Material 3 tokens
+  (androidx), springs written as CSS `linear()` curves; `prefers-reduced-motion` turns them off;
+- font **Roboto Flex** (variable, SIL OFL 1.1, `LICENSES/OFL-1.1-RobotoFlex.txt`), served from `assets/fonts/` (no
+  request to a third party);
+- components: top app bar (5 places + *More* menu; navigation drawer under 1100 px), segmented buttons (language,
+  edition, head unit, version), filled / tonal / outlined / text buttons with shape morph on press, chips, cards,
+  expansion panels, linear progress, skip link, visible focus ring (3 px).
 
 ## Languages / Langues
 

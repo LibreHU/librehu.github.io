@@ -6,10 +6,13 @@ Shorthand in the sources, expanded into the two languages the pages carry (CSS s
   <p class="x" bi>English<fr>Français</p>     -> <p class="x"><span lang="en">…</span><span lang="fr">…</span></p>
     (any tag: h1-h4, p, li, td, th, summary, figcaption…; one element, so ids and table columns stay single;
     the tag must not contain itself)
-  {{head:<en title>|<fr title>|<description>}}, {{bar:<page>}}, {{foot}}: shared head, top bar, footer.
-  {{lineage}}: the LineageOS builds (files of the latest, older ones), from data/releases.json ("lineage").
-  {{apps}}, {{zips}}, {{changelog}}: download tables and changelog, from data/releases.json and data/changelog.json
-    (written by tools/releases.py from what LibreHU Apps reads) and tools/site.json.
+  {{head:<en title>|<fr title>|<description>}}, {{bar:<page>}}, {{foot}}: shared head, top app bar, footer.
+  <div data-dyn="apps|zips|rom-summary|builds|changelog|can-cars|can-bars"></div>: filled at load time by
+    assets/site.js from data/web.json, data/log.json, data/can-web.json (written here from data/releases.json,
+    data/changelog.json, data/can.json and tools/site.json; the builds are also read live from the GitHub API).
+  <a data-dl="zip:<id>|zip:<prefix>*|app:<id>[:<branch>]|build:<source>[:<version>]:<file pattern>" href="<fallback>">:
+    links that site.js points at the current file (the href stays as written when the data cannot be read).
+  {{can_n_<key>_<en|fr>}}: a CAN coverage number (data/can.json), refreshed by site.js.
 
 Run from the repository root: python3 tools/build.py   (writes <name>.html next to index.html)
 """
@@ -32,12 +35,17 @@ HEAD = """<!doctype html>
 <meta name="title-en" content="{en}">
 <meta name="title-fr" content="{fr}">
 <meta name="description" content="{desc}">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f7f5ff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#030a2f" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="{up}assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="{up}assets/fonts/roboto-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>
-  // Language before drawing: saved choice, else the browser's first French or English language, else English.
+  // Language and theme before drawing. Language: saved choice, else the browser's first French or English language,
+  // else English. Theme: saved choice (light / dark), else the system's.
   (function () {{
-    var l = null;
-    try {{ l = localStorage.getItem("lang"); }} catch (e) {{}}
+    var l = null, t = null;
+    try {{ l = localStorage.getItem("lang"); t = localStorage.getItem("theme"); }} catch (e) {{}}
     if (l !== "fr" && l !== "en") {{
       l = "en";
       var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"];
@@ -48,23 +56,28 @@ HEAD = """<!doctype html>
     }}
     document.documentElement.setAttribute("data-lang", l);
     document.documentElement.lang = l;
+    if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
   }})();
 </script>
 <link rel="stylesheet" href="{up}assets/style.css">
 </head>
 <body>"""
 
+# Top app bar: the five main places; the others in the "More" menu (wide screens) and in the drawer (small screens).
 NAV = [
     ("index.html#download", "Download", "Télécharger"),
     ("lineageos.html", "LineageOS", "LineageOS"),
     ("changelog.html", "Changelog", "Nouveautés"),
     ("docs.html", "Docs", "Docs"),
-    ("engine.html", "Engine", "Moteur"),
     ("tutorials.html", "Tutorials", "Tutos"),
+]
+MORE = [
+    ("engine.html", "Engine", "Moteur"),
     ("developers.html", "Developers", "Développeurs"),
     ("screenshots/index.html", "Screenshots", "Captures"),
     ("headunits.html", "Head units", "Autoradios"),
     ("index.html#roadmap", "Roadmap", "Feuille de route"),
+    ("thanks.html", "Thanks", "Remerciements"),
 ]
 
 DISCORD = "https://discord.gg/aP4JZMavxB"
@@ -72,42 +85,79 @@ DISCORD_PATH = re.search(r'd="([^"]+)"', (ROOT / "assets" / "discord.svg").read_
 LIBERAPAY = "https://liberapay.com/DokT/donate"
 LIBERAPAY_PATH = re.search(r'd="([^"]+)"', (ROOT / "assets" / "liberapay.svg").read_text()).group(1)
 
+ICON = {
+    "menu": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+    "close": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+    "down": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    "theme": '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 0 18V3z"/><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
+}
+
+
+def link(up: str, href: str, en: str, fr: str, page: str, cls: str = "navlink") -> str:
+    current = ' aria-current="page"' if "#" not in href and href == page else ""
+    return f'<a class="{cls}" href="{up}{href}"{current}><span lang="en">{en}</span><span lang="fr">{fr}</span></a>'
+
+
+def seg() -> str:
+    return ('<div class="seg" role="group" aria-label="Language / Langue">'
+            '<button type="button" data-lang="en" aria-pressed="false">EN</button>'
+            '<button type="button" data-lang="fr" aria-pressed="false">FR</button></div>')
+
 
 def bar(page: str, up: str) -> str:
-    links = []
-    for href, en, fr in NAV:
-        current = ' aria-current="page"' if "#" not in href and href == page else ""
-        links.append(f'<a href="{up}{href}"{current}><span lang="en">{en}</span><span lang="fr">{fr}</span></a>')
-    nav = "\n      ".join(links)
+    main = "\n      ".join(link(up, h, en, fr, page) for h, en, fr in NAV)
+    more = "\n        ".join(f"<li>{link(up, h, en, fr, page, 'item')}</li>" for h, en, fr in MORE)
+    in_more = ' has-current' if any("#" not in h and h == page for h, _, _ in MORE) else ""
+    drawer = "\n    ".join(link(up, h, en, fr, page) for h, en, fr in NAV + MORE)
+    brand = f'<a class="brand" href="{up}index.html"><img src="{up}assets/favicon.svg" alt="" width="32" height="32"> LibreHU</a>'
     return f"""
-<header class="bar">
+<a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="fr">Aller au contenu</span></a>
+<header class="appbar">
   <div class="wrap">
-    <a class="brand" href="{up}index.html"><img src="{up}assets/favicon.svg" alt="" width="28" height="28"> LibreHU</a>
-    <nav id="nav" aria-label="Sections">
-      {nav}
+    <button class="icon-btn menu-btn" type="button" aria-controls="drawer" aria-expanded="false">{ICON["menu"]}<span class="sr">Menu</span></button>
+    {brand}
+    <nav class="primary" aria-label="Sections">
+      {main}
+      <div class="more">
+        <button class="navlink{in_more}" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="more-menu"><span lang="en">More</span><span lang="fr">Plus</span>{ICON["down"]}</button>
+        <ul class="menu-surface" id="more-menu" hidden>
+        {more}
+        </ul>
+      </div>
     </nav>
-    <a class="liberapay-link" href="{LIBERAPAY}" rel="noopener" title="Liberapay"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="{LIBERAPAY_PATH}"/></svg><span class="sr"><span lang="en">Donate (Liberapay)</span><span lang="fr">Faire un don (Liberapay)</span></span></a>
-    <a class="discord-link" href="{DISCORD}" rel="noopener" title="Discord"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="{DISCORD_PATH}"/></svg><span class="sr">Discord</span></a>
-    <div class="lang" role="group" aria-label="Language / Langue">
-      <button type="button" data-lang="en" aria-pressed="false">EN</button>
-      <button type="button" data-lang="fr" aria-pressed="false">FR</button>
-    </div>
-    <button class="menu" type="button" aria-controls="nav" aria-expanded="false"><span class="sr">Menu</span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    {seg()}
+    <button class="icon-btn theme-btn" type="button" aria-pressed="false">{ICON["theme"]}<span class="sr"><span lang="en">Dark theme</span><span lang="fr">Thème sombre</span></span></button>
+    <a class="icon-btn liberapay-link" href="{LIBERAPAY}" rel="noopener" title="Liberapay"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="{LIBERAPAY_PATH}"/></svg><span class="sr"><span lang="en">Donate (Liberapay)</span><span lang="fr">Faire un don (Liberapay)</span></span></a>
+    <a class="icon-btn discord-link" href="{DISCORD}" rel="noopener" title="Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="{DISCORD_PATH}"/></svg><span class="sr">Discord</span></a>
   </div>
-</header>"""
+</header>
+<div class="scrim" hidden></div>
+<nav class="drawer" id="drawer" aria-label="Menu" aria-hidden="true">
+  <div class="drawer-head">{brand}<button class="icon-btn drawer-close" type="button">{ICON["close"]}<span class="sr"><span lang="en">Close the menu</span><span lang="fr">Fermer le menu</span></span></button></div>
+    {drawer}
+  <div class="drawer-foot">{seg()}</div>
+</nav>"""
 
 
 def foot(up: str) -> str:
+    links = [("https://github.com/LibreHU", "GitHub", "GitHub"), (DISCORD, "Discord", "Discord"),
+             ("mailto:librehu@proton.me", "Contact", "Contact"), (LIBERAPAY, "Donate", "Faire un don"),
+             (f"{up}docs.html", "Docs", "Docs"), (f"{up}tutorials.html", "Tutorials", "Tutos"),
+             (f"{up}developers.html", "Developers", "Développeurs"), (f"{up}thanks.html", "Thanks", "Remerciements"),
+             (f"{up}developers.html#licences", "Licence", "Licence")]
+    nav = "\n      ".join(f'<a href="{h}">{both(en, fr)}</a>' for h, en, fr in links)
     return f"""
 <footer>
   <div class="wrap">
-    <span lang="en">LibreHU — independent project, not affiliated with Jancar, Autochips, Google or Apple.</span>
-    <span lang="fr">LibreHU — projet indépendant, sans lien avec Jancar, Autochips, Google ou Apple.</span>
-    <span><a href="https://github.com/LibreHU">GitHub</a> · <a href="{DISCORD}">Discord</a> · <a href="mailto:librehu@proton.me">Contact</a> · <a href="{LIBERAPAY}"><span lang="en">Donate</span><span lang="fr">Faire un don</span></a> · <a href="{up}docs.html">Docs</a> · <a href="{up}tutorials.html"><span lang="en">Tutorials</span><span lang="fr">Tutos</span></a> · <a href="{up}developers.html"><span lang="en">Developers</span><span lang="fr">Développeurs</span></a> · <a href="{up}thanks.html"><span lang="en">Thanks</span><span lang="fr">Remerciements</span></a> · <a href="{up}developers.html#licences">Licence</a></span>
+    <p><span lang="en">LibreHU — independent project, not affiliated with Jancar, Autochips, Google or Apple.</span><span lang="fr">LibreHU — projet indépendant, sans lien avec Jancar, Autochips, Google ou Apple.</span></p>
+    <nav aria-label="Links / Liens">
+      {nav}
+    </nav>
   </div>
 </footer>
 
 <script src="{up}assets/lang.js"></script>
+<script src="{up}assets/site.js"></script>
 </body>
 </html>
 """
@@ -189,80 +239,6 @@ def zip_version(v: str) -> str:
     return v if re.match(r"^[rvb]\d", v) else ""
 
 
-def apps_rows(rel: dict, conf: dict) -> str:
-    def order(a):
-        return conf["apps"].get(a["id"], {}).get("order", 90), a["name"].lower()
-
-    rows = []
-    for a in sorted(rel["apps"], key=order):
-        c = conf["apps"].get(a["id"], {})
-        name = esc(c.get("name", a["name"]))
-        if c.get("note"):
-            name += f' <span class="muted">({esc(c["note"])})</span>'
-        elif c.get("note_en"):
-            name += f' <span class="muted" lang="en">({esc(c["note_en"])})</span><span class="muted" lang="fr">({esc(c["note_fr"])})</span>'
-        role = both(esc(c["en"]), esc(c["fr"])) if "en" in c else esc(a.get("description", ""))
-        builds = a.get("builds") or []
-        if a.get("tagged") or not builds:
-            buttons = [f'<a class="btn small ghost" href="{WEB}/{esc(a["repo"])}/releases">Releases</a>']
-        else:
-            buttons = []
-            for i, b in enumerate(builds):
-                if b.get("label"):
-                    label = esc(b["label"])
-                elif len(builds) > 1:
-                    e = conf["editions"].get(b["branch"])
-                    label = both(esc(e["en"]), esc(e["fr"])) if e else esc(b["branch"])
-                else:
-                    label = "APK"
-                ghost = " ghost" if i or c.get("ghost") else ""
-                buttons.append(f'<a class="btn small{ghost}" href="{esc(b["url"])}">{label}</a>')
-        ver = ""
-        if builds:
-            b = builds[0]
-            when = short_date(b.get("date", ""))
-            ver = (f'<a class="ver" href="changelog.html#{esc(a["id"])}">{esc(app_version(b))}'
-                   + (f" · {when}" if when else "") + "</a>")
-        rows.append(f'<tr><td><strong>{name}</strong>{ver}</td>\n            <td>{role}</td>\n'
-                    f'            <td><div class="dl">{" ".join(buttons)}</div></td></tr>')
-    return "\n          ".join(rows)
-
-
-def zips_rows(rel: dict, conf: dict) -> str:
-    index = rel["zips"]
-    every = {z["id"]: z for z in index["zips"]}
-    shown = [z for z in index["zips"] if not z.get("hidden")]
-    groups = {}
-    for z in shown:
-        groups.setdefault(z.get("group") or z["id"], []).append(z)
-    rows = []
-    for cat in index["categories"]:
-        subs = [s["id"] for s in cat.get("subcategories", [])]
-        members = [(k, v) for k, v in groups.items() if v[0].get("category") == cat["id"]]
-        if not members:
-            continue
-        members.sort(key=lambda kv: (conf["zip_groups"].get(kv[0], {}).get("order", 50),
-                                     subs.index(kv[1][0]["subcategory"]) if kv[1][0].get("subcategory") in subs else 99,
-                                     min(z.get("order", 999) for z in kv[1]), kv[0]))
-        rows.append(f'<tr class="cat"><th colspan="2">{both(esc(cat["name"]), esc(cat.get("name_fr", cat["name"])))}</th></tr>')
-        for key, items in members:
-            g = conf["zip_groups"].get(key)
-            title = both(esc(g["en"]), esc(g["fr"])) if g else esc(items[0].get("group_name") or items[0]["name"])
-            ids = {z["id"] for z in items}
-            buttons = []
-            for i, z in enumerate(sorted(items, key=lambda z: z.get("order", 999))):
-                v = conf["zip_variants"].get(z["id"])
-                label = both(esc(v["en"]), esc(v["fr"])) if v else (esc(z["variant"]) if z.get("variant") else "zip")
-                version = zip_version(z.get("version", ""))
-                tail = f" <small>{esc(version)}</small>" if version else ""
-                buttons.append(f'<a class="btn small{" ghost" if i else ""}" href="{esc(z["url"])}">{label}{tail}</a>')
-                r = every.get(z.get("restore", ""))
-                if r and r.get("hidden") and r["id"] not in ids:
-                    buttons.append(f'<a class="btn small ghost" href="{esc(r["url"])}">{both("undo", "retour")}</a>')
-            rows.append(f'<tr><td><strong>{title}</strong></td><td><div class="dl">{" ".join(buttons)}</div></td></tr>')
-    return "\n          ".join(rows)
-
-
 def tag(name: str) -> str:
     """Name in a changelog line: without LibreHU (service, Launcher, Apps…)."""
     return re.sub(r"\s+", " ", re.sub(r"\bLibreHU\b", "", name)).strip() or name
@@ -277,83 +253,6 @@ def components(rel: dict, conf: dict) -> dict:
     for s in conf["system"]:
         out[s["id"]] = (s["en"], s["fr"])
     return out
-
-
-def changelog(rel: dict, log: dict, conf: dict) -> str:
-    names = components(rel, conf)
-    branches = {a["id"]: a["branches"] for a in rel["apps"]}
-    branches.update({s["id"]: s.get("branches", []) for s in conf["system"]})
-    entries = [e for e in log["entries"] if not e.get("quiet") and e.get("c") in names]
-    present = {e["c"] for e in entries}
-
-    def option(lang):
-        opts = [f'<option value="">{"Everything" if lang == "en" else "Tout"}</option>']
-        groups = (("Apps", "Applis", [c for c in names if c in branches and c not in {s["id"] for s in conf["system"]}]),
-                  ("System", "Système", [s["id"] for s in conf["system"]]))
-        for en, fr, ids in groups:
-            items = "".join(f'<option value="{esc(c)}">{esc(names[c][0 if lang == "en" else 1])}</option>'
-                            for c in ids if c in present)
-            if items:
-                opts.append(f'<optgroup label="{en if lang == "en" else fr}">{items}</optgroup>')
-        return "".join(opts)
-
-    out = ['<div class="log-filter">',
-           f'  <label lang="en" for="log-en">Show</label><select lang="en" id="log-en">{option("en")}</select>',
-           f'  <label lang="fr" for="log-fr">Afficher</label><select lang="fr" id="log-fr">{option("fr")}</select>',
-           '</div>', '<div class="log">']
-    month = day = None
-    first = True
-    for e in entries:
-        d = e["d"][:10]
-        if d[:7] != month:
-            if day:
-                out.append("</ul></div>")
-            if month:
-                out.append("</details>")
-            month, day = d[:7], None
-            y, m = int(d[:4]), int(d[5:7])
-            count = sum(1 for x in entries if x["d"][:7] == month)
-            out.append(f'<details class="month"{" open" if first else ""}><summary>'
-                       f'{both(f"{MONTHS_EN[m - 1]} {y}", f"{MONTHS_FR[m - 1]} {y}")} <span class="count">{count}</span></summary>')
-            first = False
-        if d != day:
-            if day:
-                out.append("</ul></div>")
-            day = d
-            w = datetime.date(int(d[:4]), int(d[5:7]), int(d[8:10])).weekday()
-            dd, mm = int(d[8:10]), int(d[5:7])
-            out.append(f'<div class="day-block"><h3 class="day">{both(f"{DAYS_EN[w]}, {MONTHS_EN[mm - 1]} {dd}", f"{DAYS_FR[w]} {dd} {MONTHS_FR[mm - 1]}")}</h3><ul>')
-        en, fr = names[e["c"]]
-        label = f'<span class="tag" title="{esc(en)}">{both(esc(tag(en)), esc(tag(fr)))}</span>'
-        if e["k"] == "release":
-            v = esc(e.get("v", ""))
-            if e["c"] == "twrp":
-                what = both("stable, in LibreHU Apps", "stable, dans LibreHU Apps") if e.get("stable") else both("beta build", "build bêta")
-                text = f'<strong>{v}</strong> {what}'
-            elif e["c"] == "lineage":
-                text = (f'<strong>{esc(e.get("n", ""))} ({v})</strong> '
-                        f'{both("build published", "build publiée")}')
-            elif e.get("g"):
-                g = conf["zip_groups"].get(e["g"])
-                n = both(esc(g["en"]), esc(g["fr"])) if g else esc(e.get("n", ""))
-                text = f'<strong>{n} {esc(zip_version(e.get("v", "")) or v)}</strong> {both("in LibreHU Apps", "dans LibreHU Apps")}'
-            else:
-                text = f'<strong>v{v}</strong> {both("in LibreHU Apps", "dans LibreHU Apps")}'
-            out.append(f'<li class="rel" data-c="{esc(e["c"])}">{label}<a class="m" href="{esc(e.get("u", ""))}">{text}</a></li>')
-        else:
-            own = branches.get(e["c"], [])
-            dev = "main" if "main" in own else (own[0] if own else "")
-            br = ""
-            if len(own) > 1 and dev not in e.get("b", []):
-                br = f' <span class="br">({esc(", ".join(e["b"]))})</span>'
-            out.append(f'<li data-c="{esc(e["c"])}">{label}<a class="m" href="{esc(e.get("u", ""))}" title="{esc(e["m"])}">'
-                       f'{esc(e["m"])}</a>{br}</li>')
-    if day:
-        out.append("</ul></div>")
-    if month:
-        out.append("</details>")
-    out.append("</div>")
-    return "\n".join(out)
 
 
 def car_display(name: str, c: dict):
@@ -380,7 +279,143 @@ def car_display(name: str, c: dict):
     return brand, " ".join(words) or model
 
 
-def can_table(can: dict, conf: dict) -> str:
+def two(en, fr=None) -> list:
+    """[English, French] pair as the JSON files carry it (site.js shows both, CSS hides one)."""
+    return [en, en if fr is None else fr]
+
+
+def apps_data(rel: dict, conf: dict) -> list:
+    """The download table: each app with its role and one button per edition (the latest build of each branch)."""
+    def order(a):
+        return conf["apps"].get(a["id"], {}).get("order", 90), a["name"].lower()
+
+    out = []
+    for a in sorted(rel["apps"], key=order):
+        c = conf["apps"].get(a["id"], {})
+        note = two(c["note"]) if c.get("note") else (two(c["note_en"], c["note_fr"]) if c.get("note_en") else None)
+        builds = [] if a.get("tagged") else a.get("builds") or []
+        files = []
+        for b in builds:
+            if b.get("label"):
+                label = two(b["label"])
+            elif len(builds) > 1:
+                e = conf["editions"].get(b["branch"])
+                label = two(e["en"], e["fr"]) if e else two(b["branch"])
+            else:
+                label = two("APK")
+            files.append({"branch": b["branch"], "label": label, "url": b["url"], "version": app_version(b),
+                          "date": (b.get("date") or "")[:10], "size": b.get("size", 0)})
+        out.append({"id": a["id"], "name": c.get("name", a["name"]), "note": note,
+                    "role": two(c["en"], c["fr"]) if "en" in c else two(a.get("description", "")),
+                    "legacy": bool(c.get("ghost")), "releases": f"{WEB}/{a['repo']}/releases", "builds": files})
+    return out
+
+
+def zips_data(rel: dict, conf: dict) -> dict:
+    """The zips table (categories, groups, one button per variant) and every zip by id (links data-dl="zip:<id>")."""
+    index = rel["zips"]
+    every = {z["id"]: z for z in index["zips"]}
+    shown = [z for z in index["zips"] if not z.get("hidden")]
+    groups = {}
+    for z in shown:
+        groups.setdefault(z.get("group") or z["id"], []).append(z)
+    cats = []
+    for cat in index["categories"]:
+        subs = [s["id"] for s in cat.get("subcategories", [])]
+        members = [(k, v) for k, v in groups.items() if v[0].get("category") == cat["id"]]
+        if not members:
+            continue
+        members.sort(key=lambda kv: (conf["zip_groups"].get(kv[0], {}).get("order", 50),
+                                     subs.index(kv[1][0]["subcategory"]) if kv[1][0].get("subcategory") in subs else 99,
+                                     min(z.get("order", 999) for z in kv[1]), kv[0]))
+        rows = []
+        for key, items in members:
+            g = conf["zip_groups"].get(key)
+            title = two(g["en"], g["fr"]) if g else two(items[0].get("group_name") or items[0]["name"])
+            ids = {z["id"] for z in items}
+            files = []
+            for z in sorted(items, key=lambda z: z.get("order", 999)):
+                v = conf["zip_variants"].get(z["id"])
+                label = two(v["en"], v["fr"]) if v else two(z["variant"] if z.get("variant") else "zip")
+                files.append({"id": z["id"], "label": label, "url": z["url"], "version": zip_version(z.get("version", ""))})
+                r = every.get(z.get("restore", ""))
+                if r and r.get("hidden") and r["id"] not in ids:
+                    files.append({"id": r["id"], "label": two("undo", "retour"), "url": r["url"], "version": "", "undo": True})
+            rows.append({"title": title, "files": files})
+        cats.append({"name": two(cat["name"], cat.get("name_fr", cat["name"])), "rows": rows})
+    by_id = {z["id"]: {"url": z["url"], "version": zip_version(z.get("version", "")), "size": z.get("size", 0),
+                       "hidden": bool(z.get("hidden"))} for z in index["zips"]}
+    return {"categories": cats, "byId": by_id, "release": f"{WEB}/LibreHU/LibreHU-flashablesZips/releases/tag/zips"}
+
+
+def builds_data(rel: dict, log: dict, conf: dict) -> dict:
+    """Builds of the device repositories (site.json "builds"), with the commits of each ROM build since the one before
+    it when the changelog follows that repository (branch lineage-<version>)."""
+    bc = conf.get("builds", {})
+    comp = {s["repo"]: s["id"] for s in conf["system"]}
+    commits = [e for e in (log or {}).get("entries", []) if e.get("k") == "commit"]
+    kinds = {s["id"]: s for s in bc.get("sources", [])}
+    items = rel.get("builds") or []
+    out = []
+    for i, b in enumerate(items):
+        src = kinds.get(b["source"], {})
+        x = {k: b[k] for k in ("source", "version", "tag", "name", "pre", "date", "commit", "url", "body", "assets")}
+        repo = bc["devices"][src["device"]]["repo"] if src else ""
+        c = comp.get(repo)
+        if src.get("kind") == "rom" and c:
+            older = next((o for o in items[i + 1:] if o["source"] == b["source"] and o["version"] == b["version"]), None)
+            if older:
+                branch = f"lineage-{b['version']}"
+                x["commits"] = [{"m": e["m"], "u": e.get("u", "")} for e in commits
+                                if e["c"] == c and branch in e.get("b", []) and older["date"] < e["d"] <= b["date"]][:20]
+        out.append(x)
+    devices = {k: {"name": two(v["en"], v["fr"]), "releases": f"{WEB}/{v['repo']}/releases", "repo": v["repo"]}
+               for k, v in bc.get("devices", {}).items()}
+    sources = [dict({k: s[k] for k in ("id", "kind", "device", "match") if k in s}, versions=bool(s.get("versions")))
+               for s in bc.get("sources", [])]
+    return {"devices": devices, "order": list(devices), "sources": sources, "keep": bc.get("keep", 8), "list": out}
+
+
+def log_data(rel: dict, log: dict, conf: dict) -> dict:
+    """The changelog page: components (filter), and each entry ready to show (commit message, or version published)."""
+    names = components(rel, conf)
+    branches = {a["id"]: a["branches"] for a in rel["apps"]}
+    branches.update({s["id"]: s.get("branches", []) for s in conf["system"]})
+    system = [s["id"] for s in conf["system"]]
+    entries = [e for e in log["entries"] if not e.get("quiet") and e.get("c") in names]
+    present = {e["c"] for e in entries}
+    out = []
+    for e in entries:
+        x = {"d": e["d"][:10], "c": e["c"], "u": e.get("u", "")}
+        if e["k"] == "release":
+            v = str(e.get("v", ""))
+            if e["c"] == "twrp":
+                x["r"] = [two(v), two("stable, in LibreHU Apps", "stable, dans LibreHU Apps") if e.get("stable")
+                          else two("beta build", "build bêta")]
+            elif e["c"] == "lineage":
+                x["r"] = [two(f'{e.get("n", "")} ({v})'), two("build published", "build publiée")]
+            elif e.get("g"):
+                g = conf["zip_groups"].get(e["g"])
+                n = two(g["en"], g["fr"]) if g else two(e.get("n", ""))
+                ver = zip_version(v) or v
+                x["r"] = [[f"{n[0]} {ver}", f"{n[1]} {ver}"], two("in LibreHU Apps", "dans LibreHU Apps")]
+            else:
+                x["r"] = [two(f"v{v}"), two("in LibreHU Apps", "dans LibreHU Apps")]
+        else:
+            x["m"] = e["m"]
+            own = branches.get(e["c"], [])
+            dev = "main" if "main" in own else (own[0] if own else "")
+            if len(own) > 1 and dev not in e.get("b", []):
+                x["br"] = ", ".join(e["b"])
+        out.append(x)
+    groups = [{"name": two("Apps", "Applis"), "ids": [c for c in names if c in branches and c not in system and c in present]},
+              {"name": two("System", "Système"), "ids": [c for c in system if c in present]}]
+    return {"names": {k: [tag(v[0]), tag(v[1]), v[0]] for k, v in names.items()}, "groups": groups, "entries": out}
+
+
+def can_data(can: dict, conf: dict) -> dict:
+    """Cars decoded with a CAN box (docs.html#can-cars): protocol rows, makes, models (tried on a car or not), since
+    which service version."""
     c = conf["can"]
     tried = set(c.get("tried", []))
     rows, total, makes = [], 0, set()
@@ -388,8 +423,7 @@ def can_table(can: dict, conf: dict) -> str:
         proto = re.search(r"\(([^()]+)\)\s*$", p["name"])
         proto = proto.group(1) if proto else p.get("box", "")
         dec = [c["messages"][m] for m in dict.fromkeys(p["messages"]) if m in c["messages"]]
-        what = both(esc(", ".join(x[0] for x in dec)), esc(", ".join(x[1] for x in dec))) if dec else ""
-        rows.append(f'<tr class="cat"><th colspan="3">{esc(proto)}' + (f' <span class="what">{what}</span>' if what else "") + "</th></tr>")
+        what = two(", ".join(x[0] for x in dec), ", ".join(x[1] for x in dec)) if dec else None
         brands = {}
         total += len(p["cars"])
         for car in p["cars"]:
@@ -400,154 +434,131 @@ def can_table(can: dict, conf: dict) -> str:
             m = brands.setdefault(brand, {}).setdefault(model, {"since": car["since"], "tried": False})
             m["since"] = min(m["since"], car["since"])
             m["tried"] = m["tried"] or f'{p["id"]}|{car["name"]}' in tried
+        out = []
         for brand in sorted(brands, key=str.lower):
             makes.add(brand)
-            models = brands[brand]
+            models = sorted(brands[brand].items(), key=lambda kv: kv[0].lower())
             counts = {}
-            for v in models.values():
+            for _, v in models:
                 counts[v["since"]] = counts.get(v["since"], 0) + 1
             base = max(counts, key=lambda k: (counts[k], k))
-            names = ", ".join(esc(n) + (' <span class="ok" title="tried on a car / essayée sur une voiture">✓</span>' if v["tried"] else "")
-                              for n, v in sorted(models.items(), key=lambda kv: kv[0].lower()))
-            other = [(n, v["since"]) for n, v in sorted(models.items(), key=lambda kv: kv[0].lower()) if v["since"] != base]
-            since = f"v{base}"
-            if other:
-                since += "<br><small>" + "; ".join(both(f"{esc(n)}: v{s}", f"{esc(n)} : v{s}") for n, s in other) + "</small>"
-            rows.append(f'<tr><td><strong>{esc(brand)}</strong></td><td>{names}</td><td class="since">{since}</td></tr>')
-    head = ('<p class="sub">' + both(f"{total} cars (years and trims apart) of {len(makes)} makes in {len(can['profiles'])} profiles published by LibreHU-car-profiles (packs by make, downloaded by the service's CAN tab or LibreHU Apps), LibreHU service v{can['service']}.",
-                                     f"{total} voitures (années et finitions à part) de {len(makes)} marques dans {len(can['profiles'])} profils publiés par LibreHU-car-profiles (paquets par marque, téléchargés par l'onglet CAN du service ou LibreHU Apps), LibreHU service v{can['service']}.") + "</p>")
-    table = ('<div class="table"><table class="cars"><thead><tr>'
-             '<th lang="en">Make</th><th lang="fr">Marque</th><th lang="en">Models</th><th lang="fr">Modèles</th>'
-             '<th lang="en">Since (service)</th><th lang="fr">Depuis (service)</th></tr></thead><tbody>\n'
-             + "\n".join(rows) + "\n</tbody></table></div>")
-    return head + "\n" + table
+            out.append([brand, [[n, 1 if v["tried"] else 0] for n, v in models], base,
+                        [[n, v["since"]] for n, v in models if v["since"] != base]])
+        rows.append({"proto": proto, "what": what, "makes": out})
+    return {"cars": total, "makes": len(makes), "profiles": len(can["profiles"]), "service": can.get("service", ""),
+            "rows": rows}
 
 
-def can_bars(can: dict) -> str:
-    """The home page's CAN bars, from the packs' coverage (LibreHU-car-profiles dist/index.json, via data/can.json), over
-    the car models of the stock app's catalogue: box link, decoded (by the car's own decoder or by the one of its protocol
-    document), tried on a car. Built after the shorthand expansion: plain spans per language."""
-    c = (can or {}).get("coverage")
-    if not c or not c.get("models"):
-        return ""
-    total = c["models"]
-
-    def pct(n: int) -> tuple:
-        v = 100 * n / total
-        t = f"{v:.1f}" if (v < 1 or 99 <= v < 100) else f"{v:.0f}"
-        return v, t + "%", t.replace(".", ",") + " %"
-
-    def num(n: int) -> tuple:
-        return f"{n:,}", f"{n:,}".replace(",", " ")
-
-    own, doc = c.get("own", c.get("decoded", 0)), c.get("same_protocol", 0)
-    tried = c.get("tried") or []
-    rows = (
-        (c.get("box_link", 0), "Link with the box", "Liaison avec le boîtier", "ok"),
-        (own + doc, "Car decoded", "Voiture décodée", ""),
-        (len(tried), "Tried on a car", "Essayée sur une voiture", ""),
-    )
-    out = []
-    for n, en, fr, cls in rows:
-        v, ten, tfr = pct(n)
-        bar = f"bar {cls}".strip()
-        out.append(f'<div class="progress"><div class="label">{both(en, fr)}<strong>{both(ten, tfr)}</strong></div>'
-                   f'<div class="{bar}"><span style="width: {v:.1f}%"></span></div></div>')
-    m, o, d = num(total), num(own), num(doc)
-    cars, prof, gen = num(c.get("cars", 0)), num(c.get("profiles", 0)), num(c.get("generated", 0))
-    src = esc(c.get("source", "").split(" (")[0])
-    t = esc(", ".join(tried)) or "-"
-    out.append(f'<p class="muted" lang="en">Of the {m[0]} car models of Hiworld\'s catalogue ({src}): {o[0]} decoded by the car\'s own '
-               f'decoder, {d[0]} by the decoder of their box maker\'s protocol document; tried on a car: {t}. {cars[0]} cars in '
-               f'{prof[0]} profiles, {gen[0]} generated. <a href="docs.html#can-cars">Which cars?</a> <a href="engine.html">How it works</a></p>')
-    out.append(f'<p class="muted" lang="fr">Sur les {m[1]} modèles de voitures du catalogue Hiworld ({src}) : {o[1]} décodés par le '
-               f'décodeur de la voiture, {d[1]} par celui du document de protocole de leur boîtier ; essayés sur une voiture : {t}. '
-               f'{cars[1]} voitures dans {prof[1]} profils, dont {gen[1]} générés. <a href="docs.html#can-cars">Quelles voitures ?</a> '
-               f'<a href="engine.html">Comment ça marche</a></p>')
-    return "\n        ".join(out)
+def can_numbers(can) -> dict:
+    """The coverage numbers (home page bars, counts in the docs)."""
+    c = dict((can or {}).get("coverage") or {})
+    c["source"] = str(c.get("source", "")).split(" (")[0]
+    return c
 
 
-LINEAGE_RELEASES = f"{WEB}/LibreHU/android_device_alps_ac8257_demo/releases"
+def write_json(name: str, data) -> None:
+    """data/<name>, compact; unchanged data gives the same bytes (the hourly run commits only real changes)."""
+    (ROOT / "data" / name).write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":"), sort_keys=True) + "\n",
+                                      encoding="utf-8")
 
 
-def size_mb(n: int) -> str:
-    if n < 1e6:
-        return both(f"{max(1, round(n / 1e3))} KB", f"{max(1, round(n / 1e3))} Ko")
-    return both(f"{n / 1e6:,.0f} MB", f"{n / 1e6:,.0f} Mo".replace(",", " "))
-
-
-def lineage_block(rel) -> str:
-    """{{lineage}}: the latest LineageOS build (its files) and the older ones, from data/releases.json."""
-    builds = (rel or {}).get("lineage") or []
-    if not builds:
-        return f'<p><a href="{LINEAGE_RELEASES}">{both("Builds on GitHub", "Builds sur GitHub")}</a></p>'
-    b = builds[0]
-    what = {
-        ".zip": ("TWRP zip (system, boot, kernel modules): <strong>this is the one to install</strong>",
-                 "Zip TWRP (system, boot, modules du noyau) : <strong>c'est celui à installer</strong>"),
-        "system.img.zst": ("System image for fastboot (zstd: unpack before flashing)",
-                           "Image system pour fastboot (zstd : à décompresser avant de flasher)"),
-        "boot-librehu-bootmenu.img": ("Boot image with the boot menu (TWRP / Android / Fastboot)",
-                                      "Image de boot avec le menu de démarrage (TWRP / Android / Fastboot)"),
-        "boot-librehu.img": ("Boot image without the menu", "Image de boot sans le menu"),
-        "SHA256SUMS": ("Checksums of the files", "Empreintes des fichiers"),
-        "build.prop": ("Build properties", "Propriétés du build"),
-    }
-    rows = []
-    for a in b.get("assets", []):
-        name = a.get("name", "")
-        en, fr = next((v for k, v in what.items() if name == k or (k == ".zip" and name.endswith(".zip"))), ("", ""))
-        rows.append(f'<tr><td><a href="{esc(a.get("url", ""))}"><code>{esc(name)}</code></a></td>'
-                    f'<td>{size_mb(a.get("size", 0))}</td><td>{both(en, fr)}</td></tr>')
-    older = "".join(f'<li><a href="{esc(o.get("url", ""))}">{esc(o.get("tag", ""))}</a> · {short_date(o.get("date", ""))}</li>'
-                    for o in builds[1:])
-    head = both("File", "Fichier"), both("Size", "Taille"), both("What it is", "Ce que c'est")
-    return (f'<p class="sub">{both("Latest build:", "Dernier build :")} <a href="{esc(b.get("url", ""))}"><strong>{esc(b.get("tag", ""))}</strong></a>'
-            f' · {short_date(b.get("date", ""))} · {both("tree", "arbre")} <code>{esc(b.get("commit", "")[:7])}</code></p>'
-            f'<div class="table"><table><thead><tr><th>{head[0]}</th><th>{head[1]}</th><th>{head[2]}</th></tr></thead>'
-            f'<tbody>{"".join(rows)}</tbody></table></div>'
-            + (f'<details><summary>{both("Older builds", "Builds précédents")}</summary><ul>{older}</ul></details>' if older else "")
-            + f'<p class="sub"><a href="{LINEAGE_RELEASES}">{both("All the builds on GitHub", "Tous les builds sur GitHub")}</a></p>')
-
-
-def generated(text: str) -> str:
-    """{{apps}}, {{zips}}, {{changelog}}, {{lineage}} filled from data/ (left as a link to GitHub when it is missing)."""
-    if "{{lineage}}" in text:
-        text = text.replace("{{lineage}}", lineage_block(load(ROOT / "data" / "releases.json")))
-    if not any(k in text for k in ("{{apps}}", "{{zips}}", "{{changelog}}", "{{can_cars}}", "{{can_bars}}", "{{can_n_")):
-        return text
-    if "{{can_bars}}" in text or "{{can_n_" in text:
-        can = load(ROOT / "data" / "can.json")
-        text = text.replace("{{can_bars}}", can_bars(can))
-        c = (can or {}).get("coverage") or {}
-        for k in ("profiles", "cars", "generated", "guessed", "same_protocol", "own", "models"):
-            n = c.get(k, 0)
-            text = text.replace("{{can_n_" + k + "_en}}", f"{n:,}").replace("{{can_n_" + k + "_fr}}", f"{n:,}".replace(",", " "))
-    if "{{can_cars}}" in text:
-        can = load(ROOT / "data" / "can.json")
-        conf = load(ROOT / "tools" / "site.json")
-        text = text.replace("{{can_cars}}", can_table(can, conf) if can else
-                            f'<p><a href="{WEB}/LibreHU/LibreHU-service/blob/main/docs/can-vehicles.md">docs/can-vehicles.md</a></p>')
+def web_data() -> None:
+    """data/web.json (downloads, builds, CAN numbers: every page), data/log.json (changelog page), data/can-web.json
+    (cars table of the docs), read by assets/site.js at load time."""
     conf = load(ROOT / "tools" / "site.json")
     rel = load(ROOT / "data" / "releases.json")
-    log = load(ROOT / "data" / "changelog.json")
+    log = load(ROOT / "data" / "changelog.json") or {"entries": []}
+    can = load(ROOT / "data" / "can.json")
     if rel is None:
-        missing = f'<tr><td colspan="3"><a href="{WEB}/LibreHU">GitHub</a></td></tr>'
-        return text.replace("{{apps}}", missing).replace("{{zips}}", missing).replace("{{changelog}}", missing)
-    text = text.replace("{{apps}}", apps_rows(rel, conf)).replace("{{zips}}", zips_rows(rel, conf))
-    if "{{changelog}}" in text:
-        text = text.replace("{{changelog}}", changelog(rel, log or {"entries": []}, conf))
+        return
+    write_json("web.json", {
+        "apps": apps_data(rel, conf),
+        "editions": [[k, two(v["en"], v["fr"])] for k, v in conf["editions"].items()],
+        "zips": zips_data(rel, conf),
+        "builds": builds_data(rel, log, conf),
+        "can": can_numbers(can),
+    })
+    write_json("log.json", log_data(rel, log, conf))
+    if can:
+        write_json("can-web.json", can_data(can, conf))
+
+
+# Where a reader without JavaScript (or when data/ cannot be read) finds the same thing.
+DYN_FALLBACK = {
+    "apps": ("https://github.com/LibreHU", "The apps on GitHub", "Les applis sur GitHub"),
+    "zips": (f"{WEB}/LibreHU/LibreHU-flashablesZips/releases/tag/zips", "The zips on GitHub", "Les zips sur GitHub"),
+    "builds": (f"{WEB}/LibreHU/android_device_alps_ac8257_demo/releases", "The builds on GitHub", "Les builds sur GitHub"),
+    "rom-summary": (f"{WEB}/LibreHU/android_device_alps_ac8257_demo/releases", "The builds on GitHub", "Les builds sur GitHub"),
+    "changelog": ("https://github.com/LibreHU", "Commits on GitHub", "Commits sur GitHub"),
+    "can-cars": (f"{WEB}/LibreHU/LibreHU-car-profiles", "LibreHU-car-profiles on GitHub", "LibreHU-car-profiles sur GitHub"),
+    "can-bars": (f"{WEB}/LibreHU/LibreHU-car-profiles", "LibreHU-car-profiles on GitHub", "LibreHU-car-profiles sur GitHub"),
+}
+DYN = re.compile(r'<div data-dyn="([\w-]+)"([^>]*)></div>')
+
+
+def dynamic(text: str) -> str:
+    """Empty <div data-dyn="…"></div> containers get a loading placeholder (replaced by assets/site.js) and a link for
+    readers without JavaScript; numbers {{can_n_<key>_<en|fr>}} get their value now, refreshed by site.js."""
+    def box(m):
+        kind = m.group(1)
+        href, en, fr = DYN_FALLBACK.get(kind, ("https://github.com/LibreHU", "GitHub", "GitHub"))
+        return (f'<div data-dyn="{kind}"{m.group(2)} aria-busy="true" aria-live="polite">'
+                '<div class="skeleton" aria-hidden="true"><span></span><span></span><span></span></div>'
+                f'<noscript><p class="dyn-state"><a href="{href}">{both(en, fr)}</a></p></noscript></div>')
+
+    text = DYN.sub(box, text)
+    if "{{can_n_" in text:
+        c = can_numbers(load(ROOT / "data" / "can.json"))
+        for k in ("profiles", "cars", "generated", "guessed", "same_protocol", "own", "models"):
+            n = c.get(k, 0)
+            for lang, v in (("en", f"{n:,}"), ("fr", f"{n:,}".replace(",", " "))):
+                text = text.replace("{{can_n_" + k + "_" + lang + "}}", f'<span data-can="{k}" data-fmt="{lang}">{v}</span>')
+    left = re.findall(r"\{\{[a-z_]+\}\}", text)
+    if left:
+        sys.exit(f"placeholders left: {left[:5]}")
     return text
 
 
+SCROLLER = re.compile(r'(<h[1-6][^>]*>.*?</h[1-6]>)|<(div) class="(table|diagram)( [^"]*)?"((?:(?!tabindex)[^>])*)>|<(pre)>', re.S)
+KIND = {"table": ("Table", "Tableau"), "diagram": ("Diagram", "Schéma"), "pre": ("Code", "Code")}
+
+
+def heading_text(h: str) -> str:
+    en = re.search(r'<span lang="en">(.*?)</span>', h, re.S)
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", en.group(1) if en else h)).strip()
+
+
+def focusable(text: str) -> str:
+    """Boxes that scroll sideways (tables, diagrams, code) can be reached and scrolled with the keyboard (WCAG 2.1.1),
+    each one named after the heading above it (landmarks with distinct names)."""
+    state = {"h": "", "used": {}}
+
+    def sub(m):
+        if m.group(1):
+            state["h"] = heading_text(m.group(1))
+            return m.group(0)
+        kind = m.group(3) or "pre"
+        en, fr = KIND[kind]
+        name = f"{en} / {fr}" + (f": {state['h']}" if state["h"] else "")
+        n = state["used"][name] = state["used"].get(name, 0) + 1
+        label = esc(name + (f" ({n})" if n > 1 else ""))
+        attrs = f' tabindex="0" role="region" aria-label="{label}"'
+        if kind == "pre":
+            return f"<pre{attrs}>"
+        return f'<div class="{kind}{m.group(4) or ""}"{m.group(5) or ""}{attrs}>'
+
+    text = SCROLLER.sub(sub, text)
+    return re.sub(r"<main(?![^>]*\bid=)", '<main id="main"', text, count=1)
+
+
 def main() -> None:
+    web_data()
     src = ROOT / "src"
     for path in sorted(src.rglob("*.html")):
         page = path.relative_to(src).as_posix()
         out = ROOT / page
         out.parent.mkdir(parents=True, exist_ok=True)
-        # The generated parts go in after the shorthand is expanded: commit messages are text, never markup.
-        out.write_text(generated(expand(path.read_text(encoding="utf-8"), page)), encoding="utf-8")
+        out.write_text(focusable(dynamic(expand(path.read_text(encoding="utf-8"), page))), encoding="utf-8")
         print("built", page)
 
 

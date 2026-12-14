@@ -1,33 +1,111 @@
-// Language buttons; the choice itself is made in the page's <head> (before drawing) and kept in localStorage.
+// Top app bar and page chrome: language, theme, "More" menu, navigation drawer, Discord counts, contents of long pages.
+// The language and theme are chosen in the page's <head> (before drawing) and kept in localStorage.
 (function () {
-  function set(lang) {
-    document.documentElement.setAttribute("data-lang", lang);
-    document.documentElement.lang = lang;
-    try { localStorage.setItem("lang", lang); } catch (e) {}
-    document.querySelectorAll(".lang button").forEach(function (b) {
+  var html = document.documentElement;
+  function save(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+  // Language (EN / FR segmented buttons, in the bar and in the drawer).
+  function setLang(lang) {
+    html.setAttribute("data-lang", lang);
+    html.lang = lang;
+    document.querySelectorAll(".seg button[data-lang]").forEach(function (b) {
       b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
     });
     var t = document.querySelector('meta[name="title-' + lang + '"]');
     if (t) document.title = t.content;
+    document.dispatchEvent(new CustomEvent("librehu:lang"));
   }
-  document.querySelectorAll(".lang button").forEach(function (b) {
-    b.addEventListener("click", function () { set(b.dataset.lang); });
+  document.querySelectorAll(".seg button[data-lang]").forEach(function (b) {
+    b.addEventListener("click", function () { save("lang", b.dataset.lang); setLang(b.dataset.lang); });
   });
-  set(document.documentElement.getAttribute("data-lang") || "en");
-})();
+  setLang(html.getAttribute("data-lang") || "en");
 
-// Menu on small screens.
-(function () {
-  var button = document.querySelector(".menu");
-  var nav = document.getElementById("nav");
-  if (!button || !nav) return;
-  button.addEventListener("click", function () {
-    var open = nav.classList.toggle("open");
-    button.setAttribute("aria-expanded", String(open));
-  });
-  nav.addEventListener("click", function (e) {
-    if (e.target.closest("a")) { nav.classList.remove("open"); button.setAttribute("aria-expanded", "false"); }
-  });
+  // Theme: follows the system until the button is used, then light / dark as chosen.
+  var themeBtn = document.querySelector(".theme-btn");
+  var system = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  function dark() {
+    var t = html.getAttribute("data-theme");
+    return t ? t === "dark" : !!(system && system.matches);
+  }
+  function showTheme() { if (themeBtn) themeBtn.setAttribute("aria-pressed", String(dark())); }
+  if (themeBtn) {
+    themeBtn.addEventListener("click", function () {
+      var next = dark() ? "light" : "dark";
+      html.setAttribute("data-theme", next);
+      save("theme", next);
+      showTheme();
+    });
+  }
+  if (system && system.addEventListener) system.addEventListener("change", showTheme);
+  showTheme();
+
+  // Bar raised once the page scrolls.
+  var bar = document.querySelector(".appbar");
+  if (bar) {
+    var onScroll = function () { bar.classList.toggle("scrolled", window.scrollY > 4); };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
+
+  // "More" menu (wide screens): opens on click, closes on Escape, outside click or after choosing.
+  var moreBtn = document.querySelector(".more > button");
+  var menu = document.getElementById("more-menu");
+  function closeMenu(focus) {
+    if (!menu || menu.hidden) return;
+    menu.hidden = true;
+    menu.classList.remove("open");
+    moreBtn.setAttribute("aria-expanded", "false");
+    if (focus) moreBtn.focus();
+  }
+  if (moreBtn && menu) {
+    moreBtn.addEventListener("click", function () {
+      if (!menu.hidden) { closeMenu(false); return; }
+      menu.hidden = false;
+      menu.classList.add("open");
+      moreBtn.setAttribute("aria-expanded", "true");
+      var first = menu.querySelector("a");
+      if (first) first.focus();
+    });
+    menu.addEventListener("keydown", function (e) {
+      var items = Array.prototype.slice.call(menu.querySelectorAll("a"));
+      var i = items.indexOf(document.activeElement);
+      if (e.key === "ArrowDown") { e.preventDefault(); items[(i + 1) % items.length].focus(); }
+      if (e.key === "ArrowUp") { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
+    });
+    document.addEventListener("click", function (e) { if (!e.target.closest(".more")) closeMenu(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeMenu(true); });
+  }
+
+  // Navigation drawer (small screens): modal, with a scrim; Escape or the scrim closes it.
+  var menuBtn = document.querySelector(".menu-btn");
+  var drawer = document.getElementById("drawer");
+  var scrim = document.querySelector(".scrim");
+  function setDrawer(open) {
+    if (!drawer) return;
+    drawer.classList.toggle("open", open);
+    drawer.setAttribute("aria-hidden", String(!open));
+    if ("inert" in drawer) drawer.inert = !open;
+    menuBtn.setAttribute("aria-expanded", String(open));
+    if (open) {
+      scrim.hidden = false;
+      requestAnimationFrame(function () { scrim.classList.add("open"); });
+      var cur = drawer.querySelector('[aria-current="page"]') || drawer.querySelector("a");
+      if (cur) cur.focus();
+    } else {
+      scrim.classList.remove("open");
+      setTimeout(function () { if (!drawer.classList.contains("open")) scrim.hidden = true; }, 250);
+    }
+  }
+  if (menuBtn && drawer && scrim) {
+    if ("inert" in drawer) drawer.inert = true;
+    menuBtn.addEventListener("click", function () { setDrawer(true); });
+    scrim.addEventListener("click", function () { setDrawer(false); menuBtn.focus(); });
+    drawer.querySelector(".drawer-close").addEventListener("click", function () { setDrawer(false); menuBtn.focus(); });
+    drawer.addEventListener("click", function (e) { if (e.target.closest("a")) setDrawer(false); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && drawer.classList.contains("open")) { setDrawer(false); menuBtn.focus(); }
+    });
+  }
 })();
 
 // Discord: member and online counts from the public invite (shown only when the request works).
@@ -48,7 +126,7 @@
     .catch(function () {});
 })();
 
-// Contents of long pages: folded on small screens, folded again after following a link.
+// Contents of long pages: folded on small screens, folded again after following a link; the section on screen marked.
 (function () {
   var toc = document.querySelector(".toc details");
   if (!toc || !window.matchMedia) return;
@@ -56,5 +134,21 @@
   if (small.matches) toc.open = false;
   toc.addEventListener("click", function (e) {
     if (small.matches && e.target.closest("a")) toc.open = false;
+  });
+  if (!window.IntersectionObserver) return;
+  var links = {};
+  toc.querySelectorAll('a[href^="#"]').forEach(function (a) { links[decodeURIComponent(a.getAttribute("href").slice(1))] = a; });
+  var seen = new IntersectionObserver(function (items) {
+    items.forEach(function (it) {
+      if (!it.isIntersecting) return;
+      var a = links[it.target.id];
+      if (!a) return;
+      toc.querySelectorAll("a.active").forEach(function (x) { x.classList.remove("active"); });
+      a.classList.add("active");
+    });
+  }, { rootMargin: "-80px 0px -70% 0px" });
+  Object.keys(links).forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) seen.observe(el);
   });
 })();

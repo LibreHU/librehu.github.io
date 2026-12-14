@@ -1,9 +1,9 @@
 name: Releases
 
 # Every hour the site reads what LibreHU Apps reads (catalog.json, release.txt of each latest-<branch>, index.json of
-# the zips), the commits of every repository and the TWRP builds (tools/releases.py), rebuilds its pages
-# (tools/build.py: download tables, changelog.html) and commits them when something changed. Nothing to do by hand
-# when an app, a kernel or a zip is published.
+# the zips), the commits of every repository and the device builds (tools/releases.py), writes the data the pages
+# draw when they open (tools/build.py: data/web.json, data/log.json, data/can-web.json; assets/site.js) and commits
+# them when something changed. Nothing to do by hand when an app, a kernel, a zip or a ROM is published.
 on:
   schedule:
     - cron: "23 * * * *"

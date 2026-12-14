@@ -1,21 +1,30 @@
-{{head:LineageOS 16.0 – LibreHU|LineageOS 16.0 – LibreHU|LineageOS 16.0 (Android 9) for the Jancar UJC201 head unit: test builds, downloads, vbmeta, installation with TWRP, updates, troubleshooting.}}
+{{head:LineageOS – LibreHU|LineageOS – LibreHU|LineageOS 16.0 and 17.1 for the Jancar UJC201 (AC8257), 15.1 to 17.1 for the JCAC10003 (AC8227L): test builds, downloads, vbmeta, installation with TWRP, updates, troubleshooting.}}
 {{bar:lineageos.html}}
 
 
 <main>
 <div class="hero">
   <div class="wrap">
-    <h1 lang="en">LineageOS 16.0 for the UJC201</h1>
-    <h1 lang="fr">LineageOS 16.0 pour l'UJC201</h1>
-    <p class="lead" bi>A real ROM built from the LineageOS sources, not a GSI: Android 9 with the LibreHU apps built in, on the LibreHU kernel, with the vendor partition of your own unit (never published). <strong>Test builds</strong>: it boots since 12/11/2026, several things are still being fixed.<fr>Une vraie ROM construite depuis les sources de LineageOS, pas une GSI : Android 9 avec les applis LibreHU intégrées, sur le noyau LibreHU, avec la partition vendor de votre propre autoradio (jamais publiée). <strong>Builds de test</strong> : elle démarre depuis le 12/11/2026, plusieurs choses sont encore en cours de correction.</p>
-    <p class="actions"><a class="btn" href="#download"><t>Download<fr>Télécharger</t></a> <a class="btn" href="#install"><t>Install<fr>Installer</t></a></p>
+    <h1 bi>LineageOS for Jancar head units<fr>LineageOS pour les autoradios Jancar</h1>
+    <p class="lead" bi>Real ROMs built from the LineageOS sources, not GSIs, with the LibreHU apps built in, on the LibreHU kernel, with the vendor partition of your own unit (never published). <strong>UJC201</strong>: LineageOS 16.0 (Android 9) boots since 12/11/2026, 17.1 (Android 10) experimental. <strong>JCAC10003</strong> (AC8227L): first 15.1, 16.0 and 17.1 builds, not tried on a unit yet. All are <strong>test builds</strong>. The steps below are written for the UJC201.<fr>De vraies ROM construites depuis les sources de LineageOS, pas des GSI, avec les applis LibreHU intégrées, sur le noyau LibreHU, avec la partition vendor de votre propre autoradio (jamais publiée). <strong>UJC201</strong> : LineageOS 16.0 (Android 9) démarre depuis le 12/11/2026, 17.1 (Android 10) expérimentale. <strong>JCAC10003</strong> (AC8227L) : premiers builds 15.1, 16.0 et 17.1, pas encore essayés sur un autoradio. Ce sont tous des <strong>builds de test</strong>. Les étapes ci-dessous sont écrites pour l'UJC201.</p>
+    <p class="actions"><a class="btn lg" href="#download"><t>Download<fr>Télécharger</t></a> <a class="btn lg tonal" href="#install"><t>Install<fr>Installer</t></a></p>
   </div>
 </div>
 
 <section id="contents">
   <div class="wrap">
-    <nav class="toc" aria-label="Contents">
-      <a href="#status"><t>Status<fr>État</t></a> · <a href="#download"><t>Download<fr>Télécharger</t></a> · <a href="#changes"><t>What's new<fr>Nouveautés</t></a> · <a href="#before"><t>Before you start<fr>Avant de commencer</t></a> · <a href="#vbmeta">vbmeta</a> · <a href="#install"><t>Install<fr>Installer</t></a> · <a href="#firstboot"><t>First boot<fr>Premier démarrage</t></a> · <a href="#updates"><t>Updates<fr>Mises à jour</t></a> · <a href="#trouble"><t>Troubleshooting<fr>Dépannage</t></a> · <a href="#stock"><t>Back to stock<fr>Retour au stock</t></a> · <a href="#build"><t>Build it yourself<fr>La compiler soi-même</t></a>
+    <nav class="chips" aria-label="Contents / Sommaire">
+      <a href="#status"><t>Status<fr>État</t></a>
+      <a href="#download"><t>Download<fr>Télécharger</t></a>
+      <a href="#changes"><t>What's new<fr>Nouveautés</t></a>
+      <a href="#before"><t>Before you start<fr>Avant de commencer</t></a>
+      <a href="#vbmeta">vbmeta</a>
+      <a href="#install"><t>Install<fr>Installer</t></a>
+      <a href="#firstboot"><t>First boot<fr>Premier démarrage</t></a>
+      <a href="#updates"><t>Updates<fr>Mises à jour</t></a>
+      <a href="#trouble"><t>Troubleshooting<fr>Dépannage</t></a>
+      <a href="#stock"><t>Back to stock<fr>Retour au stock</t></a>
+      <a href="#build"><t>Build it yourself<fr>La compiler soi-même</t></a>
     </nav>
   </div>
 </section>
@@ -23,7 +32,7 @@
 <section id="status">
   <div class="wrap">
     <h2 bi>Status<fr>État</h2>
-    <p class="sub" bi>Only for the <strong>Jancar UJC201</strong> (Autochips AC8257, product <code>ac8257_demo</code>, 1280 × 720 screen). Other AC8257 head units have another kernel, device tree or screen: do not install it on them.<fr>Uniquement pour le <strong>Jancar UJC201</strong> (Autochips AC8257, produit <code>ac8257_demo</code>, écran 1280 × 720). Les autres autoradios AC8257 ont un autre noyau, un autre device tree ou un autre écran : ne l'installez pas dessus.</p>
+    <p class="sub" bi>Status of the <strong>UJC201</strong> builds. Only for the <strong>Jancar UJC201</strong> (Autochips AC8257, product <code>ac8257_demo</code>, 1280 × 720 screen). Other AC8257 head units have another kernel, device tree or screen: do not install it on them.<fr>État des builds <strong>UJC201</strong>. Uniquement pour le <strong>Jancar UJC201</strong> (Autochips AC8257, produit <code>ac8257_demo</code>, écran 1280 × 720). Les autres autoradios AC8257 ont un autre noyau, un autre device tree ou un autre écran : ne l'installez pas dessus.</p>
     <div class="grid">
       <div class="card"><span class="status done"><t>works<fr>marche</t></span><h3 bi>Tried on the unit<fr>Essayé sur l'autoradio</h3>
         <p bi>Boot (boot menu, TWRP, Android), adb, MTP, USB host and device switch, microphone, MCU (LibreHU service), most LibreHU apps, performance (Geekbench). Feedback of 13/11/2026.<fr>Démarrage (menu de démarrage, TWRP, Android), adb, MTP, bascule USB hôte / périphérique, micro, MCU (LibreHU service), la plupart des applis LibreHU, performances (Geekbench). Retour du 13/11/2026.</p></div>
@@ -39,8 +48,10 @@
 <section id="download">
   <div class="wrap">
     <h2 bi>Download<fr>Télécharger</h2>
-    <p class="sub" bi>Every build of the CI (branch <code>lineage-16.0</code> of the device tree) is published on GitHub; this table follows the latest one. The vendor partition is not in it: it stays the one of your unit.<fr>Chaque build de la CI (branche <code>lineage-16.0</code> de l'arbre de l'appareil) est publié sur GitHub ; ce tableau suit le dernier. La partition vendor n'y est pas : elle reste celle de votre autoradio.</p>
-    {{lineage}}
+    <p class="sub" bi>Every build of the CI is published on GitHub; this list is read from there when the page opens. Choose your head unit and the LineageOS version: the highlighted zip is the one to install with TWRP. The vendor partition is not in it: it stays the one of your unit.<fr>Chaque build de la CI est publié sur GitHub ; cette liste y est relue à l'ouverture de la page. Choisissez votre autoradio et la version de LineageOS : le zip mis en avant est celui à installer avec TWRP. La partition vendor n'y est pas : elle reste celle de votre autoradio.</p>
+    <div data-dyn="builds" data-kind="rom"></div>
+    <h3 bi>TWRP and boot menu builds<fr>Builds de TWRP et du menu de démarrage</h3>
+    <div data-dyn="builds" data-kind="twrp,bootmenu" data-h="4"></div>
     <p class="note" bi>Check the zip before flashing: its SHA256 is in <code>SHA256SUMS</code> (Windows: <code>certutil -hashfile file.zip SHA256</code>; Linux / macOS: <code>sha256sum file.zip</code>).<fr>Vérifiez le zip avant de le flasher : son SHA256 est dans <code>SHA256SUMS</code> (Windows : <code>certutil -hashfile fichier.zip SHA256</code> ; Linux / macOS : <code>sha256sum fichier.zip</code>).</p>
   </div>
 </section>
@@ -55,6 +66,8 @@
           <li bi><strong>Head unit maker's apps removed by the zip</strong> (<code>/vendor/app</code>: Jancar, Autochips, MediaTek, third-party), MediaTek's framework overlay and the uVoice echo canceller (replaced by LibreHU's WebRTC echo canceller, release <code>ecnr-webrtc</code>), after a backup in <code>LibreHU/backup/vendor-cleanup-&lt;date&gt;/</code> (English README, <code>restore.sh</code>; <code>LibreHU/keep-vendor-apps</code> keeps them). Jancar's ivi-services crashed in a loop on LineageOS and muted the music.<fr><strong>Applis du fabricant retirées par le zip</strong> (<code>/vendor/app</code> : Jancar, Autochips, MediaTek, tiers), l'overlay framework de MediaTek et l'annulation d'écho uVoice (remplacée par l'annulation d'écho WebRTC de LibreHU, release <code>ecnr-webrtc</code>), après une sauvegarde dans <code>LibreHU/backup/vendor-cleanup-&lt;date&gt;/</code> (README anglais, <code>restore.sh</code> ; <code>LibreHU/keep-vendor-apps</code> les garde). ivi-services de Jancar plantait en boucle sous LineageOS et coupait la musique.</li>
           <li bi>Boards with a modem: tethering interfaces (hotspot sharing), SIM hot swap, per-carrier APN / MTU / TCP buffers taken from MediaTek's overlay; Wi-Fi background scan, accelerated colour transform.<fr>Cartes avec modem : interfaces de partage (point d'accès), SIM à chaud, APN / MTU / tampons TCP par opérateur repris de l'overlay MediaTek ; scan Wi-Fi en arrière-plan, transformation de couleur accélérée.</li>
         </ul></div>
+      <details><summary><t>Earlier builds (notes written by hand)<fr>Builds précédents (notes écrites à la main)</t></summary>
+      <div class="changes">
       <div class="card"><span class="tag"><code>dd5b0e8</code> · <code>d54fe5c</code></span><h3>21/11/2026</h3>
         <ul>
           <li bi><strong>Camera apps</strong>: LibreHU service (Video → Camera apps) chooses which cameras the Camera app sees and which is front / back (USB camera, CVBS or AHD rear camera); 17.1: camera service fix.<fr><strong>Applis caméra</strong> : LibreHU service (Vidéo → Applis caméra) choisit les caméras que voit l'appli Caméra et laquelle est avant / arrière (caméra USB, caméra de recul CVBS ou AHD) ; 17.1 : correctif du service caméra.</li>
@@ -127,6 +140,7 @@
           <li bi>First published build. Wi-Fi country from the setup language (scans without a country crashed the kernel); USB Ethernet; no lock screen; bigger status and navigation bars.<fr>Premier build publié. Pays du Wi-Fi d'après la langue choisie (les scans sans pays faisaient planter le noyau) ; Ethernet USB ; pas d'écran de verrouillage ; barres d'état et de navigation plus grandes.</li>
           <li bi>Aurora Store and LibreHU Helper installed at first boot; builds on GitHub, updates through the Updates app.<fr>Aurora Store et LibreHU Helper installés au premier démarrage ; builds sur GitHub, mises à jour par l'appli Mises à jour.</li>
         </ul></div>
+      </div></details>
     </div>
   </div>
 </section>

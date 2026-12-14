@@ -188,6 +188,21 @@
       ]
     }
   ],
+  "builds": {
+    "_": "Builds of the device repositories shown on lineageos.html and the home page (tools/releases.py, then live from the GitHub API in assets/site.js): match = regular expression on the release tag, group 1 = the version when versions is true. keep = builds kept per source and version.",
+    "keep": 8,
+    "devices": {
+      "ujc201": {"en": "Jancar UJC201 (AC8257)", "fr": "Jancar UJC201 (AC8257)", "repo": "LibreHU/android_device_alps_ac8257_demo"},
+      "jcac10003": {"en": "Jancar JCAC10003 (AC8227L)", "fr": "Jancar JCAC10003 (AC8227L)", "repo": "LibreHU/android_device_alps_8227l_demo"}
+    },
+    "sources": [
+      {"id": "rom-ujc201", "kind": "rom", "device": "ujc201", "versions": true, "match": "^lineage-(\\d+\\.\\d+)-\\d{8}-"},
+      {"id": "rom-jcac10003", "kind": "rom", "device": "jcac10003", "versions": true, "match": "^lineage-(\\d+\\.\\d+)-8227l-\\d{8}"},
+      {"id": "twrp-ujc201", "kind": "twrp", "device": "ujc201", "match": "^twrp-build-(\\d+)$"},
+      {"id": "twrp-jcac10003", "kind": "twrp", "device": "jcac10003", "match": "^twrp-8227l-build-(\\d+)$"},
+      {"id": "bootmenu-jcac10003", "kind": "bootmenu", "device": "jcac10003", "match": "^bootmenu-8227l-(\\d+)$"}
+    ]
+  },
   "zip_groups": {
     "twrp": {
       "en": "TWRP UJC201",

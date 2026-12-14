@@ -7,12 +7,17 @@
 <meta name="title-en" content="Tutorials – LibreHU">
 <meta name="title-fr" content="Tutos – LibreHU">
 <meta name="description" content="Step-by-step tutorials for LibreHU: install, root, TWRP, kernel, phone app, reverse camera, OBD, steering wheel keys, CAN, Android Auto, CarPlay, styles, backups, porting and building.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f7f5ff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#030a2f" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/roboto-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>
-  // Language before drawing: saved choice, else the browser's first French or English language, else English.
+  // Language and theme before drawing. Language: saved choice, else the browser's first French or English language,
+  // else English. Theme: saved choice (light / dark), else the system's.
   (function () {
-    var l = null;
-    try { l = localStorage.getItem("lang"); } catch (e) {}
+    var l = null, t = null;
+    try { l = localStorage.getItem("lang"); t = localStorage.getItem("theme"); } catch (e) {}
     if (l !== "fr" && l !== "en") {
       l = "en";
       var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"];
@@ -23,38 +28,60 @@
     }
     document.documentElement.setAttribute("data-lang", l);
     document.documentElement.lang = l;
+    if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
   })();
 </script>
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 
-<header class="bar">
+<a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="fr">Aller au contenu</span></a>
+<header class="appbar">
   <div class="wrap">
-    <a class="brand" href="index.html"><img src="assets/favicon.svg" alt="" width="28" height="28"> LibreHU</a>
-    <nav id="nav" aria-label="Sections">
-      <a href="index.html#download"><span lang="en">Download</span><span lang="fr">Télécharger</span></a>
-      <a href="lineageos.html"><span lang="en">LineageOS</span><span lang="fr">LineageOS</span></a>
-      <a href="changelog.html"><span lang="en">Changelog</span><span lang="fr">Nouveautés</span></a>
-      <a href="docs.html"><span lang="en">Docs</span><span lang="fr">Docs</span></a>
-      <a href="engine.html"><span lang="en">Engine</span><span lang="fr">Moteur</span></a>
-      <a href="tutorials.html" aria-current="page"><span lang="en">Tutorials</span><span lang="fr">Tutos</span></a>
-      <a href="developers.html"><span lang="en">Developers</span><span lang="fr">Développeurs</span></a>
-      <a href="screenshots/index.html"><span lang="en">Screenshots</span><span lang="fr">Captures</span></a>
-      <a href="headunits.html"><span lang="en">Head units</span><span lang="fr">Autoradios</span></a>
-      <a href="index.html#roadmap"><span lang="en">Roadmap</span><span lang="fr">Feuille de route</span></a>
+    <button class="icon-btn menu-btn" type="button" aria-controls="drawer" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="sr">Menu</span></button>
+    <a class="brand" href="index.html"><img src="assets/favicon.svg" alt="" width="32" height="32"> LibreHU</a>
+    <nav class="primary" aria-label="Sections">
+      <a class="navlink" href="index.html#download"><span lang="en">Download</span><span lang="fr">Télécharger</span></a>
+      <a class="navlink" href="lineageos.html"><span lang="en">LineageOS</span><span lang="fr">LineageOS</span></a>
+      <a class="navlink" href="changelog.html"><span lang="en">Changelog</span><span lang="fr">Nouveautés</span></a>
+      <a class="navlink" href="docs.html"><span lang="en">Docs</span><span lang="fr">Docs</span></a>
+      <a class="navlink" href="tutorials.html" aria-current="page"><span lang="en">Tutorials</span><span lang="fr">Tutos</span></a>
+      <div class="more">
+        <button class="navlink" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="more-menu"><span lang="en">More</span><span lang="fr">Plus</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <ul class="menu-surface" id="more-menu" hidden>
+        <li><a class="item" href="engine.html"><span lang="en">Engine</span><span lang="fr">Moteur</span></a></li>
+        <li><a class="item" href="developers.html"><span lang="en">Developers</span><span lang="fr">Développeurs</span></a></li>
+        <li><a class="item" href="screenshots/index.html"><span lang="en">Screenshots</span><span lang="fr">Captures</span></a></li>
+        <li><a class="item" href="headunits.html"><span lang="en">Head units</span><span lang="fr">Autoradios</span></a></li>
+        <li><a class="item" href="index.html#roadmap"><span lang="en">Roadmap</span><span lang="fr">Feuille de route</span></a></li>
+        <li><a class="item" href="thanks.html"><span lang="en">Thanks</span><span lang="fr">Remerciements</span></a></li>
+        </ul>
+      </div>
     </nav>
-    <a class="liberapay-link" href="https://liberapay.com/DokT/donate" rel="noopener" title="Liberapay"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M2.32 0A2.321 2.321 0 0 0 0 2.32v19.36A2.321 2.321 0 0 0 2.32 24h19.36A2.32 2.32 0 0 0 24 21.68V2.32A2.32 2.32 0 0 0 21.68 0zm9.208 3.98l-2.27 9.405a2.953 2.953 0 0 0-.073.539.853.853 0 0 0 .09.432.7.7 0 0 0 .334.302c.157.077.378.126.661.147l-.49 2.008c-.772 0-1.38-.1-1.82-.3-.441-.203-.757-.477-.947-.826a2.391 2.391 0 0 1-.278-1.2c.005-.452.068-.933.188-1.445l2.074-8.67zm3.9 3.888c.61 0 1.135.092 1.576.277.44.185.802.438 1.085.76.283.32.493.696.629 1.126.136.43.204.89.204 1.379v.001c0 .794-.13 1.52-.392 2.179a5.16 5.16 0 0 1-1.086 1.706 4.84 4.84 0 0 1-1.665 1.118c-.648.267-1.353.4-2.114.4-.37 0-.74-.033-1.11-.098l-.735 2.956H9.403l2.71-11.298c.435-.13.934-.248 1.494-.351a10.045 10.045 0 0 1 1.821-.155zm-.31 2.041a4.67 4.67 0 0 0-.98.098l-1.143 4.752c.185.044.413.065.685.065.425 0 .812-.079 1.16-.237a2.556 2.556 0 0 0 .89-.661c.244-.283.435-.623.571-1.02a4.03 4.03 0 0 0 .204-1.315c0-.468-.104-.865-.31-1.192-.207-.326-.566-.49-1.077-.49z"/></svg><span class="sr"><span lang="en">Donate (Liberapay)</span><span lang="fr">Faire un don (Liberapay)</span></span></a>
-    <a class="discord-link" href="https://discord.gg/aP4JZMavxB" rel="noopener" title="Discord"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg><span class="sr">Discord</span></a>
-    <div class="lang" role="group" aria-label="Language / Langue">
-      <button type="button" data-lang="en" aria-pressed="false">EN</button>
-      <button type="button" data-lang="fr" aria-pressed="false">FR</button>
-    </div>
-    <button class="menu" type="button" aria-controls="nav" aria-expanded="false"><span class="sr">Menu</span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <div class="seg" role="group" aria-label="Language / Langue"><button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="fr" aria-pressed="false">FR</button></div>
+    <button class="icon-btn theme-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 0 18V3z"/><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="sr"><span lang="en">Dark theme</span><span lang="fr">Thème sombre</span></span></button>
+    <a class="icon-btn liberapay-link" href="https://liberapay.com/DokT/donate" rel="noopener" title="Liberapay"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2.32 0A2.321 2.321 0 0 0 0 2.32v19.36A2.321 2.321 0 0 0 2.32 24h19.36A2.32 2.32 0 0 0 24 21.68V2.32A2.32 2.32 0 0 0 21.68 0zm9.208 3.98l-2.27 9.405a2.953 2.953 0 0 0-.073.539.853.853 0 0 0 .09.432.7.7 0 0 0 .334.302c.157.077.378.126.661.147l-.49 2.008c-.772 0-1.38-.1-1.82-.3-.441-.203-.757-.477-.947-.826a2.391 2.391 0 0 1-.278-1.2c.005-.452.068-.933.188-1.445l2.074-8.67zm3.9 3.888c.61 0 1.135.092 1.576.277.44.185.802.438 1.085.76.283.32.493.696.629 1.126.136.43.204.89.204 1.379v.001c0 .794-.13 1.52-.392 2.179a5.16 5.16 0 0 1-1.086 1.706 4.84 4.84 0 0 1-1.665 1.118c-.648.267-1.353.4-2.114.4-.37 0-.74-.033-1.11-.098l-.735 2.956H9.403l2.71-11.298c.435-.13.934-.248 1.494-.351a10.045 10.045 0 0 1 1.821-.155zm-.31 2.041a4.67 4.67 0 0 0-.98.098l-1.143 4.752c.185.044.413.065.685.065.425 0 .812-.079 1.16-.237a2.556 2.556 0 0 0 .89-.661c.244-.283.435-.623.571-1.02a4.03 4.03 0 0 0 .204-1.315c0-.468-.104-.865-.31-1.192-.207-.326-.566-.49-1.077-.49z"/></svg><span class="sr"><span lang="en">Donate (Liberapay)</span><span lang="fr">Faire un don (Liberapay)</span></span></a>
+    <a class="icon-btn discord-link" href="https://discord.gg/aP4JZMavxB" rel="noopener" title="Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg><span class="sr">Discord</span></a>
   </div>
 </header>
+<div class="scrim" hidden></div>
+<nav class="drawer" id="drawer" aria-label="Menu" aria-hidden="true">
+  <div class="drawer-head"><a class="brand" href="index.html"><img src="assets/favicon.svg" alt="" width="32" height="32"> LibreHU</a><button class="icon-btn drawer-close" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="sr"><span lang="en">Close the menu</span><span lang="fr">Fermer le menu</span></span></button></div>
+    <a class="navlink" href="index.html#download"><span lang="en">Download</span><span lang="fr">Télécharger</span></a>
+    <a class="navlink" href="lineageos.html"><span lang="en">LineageOS</span><span lang="fr">LineageOS</span></a>
+    <a class="navlink" href="changelog.html"><span lang="en">Changelog</span><span lang="fr">Nouveautés</span></a>
+    <a class="navlink" href="docs.html"><span lang="en">Docs</span><span lang="fr">Docs</span></a>
+    <a class="navlink" href="tutorials.html" aria-current="page"><span lang="en">Tutorials</span><span lang="fr">Tutos</span></a>
+    <a class="navlink" href="engine.html"><span lang="en">Engine</span><span lang="fr">Moteur</span></a>
+    <a class="navlink" href="developers.html"><span lang="en">Developers</span><span lang="fr">Développeurs</span></a>
+    <a class="navlink" href="screenshots/index.html"><span lang="en">Screenshots</span><span lang="fr">Captures</span></a>
+    <a class="navlink" href="headunits.html"><span lang="en">Head units</span><span lang="fr">Autoradios</span></a>
+    <a class="navlink" href="index.html#roadmap"><span lang="en">Roadmap</span><span lang="fr">Feuille de route</span></a>
+    <a class="navlink" href="thanks.html"><span lang="en">Thanks</span><span lang="fr">Remerciements</span></a>
+  <div class="drawer-foot"><div class="seg" role="group" aria-label="Language / Langue"><button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="fr" aria-pressed="false">FR</button></div></div>
+</nav>
 
-<main class="wrap doc">
+<main id="main" class="wrap doc">
 <aside class="toc">
   <details open>
     <summary><span lang="en">Tutorials</span><span lang="fr">Tutos</span></summary>
@@ -138,7 +165,7 @@
 
 <h3 id="t-first"><span lang="en">1. First install (stock ROM)</span><span lang="fr">1. Première installation (ROM d'origine)</span></h3>
 <ol class="steps">
-  <li><span lang="en">On a PC, download <a href="https://github.com/LibreHU/LibreHU-OTA-app/releases/download/latest-main/LibreHU-OTA-main.apk">LibreHU-OTA-main.apk</a> and copy it to a FAT32 USB stick.</span><span lang="fr">Sur un PC, télécharger <a href="https://github.com/LibreHU/LibreHU-OTA-app/releases/download/latest-main/LibreHU-OTA-main.apk">LibreHU-OTA-main.apk</a> et le copier sur une clé USB en FAT32.</span></li>
+  <li><span lang="en">On a PC, download <a data-dl="app:ota" href="https://github.com/LibreHU/LibreHU-OTA-app/releases/download/latest-main/LibreHU-OTA-main.apk">LibreHU-OTA-main.apk</a> and copy it to a FAT32 USB stick.</span><span lang="fr">Sur un PC, télécharger <a data-dl="app:ota" href="https://github.com/LibreHU/LibreHU-OTA-app/releases/download/latest-main/LibreHU-OTA-main.apk">LibreHU-OTA-main.apk</a> et le copier sur une clé USB en FAT32.</span></li>
   <li><span lang="en">Plug the stick into the head unit, open it in the file manager, tap the APK, allow "install unknown apps" for the file manager.</span><span lang="fr">Brancher la clé sur l'autoradio, l'ouvrir dans le gestionnaire de fichiers, toucher l'APK, autoriser « installer des applis inconnues » pour le gestionnaire.</span></li>
   <li><span lang="en">Open <strong>LibreHU Apps</strong>. Quick setup: choose <strong>ivi</strong> (Jancar's ivi-services kept) for a first try, allow root if asked, keep the ticked apps, Install.</span><span lang="fr">Ouvrir <strong>LibreHU Apps</strong>. Configuration rapide : choisir <strong>ivi</strong> (ivi-services de Jancar gardé) pour un premier essai, autoriser le root si demandé, garder les applis cochées, Installer.</span></li>
   <li><span lang="en">Press Home, choose <strong>LibreHU Launcher</strong> → Always, then follow its assistant.</span><span lang="fr">Appuyer sur Accueil, choisir <strong>LibreHU Launcher</strong> → Toujours, puis suivre son assistant.</span></li>
@@ -217,7 +244,7 @@
 
 <h3 id="t-pair"><span lang="en">13. Pair the phone app</span><span lang="fr">13. Associer l'appli téléphone</span></h3>
 <ol class="steps">
-  <li><span lang="en">Install <a href="https://github.com/LibreHU/LibreHU-bridge-app/releases/download/latest-main/LibreHU-Bridge-main.apk">LibreHU Bridge</a> on the phone.</span><span lang="fr">Installer <a href="https://github.com/LibreHU/LibreHU-bridge-app/releases/download/latest-main/LibreHU-Bridge-main.apk">LibreHU Bridge</a> sur le téléphone.</span></li>
+  <li><span lang="en">Install <a data-dl="app:bridge:main" href="https://github.com/LibreHU/LibreHU-bridge-app/releases/download/latest-main/LibreHU-Bridge-main.apk">LibreHU Bridge</a> on the phone.</span><span lang="fr">Installer <a data-dl="app:bridge:main" href="https://github.com/LibreHU/LibreHU-bridge-app/releases/download/latest-main/LibreHU-Bridge-main.apk">LibreHU Bridge</a> sur le téléphone.</span></li>
   <li><span lang="en">Put phone and head unit on the same Wi-Fi (the phone's hotspot works).</span><span lang="fr">Mettre le téléphone et l'autoradio sur le même Wi-Fi (le point d'accès du téléphone convient).</span></li>
   <li><span lang="en">On the head unit: launcher assistant, or LibreHU service → Bluetooth → Phone → <strong>LibreHU phone app</strong> → <strong>Pair a phone</strong>: a QR code shows for 5 minutes.</span><span lang="fr">Sur l'autoradio : assistant du launcher, ou LibreHU service → Bluetooth → Téléphone → <strong>Appli téléphone LibreHU</strong> → <strong>Associer un téléphone</strong> : un QR code s'affiche 5 minutes.</span></li>
   <li><span lang="en">On the phone: <strong>Pair a head unit</strong> → <strong>QR code</strong>, scan. Or, phone already paired in Bluetooth: <strong>Bluetooth</strong>, pick the unit, accept on its screen.</span><span lang="fr">Sur le téléphone : <strong>Associer un autoradio</strong> → <strong>QR code</strong>, scanner. Ou, téléphone déjà appairé en Bluetooth : <strong>Bluetooth</strong>, choisir l'autoradio, accepter sur son écran.</span></li>
@@ -225,7 +252,7 @@
 
 <h3 id="t-iphone"><span lang="en">14. Install the iPhone app</span><span lang="fr">14. Installer l'appli iPhone</span></h3>
 <ol class="steps">
-  <li><span lang="en">Download the unsigned <a href="https://github.com/LibreHU/LibreHU-bridge-app/releases/download/latest-ios/LibreHU-iOS-main.ipa">LibreHU-iOS-main.ipa</a> (check its SHA-256 in <code>release-ios.txt</code>).</span><span lang="fr">Télécharger le <a href="https://github.com/LibreHU/LibreHU-bridge-app/releases/download/latest-ios/LibreHU-iOS-main.ipa">LibreHU-iOS-main.ipa</a> non signé (vérifier son SHA-256 dans <code>release-ios.txt</code>).</span></li>
+  <li><span lang="en">Download the unsigned <a data-dl="app:bridge:ios" href="https://github.com/LibreHU/LibreHU-bridge-app/releases/download/latest-ios/LibreHU-iOS-main.ipa">LibreHU-iOS-main.ipa</a> (check its SHA-256 in <code>release-ios.txt</code>).</span><span lang="fr">Télécharger le <a data-dl="app:bridge:ios" href="https://github.com/LibreHU/LibreHU-bridge-app/releases/download/latest-ios/LibreHU-iOS-main.ipa">LibreHU-iOS-main.ipa</a> non signé (vérifier son SHA-256 dans <code>release-ios.txt</code>).</span></li>
   <li><span lang="en">Install it with <a href="https://faq.altstore.io/">AltStore</a> or <a href="https://sideloadly.io/">Sideloadly</a> from a PC or Mac, signed with your Apple ID.</span><span lang="fr">L'installer avec <a href="https://faq.altstore.io/">AltStore</a> ou <a href="https://sideloadly.io/">Sideloadly</a> depuis un PC ou un Mac, signé avec votre identifiant Apple.</span></li>
   <li><span lang="en">iPhone: Settings → Privacy &amp; Security → <strong>Developer Mode</strong> on; Settings → General → VPN &amp; Device Management → trust the profile.</span><span lang="fr">iPhone : Réglages → Confidentialité et sécurité → <strong>Mode développeur</strong> activé ; Réglages → Général → VPN et gestion de l'appareil → faire confiance au profil.</span></li>
   <li><span lang="en">Allow camera and local network access, then pair by QR code (Wi-Fi only). With a free Apple ID, re-sign every 7 days (AltStore does it with AltServer on the same Wi-Fi).</span><span lang="fr">Autoriser la caméra et le réseau local, puis associer par QR code (Wi-Fi seulement). Avec un identifiant Apple gratuit, re-signer tous les 7 jours (AltStore le fait avec AltServer sur le même Wi-Fi).</span></li>
@@ -401,7 +428,7 @@
 </ol>
 
 <h3 id="t-api"><span lang="en">43. Use LibreHU service from your app</span><span lang="fr">43. Utiliser LibreHU service depuis votre appli</span></h3>
-<pre><code>&lt;queries&gt;&lt;package android:name="org.librehu.service" /&gt;&lt;/queries&gt;
+<pre tabindex="0" role="region" aria-label="Code / Code: 43. Use LibreHU service from your app"><code>&lt;queries&gt;&lt;package android:name="org.librehu.service" /&gt;&lt;/queries&gt;
 
 val conn = object : ServiceConnection {
     override fun onServiceConnected(n: ComponentName, b: IBinder) {
@@ -415,7 +442,7 @@ bindService(Intent("org.librehu.service.BIND").setPackage("org.librehu.service")
 <p><span lang="en">Copy the <code>.aidl</code> files of LibreHU-service into your app. The user allows your app once (notification). Full API: <a href="developers.html#api">developer reference</a>.</span><span lang="fr">Copier les fichiers <code>.aidl</code> de LibreHU-service dans votre appli. L'utilisateur autorise votre appli une fois (notification). API complète : <a href="developers.html#api">référence développeurs</a>.</span></p>
 
 <h3 id="t-buildapp"><span lang="en">44. Build an app from source</span><span lang="fr">44. Compiler une appli depuis les sources</span></h3>
-<pre><code>git clone https://github.com/LibreHU/LibreHU-Launcher-App &amp;&amp; cd LibreHU-Launcher-App
+<pre tabindex="0" role="region" aria-label="Code / Code: 44. Build an app from source"><code>git clone https://github.com/LibreHU/LibreHU-Launcher-App &amp;&amp; cd LibreHU-Launcher-App
 git checkout librehu-service          # <span lang="en">or main / ivi</span><span lang="fr">ou main / ivi</span>
 ./gradlew :app:assembleRelease        # <span lang="en">JDK 17+, Android SDK (NDK for service, FM, Disc)</span><span lang="fr">JDK 17+, SDK Android (NDK pour service, FM, Disc)</span>
 adb install -r app/build/outputs/apk/release/*.apk</code></pre>
@@ -438,13 +465,23 @@ adb install -r app/build/outputs/apk/release/*.apk</code></pre>
 
 <footer>
   <div class="wrap">
-    <span lang="en">LibreHU — independent project, not affiliated with Jancar, Autochips, Google or Apple.</span>
-    <span lang="fr">LibreHU — projet indépendant, sans lien avec Jancar, Autochips, Google ou Apple.</span>
-    <span><a href="https://github.com/LibreHU">GitHub</a> · <a href="https://discord.gg/aP4JZMavxB">Discord</a> · <a href="mailto:librehu@proton.me">Contact</a> · <a href="https://liberapay.com/DokT/donate"><span lang="en">Donate</span><span lang="fr">Faire un don</span></a> · <a href="docs.html">Docs</a> · <a href="tutorials.html"><span lang="en">Tutorials</span><span lang="fr">Tutos</span></a> · <a href="developers.html"><span lang="en">Developers</span><span lang="fr">Développeurs</span></a> · <a href="thanks.html"><span lang="en">Thanks</span><span lang="fr">Remerciements</span></a> · <a href="developers.html#licences">Licence</a></span>
+    <p><span lang="en">LibreHU — independent project, not affiliated with Jancar, Autochips, Google or Apple.</span><span lang="fr">LibreHU — projet indépendant, sans lien avec Jancar, Autochips, Google ou Apple.</span></p>
+    <nav aria-label="Links / Liens">
+      <a href="https://github.com/LibreHU">GitHub</a>
+      <a href="https://discord.gg/aP4JZMavxB">Discord</a>
+      <a href="mailto:librehu@proton.me">Contact</a>
+      <a href="https://liberapay.com/DokT/donate"><span lang="en">Donate</span><span lang="fr">Faire un don</span></a>
+      <a href="docs.html">Docs</a>
+      <a href="tutorials.html"><span lang="en">Tutorials</span><span lang="fr">Tutos</span></a>
+      <a href="developers.html"><span lang="en">Developers</span><span lang="fr">Développeurs</span></a>
+      <a href="thanks.html"><span lang="en">Thanks</span><span lang="fr">Remerciements</span></a>
+      <a href="developers.html#licences">Licence</a>
+    </nav>
   </div>
 </footer>
 
 <script src="assets/lang.js"></script>
+<script src="assets/site.js"></script>
 </body>
 </html>
 

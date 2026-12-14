@@ -4,16 +4,18 @@
   - catalog.json of LibreHU-OTA-app: the apps and their branches;
   - release.txt of each latest-<branch> release: version, date, APK;
   - index.json of the zips release of LibreHU-flashablesZips: TWRP, kernels, mods;
-  - the commits of every repository and the TWRP builds (GitHub API, GITHUB_TOKEN if set): the changelog.
+  - the commits of every repository and the TWRP builds (GitHub API, GITHUB_TOKEN if set): the changelog;
+  - the builds of the device repositories (ROMs, TWRP, boot menu) described in tools/site.json "builds".
 
 Writes data/releases.json (what is published now) and data/changelog.json (kept from run to run: the commits seen
-and each version published since the first run). tools/build.py makes the download tables and changelog.html of
-them. Run from the repository root: python3 tools/releases.py   (every hour by .github/workflows/releases.yml)
+and each version published since the first run). tools/build.py makes data/web.json, data/log.json and
+data/can-web.json of them, which assets/site.js draws in the pages. Run from the repository root: python3 tools/releases.py   (every hour by .github/workflows/releases.yml)
 """
 
 import datetime as dt
 import json
 import os
+import re
 import pathlib
 import time
 import urllib.error
@@ -326,28 +328,56 @@ def events(state: dict, entries: dict, releases: dict):
         state["seeded"].append("events")
 
 
-LINEAGE_REPO = "LibreHU/android_device_alps_ac8257_demo"
-LINEAGE_PREFIX = "lineage-16.0-2"   # lineage-16.0-<date>-<commit>; lineage-16.0-ota (the Updater feed) is left out
-
-
-def lineage_builds() -> list:
-    """LineageOS 16.0 builds published by the CI of the device repository: their files (TWRP zip signed with the ROM's
-    key, system.img.zst, boot images, SHA256SUMS), newest first, the last 10."""
+def builds() -> list:
+    """Builds of the device repositories (ROMs, TWRP, boot menu), as SITE["builds"]["sources"] describes them: a regular
+    expression on the release tag (group 1 = the version when "versions" is set, e.g. 16.0 / 17.1), newest first, the
+    last SITE["builds"]["keep"] of each source and version, with their files. The site reads the same list live from
+    the GitHub API (assets/site.js) and falls back on this one."""
+    conf = SITE.get("builds", {})
+    keep = conf.get("keep", 8)
+    sources = conf.get("sources", [])
+    repos = {}
+    for s in sources:
+        repos.setdefault(conf["devices"][s["device"]]["repo"], []).append(s)
     out = []
-    text = get(f"{API}/repos/{LINEAGE_REPO}/releases?per_page=100", api=True)
-    for r in json.loads(text) if text else []:
-        tag = r.get("tag_name", "")
-        if r.get("draft") or not tag.startswith(LINEAGE_PREFIX):
-            continue
-        out.append({
-            "tag": tag,
-            "date": r.get("published_at") or r.get("created_at") or "",
-            "commit": r.get("target_commitish", ""),
-            "url": r.get("html_url", ""),
-            "assets": [{"name": a.get("name", ""), "url": a.get("browser_download_url", ""), "size": a.get("size", 0)}
-                       for a in r.get("assets", [])],
-        })
-    return sorted(out, key=lambda b: b["date"], reverse=True)[:10]
+    for repo, own in repos.items():
+        items = []
+        for page in range(1, 4):
+            text = get(f"{API}/repos/{repo}/releases?per_page=100&page={page}", api=True)
+            batch = json.loads(text) if text else []
+            items += batch
+            if len(batch) < 100:
+                break
+        for r in items:
+            tag = r.get("tag_name", "")
+            if r.get("draft"):
+                continue
+            for s in own:
+                m = re.match(s["match"], tag)
+                if not m:
+                    continue
+                out.append({
+                    "source": s["id"],
+                    "version": m.group(1) if s.get("versions") else "",
+                    "tag": tag,
+                    "name": r.get("name") or tag,
+                    "pre": bool(r.get("prerelease")),
+                    "date": r.get("published_at") or r.get("created_at") or "",
+                    "commit": r.get("target_commitish", ""),
+                    "url": r.get("html_url", ""),
+                    "body": (r.get("body") or "").strip()[:2000],
+                    "assets": [{"name": a.get("name", ""), "url": a.get("browser_download_url", ""),
+                                "size": a.get("size", 0)} for a in r.get("assets", [])],
+                })
+                break
+    out.sort(key=lambda b: b["date"], reverse=True)
+    counts, kept = {}, []
+    for b in out:
+        k = (b["source"], b["version"])
+        counts[k] = counts.get(k, 0) + 1
+        if counts[k] <= keep:
+            kept.append(b)
+    return kept
 
 
 def rom_builds() -> list:
@@ -382,7 +412,7 @@ def rom_builds() -> list:
 
 def main() -> None:
     DATA.mkdir(exist_ok=True)
-    releases = {"apps": apps(), "zips": zips(), "twrp": twrp_builds(), "lineage": lineage_builds(), "roms": rom_builds()}
+    releases = {"apps": apps(), "zips": zips(), "twrp": twrp_builds(), "builds": builds(), "roms": rom_builds()}
     path = DATA / "changelog.json"
     old = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
     state = {"cursors": old.get("cursors", {}), "seeded": old.get("seeded", [])}
@@ -432,7 +462,7 @@ def main() -> None:
     head = json.dumps({"cursors": dict(sorted(state["cursors"].items())), "seeded": state["seeded"]}, ensure_ascii=False, indent=1)
     path.write_text(head[:-2] + ',\n "entries": [\n' + lines + "\n]}\n", encoding="utf-8")
     print(f"{len(releases['apps'])} apps, {len(releases['zips']['zips'])} zips, {len(releases['twrp'])} TWRP builds, "
-          f"{len(ordered)} changelog entries")
+          f"{len(releases['builds'])} device builds, {len(ordered)} changelog entries")
 
 
 if __name__ == "__main__":

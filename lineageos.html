@@ -3,16 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LineageOS 16.0 – LibreHU</title>
-<meta name="title-en" content="LineageOS 16.0 – LibreHU">
-<meta name="title-fr" content="LineageOS 16.0 – LibreHU">
-<meta name="description" content="LineageOS 16.0 (Android 9) for the Jancar UJC201 head unit: test builds, downloads, vbmeta, installation with TWRP, updates, troubleshooting.">
+<title>LineageOS – LibreHU</title>
+<meta name="title-en" content="LineageOS – LibreHU">
+<meta name="title-fr" content="LineageOS – LibreHU">
+<meta name="description" content="LineageOS 16.0 and 17.1 for the Jancar UJC201 (AC8257), 15.1 to 17.1 for the JCAC10003 (AC8227L): test builds, downloads, vbmeta, installation with TWRP, updates, troubleshooting.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f7f5ff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#030a2f" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/roboto-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>
-  // Language before drawing: saved choice, else the browser's first French or English language, else English.
+  // Language and theme before drawing. Language: saved choice, else the browser's first French or English language,
+  // else English. Theme: saved choice (light / dark), else the system's.
   (function () {
-    var l = null;
-    try { l = localStorage.getItem("lang"); } catch (e) {}
+    var l = null, t = null;
+    try { l = localStorage.getItem("lang"); t = localStorage.getItem("theme"); } catch (e) {}
     if (l !== "fr" && l !== "en") {
       l = "en";
       var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"];
@@ -23,52 +28,83 @@
     }
     document.documentElement.setAttribute("data-lang", l);
     document.documentElement.lang = l;
+    if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
   })();
 </script>
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 
-<header class="bar">
+<a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="fr">Aller au contenu</span></a>
+<header class="appbar">
   <div class="wrap">
-    <a class="brand" href="index.html"><img src="assets/favicon.svg" alt="" width="28" height="28"> LibreHU</a>
-    <nav id="nav" aria-label="Sections">
-      <a href="index.html#download"><span lang="en">Download</span><span lang="fr">Télécharger</span></a>
-      <a href="lineageos.html" aria-current="page"><span lang="en">LineageOS</span><span lang="fr">LineageOS</span></a>
-      <a href="changelog.html"><span lang="en">Changelog</span><span lang="fr">Nouveautés</span></a>
-      <a href="docs.html"><span lang="en">Docs</span><span lang="fr">Docs</span></a>
-      <a href="engine.html"><span lang="en">Engine</span><span lang="fr">Moteur</span></a>
-      <a href="tutorials.html"><span lang="en">Tutorials</span><span lang="fr">Tutos</span></a>
-      <a href="developers.html"><span lang="en">Developers</span><span lang="fr">Développeurs</span></a>
-      <a href="screenshots/index.html"><span lang="en">Screenshots</span><span lang="fr">Captures</span></a>
-      <a href="headunits.html"><span lang="en">Head units</span><span lang="fr">Autoradios</span></a>
-      <a href="index.html#roadmap"><span lang="en">Roadmap</span><span lang="fr">Feuille de route</span></a>
+    <button class="icon-btn menu-btn" type="button" aria-controls="drawer" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="sr">Menu</span></button>
+    <a class="brand" href="index.html"><img src="assets/favicon.svg" alt="" width="32" height="32"> LibreHU</a>
+    <nav class="primary" aria-label="Sections">
+      <a class="navlink" href="index.html#download"><span lang="en">Download</span><span lang="fr">Télécharger</span></a>
+      <a class="navlink" href="lineageos.html" aria-current="page"><span lang="en">LineageOS</span><span lang="fr">LineageOS</span></a>
+      <a class="navlink" href="changelog.html"><span lang="en">Changelog</span><span lang="fr">Nouveautés</span></a>
+      <a class="navlink" href="docs.html"><span lang="en">Docs</span><span lang="fr">Docs</span></a>
+      <a class="navlink" href="tutorials.html"><span lang="en">Tutorials</span><span lang="fr">Tutos</span></a>
+      <div class="more">
+        <button class="navlink" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="more-menu"><span lang="en">More</span><span lang="fr">Plus</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <ul class="menu-surface" id="more-menu" hidden>
+        <li><a class="item" href="engine.html"><span lang="en">Engine</span><span lang="fr">Moteur</span></a></li>
+        <li><a class="item" href="developers.html"><span lang="en">Developers</span><span lang="fr">Développeurs</span></a></li>
+        <li><a class="item" href="screenshots/index.html"><span lang="en">Screenshots</span><span lang="fr">Captures</span></a></li>
+        <li><a class="item" href="headunits.html"><span lang="en">Head units</span><span lang="fr">Autoradios</span></a></li>
+        <li><a class="item" href="index.html#roadmap"><span lang="en">Roadmap</span><span lang="fr">Feuille de route</span></a></li>
+        <li><a class="item" href="thanks.html"><span lang="en">Thanks</span><span lang="fr">Remerciements</span></a></li>
+        </ul>
+      </div>
     </nav>
-    <a class="liberapay-link" href="https://liberapay.com/DokT/donate" rel="noopener" title="Liberapay"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M2.32 0A2.321 2.321 0 0 0 0 2.32v19.36A2.321 2.321 0 0 0 2.32 24h19.36A2.32 2.32 0 0 0 24 21.68V2.32A2.32 2.32 0 0 0 21.68 0zm9.208 3.98l-2.27 9.405a2.953 2.953 0 0 0-.073.539.853.853 0 0 0 .09.432.7.7 0 0 0 .334.302c.157.077.378.126.661.147l-.49 2.008c-.772 0-1.38-.1-1.82-.3-.441-.203-.757-.477-.947-.826a2.391 2.391 0 0 1-.278-1.2c.005-.452.068-.933.188-1.445l2.074-8.67zm3.9 3.888c.61 0 1.135.092 1.576.277.44.185.802.438 1.085.76.283.32.493.696.629 1.126.136.43.204.89.204 1.379v.001c0 .794-.13 1.52-.392 2.179a5.16 5.16 0 0 1-1.086 1.706 4.84 4.84 0 0 1-1.665 1.118c-.648.267-1.353.4-2.114.4-.37 0-.74-.033-1.11-.098l-.735 2.956H9.403l2.71-11.298c.435-.13.934-.248 1.494-.351a10.045 10.045 0 0 1 1.821-.155zm-.31 2.041a4.67 4.67 0 0 0-.98.098l-1.143 4.752c.185.044.413.065.685.065.425 0 .812-.079 1.16-.237a2.556 2.556 0 0 0 .89-.661c.244-.283.435-.623.571-1.02a4.03 4.03 0 0 0 .204-1.315c0-.468-.104-.865-.31-1.192-.207-.326-.566-.49-1.077-.49z"/></svg><span class="sr"><span lang="en">Donate (Liberapay)</span><span lang="fr">Faire un don (Liberapay)</span></span></a>
-    <a class="discord-link" href="https://discord.gg/aP4JZMavxB" rel="noopener" title="Discord"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg><span class="sr">Discord</span></a>
-    <div class="lang" role="group" aria-label="Language / Langue">
-      <button type="button" data-lang="en" aria-pressed="false">EN</button>
-      <button type="button" data-lang="fr" aria-pressed="false">FR</button>
-    </div>
-    <button class="menu" type="button" aria-controls="nav" aria-expanded="false"><span class="sr">Menu</span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <div class="seg" role="group" aria-label="Language / Langue"><button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="fr" aria-pressed="false">FR</button></div>
+    <button class="icon-btn theme-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 0 18V3z"/><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="sr"><span lang="en">Dark theme</span><span lang="fr">Thème sombre</span></span></button>
+    <a class="icon-btn liberapay-link" href="https://liberapay.com/DokT/donate" rel="noopener" title="Liberapay"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2.32 0A2.321 2.321 0 0 0 0 2.32v19.36A2.321 2.321 0 0 0 2.32 24h19.36A2.32 2.32 0 0 0 24 21.68V2.32A2.32 2.32 0 0 0 21.68 0zm9.208 3.98l-2.27 9.405a2.953 2.953 0 0 0-.073.539.853.853 0 0 0 .09.432.7.7 0 0 0 .334.302c.157.077.378.126.661.147l-.49 2.008c-.772 0-1.38-.1-1.82-.3-.441-.203-.757-.477-.947-.826a2.391 2.391 0 0 1-.278-1.2c.005-.452.068-.933.188-1.445l2.074-8.67zm3.9 3.888c.61 0 1.135.092 1.576.277.44.185.802.438 1.085.76.283.32.493.696.629 1.126.136.43.204.89.204 1.379v.001c0 .794-.13 1.52-.392 2.179a5.16 5.16 0 0 1-1.086 1.706 4.84 4.84 0 0 1-1.665 1.118c-.648.267-1.353.4-2.114.4-.37 0-.74-.033-1.11-.098l-.735 2.956H9.403l2.71-11.298c.435-.13.934-.248 1.494-.351a10.045 10.045 0 0 1 1.821-.155zm-.31 2.041a4.67 4.67 0 0 0-.98.098l-1.143 4.752c.185.044.413.065.685.065.425 0 .812-.079 1.16-.237a2.556 2.556 0 0 0 .89-.661c.244-.283.435-.623.571-1.02a4.03 4.03 0 0 0 .204-1.315c0-.468-.104-.865-.31-1.192-.207-.326-.566-.49-1.077-.49z"/></svg><span class="sr"><span lang="en">Donate (Liberapay)</span><span lang="fr">Faire un don (Liberapay)</span></span></a>
+    <a class="icon-btn discord-link" href="https://discord.gg/aP4JZMavxB" rel="noopener" title="Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg><span class="sr">Discord</span></a>
   </div>
 </header>
+<div class="scrim" hidden></div>
+<nav class="drawer" id="drawer" aria-label="Menu" aria-hidden="true">
+  <div class="drawer-head"><a class="brand" href="index.html"><img src="assets/favicon.svg" alt="" width="32" height="32"> LibreHU</a><button class="icon-btn drawer-close" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="sr"><span lang="en">Close the menu</span><span lang="fr">Fermer le menu</span></span></button></div>
+    <a class="navlink" href="index.html#download"><span lang="en">Download</span><span lang="fr">Télécharger</span></a>
+    <a class="navlink" href="lineageos.html" aria-current="page"><span lang="en">LineageOS</span><span lang="fr">LineageOS</span></a>
+    <a class="navlink" href="changelog.html"><span lang="en">Changelog</span><span lang="fr">Nouveautés</span></a>
+    <a class="navlink" href="docs.html"><span lang="en">Docs</span><span lang="fr">Docs</span></a>
+    <a class="navlink" href="tutorials.html"><span lang="en">Tutorials</span><span lang="fr">Tutos</span></a>
+    <a class="navlink" href="engine.html"><span lang="en">Engine</span><span lang="fr">Moteur</span></a>
+    <a class="navlink" href="developers.html"><span lang="en">Developers</span><span lang="fr">Développeurs</span></a>
+    <a class="navlink" href="screenshots/index.html"><span lang="en">Screenshots</span><span lang="fr">Captures</span></a>
+    <a class="navlink" href="headunits.html"><span lang="en">Head units</span><span lang="fr">Autoradios</span></a>
+    <a class="navlink" href="index.html#roadmap"><span lang="en">Roadmap</span><span lang="fr">Feuille de route</span></a>
+    <a class="navlink" href="thanks.html"><span lang="en">Thanks</span><span lang="fr">Remerciements</span></a>
+  <div class="drawer-foot"><div class="seg" role="group" aria-label="Language / Langue"><button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="fr" aria-pressed="false">FR</button></div></div>
+</nav>
 
 
-<main>
+<main id="main">
 <div class="hero">
   <div class="wrap">
-    <h1 lang="en">LineageOS 16.0 for the UJC201</h1>
-    <h1 lang="fr">LineageOS 16.0 pour l'UJC201</h1>
-    <p class="lead"><span lang="en">A real ROM built from the LineageOS sources, not a GSI: Android 9 with the LibreHU apps built in, on the LibreHU kernel, with the vendor partition of your own unit (never published). <strong>Test builds</strong>: it boots since 12/11/2026, several things are still being fixed.</span><span lang="fr">Une vraie ROM construite depuis les sources de LineageOS, pas une GSI : Android 9 avec les applis LibreHU intégrées, sur le noyau LibreHU, avec la partition vendor de votre propre autoradio (jamais publiée). <strong>Builds de test</strong> : elle démarre depuis le 12/11/2026, plusieurs choses sont encore en cours de correction.</span></p>
-    <p class="actions"><a class="btn" href="#download"><span lang="en">Download</span><span lang="fr">Télécharger</span></a> <a class="btn" href="#install"><span lang="en">Install</span><span lang="fr">Installer</span></a></p>
+    <h1><span lang="en">LineageOS for Jancar head units</span><span lang="fr">LineageOS pour les autoradios Jancar</span></h1>
+    <p class="lead"><span lang="en">Real ROMs built from the LineageOS sources, not GSIs, with the LibreHU apps built in, on the LibreHU kernel, with the vendor partition of your own unit (never published). <strong>UJC201</strong>: LineageOS 16.0 (Android 9) boots since 12/11/2026, 17.1 (Android 10) experimental. <strong>JCAC10003</strong> (AC8227L): first 15.1, 16.0 and 17.1 builds, not tried on a unit yet. All are <strong>test builds</strong>. The steps below are written for the UJC201.</span><span lang="fr">De vraies ROM construites depuis les sources de LineageOS, pas des GSI, avec les applis LibreHU intégrées, sur le noyau LibreHU, avec la partition vendor de votre propre autoradio (jamais publiée). <strong>UJC201</strong> : LineageOS 16.0 (Android 9) démarre depuis le 12/11/2026, 17.1 (Android 10) expérimentale. <strong>JCAC10003</strong> (AC8227L) : premiers builds 15.1, 16.0 et 17.1, pas encore essayés sur un autoradio. Ce sont tous des <strong>builds de test</strong>. Les étapes ci-dessous sont écrites pour l'UJC201.</span></p>
+    <p class="actions"><a class="btn lg" href="#download"><span lang="en">Download</span><span lang="fr">Télécharger</span></a> <a class="btn lg tonal" href="#install"><span lang="en">Install</span><span lang="fr">Installer</span></a></p>
   </div>
 </div>
 
 <section id="contents">
   <div class="wrap">
-    <nav class="toc" aria-label="Contents">
-      <a href="#status"><span lang="en">Status</span><span lang="fr">État</span></a> · <a href="#download"><span lang="en">Download</span><span lang="fr">Télécharger</span></a> · <a href="#changes"><span lang="en">What's new</span><span lang="fr">Nouveautés</span></a> · <a href="#before"><span lang="en">Before you start</span><span lang="fr">Avant de commencer</span></a> · <a href="#vbmeta">vbmeta</a> · <a href="#install"><span lang="en">Install</span><span lang="fr">Installer</span></a> · <a href="#firstboot"><span lang="en">First boot</span><span lang="fr">Premier démarrage</span></a> · <a href="#updates"><span lang="en">Updates</span><span lang="fr">Mises à jour</span></a> · <a href="#trouble"><span lang="en">Troubleshooting</span><span lang="fr">Dépannage</span></a> · <a href="#stock"><span lang="en">Back to stock</span><span lang="fr">Retour au stock</span></a> · <a href="#build"><span lang="en">Build it yourself</span><span lang="fr">La compiler soi-même</span></a>
+    <nav class="chips" aria-label="Contents / Sommaire">
+      <a href="#status"><span lang="en">Status</span><span lang="fr">État</span></a>
+      <a href="#download"><span lang="en">Download</span><span lang="fr">Télécharger</span></a>
+      <a href="#changes"><span lang="en">What's new</span><span lang="fr">Nouveautés</span></a>
+      <a href="#before"><span lang="en">Before you start</span><span lang="fr">Avant de commencer</span></a>
+      <a href="#vbmeta">vbmeta</a>
+      <a href="#install"><span lang="en">Install</span><span lang="fr">Installer</span></a>
+      <a href="#firstboot"><span lang="en">First boot</span><span lang="fr">Premier démarrage</span></a>
+      <a href="#updates"><span lang="en">Updates</span><span lang="fr">Mises à jour</span></a>
+      <a href="#trouble"><span lang="en">Troubleshooting</span><span lang="fr">Dépannage</span></a>
+      <a href="#stock"><span lang="en">Back to stock</span><span lang="fr">Retour au stock</span></a>
+      <a href="#build"><span lang="en">Build it yourself</span><span lang="fr">La compiler soi-même</span></a>
     </nav>
   </div>
 </section>
@@ -76,7 +112,7 @@
 <section id="status">
   <div class="wrap">
     <h2><span lang="en">Status</span><span lang="fr">État</span></h2>
-    <p class="sub"><span lang="en">Only for the <strong>Jancar UJC201</strong> (Autochips AC8257, product <code>ac8257_demo</code>, 1280 × 720 screen). Other AC8257 head units have another kernel, device tree or screen: do not install it on them.</span><span lang="fr">Uniquement pour le <strong>Jancar UJC201</strong> (Autochips AC8257, produit <code>ac8257_demo</code>, écran 1280 × 720). Les autres autoradios AC8257 ont un autre noyau, un autre device tree ou un autre écran : ne l'installez pas dessus.</span></p>
+    <p class="sub"><span lang="en">Status of the <strong>UJC201</strong> builds. Only for the <strong>Jancar UJC201</strong> (Autochips AC8257, product <code>ac8257_demo</code>, 1280 × 720 screen). Other AC8257 head units have another kernel, device tree or screen: do not install it on them.</span><span lang="fr">État des builds <strong>UJC201</strong>. Uniquement pour le <strong>Jancar UJC201</strong> (Autochips AC8257, produit <code>ac8257_demo</code>, écran 1280 × 720). Les autres autoradios AC8257 ont un autre noyau, un autre device tree ou un autre écran : ne l'installez pas dessus.</span></p>
     <div class="grid">
       <div class="card"><span class="status done"><span lang="en">works</span><span lang="fr">marche</span></span><h3><span lang="en">Tried on the unit</span><span lang="fr">Essayé sur l'autoradio</span></h3>
         <p><span lang="en">Boot (boot menu, TWRP, Android), adb, MTP, USB host and device switch, microphone, MCU (LibreHU service), most LibreHU apps, performance (Geekbench). Feedback of 13/11/2026.</span><span lang="fr">Démarrage (menu de démarrage, TWRP, Android), adb, MTP, bascule USB hôte / périphérique, micro, MCU (LibreHU service), la plupart des applis LibreHU, performances (Geekbench). Retour du 13/11/2026.</span></p></div>
@@ -92,8 +128,10 @@
 <section id="download">
   <div class="wrap">
     <h2><span lang="en">Download</span><span lang="fr">Télécharger</span></h2>
-    <p class="sub"><span lang="en">Every build of the CI (branch <code>lineage-16.0</code> of the device tree) is published on GitHub; this table follows the latest one. The vendor partition is not in it: it stays the one of your unit.</span><span lang="fr">Chaque build de la CI (branche <code>lineage-16.0</code> de l'arbre de l'appareil) est publié sur GitHub ; ce tableau suit le dernier. La partition vendor n'y est pas : elle reste celle de votre autoradio.</span></p>
-    <p class="sub"><span lang="en">Latest build:</span><span lang="fr">Dernier build :</span> <a href="https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261213-2118-5396164"><strong>lineage-16.0-20261213-2118-5396164</strong></a> · <span lang="en">2026-12-13</span><span lang="fr">13/12/2026</span> · <span lang="en">tree</span><span lang="fr">arbre</span> <code>5396164</code></p><div class="table"><table><thead><tr><th><span lang="en">File</span><span lang="fr">Fichier</span></th><th><span lang="en">Size</span><span lang="fr">Taille</span></th><th><span lang="en">What it is</span><span lang="fr">Ce que c'est</span></th></tr></thead><tbody><tr><td><a href="https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261213-2118-5396164/boot-librehu-bootmenu.img"><code>boot-librehu-bootmenu.img</code></a></td><td><span lang="en">10 MB</span><span lang="fr">10 Mo</span></td><td><span lang="en">Boot image with the boot menu (TWRP / Android / Fastboot)</span><span lang="fr">Image de boot avec le menu de démarrage (TWRP / Android / Fastboot)</span></td></tr><tr><td><a href="https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261213-2118-5396164/boot-librehu.img"><code>boot-librehu.img</code></a></td><td><span lang="en">10 MB</span><span lang="fr">10 Mo</span></td><td><span lang="en">Boot image without the menu</span><span lang="fr">Image de boot sans le menu</span></td></tr><tr><td><a href="https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261213-2118-5396164/build.prop"><code>build.prop</code></a></td><td><span lang="en">4 KB</span><span lang="fr">4 Ko</span></td><td><span lang="en">Build properties</span><span lang="fr">Propriétés du build</span></td></tr><tr><td><a href="https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261213-2118-5396164/LibreHU-LineageOS-16.0-ac8257_demo-20261213-5396164.zip"><code>LibreHU-LineageOS-16.0-ac8257_demo-20261213-5396164.zip</code></a></td><td><span lang="en">750 MB</span><span lang="fr">750 Mo</span></td><td><span lang="en">TWRP zip (system, boot, kernel modules): <strong>this is the one to install</strong></span><span lang="fr">Zip TWRP (system, boot, modules du noyau) : <strong>c'est celui à installer</strong></span></td></tr><tr><td><a href="https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261213-2118-5396164/SHA256SUMS"><code>SHA256SUMS</code></a></td><td><span lang="en">1 KB</span><span lang="fr">1 Ko</span></td><td><span lang="en">Checksums of the files</span><span lang="fr">Empreintes des fichiers</span></td></tr><tr><td><a href="https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261213-2118-5396164/system.img.zst"><code>system.img.zst</code></a></td><td><span lang="en">632 MB</span><span lang="fr">632 Mo</span></td><td><span lang="en">System image for fastboot (zstd: unpack before flashing)</span><span lang="fr">Image system pour fastboot (zstd : à décompresser avant de flasher)</span></td></tr></tbody></table></div><details><summary><span lang="en">Older builds</span><span lang="fr">Builds précédents</span></summary><ul><li><a href="https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261203-1314-faa04b1">lineage-16.0-20261203-1314-faa04b1</a> · <span lang="en">2026-12-03</span><span lang="fr">03/12/2026</span></li><li><a href="https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261201-1517-377ba0f">lineage-16.0-20261201-1517-377ba0f</a> · <span lang="en">2026-12-01</span><span lang="fr">01/12/2026</span></li><li><a href="https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261130-0131-4e0bf94">lineage-16.0-20261130-0131-4e0bf94</a> · <span lang="en">2026-11-30</span><span lang="fr">30/11/2026</span></li><li><a href="https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261129-1819-0c53a75">lineage-16.0-20261129-1819-0c53a75</a> · <span lang="en">2026-11-29</span><span lang="fr">29/11/2026</span></li><li><a href="https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261126-0900-78b20ae">lineage-16.0-20261126-0900-78b20ae</a> · <span lang="en">2026-11-26</span><span lang="fr">26/11/2026</span></li><li><a href="https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261126-0633-85c902a">lineage-16.0-20261126-0633-85c902a</a> · <span lang="en">2026-11-26</span><span lang="fr">26/11/2026</span></li><li><a href="https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261124-2348-25cc210">lineage-16.0-20261124-2348-25cc210</a> · <span lang="en">2026-11-25</span><span lang="fr">25/11/2026</span></li><li><a href="https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261124-0055-a5e9b22">lineage-16.0-20261124-0055-a5e9b22</a> · <span lang="en">2026-11-24</span><span lang="fr">24/11/2026</span></li><li><a href="https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261121-1646-dd5b0e8">lineage-16.0-20261121-1646-dd5b0e8</a> · <span lang="en">2026-11-21</span><span lang="fr">21/11/2026</span></li></ul></details><p class="sub"><a href="https://github.com/LibreHU/android_device_alps_ac8257_demo/releases"><span lang="en">All the builds on GitHub</span><span lang="fr">Tous les builds sur GitHub</span></a></p>
+    <p class="sub"><span lang="en">Every build of the CI is published on GitHub; this list is read from there when the page opens. Choose your head unit and the LineageOS version: the highlighted zip is the one to install with TWRP. The vendor partition is not in it: it stays the one of your unit.</span><span lang="fr">Chaque build de la CI est publié sur GitHub ; cette liste y est relue à l'ouverture de la page. Choisissez votre autoradio et la version de LineageOS : le zip mis en avant est celui à installer avec TWRP. La partition vendor n'y est pas : elle reste celle de votre autoradio.</span></p>
+    <div data-dyn="builds" data-kind="rom" aria-busy="true" aria-live="polite"><div class="skeleton" aria-hidden="true"><span></span><span></span><span></span></div><noscript><p class="dyn-state"><a href="https://github.com/LibreHU/android_device_alps_ac8257_demo/releases"><span lang="en">The builds on GitHub</span><span lang="fr">Les builds sur GitHub</span></a></p></noscript></div>
+    <h3><span lang="en">TWRP and boot menu builds</span><span lang="fr">Builds de TWRP et du menu de démarrage</span></h3>
+    <div data-dyn="builds" data-kind="twrp,bootmenu" data-h="4" aria-busy="true" aria-live="polite"><div class="skeleton" aria-hidden="true"><span></span><span></span><span></span></div><noscript><p class="dyn-state"><a href="https://github.com/LibreHU/android_device_alps_ac8257_demo/releases"><span lang="en">The builds on GitHub</span><span lang="fr">Les builds sur GitHub</span></a></p></noscript></div>
     <p class="note"><span lang="en">Check the zip before flashing: its SHA256 is in <code>SHA256SUMS</code> (Windows: <code>certutil -hashfile file.zip SHA256</code>; Linux / macOS: <code>sha256sum file.zip</code>).</span><span lang="fr">Vérifiez le zip avant de le flasher : son SHA256 est dans <code>SHA256SUMS</code> (Windows : <code>certutil -hashfile fichier.zip SHA256</code> ; Linux / macOS : <code>sha256sum fichier.zip</code>).</span></p>
   </div>
 </section>
@@ -108,6 +146,8 @@
           <li><span lang="en"><strong>Head unit maker's apps removed by the zip</strong> (<code>/vendor/app</code>: Jancar, Autochips, MediaTek, third-party), MediaTek's framework overlay and the uVoice echo canceller (replaced by LibreHU's WebRTC echo canceller, release <code>ecnr-webrtc</code>), after a backup in <code>LibreHU/backup/vendor-cleanup-&lt;date&gt;/</code> (English README, <code>restore.sh</code>; <code>LibreHU/keep-vendor-apps</code> keeps them). Jancar's ivi-services crashed in a loop on LineageOS and muted the music.</span><span lang="fr"><strong>Applis du fabricant retirées par le zip</strong> (<code>/vendor/app</code> : Jancar, Autochips, MediaTek, tiers), l'overlay framework de MediaTek et l'annulation d'écho uVoice (remplacée par l'annulation d'écho WebRTC de LibreHU, release <code>ecnr-webrtc</code>), après une sauvegarde dans <code>LibreHU/backup/vendor-cleanup-&lt;date&gt;/</code> (README anglais, <code>restore.sh</code> ; <code>LibreHU/keep-vendor-apps</code> les garde). ivi-services de Jancar plantait en boucle sous LineageOS et coupait la musique.</span></li>
           <li><span lang="en">Boards with a modem: tethering interfaces (hotspot sharing), SIM hot swap, per-carrier APN / MTU / TCP buffers taken from MediaTek's overlay; Wi-Fi background scan, accelerated colour transform.</span><span lang="fr">Cartes avec modem : interfaces de partage (point d'accès), SIM à chaud, APN / MTU / tampons TCP par opérateur repris de l'overlay MediaTek ; scan Wi-Fi en arrière-plan, transformation de couleur accélérée.</span></li>
         </ul></div>
+      <details><summary><span lang="en">Earlier builds (notes written by hand)</span><span lang="fr">Builds précédents (notes écrites à la main)</span></summary>
+      <div class="changes">
       <div class="card"><span class="tag"><code>dd5b0e8</code> · <code>d54fe5c</code></span><h3>21/11/2026</h3>
         <ul>
           <li><span lang="en"><strong>Camera apps</strong>: LibreHU service (Video → Camera apps) chooses which cameras the Camera app sees and which is front / back (USB camera, CVBS or AHD rear camera); 17.1: camera service fix.</span><span lang="fr"><strong>Applis caméra</strong> : LibreHU service (Vidéo → Applis caméra) choisit les caméras que voit l'appli Caméra et laquelle est avant / arrière (caméra USB, caméra de recul CVBS ou AHD) ; 17.1 : correctif du service caméra.</span></li>
@@ -180,6 +220,7 @@
           <li><span lang="en">First published build. Wi-Fi country from the setup language (scans without a country crashed the kernel); USB Ethernet; no lock screen; bigger status and navigation bars.</span><span lang="fr">Premier build publié. Pays du Wi-Fi d'après la langue choisie (les scans sans pays faisaient planter le noyau) ; Ethernet USB ; pas d'écran de verrouillage ; barres d'état et de navigation plus grandes.</span></li>
           <li><span lang="en">Aurora Store and LibreHU Helper installed at first boot; builds on GitHub, updates through the Updates app.</span><span lang="fr">Aurora Store et LibreHU Helper installés au premier démarrage ; builds sur GitHub, mises à jour par l'appli Mises à jour.</span></li>
         </ul></div>
+      </div></details>
     </div>
   </div>
 </section>
@@ -201,13 +242,13 @@
     <p><span lang="en">Android Verified Boot: the <code>vbmeta</code> partition holds the hashes and keys of <code>boot</code>, <code>dtbo</code> and <code>vendor</code>, and a link to <code>system</code> signed with Jancar's key. The bootloader checks it at every boot. The LineageOS <code>system</code> is not signed by Jancar: with the stock vbmeta as it is, the bootloader refuses to start and <strong>the unit stays on the maker's logo</strong>.</span><span lang="fr">Le démarrage vérifié d'Android : la partition <code>vbmeta</code> contient les empreintes et les clés de <code>boot</code>, <code>dtbo</code> et <code>vendor</code>, et un lien vers <code>system</code> signé avec la clé de Jancar. Le bootloader la vérifie à chaque démarrage. Le <code>system</code> de LineageOS n'est pas signé par Jancar : avec le vbmeta d'origine tel quel, le bootloader refuse de démarrer et <strong>l'autoradio reste sur le logo du constructeur</strong>.</span></p>
     <p><span lang="en">The fix is your own stock vbmeta with verification turned off: two flags of its header (byte 123), <code>1</code> = dm-verity off (<code>--disable-verity</code>), <code>2</code> = verification off (<code>--disable-verification</code>). LineageOS needs <strong>both</strong> (value 3). The stock ROM also starts with this vbmeta. The LibreHU zip never writes vbmeta: it checks the flags and stops without writing anything while verification is on.</span><span lang="fr">La solution est votre propre vbmeta d'origine avec la vérification coupée : deux drapeaux de son en-tête (octet 123), <code>1</code> = dm-verity coupé (<code>--disable-verity</code>), <code>2</code> = vérification coupée (<code>--disable-verification</code>). LineageOS a besoin des <strong>deux</strong> (valeur 3). Le stock démarre aussi avec ce vbmeta. Le zip LibreHU n'écrit jamais vbmeta : il vérifie les drapeaux et s'arrête sans rien écrire tant que la vérification est active.</span></p>
     <h3><span lang="en">With fastboot (usual way)</span><span lang="fr">Avec fastboot (méthode habituelle)</span></h3>
-    <pre><code>adb reboot bootloader
+    <pre tabindex="0" role="region" aria-label="Code / Code: With fastboot (usual way)"><code>adb reboot bootloader
 fastboot --disable-verity --disable-verification flash vbmeta vbmeta.img
 fastboot reboot</code></pre>
     <p class="sub"><span lang="en"><code>vbmeta.img</code>: the one of your backup. From the boot menu, the Fastboot card also reboots into fastboot.</span><span lang="fr"><code>vbmeta.img</code> : celui de votre sauvegarde. Depuis le menu de démarrage, la carte Fastboot redémarre aussi en fastboot.</span></p>
     <h3><span lang="en">Without fastboot: SP Flash Tool</span><span lang="fr">Sans fastboot : SP Flash Tool</span></h3>
     <p><span lang="en">If the unit no longer reaches fastboot (stuck on the logo), write a copy of vbmeta with both flags set. Windows PowerShell, in the folder of your backup:</span><span lang="fr">Si l'autoradio n'atteint plus fastboot (bloqué sur le logo), écrivez une copie de vbmeta avec les deux drapeaux. PowerShell sous Windows, dans le dossier de votre sauvegarde :</span></p>
-    <pre><code>$b = [IO.File]::ReadAllBytes("$PWD\vbmeta.img")
+    <pre tabindex="0" role="region" aria-label="Code / Code: Without fastboot: SP Flash Tool"><code>$b = [IO.File]::ReadAllBytes("$PWD\vbmeta.img")
 if ([Text.Encoding]::ASCII.GetString($b, 0, 4) -ne "AVB0") { throw "not a vbmeta" }
 $b[123] = $b[123] -bor 3
 [IO.File]::WriteAllBytes("$PWD\vbmeta-disabled.img", $b)</code></pre>
@@ -254,7 +295,7 @@ $b[123] = $b[123] -bor 3
 <section id="trouble">
   <div class="wrap">
     <h2><span lang="en">Troubleshooting</span><span lang="fr">Dépannage</span></h2>
-    <div class="table">
+    <div class="table" tabindex="0" role="region" aria-label="Table / Tableau: Troubleshooting">
       <table>
         <thead><tr><th lang="en">Symptom</th><th lang="fr">Symptôme</th><th lang="en">What to do</th><th lang="fr">Que faire</th></tr></thead>
         <tbody>
@@ -292,13 +333,23 @@ $b[123] = $b[123] -bor 3
 
 <footer>
   <div class="wrap">
-    <span lang="en">LibreHU — independent project, not affiliated with Jancar, Autochips, Google or Apple.</span>
-    <span lang="fr">LibreHU — projet indépendant, sans lien avec Jancar, Autochips, Google ou Apple.</span>
-    <span><a href="https://github.com/LibreHU">GitHub</a> · <a href="https://discord.gg/aP4JZMavxB">Discord</a> · <a href="mailto:librehu@proton.me">Contact</a> · <a href="https://liberapay.com/DokT/donate"><span lang="en">Donate</span><span lang="fr">Faire un don</span></a> · <a href="docs.html">Docs</a> · <a href="tutorials.html"><span lang="en">Tutorials</span><span lang="fr">Tutos</span></a> · <a href="developers.html"><span lang="en">Developers</span><span lang="fr">Développeurs</span></a> · <a href="thanks.html"><span lang="en">Thanks</span><span lang="fr">Remerciements</span></a> · <a href="developers.html#licences">Licence</a></span>
+    <p><span lang="en">LibreHU — independent project, not affiliated with Jancar, Autochips, Google or Apple.</span><span lang="fr">LibreHU — projet indépendant, sans lien avec Jancar, Autochips, Google ou Apple.</span></p>
+    <nav aria-label="Links / Liens">
+      <a href="https://github.com/LibreHU">GitHub</a>
+      <a href="https://discord.gg/aP4JZMavxB">Discord</a>
+      <a href="mailto:librehu@proton.me">Contact</a>
+      <a href="https://liberapay.com/DokT/donate"><span lang="en">Donate</span><span lang="fr">Faire un don</span></a>
+      <a href="docs.html">Docs</a>
+      <a href="tutorials.html"><span lang="en">Tutorials</span><span lang="fr">Tutos</span></a>
+      <a href="developers.html"><span lang="en">Developers</span><span lang="fr">Développeurs</span></a>
+      <a href="thanks.html"><span lang="en">Thanks</span><span lang="fr">Remerciements</span></a>
+      <a href="developers.html#licences">Licence</a>
+    </nav>
   </div>
 </footer>
 
 <script src="assets/lang.js"></script>
+<script src="assets/site.js"></script>
 </body>
 </html>
 

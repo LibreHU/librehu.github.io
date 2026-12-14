@@ -1,25 +1,28 @@
-{{head:LibreHU – new software for Android head units|LibreHU – de nouveaux logiciels pour autoradios Android|LibreHU replaces the software of Jancar / Autochips AC8257 (UJC201) Android head units: service, launcher, radio, phone, Android Auto, CarPlay, TWRP, a custom kernel, and LineageOS 16.0 (test builds).}}
+{{head:LibreHU – new software for Android head units|LibreHU – de nouveaux logiciels pour autoradios Android|LibreHU replaces the software of Jancar / Autochips AC8257 (UJC201) Android head units: service, launcher, radio, phone, Android Auto, CarPlay, TWRP, a custom kernel, and LineageOS (test builds).}}
 {{bar:index.html}}
 
 
 <main>
 <div class="hero">
   <div class="wrap">
+  <div class="panel">
     <h1 lang="en">New software for your Android head unit</h1>
     <h1 lang="fr">De nouveaux logiciels pour votre autoradio Android</h1>
     <p class="lead" lang="en">LibreHU replaces the stock software of Jancar / Autochips AC8257 (UJC201) head units, piece by piece: a service that talks to the MCU, audio chip and CAN box, a car launcher, radio, phone, Android Auto, CarPlay, a phone app to set everything up, TWRP and a kernel built from source. All the source code is public on GitHub.</p>
     <p class="lead" lang="fr">LibreHU remplace, morceau par morceau, les logiciels d'origine des autoradios Jancar / Autochips AC8257 (UJC201) : un service qui parle à la MCU, à la puce audio et au boîtier CAN, un launcher pensé pour la voiture, radio, téléphone, Android Auto, CarPlay, une appli téléphone pour tout régler, TWRP et un noyau recompilé. Tout le code source est public sur GitHub.</p>
     <div class="actions">
-      <a class="btn" href="#install"><span lang="en">Get started</span><span lang="fr">Commencer</span></a>
-      <a class="btn ghost" href="tutorials.html"><span lang="en">Tutorials</span><span lang="fr">Tutos</span></a>
-      <a class="btn ghost" href="https://github.com/LibreHU"><span lang="en">Source code on GitHub</span><span lang="fr">Code source sur GitHub</span></a>
-      <a class="btn discord" href="https://discord.gg/aP4JZMavxB" rel="noopener">Discord</a>
+      <a class="btn lg" href="#download"><span lang="en">Download</span><span lang="fr">Télécharger</span></a>
+      <a class="btn lg tonal" href="#install"><span lang="en">How to install</span><span lang="fr">Comment installer</span></a>
+      <a class="btn text" href="tutorials.html"><span lang="en">Tutorials</span><span lang="fr">Tutos</span></a>
+      <a class="btn text" href="https://github.com/LibreHU"><span lang="en">Source code</span><span lang="fr">Code source</span></a>
     </div>
+    <div data-dyn="latest"></div>
     <div class="shots">
       <figure><img src="assets/img/launcher-home.png" width="1280" height="720" alt="LibreHU Launcher dashboard"><figcaption><span lang="en">Launcher: dashboard</span><span lang="fr">Launcher : tableau de bord</span></figcaption></figure>
       <figure><img src="assets/img/launcher-drawer.png" width="1280" height="720" alt="LibreHU Launcher app drawer" loading="lazy"><figcaption><span lang="en">Launcher: all apps</span><span lang="fr">Launcher : toutes les applis</span></figcaption></figure>
       <figure><img src="assets/img/service-vehicle.png" width="1280" height="720" alt="LibreHU service vehicle settings" loading="lazy"><figcaption><span lang="en">Service: vehicle settings</span><span lang="fr">Service : réglages du véhicule</span></figcaption></figure>
     </div>
+  </div>
   </div>
 </div>
 
@@ -67,37 +70,17 @@
     <h2 lang="fr">Télécharger</h2>
     <p class="sub" lang="en">Easiest: install <strong>LibreHU Apps</strong> only, it installs the others for your edition. Every link below is the latest build of its branch, signed with the LibreHU key; versions are read from GitHub every hour, what changed is in the <a href="changelog.html">changelog</a>.</p>
     <p class="sub" lang="fr">Le plus simple : installer seulement <strong>LibreHU Apps</strong>, qui installe les autres pour votre édition. Chaque lien ci-dessous est la dernière build de sa branche, signée avec la clé LibreHU ; les versions sont relues sur GitHub toutes les heures, ce qui a changé est dans les <a href="changelog.html">nouveautés</a>.</p>
-    <div class="table">
-      <table>
-        <thead><tr>
-          <th lang="en">App</th><th lang="fr">Appli</th>
-          <th lang="en">What it does</th><th lang="fr">Rôle</th>
-          <th lang="en">Download (APK)</th><th lang="fr">Télécharger (APK)</th>
-        </tr></thead>
-        <tbody>
-          {{apps}}
-        </tbody>
-      </table>
-    </div>
+    <p class="note info" lang="en"><strong>Editions.</strong> <em>LibreHU service</em>: with LibreHU service, which replaces Jancar's ivi-services (recommended). <em>ivi</em>: on the stock Jancar ROM, with ivi-services. <em>generic</em>: any Android 9+ device, without head unit integration. TWRP, kernel and mods: <a href="https://github.com/LibreHU/LibreHU-flashablesZips/releases/tag/zips">flashable zips</a> (also listed in LibreHU Apps → Zips).</p>
+    <p class="note info" lang="fr"><strong>Éditions.</strong> <em>LibreHU service</em> : avec LibreHU service, qui remplace ivi-services de Jancar (recommandée). <em>ivi</em> : sur la ROM Jancar d'origine, avec ivi-services. <em>générique</em> : tout appareil Android 9 ou plus, sans intégration à l'autoradio. TWRP, noyau et mods : <a href="https://github.com/LibreHU/LibreHU-flashablesZips/releases/tag/zips">zips flashables</a> (aussi dans LibreHU Apps → Zips).</p>
+    <div data-dyn="apps"></div>
     <h3 lang="en">System: TWRP, kernels and zips</h3>
     <h3 lang="fr">Système : TWRP, noyaux et zips</h3>
     <p class="sub" lang="en">Flashable zips (from TWRP, or LibreHU Apps → Zips, which checks them and installs them for you). Each one backs up the partition it replaces to <code>/sdcard/LibreHU/backup</code> first; read its warning before flashing. What each one does: <a href="docs.html#system">Docs</a>.</p>
     <p class="sub" lang="fr">Zips flashables (depuis TWRP, ou LibreHU Apps → Zips, qui les vérifie et les installe pour vous). Chacun sauvegarde d'abord la partition qu'il remplace dans <code>/sdcard/LibreHU/backup</code> ; lire son avertissement avant de flasher. Le rôle de chacun : <a href="docs.html#system">Docs</a>.</p>
-    <div class="table">
-      <table class="zips">
-        <thead><tr>
-          <th lang="en">Zip</th><th lang="fr">Zip</th>
-          <th lang="en">Download</th><th lang="fr">Télécharger</th>
-        </tr></thead>
-        <tbody>
-          {{zips}}
-        </tbody>
-      </table>
-    </div>
-    <h3 bi>ROM: LineageOS 16.0 (test builds)<fr>ROM : LineageOS 16.0 (builds de test)</h3>
-    <p class="sub" bi>A real ROM for the UJC201 (Android 9, LibreHU apps built in), published at every build. Downloads, vbmeta, installation with TWRP, updates and troubleshooting: <a href="lineageos.html"><strong>LineageOS page</strong></a>.<fr>Une vraie ROM pour l'UJC201 (Android 9, applis LibreHU intégrées), publiée à chaque build. Téléchargements, vbmeta, installation avec TWRP, mises à jour et dépannage : <a href="lineageos.html"><strong>page LineageOS</strong></a>.</p>
-    <p class="note info" lang="en"><strong>Editions.</strong> <em>LibreHU service</em>: with LibreHU service, which replaces Jancar's ivi-services (recommended). <em>ivi</em>: on the stock Jancar ROM, with ivi-services. <em>generic</em>: any Android 9+ device, without head unit integration. TWRP, kernel and mods: <a href="https://github.com/LibreHU/LibreHU-flashablesZips/releases/tag/zips">flashable zips</a> (also listed in LibreHU Apps → Zips).</p>
-    <p class="note info" lang="fr"><strong>Éditions.</strong> <em>LibreHU service</em> : avec LibreHU service, qui remplace ivi-services de Jancar (recommandée). <em>ivi</em> : sur la ROM Jancar d'origine, avec ivi-services. <em>générique</em> : tout appareil Android 9 ou plus, sans intégration à l'autoradio. TWRP, noyau et mods : <a href="https://github.com/LibreHU/LibreHU-flashablesZips/releases/tag/zips">zips flashables</a> (aussi dans LibreHU Apps → Zips).</p>
+    <div data-dyn="zips"></div>
+    <h3 bi>ROMs: LineageOS (test builds)<fr>ROM : LineageOS (builds de test)</h3>
+    <p class="sub" bi>Real ROMs (LineageOS 16.0 / 17.1 for the UJC201, 15.1 to 17.1 for the JCAC10003), LibreHU apps built in, published at every build; the latest of each: Downloads, vbmeta, installation with TWRP, updates and troubleshooting: <a href="lineageos.html"><strong>LineageOS page</strong></a>.<fr>De vraies ROM (LineageOS 16.0 / 17.1 pour l'UJC201, 15.1 à 17.1 pour le JCAC10003), applis LibreHU intégrées, publiées à chaque build ; la dernière de chacune : Téléchargements, vbmeta, installation avec TWRP, mises à jour et dépannage : <a href="lineageos.html"><strong>page LineageOS</strong></a>.</p>
+    <div data-dyn="rom-summary"></div>
   </div>
 </section>
 
@@ -168,10 +151,10 @@
         <p lang="en">The official linux-stable fixes from 4.9.117 to 4.9.337 (the last 4.9 release, about 3,400 fixes touching code built for the unit) are all in, in 7 batches; the last one, 4.9.337, is the stable kernel (validated on the unit: USB, MCU, Bluetooth, Wi-Fi, hotspot, root, FM, video inputs, camera, standby). The earlier batches are kept as <code>legacy-4.9.*</code>, only to find which batch broke something.</p>
         <p lang="fr">Les correctifs officiels linux-stable de 4.9.117 à 4.9.337 (dernière version 4.9, environ 3 400 correctifs touchant le code compilé pour l'autoradio) sont tous appliqués, en 7 lots ; le dernier, 4.9.337, est le noyau stable (validé sur l'autoradio : USB, MCU, Bluetooth, Wi-Fi, point d'accès, root, FM, entrées vidéo, caméra, veille). Les lots précédents sont gardés en <code>legacy-4.9.*</code>, seulement pour retrouver celui qui aurait cassé quelque chose.</p></div>
       <div class="card"><span class="status wip"><t>in progress<fr>en cours</t></span><h3 lang="en">Compatible cars (CAN)</h3><h3 lang="fr">Voitures compatibles (CAN)</h3>
-        {{can_bars}}</div>
+        <div data-dyn="can-bars"></div></div>
       <div class="card"><span class="status wip"><t>test builds<fr>builds de test</t></span><h3 lang="en">LineageOS ROMs</h3><h3 lang="fr">ROM LineageOS</h3>
-        <p lang="en">A real ROM, not a GSI: LineageOS 16.0 (Android 9) for the UJC201, with the LibreHU apps built in and precompiled, on the kernel above. <strong>It boots</strong> since 12/11/2026: test builds published at every build, with updates through the LineageOS app; standby and touch wake-up still being fixed (green hardware video fixed in the build after <code>1ec65bc</code>). Later LineageOS versions are planned once it is complete. The vendor partition stays the one of your unit, never published. <a href="lineageos.html">Download and install</a>.</p>
-        <p lang="fr">Une vraie ROM, pas une GSI : LineageOS 16.0 (Android 9) pour l'UJC201, avec les applis LibreHU intégrées et précompilées, sur le noyau ci-dessus. <strong>Elle démarre</strong> depuis le 12/11/2026 : builds de test publiés à chaque build, avec mises à jour par l'appli de LineageOS ; veille et réveil du tactile encore en correction (vidéo matérielle verte corrigée dans le build d'après <code>1ec65bc</code>). Des versions plus récentes de LineageOS sont prévues une fois celle-ci complète. La partition vendor reste celle de votre autoradio, jamais publiée. <a href="lineageos.html">Télécharger et installer</a>.</p></div>
+        <p lang="en">Real ROMs, not GSIs, with the LibreHU apps built in and precompiled. UJC201 (AC8257): LineageOS 16.0 (Android 9) <strong>boots</strong> since 12/11/2026, updates through the LineageOS app; 17.1 (Android 10) experimental. JCAC10003 (AC8227L): 15.1, 16.0 and 17.1 first builds, not tried on a unit yet. The vendor partition stays the one of your unit, never published. <a href="lineageos.html">Builds, status and install</a>.</p>
+        <p lang="fr">De vraies ROM, pas des GSI, avec les applis LibreHU intégrées et précompilées. UJC201 (AC8257) : LineageOS 16.0 (Android 9) <strong>démarre</strong> depuis le 12/11/2026, mises à jour par l'appli de LineageOS ; 17.1 (Android 10) expérimentale. JCAC10003 (AC8227L) : premiers builds 15.1, 16.0 et 17.1, pas encore essayés sur un autoradio. La partition vendor reste celle de votre autoradio, jamais publiée. <a href="lineageos.html">Builds, état et installation</a>.</p></div>
       <div class="card"><span class="status wip"><t>in progress<fr>en cours</t></span><h3 lang="en">Calls and other boards</h3><h3 lang="fr">Appels et autres cartes</h3>
         <p lang="en">Open-source echo canceller for calls (WebRTC) in place of the licensed uVoice library; incoming calls on boards with a 4G modem (experimental, in the service); boards with a ROHM BU32107 or AKM AK7604 sound processor (detected, not driven yet); VoLTE later.</p>
         <p lang="fr">Annulation d'écho open source pour les appels (WebRTC) à la place de la bibliothèque uVoice sous licence ; appels entrants sur les cartes avec modem 4G (expérimental, dans le service) ; cartes à processeur de son ROHM BU32107 ou AKM AK7604 (détectées, pas encore pilotées) ; VoLTE plus tard.</p></div>

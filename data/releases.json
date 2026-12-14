@@ -1174,388 +1174,6 @@
    "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/twrp-build-1"
   }
  ],
- "lineage": [
-  {
-   "tag": "lineage-16.0-20261213-2118-5396164",
-   "date": "2026-12-13T23:22:17Z",
-   "commit": "539616405a6b067f1b59e8694889d3f93a1f817a",
-   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261213-2118-5396164",
-   "assets": [
-    {
-     "name": "boot-librehu-bootmenu.img",
-     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261213-2118-5396164/boot-librehu-bootmenu.img",
-     "size": 10485760
-    },
-    {
-     "name": "boot-librehu.img",
-     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261213-2118-5396164/boot-librehu.img",
-     "size": 10485760
-    },
-    {
-     "name": "build.prop",
-     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261213-2118-5396164/build.prop",
-     "size": 3640
-    },
-    {
-     "name": "LibreHU-LineageOS-16.0-ac8257_demo-20261213-5396164.zip",
-     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261213-2118-5396164/LibreHU-LineageOS-16.0-ac8257_demo-20261213-5396164.zip",
-     "size": 750162693
-    },
-    {
-     "name": "SHA256SUMS",
-     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261213-2118-5396164/SHA256SUMS",
-     "size": 455
-    },
-    {
-     "name": "system.img.zst",
-     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261213-2118-5396164/system.img.zst",
-     "size": 632247810
-    }
-   ]
-  },
-  {
-   "tag": "lineage-16.0-20261203-1314-faa04b1",
-   "date": "2026-12-03T14:51:45Z",
-   "commit": "faa04b170511af209f80ceeabe8c8c4a1797cafe",
-   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261203-1314-faa04b1",
-   "assets": [
-    {
-     "name": "boot-librehu-bootmenu.img",
-     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261203-1314-faa04b1/boot-librehu-bootmenu.img",
-     "size": 10485760
-    },
-    {
-     "name": "boot-librehu.img",
-     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261203-1314-faa04b1/boot-librehu.img",
-     "size": 10485760
-    },
-    {
-     "name": "build.prop",
-     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261203-1314-faa04b1/build.prop",
-     "size": 3671
-    },
-    {
-     "name": "LibreHU-LineageOS-16.0-ac8257_demo-20261203-faa04b1.zip",
-     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261203-1314-faa04b1/LibreHU-LineageOS-16.0-ac8257_demo-20261203-faa04b1.zip",
-     "size": 719528548
-    },
-    {
-     "name": "SHA256SUMS",
-     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261203-1314-faa04b1/SHA256SUMS",
-     "size": 455
-    },
-    {
-     "name": "system.img.zst",
-     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261203-1314-faa04b1/system.img.zst",
-     "size": 631888269
-    }
-   ]
-  },
-  {
-   "tag": "lineage-16.0-20261201-1517-377ba0f",
-   "date": "2026-12-01T17:56:46Z",
-   "commit": "377ba0f9165042dc3cf4eb190afa5cb2085f91c1",
-   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261201-1517-377ba0f",
-   "assets": [
-    {
-     "name": "boot-librehu-bootmenu.img",
-     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261201-1517-377ba0f/boot-librehu-bootmenu.img",
-     "size": 10485760
-    },
-    {
-     "name": "boot-librehu.img",
-     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261201-1517-377ba0f/boot-librehu.img",
-     "size": 10485760
-    },
-    {
-     "name": "build.prop",
-     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261201-1517-377ba0f/build.prop",
-     "size": 3608
-    },
-    {
-     "name": "LibreHU-LineageOS-16.0-ac8257_demo-20261201-377ba0f.zip",
-     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261201-1517-377ba0f/LibreHU-LineageOS-16.0-ac8257_demo-20261201-377ba0f.zip",
-     "size": 719541585
-    },
-    {
-     "name": "SHA256SUMS",
-     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261201-1517-377ba0f/SHA256SUMS",
-     "size": 455
-    },
-    {
-     "name": "system.img.zst",
-     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261201-1517-377ba0f/system.img.zst",
-     "size": 631917251
-    }
-   ]
-  },
-  {
-   "tag": "lineage-16.0-20261130-0131-4e0bf94",
-   "date": "2026-11-30T03:13:41Z",
-   "commit": "4e0bf94e867acb5cff795ba71ac661e4ec8e1979",
-   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261130-0131-4e0bf94",
-   "assets": [
-    {
-     "name": "boot-librehu-bootmenu.img",
-     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261130-0131-4e0bf94/boot-librehu-bootmenu.img",
-     "size": 10485760
-    },
-    {
-     "name": "boot-librehu.img",
-     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261130-0131-4e0bf94/boot-librehu.img",
-     "size": 10485760
-    },
-    {
-     "name": "build.prop",
-     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261130-0131-4e0bf94/build.prop",
-     "size": 3610
-    },
-    {
-     "name": "LibreHU-LineageOS-16.0-ac8257_demo-20261130-4e0bf94.zip",
-     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261130-0131-4e0bf94/LibreHU-LineageOS-16.0-ac8257_demo-20261130-4e0bf94.zip",
-     "size": 722700130
-    },
-    {
-     "name": "SHA256SUMS",
-     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261130-0131-4e0bf94/SHA256SUMS",
-     "size": 455
-    },
-    {
-     "name": "system.img.zst",
-     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261130-0131-4e0bf94/system.img.zst",
-     "size": 635873959
-    }
-   ]
-  },
-  {
-   "tag": "lineage-16.0-20261129-1819-0c53a75",
-   "date": "2026-11-29T20:31:47Z",
-   "commit": "0c53a7548e0d74b9401c5d7a56a4d157ca8edf9e",
-   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261129-1819-0c53a75",
-   "assets": [
-    {
-     "name": "boot-librehu-bootmenu.img",
-     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261129-1819-0c53a75/boot-librehu-bootmenu.img",
-     "size": 10485760
-    },
-    {
-     "name": "boot-librehu.img",
-     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261129-1819-0c53a75/boot-librehu.img",
-     "size": 10485760
-    },
-    {
-     "name": "build.prop",
-     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261129-1819-0c53a75/build.prop",
-     "size": 3610
-    },
-    {
-     "name": "LibreHU-LineageOS-16.0-ac8257_demo-20261129-0c53a75.zip",
-     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261129-1819-0c53a75/LibreHU-LineageOS-16.0-ac8257_demo-20261129-0c53a75.zip",
-     "size": 722685460
-    },
-    {
-     "name": "SHA256SUMS",
-     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261129-1819-0c53a75/SHA256SUMS",
-     "size": 455
-    },
-    {
-     "name": "system.img.zst",
-     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261129-1819-0c53a75/system.img.zst",
-     "size": 635870713
-    }
-   ]
-  },
-  {
-   "tag": "lineage-16.0-20261126-0900-78b20ae",
-   "date": "2026-11-26T10:51:33Z",
-   "commit": "78b20ae11f081110d57adb1b5d1321a1ce6fd78b",
-   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261126-0900-78b20ae",
-   "assets": [
-    {
-     "name": "boot-librehu-bootmenu.img",
-     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261126-0900-78b20ae/boot-librehu-bootmenu.img",
-     "size": 10485760
-    },
-    {
-     "name": "boot-librehu.img",
-     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261126-0900-78b20ae/boot-librehu.img",
-     "size": 10485760
-    },
-    {
-     "name": "build.prop",
-     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261126-0900-78b20ae/build.prop",
-     "size": 3610
-    },
-    {
-     "name": "LibreHU-LineageOS-16.0-ac8257_demo-20261126-78b20ae.zip",
-     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261126-0900-78b20ae/LibreHU-LineageOS-16.0-ac8257_demo-20261126-78b20ae.zip",
-     "size": 722327252
-    },
-    {
-     "name": "SHA256SUMS",
-     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261126-0900-78b20ae/SHA256SUMS",
-     "size": 455
-    },
-    {
-     "name": "system.img.zst",
-     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261126-0900-78b20ae/system.img.zst",
-     "size": 635872162
-    }
-   ]
-  },
-  {
-   "tag": "lineage-16.0-20261126-0633-85c902a",
-   "date": "2026-11-26T08:03:35Z",
-   "commit": "85c902a635a98fa6323785b2b2e76a2c7d4056a1",
-   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261126-0633-85c902a",
-   "assets": [
-    {
-     "name": "boot-librehu-bootmenu.img",
-     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261126-0633-85c902a/boot-librehu-bootmenu.img",
-     "size": 10485760
-    },
-    {
-     "name": "boot-librehu.img",
-     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261126-0633-85c902a/boot-librehu.img",
-     "size": 10485760
-    },
-    {
-     "name": "build.prop",
-     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261126-0633-85c902a/build.prop",
-     "size": 3610
-    },
-    {
-     "name": "LibreHU-LineageOS-16.0-ac8257_demo-20261126-85c902a.zip",
-     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261126-0633-85c902a/LibreHU-LineageOS-16.0-ac8257_demo-20261126-85c902a.zip",
-     "size": 722327286
-    },
-    {
-     "name": "SHA256SUMS",
-     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261126-0633-85c902a/SHA256SUMS",
-     "size": 455
-    },
-    {
-     "name": "system.img.zst",
-     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261126-0633-85c902a/system.img.zst",
-     "size": 635871348
-    }
-   ]
-  },
-  {
-   "tag": "lineage-16.0-20261124-2348-25cc210",
-   "date": "2026-11-25T01:46:17Z",
-   "commit": "25cc210deace497666ed9863b990a6d0d7ec8c70",
-   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261124-2348-25cc210",
-   "assets": [
-    {
-     "name": "boot-librehu-bootmenu.img",
-     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261124-2348-25cc210/boot-librehu-bootmenu.img",
-     "size": 10485760
-    },
-    {
-     "name": "boot-librehu.img",
-     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261124-2348-25cc210/boot-librehu.img",
-     "size": 10485760
-    },
-    {
-     "name": "build.prop",
-     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261124-2348-25cc210/build.prop",
-     "size": 3576
-    },
-    {
-     "name": "LibreHU-LineageOS-16.0-ac8257_demo-20261125-25cc210.zip",
-     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261124-2348-25cc210/LibreHU-LineageOS-16.0-ac8257_demo-20261125-25cc210.zip",
-     "size": 722325906
-    },
-    {
-     "name": "SHA256SUMS",
-     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261124-2348-25cc210/SHA256SUMS",
-     "size": 455
-    },
-    {
-     "name": "system.img.zst",
-     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261124-2348-25cc210/system.img.zst",
-     "size": 635871632
-    }
-   ]
-  },
-  {
-   "tag": "lineage-16.0-20261124-0055-a5e9b22",
-   "date": "2026-11-24T02:16:13Z",
-   "commit": "a5e9b222df3a503ba102cb5a2427cab868d3fb6a",
-   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261124-0055-a5e9b22",
-   "assets": [
-    {
-     "name": "boot-librehu-bootmenu.img",
-     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261124-0055-a5e9b22/boot-librehu-bootmenu.img",
-     "size": 10485760
-    },
-    {
-     "name": "boot-librehu.img",
-     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261124-0055-a5e9b22/boot-librehu.img",
-     "size": 10485760
-    },
-    {
-     "name": "build.prop",
-     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261124-0055-a5e9b22/build.prop",
-     "size": 3576
-    },
-    {
-     "name": "LibreHU-LineageOS-16.0-ac8257_demo-20261124-a5e9b22.zip",
-     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261124-0055-a5e9b22/LibreHU-LineageOS-16.0-ac8257_demo-20261124-a5e9b22.zip",
-     "size": 722309735
-    },
-    {
-     "name": "SHA256SUMS",
-     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261124-0055-a5e9b22/SHA256SUMS",
-     "size": 455
-    },
-    {
-     "name": "system.img.zst",
-     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261124-0055-a5e9b22/system.img.zst",
-     "size": 635864282
-    }
-   ]
-  },
-  {
-   "tag": "lineage-16.0-20261121-1646-dd5b0e8",
-   "date": "2026-11-21T18:13:38Z",
-   "commit": "dd5b0e8aac5bdf2e56c4dcc52455ab498dd355f4",
-   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261121-1646-dd5b0e8",
-   "assets": [
-    {
-     "name": "boot-librehu-bootmenu.img",
-     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261121-1646-dd5b0e8/boot-librehu-bootmenu.img",
-     "size": 10485760
-    },
-    {
-     "name": "boot-librehu.img",
-     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261121-1646-dd5b0e8/boot-librehu.img",
-     "size": 10485760
-    },
-    {
-     "name": "build.prop",
-     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261121-1646-dd5b0e8/build.prop",
-     "size": 3576
-    },
-    {
-     "name": "LibreHU-LineageOS-16.0-ac8257_demo-20261121-dd5b0e8.zip",
-     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261121-1646-dd5b0e8/LibreHU-LineageOS-16.0-ac8257_demo-20261121-dd5b0e8.zip",
-     "size": 721298725
-    },
-    {
-     "name": "SHA256SUMS",
-     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261121-1646-dd5b0e8/SHA256SUMS",
-     "size": 455
-    },
-    {
-     "name": "system.img.zst",
-     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261121-1646-dd5b0e8/system.img.zst",
-     "size": 635766609
-    }
-   ]
-  }
- ],
  "roms": [
   {
    "component": "lineage",
@@ -1932,6 +1550,1257 @@
    "commit": "befe5a3",
    "date": "2026-11-13T03:43:47Z",
    "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261113-0343-befe5a3"
+  }
+ ],
+ "builds": [
+  {
+   "source": "rom-ujc201",
+   "version": "17.1",
+   "tag": "lineage-17.1-20261213-2120-bc407e5",
+   "name": "LineageOS 17.1 EXPERIMENTALE, 13/12/2026 (bc407e5)",
+   "pre": true,
+   "date": "2026-12-14T00:44:53Z",
+   "commit": "bc407e5860c0b4795a8bc65d242e41c9fab29f17",
+   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-17.1-20261213-2120-bc407e5",
+   "body": "LineageOS 17.1 (Android 10) EXPERIMENTALE pour l'UJC201, arbre bc407e5 (branche lineage-17.1). Sauvegarde TWRP (system, boot, data) avant, et effacer data (pas de mise a jour par-dessus une 16.0). Installation : docs/BUILD.md. Applis systeme et zip signes avec les release-keys de LibreHU. Appli Mises a jour : depuis une ROM du 01/12/2026 ou plus recente. Depuis une ROM plus ancienne (test-keys), l'appli refuse ce zip : l'installer une fois avec TWRP ou LibreHU Apps, sans effacer data (Android garde les donnees des applis systeme re-signees) : TWRP. Le vendor reste celui de l'unite. TWRP du zip : UJC201-b18-b3c0afa, ecrite dans recovery seulement par-dessus une TWRP LibreHU plus ancienne de l'ecran 1280x720 (jamais sur la variante 1024x600 ni sur une TWRP inconnue ; sauf LibreHU/keep-recovery dans la memoire interne ; ancienne recovery sauvegardee dans LibreHU/backup).",
+   "assets": [
+    {
+     "name": "boot-librehu-bootmenu.img",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-17.1-20261213-2120-bc407e5/boot-librehu-bootmenu.img",
+     "size": 33554432
+    },
+    {
+     "name": "boot-librehu.img",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-17.1-20261213-2120-bc407e5/boot-librehu.img",
+     "size": 33554432
+    },
+    {
+     "name": "build.prop",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-17.1-20261213-2120-bc407e5/build.prop",
+     "size": 4023
+    },
+    {
+     "name": "LibreHU-LineageOS-17.1-ac8257_demo-20261214-bc407e5.zip",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-17.1-20261213-2120-bc407e5/LibreHU-LineageOS-17.1-ac8257_demo-20261214-bc407e5.zip",
+     "size": 845410876
+    },
+    {
+     "name": "SHA256SUMS",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-17.1-20261213-2120-bc407e5/SHA256SUMS",
+     "size": 455
+    },
+    {
+     "name": "system.img.zst",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-17.1-20261213-2120-bc407e5/system.img.zst",
+     "size": 662482927
+    }
+   ]
+  },
+  {
+   "source": "rom-ujc201",
+   "version": "16.0",
+   "tag": "lineage-16.0-20261213-2118-5396164",
+   "name": "LineageOS 16.0, 13/12/2026 (5396164)",
+   "pre": true,
+   "date": "2026-12-13T23:22:17Z",
+   "commit": "539616405a6b067f1b59e8694889d3f93a1f817a",
+   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261213-2118-5396164",
+   "body": "LineageOS 16.0 pour l'UJC201, arbre 5396164. Installation et mises a jour : docs/BUILD.md (section 8). Applis systeme et zip signes avec les release-keys de LibreHU. Appli Mises a jour : depuis une ROM du 01/12/2026 ou plus recente. Depuis une ROM plus ancienne (test-keys), l'appli refuse ce zip : l'installer une fois avec TWRP ou LibreHU Apps, sans effacer data (Android garde les donnees des applis systeme re-signees) : TWRP ou l'appli Mises a jour de LineageOS. Le vendor reste celui de l'unite. TWRP du zip : UJC201-b18-b3c0afa, ecrite dans recovery seulement par-dessus une TWRP LibreHU plus ancienne de l'ecran 1280x720 (jamais sur la variante 1024x600 ni sur une TWRP inconnue ; sauf LibreHU/keep-recovery dans la memoire interne ; ancienne recovery sauvegardee dans LibreHU/backup).",
+   "assets": [
+    {
+     "name": "boot-librehu-bootmenu.img",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261213-2118-5396164/boot-librehu-bootmenu.img",
+     "size": 10485760
+    },
+    {
+     "name": "boot-librehu.img",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261213-2118-5396164/boot-librehu.img",
+     "size": 10485760
+    },
+    {
+     "name": "build.prop",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261213-2118-5396164/build.prop",
+     "size": 3640
+    },
+    {
+     "name": "LibreHU-LineageOS-16.0-ac8257_demo-20261213-5396164.zip",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261213-2118-5396164/LibreHU-LineageOS-16.0-ac8257_demo-20261213-5396164.zip",
+     "size": 750162693
+    },
+    {
+     "name": "SHA256SUMS",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261213-2118-5396164/SHA256SUMS",
+     "size": 455
+    },
+    {
+     "name": "system.img.zst",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261213-2118-5396164/system.img.zst",
+     "size": 632247810
+    }
+   ]
+  },
+  {
+   "source": "twrp-ujc201",
+   "version": "",
+   "tag": "twrp-build-22",
+   "name": "TWRP UJC201 (AC8257) - build 22 (twrp)",
+   "pre": true,
+   "date": "2026-12-13T18:50:03Z",
+   "commit": "f36bb58cf0cc364fcbf70b0548dee3cc52a4b7a7",
+   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/twrp-build-22",
+   "body": "Branche twrp, commit f36bb58cf0cc364fcbf70b0548dee3cc52a4b7a7.\nVersion affichee par TWRP au demarrage et dans `getprop ro.librehu.twrp` : UJC201-b22-f36bb58.\nVerifier le flash (Android, root) : `su -c \"sha256sum /dev/block/platform/bootdevice/by-name/recovery\"` = empreinte de twrp_ujc201.img (image de la taille exacte de la partition).\nTWRP pour Jancar UJC201 (AC8257, carte JAC_8258C), composants stock issus du firmware UJC201-V1.151R6-260122_0427-RH-C0-CYA.\nNoyau : Linux 4.9.117+ #72, compile le 22 janvier 2026.\nManifeste : twrp-12.1\nFichier a flasher : twrp_ujc201.img (post-traite, signature AVB du recovery stock).\nNE PAS flasher recovery.img brut (ecran noir).\nfastboot flash recovery twrp_ujc201.img   puis   fastboot oem reboot-recovery\nRetour arriere : fastboot flash recovery <recovery stock>.img",
+   "assets": [
+    {
+     "name": "twrp_ujc201.img",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/twrp-build-22/twrp_ujc201.img",
+     "size": 33554432
+    }
+   ]
+  },
+  {
+   "source": "twrp-jcac10003",
+   "version": "",
+   "tag": "twrp-8227l-build-15",
+   "name": "TWRP JCAC10003 (AC8227L) - build 15",
+   "pre": true,
+   "date": "2026-12-13T18:05:58Z",
+   "commit": "bb7da02a6e779846eacb6d170a421adf978c9ea8",
+   "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/tag/twrp-8227l-build-15",
+   "body": "Branche TWRP, commit bb7da02a6e779846eacb6d170a421adf978c9ea8. Version affichée par TWRP : 8227L-b15-bb7da02.\nTWRP pour Jancar JCAC10003 (Autochips AC8227L, 1024 x 600), manifeste omni twrp-9.0,\nDeux images, même TWRP :\n- `twrp_8227l.img` : noyau stock V1.1.21R7 (3.18.79, 07/05/2024), celui de l'unité JCAC10003 ;\n- `twrp_8227l_librehu_kernel.img` : noyau LibreHU AC8227L r75-9ad5f172e (latest-main), qui démarre\n  Android depuis RECOVERY avec écran et tactile sur la JCAC10003 ; `clk_ignore_unused` en plus.\nAjouts repris du TWRP UJC201 : MCU Jancar sur /dev/ttyMT1 (`/sbin/jacfix` : ACC, version, horloge,\ntouches de façade et molette avec la table apprise par Jancar sur la JCAC10003, touches au volant\napprises par `wheelkeys learn` -> navigation aux touches), ligne d'état CPU + état du véhicule à droite,\nfenêtres, menus Advanced (tableau de bord véhicule / MCU, infos MCU, touches, USB hôte / PC), textes en\n19 langues, navigation au clavier USB, entrée « System Image », `getprop ro.librehu.twrp`.\n\nNON TESTÉ SUR UNE UNITÉ. Avant de flasher :\n- sauvegarder la partition RECOVERY (SP Flash Tool, onglet Readback uniquement) ;\n- image sans signature Jancar : le LK peut la refuser si sa politique vérifie le recovery (écran rouge) ;\n  le démarrage normal reste intact. Une TWRP non signée a démarré depuis RECOVERY sur une autre AC8227L\n  (pas une Jancar), pas encore essayé sur une JCAC10003.\n- /init, init.rc et ueventd.rc du recovery stock V1.1.21R7 (l'init de TWRP bloque au coldboot avec le\n  noyau stock 3.18 sur une AC8227L).\nFlash : SP Flash Tool, onglet Download, cocher SEULEMENT « RECOVERY » (jamais Format All / Firmware Upgrade),\nou depuis Android root avec `dd` après `echo 0 > /sys/kernel/debug/mmc0/sw_wp_en` (protection d'écriture\nAutochips, la remettre à 1 ensuite) : voir docs/RECOVERY.md.",
+   "assets": [
+    {
+     "name": "SHA256SUMS",
+     "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/download/twrp-8227l-build-15/SHA256SUMS",
+     "size": 177
+    },
+    {
+     "name": "twrp_8227l.img",
+     "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/download/twrp-8227l-build-15/twrp_8227l.img",
+     "size": 15253504
+    },
+    {
+     "name": "twrp_8227l_librehu_kernel.img",
+     "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/download/twrp-8227l-build-15/twrp_8227l_librehu_kernel.img",
+     "size": 15413248
+    }
+   ]
+  },
+  {
+   "source": "twrp-jcac10003",
+   "version": "",
+   "tag": "twrp-8227l-build-13",
+   "name": "TWRP JCAC10003 (AC8227L) - build 13",
+   "pre": true,
+   "date": "2026-12-13T01:59:22Z",
+   "commit": "fd4037a9d78bb3c7e175d48519d118995d5d7cd7",
+   "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/tag/twrp-8227l-build-13",
+   "body": "Branche TWRP, commit fd4037a9d78bb3c7e175d48519d118995d5d7cd7. Version affichée par TWRP : 8227L-b13-fd4037a.\nTWRP pour Jancar JCAC10003 (Autochips AC8227L, 1024 x 600), manifeste omni twrp-9.0,\nDeux images, même TWRP :\n- `twrp_8227l.img` : noyau stock V1.1.21R7 (3.18.79, 07/05/2024), celui de l'unité JCAC10003 ;\n- `twrp_8227l_librehu_kernel.img` : noyau LibreHU AC8227L r72-bdd84964a (latest-main), qui démarre\n  Android depuis RECOVERY avec écran et tactile sur la JCAC10003 ; `clk_ignore_unused` en plus.\nAjouts repris du TWRP UJC201 : MCU Jancar sur /dev/ttyMT1 (`/sbin/jacfix` : ACC, version, horloge,\ntouches de façade et molette avec la table apprise par Jancar sur la JCAC10003, touches au volant\napprises par `wheelkeys learn` -> navigation aux touches), ligne d'état CPU + état du véhicule à droite,\nfenêtres, menus Advanced (tableau de bord véhicule / MCU, infos MCU, touches, USB hôte / PC), textes en\n19 langues, navigation au clavier USB, entrée « System Image », `getprop ro.librehu.twrp`.\n\nNON TESTÉ SUR UNE UNITÉ. Avant de flasher :\n- sauvegarder la partition RECOVERY (SP Flash Tool, onglet Readback uniquement) ;\n- image sans signature Jancar : le LK peut la refuser si sa politique vérifie le recovery (écran rouge) ;\n  le démarrage normal reste intact. Une TWRP non signée a démarré depuis RECOVERY sur une autre AC8227L\n  (pas une Jancar), pas encore essayé sur une JCAC10003.\n- /init, init.rc et ueventd.rc du recovery stock V1.1.21R7 (l'init de TWRP bloque au coldboot avec le\n  noyau stock 3.18 sur une AC8227L).\nFlash : SP Flash Tool, onglet Download, cocher SEULEMENT « RECOVERY » (jamais Format All / Firmware Upgrade),\nou depuis Android root avec `dd` après `echo 0 > /sys/kernel/debug/mmc0/sw_wp_en` (protection d'écriture\nAutochips, la remettre à 1 ensuite) : voir docs/RECOVERY.md.",
+   "assets": [
+    {
+     "name": "SHA256SUMS",
+     "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/download/twrp-8227l-build-13/SHA256SUMS",
+     "size": 177
+    },
+    {
+     "name": "twrp_8227l.img",
+     "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/download/twrp-8227l-build-13/twrp_8227l.img",
+     "size": 15251456
+    },
+    {
+     "name": "twrp_8227l_librehu_kernel.img",
+     "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/download/twrp-8227l-build-13/twrp_8227l_librehu_kernel.img",
+     "size": 15411200
+    }
+   ]
+  },
+  {
+   "source": "twrp-jcac10003",
+   "version": "",
+   "tag": "twrp-8227l-build-12",
+   "name": "TWRP JCAC10003 (AC8227L) - build 12",
+   "pre": true,
+   "date": "2026-12-13T01:37:11Z",
+   "commit": "7a845458a9617a2b161f846496816abd573fed42",
+   "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/tag/twrp-8227l-build-12",
+   "body": "Branche TWRP, commit 7a845458a9617a2b161f846496816abd573fed42. Version affichée par TWRP : 8227L-b12-7a84545.\nTWRP pour Jancar JCAC10003 (Autochips AC8227L, 1024 x 600), manifeste omni twrp-9.0,\nDeux images, même TWRP :\n- `twrp_8227l.img` : noyau stock V1.1.21R7 (3.18.79, 07/05/2024), celui de l'unité JCAC10003 ;\n- `twrp_8227l_librehu_kernel.img` : noyau LibreHU AC8227L r72-bdd84964a (latest-main), qui démarre\n  Android depuis RECOVERY avec écran et tactile sur la JCAC10003 ; `clk_ignore_unused` en plus.\nAjouts repris du TWRP UJC201 : MCU Jancar sur /dev/ttyMT1 (`/sbin/jacfix` : ACC, version, horloge,\ntouches de façade et molette avec la table apprise par Jancar sur la JCAC10003, touches au volant\napprises par `wheelkeys learn` -> navigation aux touches), ligne d'état CPU + état du véhicule à droite,\nfenêtres, menus Advanced (tableau de bord véhicule / MCU, infos MCU, touches, USB hôte / PC), textes en\n19 langues, navigation au clavier USB, entrée « System Image », `getprop ro.librehu.twrp`.\n\nNON TESTÉ SUR UNE UNITÉ. Avant de flasher :\n- sauvegarder la partition RECOVERY (SP Flash Tool, onglet Readback uniquement) ;\n- image sans signature Jancar : le LK peut la refuser si sa politique vérifie le recovery (écran rouge) ;\n  le démarrage normal reste intact. Une TWRP non signée a démarré depuis RECOVERY sur une autre AC8227L\n  (pas une Jancar), pas encore essayé sur une JCAC10003.\n- /init, init.rc et ueventd.rc du recovery stock V1.1.21R7 (l'init de TWRP bloque au coldboot avec le\n  noyau stock 3.18 sur une AC8227L).\nFlash : SP Flash Tool, onglet Download, cocher SEULEMENT « RECOVERY » (jamais Format All / Firmware Upgrade),\nou depuis Android root avec `dd` après `echo 0 > /sys/kernel/debug/mmc0/sw_wp_en` (protection d'écriture\nAutochips, la remettre à 1 ensuite) : voir docs/RECOVERY.md.",
+   "assets": [
+    {
+     "name": "SHA256SUMS",
+     "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/download/twrp-8227l-build-12/SHA256SUMS",
+     "size": 177
+    },
+    {
+     "name": "twrp_8227l.img",
+     "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/download/twrp-8227l-build-12/twrp_8227l.img",
+     "size": 15251456
+    },
+    {
+     "name": "twrp_8227l_librehu_kernel.img",
+     "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/download/twrp-8227l-build-12/twrp_8227l_librehu_kernel.img",
+     "size": 15411200
+    }
+   ]
+  },
+  {
+   "source": "twrp-jcac10003",
+   "version": "",
+   "tag": "twrp-8227l-build-11",
+   "name": "TWRP JCAC10003 (AC8227L) - build 11",
+   "pre": true,
+   "date": "2026-12-13T01:21:51Z",
+   "commit": "756d0bebdc20f7767b5429d8cef3bbd4770924d6",
+   "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/tag/twrp-8227l-build-11",
+   "body": "Branche TWRP, commit 756d0bebdc20f7767b5429d8cef3bbd4770924d6. Version affichée par TWRP : 8227L-b11-756d0be.\nTWRP pour Jancar JCAC10003 (Autochips AC8227L, 1024 x 600), manifeste omni twrp-9.0,\nDeux images, même TWRP :\n- `twrp_8227l.img` : noyau stock V1.1.21R7 (3.18.79, 07/05/2024), celui de l'unité JCAC10003 ;\n- `twrp_8227l_librehu_kernel.img` : noyau LibreHU AC8227L r72-bdd84964a (latest-main), qui démarre\n  Android depuis RECOVERY avec écran et tactile sur la JCAC10003 ; `clk_ignore_unused` en plus.\nAjouts repris du TWRP UJC201 : MCU Jancar sur /dev/ttyMT1 (`/sbin/jacfix` : ACC, version, horloge,\ntouches de façade et molette avec la table apprise par Jancar sur la JCAC10003, touches au volant\napprises par `wheelkeys learn` -> navigation aux touches), ligne d'état CPU + état du véhicule à droite,\nfenêtres, menus Advanced (tableau de bord véhicule / MCU, infos MCU, touches, USB hôte / PC), textes en\n19 langues, navigation au clavier USB, entrée « System Image », `getprop ro.librehu.twrp`.\n\nNON TESTÉ SUR UNE UNITÉ. Avant de flasher :\n- sauvegarder la partition RECOVERY (SP Flash Tool, onglet Readback uniquement) ;\n- image sans signature Jancar : le LK peut la refuser si sa politique vérifie le recovery (écran rouge) ;\n  le démarrage normal reste intact. Une TWRP non signée a démarré depuis RECOVERY sur une autre AC8227L\n  (pas une Jancar), pas encore essayé sur une JCAC10003.\n- /init, init.rc et ueventd.rc du recovery stock V1.1.21R7 (l'init de TWRP bloque au coldboot avec le\n  noyau stock 3.18 sur une AC8227L).\nFlash : SP Flash Tool, onglet Download, cocher SEULEMENT « RECOVERY » (jamais Format All / Firmware Upgrade),\nou depuis Android root avec `dd` après `echo 0 > /sys/kernel/debug/mmc0/sw_wp_en` (protection d'écriture\nAutochips, la remettre à 1 ensuite) : voir docs/RECOVERY.md.",
+   "assets": [
+    {
+     "name": "SHA256SUMS",
+     "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/download/twrp-8227l-build-11/SHA256SUMS",
+     "size": 177
+    },
+    {
+     "name": "twrp_8227l.img",
+     "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/download/twrp-8227l-build-11/twrp_8227l.img",
+     "size": 15249408
+    },
+    {
+     "name": "twrp_8227l_librehu_kernel.img",
+     "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/download/twrp-8227l-build-11/twrp_8227l_librehu_kernel.img",
+     "size": 15409152
+    }
+   ]
+  },
+  {
+   "source": "rom-jcac10003",
+   "version": "17.1",
+   "tag": "lineage-17.1-8227l-20261212-29e7db4",
+   "name": "LineageOS 17.1 JCAC10003 (AC8227L) - lineage-17.1-8227l-20261212-29e7db4",
+   "pre": true,
+   "date": "2026-12-12T23:21:03Z",
+   "commit": "29e7db40e6f54c3b424644ce0fb2d4088a44d3b0",
+   "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/tag/lineage-17.1-8227l-20261212-29e7db4",
+   "body": "LineageOS 17.1 (Android 10, userdebug, expérimental) pour Jancar JCAC10003 (Autochips AC8227L), branche lineage-17.1,\ncommit 29e7db40e6f54c3b424644ce0fb2d4088a44d3b0. Noyau stock V1.1.21R7, partition vendor stock (pas fournie, celle de l'unité).\n\nNON TESTÉ SUR UNE UNITÉ. Avant : sauvegarde complète (SP Flash Tool, Readback). Flash : `boot.img` sur\nBOOTIMG et `system.img` (décompressé : `zstd -d system.img.zst`) sur ANDROID, par TWRP (Installer > Image)\nou SP Flash Tool (Download, ces deux partitions seulement). Jamais Format All ni Firmware Upgrade.\nRetour au stock : remettre boot.img et system.img stock. Voir docs/RECOVERY.md.",
+   "assets": [
+    {
+     "name": "boot.img",
+     "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/download/lineage-17.1-8227l-20261212-29e7db4/boot.img",
+     "size": 6735872
+    },
+    {
+     "name": "SHA256SUMS",
+     "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/download/lineage-17.1-8227l-20261212-29e7db4/SHA256SUMS",
+     "size": 233
+    },
+    {
+     "name": "system.img.zst",
+     "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/download/lineage-17.1-8227l-20261212-29e7db4/system.img.zst",
+     "size": 508483834
+    }
+   ]
+  },
+  {
+   "source": "rom-jcac10003",
+   "version": "15.1",
+   "tag": "lineage-15.1-8227l-20261212-b25835a",
+   "name": "LineageOS 15.1 JCAC10003 (AC8227L) - lineage-15.1-8227l-20261212-b25835a",
+   "pre": true,
+   "date": "2026-12-12T22:15:34Z",
+   "commit": "b25835a8f4b3da8403190ebe64a8ba0ff447aaa9",
+   "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/tag/lineage-15.1-8227l-20261212-b25835a",
+   "body": "LineageOS 15.1 (userdebug) pour Jancar JCAC10003 (Autochips AC8227L), branche lineage-15.1,\ncommit b25835a8f4b3da8403190ebe64a8ba0ff447aaa9. Noyau stock V1.1.21R7, partition vendor stock (pas fournie, celle de l'unité).\n\nNON TESTÉ SUR UNE UNITÉ. Avant : sauvegarde complète (SP Flash Tool, Readback). Flash : `boot.img` sur\nBOOTIMG et `system.img` (décompressé : `zstd -d system.img.zst`) sur ANDROID, par TWRP (Installer > Image)\nou SP Flash Tool (Download, ces deux partitions seulement). Jamais Format All ni Firmware Upgrade.\nRetour au stock : remettre boot.img et system.img stock. Voir docs/RECOVERY.md.",
+   "assets": [
+    {
+     "name": "boot.img",
+     "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/download/lineage-15.1-8227l-20261212-b25835a/boot.img",
+     "size": 6995968
+    },
+    {
+     "name": "SHA256SUMS",
+     "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/download/lineage-15.1-8227l-20261212-b25835a/SHA256SUMS",
+     "size": 233
+    },
+    {
+     "name": "system.img.zst",
+     "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/download/lineage-15.1-8227l-20261212-b25835a/system.img.zst",
+     "size": 312048202
+    }
+   ]
+  },
+  {
+   "source": "rom-jcac10003",
+   "version": "16.0",
+   "tag": "lineage-16.0-8227l-20261212-580dbf1",
+   "name": "LineageOS 16.0 JCAC10003 (AC8227L) - lineage-16.0-8227l-20261212-580dbf1",
+   "pre": true,
+   "date": "2026-12-12T21:06:51Z",
+   "commit": "580dbf12d699ccb1809fe7e0f03e443ef62f3351",
+   "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/tag/lineage-16.0-8227l-20261212-580dbf1",
+   "body": "LineageOS 16.0 (userdebug) pour Jancar JCAC10003 (Autochips AC8227L), branche lineage-16.0,\ncommit 580dbf12d699ccb1809fe7e0f03e443ef62f3351. Noyau stock V1.1.21R7, partition vendor stock (pas fournie, celle de l'unité).\n\nNON TESTÉ SUR UNE UNITÉ. Avant : sauvegarde complète (SP Flash Tool, Readback). Flash : `boot.img` sur\nBOOTIMG et `system.img` (décompressé : `zstd -d system.img.zst`) sur ANDROID, par TWRP (Installer > Image)\nou SP Flash Tool (Download, ces deux partitions seulement). Jamais Format All ni Firmware Upgrade.\nRetour au stock : remettre boot.img et system.img stock. Voir docs/RECOVERY.md.",
+   "assets": [
+    {
+     "name": "boot.img",
+     "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/download/lineage-16.0-8227l-20261212-580dbf1/boot.img",
+     "size": 7550976
+    },
+    {
+     "name": "SHA256SUMS",
+     "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/download/lineage-16.0-8227l-20261212-580dbf1/SHA256SUMS",
+     "size": 233
+    },
+    {
+     "name": "system.img.zst",
+     "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/download/lineage-16.0-8227l-20261212-580dbf1/system.img.zst",
+     "size": 422093110
+    }
+   ]
+  },
+  {
+   "source": "twrp-jcac10003",
+   "version": "",
+   "tag": "twrp-8227l-build-10",
+   "name": "TWRP JCAC10003 (AC8227L) - build 10",
+   "pre": true,
+   "date": "2026-12-12T19:39:22Z",
+   "commit": "250128512a97c2377cf0cb559eb82ef8c81ba015",
+   "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/tag/twrp-8227l-build-10",
+   "body": "Branche TWRP, commit 250128512a97c2377cf0cb559eb82ef8c81ba015. Version affichée par TWRP : 8227L-b10-2501285.\nTWRP pour Jancar JCAC10003 (Autochips AC8227L, 1024 x 600), manifeste omni twrp-9.0,\nDeux images, même TWRP :\n- `twrp_8227l.img` : noyau stock V1.1.21R7 (3.18.79, 07/05/2024), celui de l'unité JCAC10003 ;\n- `twrp_8227l_librehu_kernel.img` : noyau LibreHU AC8227L r72-bdd84964a (latest-main), qui démarre\n  Android depuis RECOVERY avec écran et tactile sur la JCAC10003 ; `clk_ignore_unused` en plus.\nAjouts repris du TWRP UJC201 : MCU Jancar sur /dev/ttyMT1 (`/sbin/jacfix` : ACC, version, horloge,\ntouches de façade et molette avec la table apprise par Jancar sur la JCAC10003, touches au volant\napprises par `wheelkeys learn` -> navigation aux touches), ligne d'état CPU + état du véhicule à droite,\nfenêtres, menus Advanced (tableau de bord véhicule / MCU, infos MCU, touches, USB hôte / PC), textes en\n19 langues, navigation au clavier USB, entrée « System Image », `getprop ro.librehu.twrp`.\n\nNON TESTÉ SUR UNE UNITÉ. Avant de flasher :\n- sauvegarder la partition RECOVERY (SP Flash Tool, onglet Readback uniquement) ;\n- image sans signature Jancar : le LK peut la refuser si sa politique vérifie le recovery (écran rouge) ;\n  le démarrage normal reste intact. Une TWRP non signée a démarré depuis RECOVERY sur une autre AC8227L\n  (pas une Jancar), pas encore essayé sur une JCAC10003.\n- /init, init.rc et ueventd.rc du recovery stock V1.1.21R7 (l'init de TWRP bloque au coldboot avec le\n  noyau stock 3.18 sur une AC8227L).\nFlash : SP Flash Tool, onglet Download, cocher SEULEMENT « RECOVERY » (jamais Format All / Firmware Upgrade),\nou depuis Android root avec `dd` après `echo 0 > /sys/kernel/debug/mmc0/sw_wp_en` (protection d'écriture\nAutochips, la remettre à 1 ensuite) : voir docs/RECOVERY.md.",
+   "assets": [
+    {
+     "name": "SHA256SUMS",
+     "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/download/twrp-8227l-build-10/SHA256SUMS",
+     "size": 177
+    },
+    {
+     "name": "twrp_8227l.img",
+     "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/download/twrp-8227l-build-10/twrp_8227l.img",
+     "size": 15249408
+    },
+    {
+     "name": "twrp_8227l_librehu_kernel.img",
+     "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/download/twrp-8227l-build-10/twrp_8227l_librehu_kernel.img",
+     "size": 15409152
+    }
+   ]
+  },
+  {
+   "source": "twrp-jcac10003",
+   "version": "",
+   "tag": "twrp-8227l-build-9",
+   "name": "TWRP JCAC10003 (AC8227L) - build 9",
+   "pre": true,
+   "date": "2026-12-12T19:11:48Z",
+   "commit": "b28ed548590f9f52f036a020c179402eae7a5387",
+   "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/tag/twrp-8227l-build-9",
+   "body": "Branche TWRP, commit b28ed548590f9f52f036a020c179402eae7a5387. Version affichée par TWRP : 8227L-b9-b28ed54.\nTWRP pour Jancar JCAC10003 (Autochips AC8227L, 1024 x 600), manifeste omni twrp-9.0,\nDeux images, même TWRP :\n- `twrp_8227l.img` : noyau stock V1.1.21R7 (3.18.79, 07/05/2024), celui de l'unité JCAC10003 ;\n- `twrp_8227l_librehu_kernel.img` : noyau LibreHU AC8227L r72-bdd84964a (latest-main), qui démarre\n  Android depuis RECOVERY avec écran et tactile sur la JCAC10003 ; `clk_ignore_unused` en plus.\nAjouts repris du TWRP UJC201 : MCU Jancar sur /dev/ttyMT1 (`/sbin/jacfix` : ACC, version, horloge,\ntouches de façade et molette avec la table apprise par Jancar sur la JCAC10003, touches au volant\napprises par `wheelkeys learn` -> navigation aux touches), ligne d'état CPU + état du véhicule à droite,\nfenêtres, menus Advanced (tableau de bord véhicule / MCU, infos MCU, touches, USB hôte / PC), textes en\n19 langues, navigation au clavier USB, entrée « System Image », `getprop ro.librehu.twrp`.\n\nNON TESTÉ SUR UNE UNITÉ. Avant de flasher :\n- sauvegarder la partition RECOVERY (SP Flash Tool, onglet Readback uniquement) ;\n- image sans signature Jancar : le LK peut la refuser si sa politique vérifie le recovery (écran rouge) ;\n  le démarrage normal reste intact. Une TWRP non signée a démarré depuis RECOVERY sur une autre AC8227L\n  (pas une Jancar), pas encore essayé sur une JCAC10003.\n- /init, init.rc et ueventd.rc du recovery stock V1.1.21R7 (l'init de TWRP bloque au coldboot avec le\n  noyau stock 3.18 sur une AC8227L).\nFlash : SP Flash Tool, onglet Download, cocher SEULEMENT « RECOVERY » (jamais Format All / Firmware Upgrade),\nou depuis Android root avec `dd` après `echo 0 > /sys/kernel/debug/mmc0/sw_wp_en` (protection d'écriture\nAutochips, la remettre à 1 ensuite) : voir docs/RECOVERY.md.",
+   "assets": [
+    {
+     "name": "SHA256SUMS",
+     "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/download/twrp-8227l-build-9/SHA256SUMS",
+     "size": 177
+    },
+    {
+     "name": "twrp_8227l.img",
+     "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/download/twrp-8227l-build-9/twrp_8227l.img",
+     "size": 15247360
+    },
+    {
+     "name": "twrp_8227l_librehu_kernel.img",
+     "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/download/twrp-8227l-build-9/twrp_8227l_librehu_kernel.img",
+     "size": 15407104
+    }
+   ]
+  },
+  {
+   "source": "twrp-jcac10003",
+   "version": "",
+   "tag": "twrp-8227l-build-7",
+   "name": "TWRP JCAC10003 (AC8227L) - build 7",
+   "pre": true,
+   "date": "2026-12-12T13:00:01Z",
+   "commit": "bbfa82142bc2fb93320f753164ac1cf3462287f3",
+   "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/tag/twrp-8227l-build-7",
+   "body": "Branche TWRP, commit bbfa82142bc2fb93320f753164ac1cf3462287f3. Version affichée par TWRP : 8227L-b7-bbfa821.\nTWRP pour Jancar JCAC10003 (Autochips AC8227L, 1024 x 600), manifeste omni twrp-9.0,\nDeux images, même TWRP :\n- `twrp_8227l.img` : noyau stock V1.1.21R7 (3.18.79, 07/05/2024), celui de l'unité JCAC10003 ;\n- `twrp_8227l_librehu_kernel.img` : noyau LibreHU AC8227L r72-bdd84964a (latest-main), qui démarre\n  Android depuis RECOVERY avec écran et tactile sur la JCAC10003 ; `clk_ignore_unused` en plus.\nAjouts repris du TWRP UJC201 : MCU Jancar sur /dev/ttyMT1 (`/sbin/jacfix` : ACC, version, horloge,\ntouches au volant / façade -> navigation aux touches, `wheelkeys learn`), ligne d'état CPU + MCU,\nfenêtres, navigation au clavier USB, `mcuinfo`, `usbmode host|device`, `getprop ro.librehu.twrp`.\n\nNON TESTÉ SUR UNE UNITÉ. Avant de flasher :\n- sauvegarder la partition RECOVERY (SP Flash Tool, onglet Readback uniquement) ;\n- image sans signature Jancar : le LK peut la refuser si sa politique vérifie le recovery (écran rouge) ;\n  le démarrage normal reste intact. Une TWRP non signée a démarré depuis RECOVERY sur une autre AC8227L\n  (pas une Jancar), pas encore essayé sur une JCAC10003.\n- /init, init.rc et ueventd.rc du recovery stock V1.1.21R7 (l'init de TWRP bloque au coldboot avec le\n  noyau stock 3.18 sur une AC8227L).\nFlash : SP Flash Tool, onglet Download, cocher SEULEMENT « RECOVERY » (jamais Format All / Firmware Upgrade),\nou depuis Android root avec `dd` après `echo 0 > /sys/kernel/debug/mmc0/sw_wp_en` (protection d'écriture\nAutochips, la remettre à 1 ensuite) : voir docs/RECOVERY.md.",
+   "assets": [
+    {
+     "name": "SHA256SUMS",
+     "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/download/twrp-8227l-build-7/SHA256SUMS",
+     "size": 177
+    },
+    {
+     "name": "twrp_8227l.img",
+     "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/download/twrp-8227l-build-7/twrp_8227l.img",
+     "size": 15235072
+    },
+    {
+     "name": "twrp_8227l_librehu_kernel.img",
+     "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/download/twrp-8227l-build-7/twrp_8227l_librehu_kernel.img",
+     "size": 15394816
+    }
+   ]
+  },
+  {
+   "source": "bootmenu-jcac10003",
+   "version": "",
+   "tag": "bootmenu-8227l-3",
+   "name": "Boot menu AC8227L 3",
+   "pre": true,
+   "date": "2026-12-09T13:32:17Z",
+   "commit": "21b5fcc99aae0f2bf9151a2c413e0effd5c92338",
+   "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/tag/bootmenu-8227l-3",
+   "body": "Branche TWRP, commit 21b5fcc99.\nNoyau et ramdisk **stock** JCAC10003-OC2-V1.1.21R7 (unité JCAC10003), menu de démarrage\nTWRP / Android / Fastboot en /init (Android automatique au bout de 3 s).\n\nNON TESTÉ SUR UNE UNITÉ.\n- `boot_stock_v1.1.21r7.img` : l'image stock telle quelle (avec sa signature) : retour arrière.\n- `boot_stock_v1.1.21r7_bootmenu.img` : la même avec le menu. **Pas de signature** : un LK verrouillé qui\n  vérifie l'image la refusera ; reflasher alors `boot_stock_v1.1.21r7.img` (SP Flash Tool, onglet Download,\n  seulement BOOTIMG, jamais Format All ni Firmware Upgrade).\n- TWRP = `boot-recovery` dans MISC (démarre la partition RECOVERY) ; Fastboot = `bootonce-bootloader`\n  dans MISC (LK modifié seulement). Sortir de fastboot : `fastboot continue` (tools/bootmenu/README.md).\n- Le menu se teste d'abord dans TWRP (`/sbin/bootmenu` dans les builds TWRP récents) :\n  `adb shell /sbin/bootmenu --test`.",
+   "assets": [
+    {
+     "name": "bootmenu",
+     "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/download/bootmenu-8227l-3/bootmenu",
+     "size": 197040
+    },
+    {
+     "name": "bootmenu.png",
+     "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/download/bootmenu-8227l-3/bootmenu.png",
+     "size": 39240
+    },
+    {
+     "name": "boot_stock_v1.1.21r7.img",
+     "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/download/bootmenu-8227l-3/boot_stock_v1.1.21r7.img",
+     "size": 6998272
+    },
+    {
+     "name": "boot_stock_v1.1.21r7_bootmenu.img",
+     "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/download/bootmenu-8227l-3/boot_stock_v1.1.21r7_bootmenu.img",
+     "size": 16777216
+    },
+    {
+     "name": "SHA256SUMS",
+     "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/download/bootmenu-8227l-3/SHA256SUMS",
+     "size": 345
+    }
+   ]
+  },
+  {
+   "source": "twrp-jcac10003",
+   "version": "",
+   "tag": "twrp-8227l-build-6",
+   "name": "TWRP JCAC10003 (AC8227L) - build 6",
+   "pre": true,
+   "date": "2026-12-08T10:40:15Z",
+   "commit": "074fdc85422cdde536a37ca006e4a0098c0c799f",
+   "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/tag/twrp-8227l-build-6",
+   "body": "Branche TWRP, commit 074fdc85422cdde536a37ca006e4a0098c0c799f. Version affichée par TWRP : 8227L-b6-074fdc8.\nTWRP pour Jancar JCAC10003 (Autochips AC8227L, 1024 x 600), manifeste omni twrp-9.0,\nnoyau stock V1.1.21R7 (3.18.79, 07/05/2024), celui de l'unité JCAC10003.\n\nNON TESTÉ SUR UNE UNITÉ. Avant de flasher :\n- sauvegarder la partition RECOVERY (SP Flash Tool, onglet Readback uniquement) ;\n- image sans signature Jancar : le LK peut la refuser si sa politique vérifie le recovery (écran rouge) ;\n  le démarrage normal reste intact. Une TWRP non signée a démarré depuis RECOVERY sur une autre AC8227L\n  (pas une Jancar), pas encore essayé sur une JCAC10003.\n- /init, init.rc et ueventd.rc du recovery stock V1.1.21R7 (l'init de TWRP bloque au coldboot avec le\n  noyau stock 3.18 sur une AC8227L).\nFlash : SP Flash Tool, onglet Download, cocher SEULEMENT « RECOVERY » (jamais Format All / Firmware Upgrade),\nou depuis Android root avec `dd` après `echo 0 > /sys/kernel/debug/mmc0/sw_wp_en` (protection d'écriture\nAutochips, la remettre à 1 ensuite) : voir docs/RECOVERY.md.",
+   "assets": [
+    {
+     "name": "SHA256SUMS",
+     "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/download/twrp-8227l-build-6/SHA256SUMS",
+     "size": 81
+    },
+    {
+     "name": "twrp_8227l.img",
+     "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/download/twrp-8227l-build-6/twrp_8227l.img",
+     "size": 15208448
+    }
+   ]
+  },
+  {
+   "source": "bootmenu-jcac10003",
+   "version": "",
+   "tag": "bootmenu-8227l-2",
+   "name": "Boot menu AC8227L 2",
+   "pre": true,
+   "date": "2026-12-08T09:08:38Z",
+   "commit": "eed493c03cc24bfc1e0ae582d7611e3c875c7811",
+   "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/tag/bootmenu-8227l-2",
+   "body": "Branche TWRP, commit eed493c03.\nNoyau et ramdisk **stock** JCAC10003-OC2-V1.1.21R7 (unité JCAC10003), menu de démarrage\nTWRP / Android / Fastboot en /init (Android automatique au bout de 3 s).\n\nNON TESTÉ SUR UNE UNITÉ.\n- `boot_stock_v1.1.21r7.img` : l'image stock telle quelle (avec sa signature) : retour arrière.\n- `boot_stock_v1.1.21r7_bootmenu.img` : la même avec le menu. **Pas de signature** : un LK verrouillé qui\n  vérifie l'image la refusera ; reflasher alors `boot_stock_v1.1.21r7.img` (SP Flash Tool, onglet Download,\n  seulement BOOTIMG, jamais Format All ni Firmware Upgrade).\n- Le menu se teste d'abord dans TWRP (`/sbin/bootmenu` dans les builds TWRP récents) :\n  `adb shell /sbin/bootmenu --test`.",
+   "assets": [
+    {
+     "name": "bootmenu",
+     "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/download/bootmenu-8227l-2/bootmenu",
+     "size": 194920
+    },
+    {
+     "name": "bootmenu.png",
+     "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/download/bootmenu-8227l-2/bootmenu.png",
+     "size": 39240
+    },
+    {
+     "name": "boot_stock_v1.1.21r7.img",
+     "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/download/bootmenu-8227l-2/boot_stock_v1.1.21r7.img",
+     "size": 6998272
+    },
+    {
+     "name": "boot_stock_v1.1.21r7_bootmenu.img",
+     "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/download/bootmenu-8227l-2/boot_stock_v1.1.21r7_bootmenu.img",
+     "size": 16777216
+    },
+    {
+     "name": "SHA256SUMS",
+     "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/download/bootmenu-8227l-2/SHA256SUMS",
+     "size": 345
+    }
+   ]
+  },
+  {
+   "source": "bootmenu-jcac10003",
+   "version": "",
+   "tag": "bootmenu-8227l-1",
+   "name": "Boot menu AC8227L 1",
+   "pre": true,
+   "date": "2026-12-08T09:05:33Z",
+   "commit": "f9494935fcc5bf31bb9258d7ea3554770bd12e8b",
+   "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/tag/bootmenu-8227l-1",
+   "body": "Branche TWRP, commit f9494935f.\nNoyau et ramdisk **stock** JCAC10003-OC2-V1.1.21R7 (unité JCAC10003), menu de démarrage\nTWRP / Android / Fastboot en /init (Android automatique au bout de 3 s).\n\nNON TESTÉ SUR UNE UNITÉ.\n- `boot_stock_v1.1.21r7.img` : l'image stock telle quelle (avec sa signature) : retour arrière.\n- `boot_stock_v1.1.21r7_bootmenu.img` : la même avec le menu. **Pas de signature** : un LK verrouillé qui\n  vérifie l'image la refusera ; reflasher alors `boot_stock_v1.1.21r7.img` (SP Flash Tool, onglet Download,\n  seulement BOOTIMG, jamais Format All ni Firmware Upgrade).\n- Le menu se teste d'abord dans TWRP : `adb push bootmenu /tmp/`, puis `adb shell /tmp/bootmenu --test`.",
+   "assets": [
+    {
+     "name": "bootmenu",
+     "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/download/bootmenu-8227l-1/bootmenu",
+     "size": 194920
+    },
+    {
+     "name": "bootmenu.png",
+     "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/download/bootmenu-8227l-1/bootmenu.png",
+     "size": 39240
+    },
+    {
+     "name": "boot_stock_v1.1.21r7.img",
+     "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/download/bootmenu-8227l-1/boot_stock_v1.1.21r7.img",
+     "size": 6998272
+    },
+    {
+     "name": "boot_stock_v1.1.21r7_bootmenu.img",
+     "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/download/bootmenu-8227l-1/boot_stock_v1.1.21r7_bootmenu.img",
+     "size": 16777216
+    },
+    {
+     "name": "SHA256SUMS",
+     "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/download/bootmenu-8227l-1/SHA256SUMS",
+     "size": 345
+    }
+   ]
+  },
+  {
+   "source": "twrp-ujc201",
+   "version": "",
+   "tag": "twrp-build-19",
+   "name": "TWRP UJC201 (AC8257) - build 19 (twrp-1024x600)",
+   "pre": true,
+   "date": "2026-12-06T23:28:47Z",
+   "commit": "9d6fee69cdcb5c280c4b47f18593343c955304f4",
+   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/twrp-build-19",
+   "body": "Branche twrp-1024x600, commit 9d6fee69cdcb5c280c4b47f18593343c955304f4.\nVersion affichee par TWRP au demarrage et dans `getprop ro.librehu.twrp` : UJC201-b19-9d6fee6.\nVerifier le flash (Android, root) : `su -c \"sha256sum /dev/block/platform/bootdevice/by-name/recovery\"` = empreinte de twrp_ujc201.img (image de la taille exacte de la partition).\nTWRP pour Jancar UJC201 (AC8257, carte JAC_8258C), composants stock issus du firmware UJC201-V1.151R6-260122_0427-RH-C0-CYA.\nNoyau : Linux 4.9.117+ #72, compile le 22 janvier 2026.\nManifeste : twrp-12.1\nFichier a flasher : twrp_ujc201.img (post-traite, signature AVB du recovery stock).\nNE PAS flasher recovery.img brut (ecran noir).\nfastboot flash recovery twrp_ujc201.img   puis   fastboot oem reboot-recovery\nRetour arriere : fastboot flash recovery <recovery stock>.img",
+   "assets": [
+    {
+     "name": "twrp_ujc201.img",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/twrp-build-19/twrp_ujc201.img",
+     "size": 33554432
+    }
+   ]
+  },
+  {
+   "source": "rom-ujc201",
+   "version": "16.0",
+   "tag": "lineage-16.0-20261203-1314-faa04b1",
+   "name": "LineageOS 16.0, 03/12/2026 (faa04b1)",
+   "pre": true,
+   "date": "2026-12-03T14:51:45Z",
+   "commit": "faa04b170511af209f80ceeabe8c8c4a1797cafe",
+   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261203-1314-faa04b1",
+   "body": "LineageOS 16.0 pour l'UJC201, arbre faa04b1. Installation et mises a jour : docs/BUILD.md (section 8). Applis systeme signees avec les release-keys de LibreHU (et non plus les test-keys publiques d'AOSP). Zip signe avec la testkey AOSP (transition : accepte par les ROM test-keys comme par les nouvelles). Mise a jour par-dessus une ROM test-keys sans effacer data : Android garde les donnees des applis systeme re-signees : TWRP ou l'appli Mises a jour de LineageOS. Le vendor reste celui de l'unite.",
+   "assets": [
+    {
+     "name": "boot-librehu-bootmenu.img",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261203-1314-faa04b1/boot-librehu-bootmenu.img",
+     "size": 10485760
+    },
+    {
+     "name": "boot-librehu.img",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261203-1314-faa04b1/boot-librehu.img",
+     "size": 10485760
+    },
+    {
+     "name": "build.prop",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261203-1314-faa04b1/build.prop",
+     "size": 3671
+    },
+    {
+     "name": "LibreHU-LineageOS-16.0-ac8257_demo-20261203-faa04b1.zip",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261203-1314-faa04b1/LibreHU-LineageOS-16.0-ac8257_demo-20261203-faa04b1.zip",
+     "size": 719528548
+    },
+    {
+     "name": "SHA256SUMS",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261203-1314-faa04b1/SHA256SUMS",
+     "size": 455
+    },
+    {
+     "name": "system.img.zst",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261203-1314-faa04b1/system.img.zst",
+     "size": 631888269
+    }
+   ]
+  },
+  {
+   "source": "rom-ujc201",
+   "version": "17.1",
+   "tag": "lineage-17.1-20261203-1315-12a89d5",
+   "name": "LineageOS 17.1 EXPERIMENTALE, 03/12/2026 (12a89d5)",
+   "pre": true,
+   "date": "2026-12-03T14:51:34Z",
+   "commit": "12a89d546934d230f84e77c3fe26dc4eea12834e",
+   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-17.1-20261203-1315-12a89d5",
+   "body": "LineageOS 17.1 (Android 10) EXPERIMENTALE pour l'UJC201, arbre 12a89d5 (branche lineage-17.1). Sauvegarde TWRP (system, boot, data) avant, et effacer data (pas de mise a jour par-dessus une 16.0). Installation : docs/BUILD.md. Applis systeme signees avec les release-keys de LibreHU (et non plus les test-keys publiques d'AOSP). Zip signe avec la testkey AOSP (transition : accepte par les ROM test-keys comme par les nouvelles). Mise a jour par-dessus une ROM test-keys sans effacer data : Android garde les donnees des applis systeme re-signees : TWRP. Le vendor reste celui de l'unite.",
+   "assets": [
+    {
+     "name": "boot-librehu-bootmenu.img",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-17.1-20261203-1315-12a89d5/boot-librehu-bootmenu.img",
+     "size": 33554432
+    },
+    {
+     "name": "boot-librehu.img",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-17.1-20261203-1315-12a89d5/boot-librehu.img",
+     "size": 33554432
+    },
+    {
+     "name": "build.prop",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-17.1-20261203-1315-12a89d5/build.prop",
+     "size": 4054
+    },
+    {
+     "name": "LibreHU-LineageOS-17.1-ac8257_demo-20261203-12a89d5.zip",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-17.1-20261203-1315-12a89d5/LibreHU-LineageOS-17.1-ac8257_demo-20261203-12a89d5.zip",
+     "size": 814040154
+    },
+    {
+     "name": "SHA256SUMS",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-17.1-20261203-1315-12a89d5/SHA256SUMS",
+     "size": 455
+    },
+    {
+     "name": "system.img.zst",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-17.1-20261203-1315-12a89d5/system.img.zst",
+     "size": 661182074
+    }
+   ]
+  },
+  {
+   "source": "rom-ujc201",
+   "version": "17.1",
+   "tag": "lineage-17.1-20261201-1521-63286bd",
+   "name": "LineageOS 17.1 EXPERIMENTALE, 01/12/2026 (63286bd)",
+   "pre": true,
+   "date": "2026-12-01T17:57:28Z",
+   "commit": "63286bd52e70274ab94d0ec7e9a8663b08860822",
+   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-17.1-20261201-1521-63286bd",
+   "body": "LineageOS 17.1 (Android 10) EXPERIMENTALE pour l'UJC201, arbre 63286bd (branche lineage-17.1). Sauvegarde TWRP (system, boot, data) avant, et effacer data (pas de mise a jour par-dessus une 16.0). Installation : docs/BUILD.md. Applis systeme signees avec les release-keys de LibreHU (et non plus les test-keys publiques d'AOSP). Zip signe avec la testkey AOSP (transition : accepte par les ROM test-keys comme par les nouvelles). Mise a jour par-dessus une ROM test-keys sans effacer data : Android garde les donnees des applis systeme re-signees : TWRP. Le vendor reste celui de l'unite.",
+   "assets": [
+    {
+     "name": "boot-librehu-bootmenu.img",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-17.1-20261201-1521-63286bd/boot-librehu-bootmenu.img",
+     "size": 33554432
+    },
+    {
+     "name": "boot-librehu.img",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-17.1-20261201-1521-63286bd/boot-librehu.img",
+     "size": 33554432
+    },
+    {
+     "name": "build.prop",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-17.1-20261201-1521-63286bd/build.prop",
+     "size": 3991
+    },
+    {
+     "name": "LibreHU-LineageOS-17.1-ac8257_demo-20261201-63286bd.zip",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-17.1-20261201-1521-63286bd/LibreHU-LineageOS-17.1-ac8257_demo-20261201-63286bd.zip",
+     "size": 814030410
+    },
+    {
+     "name": "SHA256SUMS",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-17.1-20261201-1521-63286bd/SHA256SUMS",
+     "size": 455
+    },
+    {
+     "name": "system.img.zst",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-17.1-20261201-1521-63286bd/system.img.zst",
+     "size": 661186332
+    }
+   ]
+  },
+  {
+   "source": "rom-ujc201",
+   "version": "16.0",
+   "tag": "lineage-16.0-20261201-1517-377ba0f",
+   "name": "LineageOS 16.0, 01/12/2026 (377ba0f)",
+   "pre": true,
+   "date": "2026-12-01T17:56:46Z",
+   "commit": "377ba0f9165042dc3cf4eb190afa5cb2085f91c1",
+   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261201-1517-377ba0f",
+   "body": "LineageOS 16.0 pour l'UJC201, arbre 377ba0f. Installation et mises a jour : docs/BUILD.md (section 8). Applis systeme signees avec les release-keys de LibreHU (et non plus les test-keys publiques d'AOSP). Zip signe avec la testkey AOSP (transition : accepte par les ROM test-keys comme par les nouvelles). Mise a jour par-dessus une ROM test-keys sans effacer data : Android garde les donnees des applis systeme re-signees : TWRP ou l'appli Mises a jour de LineageOS. Le vendor reste celui de l'unite.",
+   "assets": [
+    {
+     "name": "boot-librehu-bootmenu.img",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261201-1517-377ba0f/boot-librehu-bootmenu.img",
+     "size": 10485760
+    },
+    {
+     "name": "boot-librehu.img",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261201-1517-377ba0f/boot-librehu.img",
+     "size": 10485760
+    },
+    {
+     "name": "build.prop",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261201-1517-377ba0f/build.prop",
+     "size": 3608
+    },
+    {
+     "name": "LibreHU-LineageOS-16.0-ac8257_demo-20261201-377ba0f.zip",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261201-1517-377ba0f/LibreHU-LineageOS-16.0-ac8257_demo-20261201-377ba0f.zip",
+     "size": 719541585
+    },
+    {
+     "name": "SHA256SUMS",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261201-1517-377ba0f/SHA256SUMS",
+     "size": 455
+    },
+    {
+     "name": "system.img.zst",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261201-1517-377ba0f/system.img.zst",
+     "size": 631917251
+    }
+   ]
+  },
+  {
+   "source": "rom-ujc201",
+   "version": "16.0",
+   "tag": "lineage-16.0-20261130-0131-4e0bf94",
+   "name": "LineageOS 16.0, 30/11/2026 (4e0bf94)",
+   "pre": true,
+   "date": "2026-11-30T03:13:41Z",
+   "commit": "4e0bf94e867acb5cff795ba71ac661e4ec8e1979",
+   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261130-0131-4e0bf94",
+   "body": "LineageOS 16.0 pour l'UJC201, arbre 4e0bf94. Installation et mises a jour : docs/BUILD.md (section 8). Zip signe (test-keys) : TWRP ou l'appli Mises a jour de LineageOS. Le vendor reste celui de l'unite.",
+   "assets": [
+    {
+     "name": "boot-librehu-bootmenu.img",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261130-0131-4e0bf94/boot-librehu-bootmenu.img",
+     "size": 10485760
+    },
+    {
+     "name": "boot-librehu.img",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261130-0131-4e0bf94/boot-librehu.img",
+     "size": 10485760
+    },
+    {
+     "name": "build.prop",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261130-0131-4e0bf94/build.prop",
+     "size": 3610
+    },
+    {
+     "name": "LibreHU-LineageOS-16.0-ac8257_demo-20261130-4e0bf94.zip",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261130-0131-4e0bf94/LibreHU-LineageOS-16.0-ac8257_demo-20261130-4e0bf94.zip",
+     "size": 722700130
+    },
+    {
+     "name": "SHA256SUMS",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261130-0131-4e0bf94/SHA256SUMS",
+     "size": 455
+    },
+    {
+     "name": "system.img.zst",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261130-0131-4e0bf94/system.img.zst",
+     "size": 635873959
+    }
+   ]
+  },
+  {
+   "source": "rom-ujc201",
+   "version": "17.1",
+   "tag": "lineage-17.1-20261130-0131-f1dcb13",
+   "name": "LineageOS 17.1 EXPERIMENTALE, 30/11/2026 (f1dcb13)",
+   "pre": true,
+   "date": "2026-11-30T03:05:46Z",
+   "commit": "f1dcb13fa26ea032b63ac0403b3748ba75fd0d48",
+   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-17.1-20261130-0131-f1dcb13",
+   "body": "LineageOS 17.1 (Android 10) EXPERIMENTALE pour l'UJC201, arbre f1dcb13 (branche lineage-17.1). Sauvegarde TWRP (system, boot, data) avant, et effacer data (pas de mise a jour par-dessus une 16.0). Installation : docs/BUILD.md. Zip signe (test-keys) : TWRP. Le vendor reste celui de l'unite.",
+   "assets": [
+    {
+     "name": "boot-librehu-bootmenu.img",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-17.1-20261130-0131-f1dcb13/boot-librehu-bootmenu.img",
+     "size": 33554432
+    },
+    {
+     "name": "boot-librehu.img",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-17.1-20261130-0131-f1dcb13/boot-librehu.img",
+     "size": 33554432
+    },
+    {
+     "name": "build.prop",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-17.1-20261130-0131-f1dcb13/build.prop",
+     "size": 3994
+    },
+    {
+     "name": "LibreHU-LineageOS-17.1-ac8257_demo-20261130-f1dcb13.zip",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-17.1-20261130-0131-f1dcb13/LibreHU-LineageOS-17.1-ac8257_demo-20261130-f1dcb13.zip",
+     "size": 817178377
+    },
+    {
+     "name": "SHA256SUMS",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-17.1-20261130-0131-f1dcb13/SHA256SUMS",
+     "size": 455
+    },
+    {
+     "name": "system.img.zst",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-17.1-20261130-0131-f1dcb13/system.img.zst",
+     "size": 664473266
+    }
+   ]
+  },
+  {
+   "source": "rom-ujc201",
+   "version": "16.0",
+   "tag": "lineage-16.0-20261129-1819-0c53a75",
+   "name": "LineageOS 16.0, 29/11/2026 (0c53a75)",
+   "pre": true,
+   "date": "2026-11-29T20:31:47Z",
+   "commit": "0c53a7548e0d74b9401c5d7a56a4d157ca8edf9e",
+   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261129-1819-0c53a75",
+   "body": "LineageOS 16.0 pour l'UJC201, arbre 0c53a75. Installation et mises a jour : docs/BUILD.md (section 8). Zip signe (test-keys) : TWRP ou l'appli Mises a jour de LineageOS. Le vendor reste celui de l'unite.",
+   "assets": [
+    {
+     "name": "boot-librehu-bootmenu.img",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261129-1819-0c53a75/boot-librehu-bootmenu.img",
+     "size": 10485760
+    },
+    {
+     "name": "boot-librehu.img",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261129-1819-0c53a75/boot-librehu.img",
+     "size": 10485760
+    },
+    {
+     "name": "build.prop",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261129-1819-0c53a75/build.prop",
+     "size": 3610
+    },
+    {
+     "name": "LibreHU-LineageOS-16.0-ac8257_demo-20261129-0c53a75.zip",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261129-1819-0c53a75/LibreHU-LineageOS-16.0-ac8257_demo-20261129-0c53a75.zip",
+     "size": 722685460
+    },
+    {
+     "name": "SHA256SUMS",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261129-1819-0c53a75/SHA256SUMS",
+     "size": 455
+    },
+    {
+     "name": "system.img.zst",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261129-1819-0c53a75/system.img.zst",
+     "size": 635870713
+    }
+   ]
+  },
+  {
+   "source": "rom-ujc201",
+   "version": "17.1",
+   "tag": "lineage-17.1-20261129-1847-7ed9b13",
+   "name": "LineageOS 17.1 EXPERIMENTALE, 29/11/2026 (7ed9b13)",
+   "pre": true,
+   "date": "2026-11-29T20:13:36Z",
+   "commit": "7ed9b13854f250cca902030884099d336f839fd5",
+   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-17.1-20261129-1847-7ed9b13",
+   "body": "LineageOS 17.1 (Android 10) EXPERIMENTALE pour l'UJC201, arbre 7ed9b13 (branche lineage-17.1). Sauvegarde TWRP (system, boot, data) avant, et effacer data (pas de mise a jour par-dessus une 16.0). Installation : docs/BUILD.md. Zip signe (test-keys) : TWRP. Le vendor reste celui de l'unite.",
+   "assets": [
+    {
+     "name": "boot-librehu-bootmenu.img",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-17.1-20261129-1847-7ed9b13/boot-librehu-bootmenu.img",
+     "size": 33554432
+    },
+    {
+     "name": "boot-librehu.img",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-17.1-20261129-1847-7ed9b13/boot-librehu.img",
+     "size": 33554432
+    },
+    {
+     "name": "build.prop",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-17.1-20261129-1847-7ed9b13/build.prop",
+     "size": 3994
+    },
+    {
+     "name": "LibreHU-LineageOS-17.1-ac8257_demo-20261129-7ed9b13.zip",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-17.1-20261129-1847-7ed9b13/LibreHU-LineageOS-17.1-ac8257_demo-20261129-7ed9b13.zip",
+     "size": 817170296
+    },
+    {
+     "name": "SHA256SUMS",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-17.1-20261129-1847-7ed9b13/SHA256SUMS",
+     "size": 455
+    },
+    {
+     "name": "system.img.zst",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-17.1-20261129-1847-7ed9b13/system.img.zst",
+     "size": 664471790
+    }
+   ]
+  },
+  {
+   "source": "twrp-ujc201",
+   "version": "",
+   "tag": "twrp-build-18",
+   "name": "TWRP UJC201 (AC8257) - build 18 (twrp)",
+   "pre": false,
+   "date": "2026-11-26T11:53:16Z",
+   "commit": "b3c0afa70b4c191c2cb8ccb18028f1e3df49c043",
+   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/twrp-build-18",
+   "body": "Branche twrp, commit b3c0afa70b4c191c2cb8ccb18028f1e3df49c043.\r\nVersion affichee par TWRP au demarrage et dans `getprop ro.librehu.twrp` : UJC201-b18-b3c0afa.\r\nVerifier le flash (Android, root) : `su -c \"sha256sum /dev/block/platform/bootdevice/by-name/recovery\"` = empreinte de twrp_ujc201.img (image de la taille exacte de la partition).\r\nTWRP pour Jancar UJC201 (AC8257, carte JAC_8258C), composants stock issus du firmware UJC201-V1.151R6-260122_0427-RH-C0-CYA.\r\nNoyau : Linux 4.9.117+ #72, compile le 22 janvier 2026.\r\nManifeste : twrp-12.1\r\nFichier a flasher : twrp_ujc201.img (post-traite, signature AVB du recovery stock).\r\nNE PAS flasher recovery.img brut (ecran noir).\r\nfastboot flash recovery twrp_ujc201.img   puis   fastboot oem reboot-recovery\r\nRetour arriere : fastboot flash recovery <recovery stock>.img",
+   "assets": [
+    {
+     "name": "twrp_ujc201.img",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/twrp-build-18/twrp_ujc201.img",
+     "size": 33554432
+    }
+   ]
+  },
+  {
+   "source": "rom-ujc201",
+   "version": "17.1",
+   "tag": "lineage-17.1-20261126-0935-d283ea8",
+   "name": "LineageOS 17.1 EXPERIMENTALE, 26/11/2026 (d283ea8)",
+   "pre": true,
+   "date": "2026-11-26T11:09:06Z",
+   "commit": "d283ea8d84f8c952031d21e03fc95bae553fd241",
+   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-17.1-20261126-0935-d283ea8",
+   "body": "LineageOS 17.1 (Android 10) EXPERIMENTALE pour l'UJC201, arbre d283ea8 (branche lineage-17.1). Sauvegarde TWRP (system, boot, data) avant, et effacer data (pas de mise a jour par-dessus une 16.0). Installation : docs/BUILD.md. Zip signe (test-keys) : TWRP. Le vendor reste celui de l'unite.",
+   "assets": [
+    {
+     "name": "boot-librehu-bootmenu.img",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-17.1-20261126-0935-d283ea8/boot-librehu-bootmenu.img",
+     "size": 33554432
+    },
+    {
+     "name": "boot-librehu.img",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-17.1-20261126-0935-d283ea8/boot-librehu.img",
+     "size": 33554432
+    },
+    {
+     "name": "build.prop",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-17.1-20261126-0935-d283ea8/build.prop",
+     "size": 3994
+    },
+    {
+     "name": "LibreHU-LineageOS-17.1-ac8257_demo-20261126-d283ea8.zip",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-17.1-20261126-0935-d283ea8/LibreHU-LineageOS-17.1-ac8257_demo-20261126-d283ea8.zip",
+     "size": 816278269
+    },
+    {
+     "name": "SHA256SUMS",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-17.1-20261126-0935-d283ea8/SHA256SUMS",
+     "size": 455
+    },
+    {
+     "name": "system.img.zst",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-17.1-20261126-0935-d283ea8/system.img.zst",
+     "size": 663363846
+    }
+   ]
+  },
+  {
+   "source": "rom-ujc201",
+   "version": "16.0",
+   "tag": "lineage-16.0-20261126-0900-78b20ae",
+   "name": "LineageOS 16.0, 26/11/2026 (78b20ae)",
+   "pre": true,
+   "date": "2026-11-26T10:51:33Z",
+   "commit": "78b20ae11f081110d57adb1b5d1321a1ce6fd78b",
+   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261126-0900-78b20ae",
+   "body": "LineageOS 16.0 pour l'UJC201, arbre 78b20ae. Installation et mises a jour : docs/BUILD.md (section 8). Zip signe (test-keys) : TWRP ou l'appli Mises a jour de LineageOS. Le vendor reste celui de l'unite.",
+   "assets": [
+    {
+     "name": "boot-librehu-bootmenu.img",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261126-0900-78b20ae/boot-librehu-bootmenu.img",
+     "size": 10485760
+    },
+    {
+     "name": "boot-librehu.img",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261126-0900-78b20ae/boot-librehu.img",
+     "size": 10485760
+    },
+    {
+     "name": "build.prop",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261126-0900-78b20ae/build.prop",
+     "size": 3610
+    },
+    {
+     "name": "LibreHU-LineageOS-16.0-ac8257_demo-20261126-78b20ae.zip",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261126-0900-78b20ae/LibreHU-LineageOS-16.0-ac8257_demo-20261126-78b20ae.zip",
+     "size": 722327252
+    },
+    {
+     "name": "SHA256SUMS",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261126-0900-78b20ae/SHA256SUMS",
+     "size": 455
+    },
+    {
+     "name": "system.img.zst",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261126-0900-78b20ae/system.img.zst",
+     "size": 635872162
+    }
+   ]
+  },
+  {
+   "source": "rom-ujc201",
+   "version": "17.1",
+   "tag": "lineage-17.1-20261126-0630-1a4e3c0",
+   "name": "LineageOS 17.1 EXPERIMENTALE, 26/11/2026 (1a4e3c0)",
+   "pre": true,
+   "date": "2026-11-26T08:06:29Z",
+   "commit": "1a4e3c01a017a57e343215854cda31eff2f4f2de",
+   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-17.1-20261126-0630-1a4e3c0",
+   "body": "LineageOS 17.1 (Android 10) EXPERIMENTALE pour l'UJC201, arbre 1a4e3c0 (branche lineage-17.1). Sauvegarde TWRP (system, boot, data) avant, et effacer data (pas de mise a jour par-dessus une 16.0). Installation : docs/BUILD.md. Zip signe (test-keys) : TWRP. Le vendor reste celui de l'unite.",
+   "assets": [
+    {
+     "name": "boot-librehu-bootmenu.img",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-17.1-20261126-0630-1a4e3c0/boot-librehu-bootmenu.img",
+     "size": 33554432
+    },
+    {
+     "name": "boot-librehu.img",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-17.1-20261126-0630-1a4e3c0/boot-librehu.img",
+     "size": 33554432
+    },
+    {
+     "name": "build.prop",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-17.1-20261126-0630-1a4e3c0/build.prop",
+     "size": 3994
+    },
+    {
+     "name": "LibreHU-LineageOS-17.1-ac8257_demo-20261126-1a4e3c0.zip",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-17.1-20261126-0630-1a4e3c0/LibreHU-LineageOS-17.1-ac8257_demo-20261126-1a4e3c0.zip",
+     "size": 775712420
+    },
+    {
+     "name": "SHA256SUMS",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-17.1-20261126-0630-1a4e3c0/SHA256SUMS",
+     "size": 455
+    },
+    {
+     "name": "system.img.zst",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-17.1-20261126-0630-1a4e3c0/system.img.zst",
+     "size": 663363814
+    }
+   ]
+  },
+  {
+   "source": "rom-ujc201",
+   "version": "16.0",
+   "tag": "lineage-16.0-20261126-0633-85c902a",
+   "name": "LineageOS 16.0, 26/11/2026 (85c902a)",
+   "pre": true,
+   "date": "2026-11-26T08:03:35Z",
+   "commit": "85c902a635a98fa6323785b2b2e76a2c7d4056a1",
+   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261126-0633-85c902a",
+   "body": "LineageOS 16.0 pour l'UJC201, arbre 85c902a. Installation et mises a jour : docs/BUILD.md (section 8). Zip signe (test-keys) : TWRP ou l'appli Mises a jour de LineageOS. Le vendor reste celui de l'unite.",
+   "assets": [
+    {
+     "name": "boot-librehu-bootmenu.img",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261126-0633-85c902a/boot-librehu-bootmenu.img",
+     "size": 10485760
+    },
+    {
+     "name": "boot-librehu.img",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261126-0633-85c902a/boot-librehu.img",
+     "size": 10485760
+    },
+    {
+     "name": "build.prop",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261126-0633-85c902a/build.prop",
+     "size": 3610
+    },
+    {
+     "name": "LibreHU-LineageOS-16.0-ac8257_demo-20261126-85c902a.zip",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261126-0633-85c902a/LibreHU-LineageOS-16.0-ac8257_demo-20261126-85c902a.zip",
+     "size": 722327286
+    },
+    {
+     "name": "SHA256SUMS",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261126-0633-85c902a/SHA256SUMS",
+     "size": 455
+    },
+    {
+     "name": "system.img.zst",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261126-0633-85c902a/system.img.zst",
+     "size": 635871348
+    }
+   ]
+  },
+  {
+   "source": "rom-ujc201",
+   "version": "17.1",
+   "tag": "lineage-17.1-20261125-0841-d15b580",
+   "name": "LineageOS 17.1 EXPERIMENTALE, 25/11/2026 (d15b580)",
+   "pre": true,
+   "date": "2026-11-25T09:46:42Z",
+   "commit": "d15b58093fd01bb13b2bd8dc21a94fbc1dd8a1e2",
+   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-17.1-20261125-0841-d15b580",
+   "body": "LineageOS 17.1 (Android 10) EXPERIMENTALE pour l'UJC201, arbre d15b580 (branche lineage-17.1). Sauvegarde TWRP (system, boot, data) avant, et effacer data (pas de mise a jour par-dessus une 16.0). Installation : docs/BUILD.md. Zip signe (test-keys) : TWRP. Le vendor reste celui de l'unite.",
+   "assets": [
+    {
+     "name": "boot-librehu-bootmenu.img",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-17.1-20261125-0841-d15b580/boot-librehu-bootmenu.img",
+     "size": 33554432
+    },
+    {
+     "name": "boot-librehu.img",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-17.1-20261125-0841-d15b580/boot-librehu.img",
+     "size": 33554432
+    },
+    {
+     "name": "build.prop",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-17.1-20261125-0841-d15b580/build.prop",
+     "size": 3960
+    },
+    {
+     "name": "LibreHU-LineageOS-17.1-ac8257_demo-20261125-d15b580.zip",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-17.1-20261125-0841-d15b580/LibreHU-LineageOS-17.1-ac8257_demo-20261125-d15b580.zip",
+     "size": 775695710
+    },
+    {
+     "name": "SHA256SUMS",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-17.1-20261125-0841-d15b580/SHA256SUMS",
+     "size": 455
+    },
+    {
+     "name": "system.img.zst",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-17.1-20261125-0841-d15b580/system.img.zst",
+     "size": 663367340
+    }
+   ]
+  },
+  {
+   "source": "rom-ujc201",
+   "version": "16.0",
+   "tag": "lineage-16.0-20261124-2348-25cc210",
+   "name": "LineageOS 16.0, 24/11/2026 (25cc210)",
+   "pre": true,
+   "date": "2026-11-25T01:46:17Z",
+   "commit": "25cc210deace497666ed9863b990a6d0d7ec8c70",
+   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261124-2348-25cc210",
+   "body": "LineageOS 16.0 pour l'UJC201, arbre 25cc210. Installation et mises a jour : docs/BUILD.md (section 8). Zip signe (test-keys) : TWRP ou l'appli Mises a jour de LineageOS. Le vendor reste celui de l'unite.",
+   "assets": [
+    {
+     "name": "boot-librehu-bootmenu.img",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261124-2348-25cc210/boot-librehu-bootmenu.img",
+     "size": 10485760
+    },
+    {
+     "name": "boot-librehu.img",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261124-2348-25cc210/boot-librehu.img",
+     "size": 10485760
+    },
+    {
+     "name": "build.prop",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261124-2348-25cc210/build.prop",
+     "size": 3576
+    },
+    {
+     "name": "LibreHU-LineageOS-16.0-ac8257_demo-20261125-25cc210.zip",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261124-2348-25cc210/LibreHU-LineageOS-16.0-ac8257_demo-20261125-25cc210.zip",
+     "size": 722325906
+    },
+    {
+     "name": "SHA256SUMS",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261124-2348-25cc210/SHA256SUMS",
+     "size": 455
+    },
+    {
+     "name": "system.img.zst",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/lineage-16.0-20261124-2348-25cc210/system.img.zst",
+     "size": 635871632
+    }
+   ]
+  },
+  {
+   "source": "twrp-ujc201",
+   "version": "",
+   "tag": "twrp-build-17",
+   "name": "TWRP UJC201 (AC8257) - build 17 (twrp)",
+   "pre": false,
+   "date": "2026-11-19T07:45:08Z",
+   "commit": "e07a42ef53cd56aa39ecdbc086cfdee0c7071563",
+   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/twrp-build-17",
+   "body": "Branche twrp, commit e07a42ef53cd56aa39ecdbc086cfdee0c7071563.\r\nVersion affichee par TWRP au demarrage et dans `getprop ro.librehu.twrp` : UJC201-b17-e07a42e.\r\nVerifier le flash (Android, root) : `su -c \"sha256sum /dev/block/platform/bootdevice/by-name/recovery\"` = empreinte de twrp_ujc201.img (image de la taille exacte de la partition).\r\nTWRP pour Jancar UJC201 (AC8257, carte JAC_8258C), composants stock issus du firmware UJC201-V1.151R6-260122_0427-RH-C0-CYA.\r\nNoyau : Linux 4.9.117+ #72, compile le 22 janvier 2026.\r\nManifeste : twrp-12.1\r\nFichier a flasher : twrp_ujc201.img (post-traite, signature AVB du recovery stock).\r\nNE PAS flasher recovery.img brut (ecran noir).\r\nfastboot flash recovery twrp_ujc201.img   puis   fastboot oem reboot-recovery\r\nRetour arriere : fastboot flash recovery <recovery stock>.img",
+   "assets": [
+    {
+     "name": "twrp_ujc201.img",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/twrp-build-17/twrp_ujc201.img",
+     "size": 33554432
+    }
+   ]
+  },
+  {
+   "source": "twrp-ujc201",
+   "version": "",
+   "tag": "twrp-build-15",
+   "name": "TWRP UJC201 (AC8257) - build 15 (twrp)",
+   "pre": true,
+   "date": "2026-11-17T11:33:19Z",
+   "commit": "03610d850bec5d15eea8e4eadfc648f70257a132",
+   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/twrp-build-15",
+   "body": "Branche twrp, commit 03610d850bec5d15eea8e4eadfc648f70257a132.\nVersion affichee par TWRP au demarrage et dans `getprop ro.librehu.twrp` : UJC201-b15-03610d8.\nVerifier le flash (Android, root) : `su -c \"sha256sum /dev/block/platform/bootdevice/by-name/recovery\"` = empreinte de twrp_ujc201.img (image de la taille exacte de la partition).\nTWRP pour Jancar UJC201 (AC8257, carte JAC_8258C), composants stock issus du firmware UJC201-V1.151R6-260122_0427-RH-C0-CYA.\nNoyau : Linux 4.9.117+ #72, compile le 22 janvier 2026.\nManifeste : twrp-12.1\nFichier a flasher : twrp_ujc201.img (post-traite, signature AVB du recovery stock).\nNE PAS flasher recovery.img brut (ecran noir).\nfastboot flash recovery twrp_ujc201.img   puis   fastboot oem reboot-recovery\nRetour arriere : fastboot flash recovery <recovery stock>.img",
+   "assets": [
+    {
+     "name": "twrp_ujc201.img",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/twrp-build-15/twrp_ujc201.img",
+     "size": 33554432
+    }
+   ]
+  },
+  {
+   "source": "twrp-ujc201",
+   "version": "",
+   "tag": "twrp-build-14",
+   "name": "TWRP UJC201 (AC8257) - build 14 (twrp)",
+   "pre": false,
+   "date": "2026-11-07T00:35:56Z",
+   "commit": "ca1ac544fbac28d4a425156d869df29baec9f61f",
+   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/twrp-build-14",
+   "body": "Branche twrp, commit ca1ac544fbac28d4a425156d869df29baec9f61f.\r\nVersion affichee par TWRP au demarrage et dans `getprop ro.librehu.twrp` : UJC201-b14-ca1ac54.\r\nVerifier le flash (Android, root) : `su -c \"sha256sum /dev/block/platform/bootdevice/by-name/recovery\"` = empreinte de twrp_ujc201.img (image de la taille exacte de la partition).\r\nTWRP pour Jancar UJC201 (AC8257, carte JAC_8258C), composants stock issus du firmware UJC201-V1.151R6-260122_0427-RH-C0-CYA.\r\nNoyau : Linux 4.9.117+ #72, compile le 22 janvier 2026.\r\nManifeste : twrp-12.1\r\nFichier a flasher : twrp_ujc201.img (post-traite, signature AVB du recovery stock).\r\nNE PAS flasher recovery.img brut (ecran noir).\r\nfastboot flash recovery twrp_ujc201.img   puis   fastboot oem reboot-recovery\r\nRetour arriere : fastboot flash recovery <recovery stock>.img",
+   "assets": [
+    {
+     "name": "twrp_ujc201.img",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/twrp-build-14/twrp_ujc201.img",
+     "size": 33554432
+    }
+   ]
+  },
+  {
+   "source": "twrp-ujc201",
+   "version": "",
+   "tag": "twrp-build-13",
+   "name": "TWRP UJC201 (AC8257) - build 13 (ccr-eca2d7b0-vz26un)",
+   "pre": true,
+   "date": "2026-11-04T02:55:01Z",
+   "commit": "0829149db1184b9af5c46fa82e9ec809742a2492",
+   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/twrp-build-13",
+   "body": "Branche ccr-eca2d7b0-vz26un, commit 0829149db1184b9af5c46fa82e9ec809742a2492.\nVersion affichee par TWRP au demarrage et dans `getprop ro.librehu.twrp` : UJC201-b13-0829149.\nVerifier le flash (Android, root) : `su -c \"sha256sum /dev/block/platform/bootdevice/by-name/recovery\"` = empreinte de twrp_ujc201.img (image de la taille exacte de la partition).\nTWRP pour Jancar UJC201 (AC8257, carte JAC_8258C), composants stock issus du firmware UJC201-V1.151R6-260122_0427-RH-C0-CYA.\nNoyau : Linux 4.9.117+ #72, compile le 22 janvier 2026.\nManifeste : twrp-12.1\nFichier a flasher : twrp_ujc201.img (post-traite, signature AVB du recovery stock).\nNE PAS flasher recovery.img brut (ecran noir).\nfastboot flash recovery twrp_ujc201.img   puis   fastboot oem reboot-recovery\nRetour arriere : fastboot flash recovery <recovery stock>.img",
+   "assets": [
+    {
+     "name": "twrp_ujc201.img",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/twrp-build-13/twrp_ujc201.img",
+     "size": 33554432
+    }
+   ]
+  },
+  {
+   "source": "twrp-ujc201",
+   "version": "",
+   "tag": "twrp-build-12",
+   "name": "TWRP UJC201 (AC8257) - build 12 (ccr-eca2d7b0-vz26un)",
+   "pre": true,
+   "date": "2026-10-24T02:07:17Z",
+   "commit": "3c5b078c2b8a7ea7f93800faa399069fc4cd77dd",
+   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/twrp-build-12",
+   "body": "Branche ccr-eca2d7b0-vz26un, commit 3c5b078c2b8a7ea7f93800faa399069fc4cd77dd.\nVersion affichee par TWRP au demarrage et dans `getprop ro.librehu.twrp` : UJC201-b12-3c5b078.\nVerifier le flash (Android, root) : `su -c \"sha256sum /dev/block/platform/bootdevice/by-name/recovery\"` = empreinte de twrp_ujc201.img (image de la taille exacte de la partition).\nTWRP pour Jancar UJC201 (AC8257, carte JAC_8258C), composants stock issus du firmware UJC201-V1.151R6-260122_0427-RH-C0-CYA.\nNoyau : Linux 4.9.117+ #72, compile le 22 janvier 2026.\nManifeste : twrp-12.1\nFichier a flasher : twrp_ujc201.img (post-traite, signature AVB du recovery stock).\nNE PAS flasher recovery.img brut (ecran noir).\nfastboot flash recovery twrp_ujc201.img   puis   fastboot oem reboot-recovery\nRetour arriere : fastboot flash recovery <recovery stock>.img",
+   "assets": [
+    {
+     "name": "twrp_ujc201.img",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/twrp-build-12/twrp_ujc201.img",
+     "size": 33554432
+    }
+   ]
   }
  ]
 }

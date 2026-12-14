@@ -19,6 +19,7 @@ Run from the repository root: python3 tools/build.py   (writes <name>.html next 
 
 import datetime
 import html
+import hashlib
 import json
 import pathlib
 import re
@@ -654,6 +655,19 @@ def focusable(text: str) -> str:
     return re.sub(r"<main(?![^>]*\bid=)", '<main id="main"', text, count=1)
 
 
+ASSETS = re.compile(r'(assets/(?:site|lang)\.js|assets/(?:style|shapes)\.css)"')
+
+
+def versioned(text: str) -> str:
+    """assets/x.js" -> assets/x.js?v=<content hash>": GitHub Pages lets browsers keep a file 10 min (max-age=600), so
+    a page could run with the scripts or styles of the version before (a new data-dyn block then stayed on "Loading").
+    The hash changes only with the file: same bytes, same pages."""
+    def tag(m):
+        h = hashlib.sha256((ROOT / m.group(1)).read_bytes()).hexdigest()[:10]
+        return f'{m.group(1)}?v={h}"'
+    return ASSETS.sub(tag, text)
+
+
 def main() -> None:
     web_data()
     src = ROOT / "src"
@@ -661,7 +675,7 @@ def main() -> None:
         page = path.relative_to(src).as_posix()
         out = ROOT / page
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(focusable(dynamic(expand(path.read_text(encoding="utf-8"), page))), encoding="utf-8")
+        out.write_text(versioned(focusable(dynamic(expand(path.read_text(encoding="utf-8"), page)))), encoding="utf-8")
         print("built", page)
 
 

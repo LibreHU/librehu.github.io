@@ -845,7 +845,7 @@ a.tile:hover .ico, a.tile:focus-visible .ico { clip-path: var(--shape-circle); t
 /* Status lists (lineageos.html#status) and what's new of each build */
 ul.plain { margin: 8px 0 0; padding-left: 20px; color: var(--md-on-surface-variant); font-size: 14px; line-height: 20px; }
 ul.plain li + li { margin-top: 6px; }
-#status h3 { margin-top: 28px; }
+#status h3 { margin: 40px 0 8px; }
 .changes .card .meta a { color: inherit; }
 .changes .notes { margin: 8px 0 0; font-size: 14px; line-height: 20px; color: var(--md-on-surface-variant); }
 .changes details { background: var(--md-surface-container); margin: 12px 0 0; }

@@ -98,7 +98,10 @@
       var key = "gh-releases:" + repo, cached = null;
       try { cached = JSON.parse(store("sessionStorage", key) || "null"); } catch (e) { cached = null; }
       if (cached && Date.now() - cached.t < LIVE_TTL) return cached.items;
-      return fetch(API + repo + "/releases?per_page=100", { headers: { Accept: "application/vnd.github+json" } })
+      // At most 8 s: a blocked or hanging request falls back on the hourly copy instead of a loader left on screen.
+      var ctl = window.AbortController ? new AbortController() : null;
+      if (ctl) setTimeout(function () { ctl.abort(); }, 8000);
+      return fetch(API + repo + "/releases?per_page=100", { headers: { Accept: "application/vnd.github+json" }, signal: ctl ? ctl.signal : undefined })
         .then(function (r) { if (!r.ok) throw new Error(repo + ": " + r.status); return r.json(); })
         .then(function (rel) {
           var items = [];
@@ -606,6 +609,8 @@
   document.querySelectorAll("[data-dyn]").forEach(function (el) {
     var f = RENDER[el.getAttribute("data-dyn")];
     if (f) f(el);
+    // A block this script does not know (a page newer than the script): its link instead of an endless loader.
+    else failed(el, "https://github.com/LibreHU", ["On GitHub", "Sur GitHub"]);
   });
   resolveLinks();
   fillCanNumbers();

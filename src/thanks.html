@@ -17,58 +17,7 @@
     <h2 lang="en">Contributors</h2>
     <h2 lang="fr">Contributeurs</h2>
     <div class="people">
-      <article class="card person" id="reoauin">
-        <figure class="avatar">
-          <img src="assets/people/reoauin.webp" alt="Reo Au In" width="96" height="96" loading="lazy">
-        </figure>
-        <div class="who">
-          <h3>Reo Au In</h3>
-          <p class="handle">@reoauin <span class="muted">· Discord</span> · <a href="https://github.com/reo-auin">@reo-auin</a> <span class="muted">· GitHub</span></p>
-          <p class="tags"><span lang="en">Tester</span><span lang="fr">Testeur</span> · <span lang="en">Fixes</span><span lang="fr">Correctifs</span> · <span lang="en">AC8227L kernel</span><span lang="fr">Noyau AC8227L</span> · <span lang="en">Bug reports</span><span lang="fr">Rapports de bugs</span></p>
-        </div>
-        <ul class="done">
-          <li bi><strong>LineageOS 16.0</strong>: found why the sound stayed off (LibreHU service could not open <code>/dev/gpios_ioctl</code>).<fr><strong>LineageOS 16.0</strong> : a trouvé pourquoi le son restait coupé (LibreHU service ne pouvait pas ouvrir <code>/dev/gpios_ioctl</code>).</li>
-          <li bi><strong>FM radio</strong>: analysis and first fix of RDS on the AC8257 (720-byte RDS records).<fr><strong>Radio FM</strong> : analyse et premier correctif du RDS sur l'AC8257 (enregistrements RDS de 720 octets).</li>
-          <li bi><strong>Old Android <code>su</code></strong> of some Jancar ROMs: fix in LibreHU service (versionCode 134).<fr><strong>Vieux <code>su</code> d'Android</strong> de certaines ROM Jancar : correctif dans LibreHU service (versionCode 134).</li>
-          <li bi><strong>Green video</strong> without <code>com.jancar.hd2cam</code>: report, fixes and tests of the ARM2 handover.<fr><strong>Vidéo verte</strong> sans <code>com.jancar.hd2cam</code> : rapport, correctifs et essais de la passation à l'ARM2.</li>
-          <li bi><strong>Wi-Fi boot loop</strong> (chip id saved as 0x0000): report and fix on their unit, now handled by the kernel.<fr><strong>Redémarrages en boucle avec le Wi-Fi</strong> (identifiant de puce enregistré à 0x0000) : rapport et réparation sur son unité, désormais gérés par le noyau.</li>
-          <li bi><strong>AC8227L kernel</strong>: 13 pull requests merged (USB host and OTG switch guards, drivers of the stock firmware), checked on their own AC8227L unit.<fr><strong>Noyau AC8227L</strong> : 13 pull requests fusionnées (protections de l'hôte USB et de la bascule OTG, pilotes du firmware d'origine), vérifiées sur sa propre unité AC8227L.</li>
-          <li bi><strong>TWRP on the AC8227L</strong>: their own recovery for an AC8227L unit showed that TWRP needs the stock init to start; LibreHU's TWRP for the JCAC10003 now takes it.<fr><strong>TWRP sur l'AC8227L</strong> : sa propre recovery pour une unité AC8227L a montré que TWRP doit démarrer avec l'init d'origine ; le TWRP LibreHU du JCAC10003 la reprend désormais.</li>
-          <li bi><strong>LineageOS 16.0 stuck on the boot animation</strong> and <strong>17.1 boot partition upgrade stopped</strong> (26/11/2026): reports that led to both fixes.<fr><strong>LineageOS 16.0 bloquée sur l'animation de démarrage</strong> et <strong>passage de la 17.1 à la partition boot de 32 Mio arrêté</strong> (26/11/2026) : rapports qui ont mené aux deux correctifs.</li>
-          <li bi><strong>Vendor image of their unit</strong>, used to check the Bluetooth libraries LineageOS relies on.<fr><strong>Image vendor de son unité</strong>, utilisée pour vérifier les bibliothèques Bluetooth dont LineageOS dépend.</li>
-        </ul>
-        <p class="credit muted" bi>Picture: @artivoxarts<fr>Illustration : @artivoxarts</p>
-      </article>
-      <article class="card person" id="talikthevampire">
-        <figure class="avatar">
-          <img src="assets/people/talikthevampire.webp" alt="TalikTheVampire" width="96" height="96" loading="lazy">
-        </figure>
-        <div class="who">
-          <h3>TalikTheVampire</h3>
-          <p class="handle"><a href="https://github.com/TalikTheVampire">@TalikTheVampire</a> <span class="muted">· GitHub</span></p>
-          <p class="tags"><span lang="en">Contributor</span><span lang="fr">Contributeur</span> · <span lang="en">Tester</span><span lang="fr">Testeur</span> · <span lang="en">Fixes</span><span lang="fr">Correctifs</span></p>
-        </div>
-        <ul class="done">
-          <li bi><strong>Steering wheel keys of Raise CAN boxes</strong> (Clio 4): volume that repeats while held, every click of the stalk wheel, and <strong>Learn a button</strong> in the CAN tab (car data engine 2.9, LibreHU service v237).<fr><strong>Touches du volant des boîtiers CAN Raise</strong> (Clio 4) : volume qui se répète quand on le tient, chaque cran de la molette du commodo, et <strong>Apprendre un bouton</strong> dans l'onglet CAN (moteur des données voiture 2.9, LibreHU service v237).</li>
-          <li bi><strong>Tests on a 2 GB / 64 GB head unit</strong> and LibreHU Helper reports of its stock system.<fr><strong>Essais sur un autoradio 2 Go / 64 Go</strong> et rapports LibreHU Helper de son système d'origine.</li>
-          <li bi><strong>Call audio</strong>: files of their unit that confirmed how the stock echo canceller is driven, used for LibreHU's own (WebRTC ECNR).<fr><strong>Son des appels</strong> : fichiers de son unité qui ont confirmé comment l'annulation d'écho d'origine est pilotée, base de celle de LibreHU (WebRTC ECNR).</li>
-          <li bi><strong>Fix in LibreHU service (beta)</strong>: a checked button of a connected button group keeps its rounded corners (12/2026).<fr><strong>Correctif dans LibreHU service (bêta)</strong> : le bouton coché d'un groupe de boutons liés garde ses coins arrondis (12/2026).</li>
-          <li bi><strong>Vendor files of their 2 GB unit</strong>, used to check the GPU and Bluetooth libraries of the LineageOS builds.<fr><strong>Fichiers vendor de son autoradio 2 Go</strong>, utilisés pour vérifier les bibliothèques GPU et Bluetooth des builds LineageOS.</li>
-        </ul>
-        <p class="credit muted" bi>Picture: GitHub profile<fr>Photo : profil GitHub</p>
-      </article>
-      <article class="card person" id="gserra">
-        <figure class="avatar letter" aria-hidden="true"><span>G</span></figure>
-        <div class="who">
-          <h3>gserra</h3>
-          <p class="handle">gserra <span class="muted">· Discord</span></p>
-          <p class="tags"><span lang="en">Tester</span><span lang="fr">Testeur</span> · <span lang="en">Bug reports</span><span lang="fr">Rapports de bugs</span></p>
-        </div>
-        <ul class="done">
-          <li bi><strong>Screens of every size</strong>: the backup of their UJC201 with a 1024 × 600 screen (VW Passat) showed why TWRP and LineageOS were turned by 90° on it; the LineageOS builds of 13/12/2026 now set the picture and the touch for 1024 × 600, 800 × 480 and 1280 × 720 screens.<fr><strong>Écrans de toutes tailles</strong> : la sauvegarde de son UJC201 à écran 1024 × 600 (VW Passat) a montré pourquoi TWRP et LineageOS y étaient tournés de 90° ; les builds LineageOS du 13/12/2026 règlent l'image et le tactile pour les écrans 1024 × 600, 800 × 480 et 1280 × 720.</li>
-          <li bi><strong>LineageOS 17.1 tests</strong> in the car: Android Auto, Bluetooth OBD adapters, 5 GHz Wi-Fi.<fr><strong>Essais de LineageOS 17.1</strong> en voiture : Android Auto, adaptateurs OBD Bluetooth, Wi-Fi 5 GHz.</li>
-        </ul>
-      </article>
+      {{thanks_people}}
     </div>
   </div>
 </section>
@@ -82,8 +31,7 @@
     <div class="community support">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="{{liberapay_path}}"/></svg>
       <div class="txt">
-        <p lang="en">The list is coming. Want to appear on it, or to stay anonymous? Say so on Discord or by mail after your donation.</p>
-        <p lang="fr">La liste arrive. Vous voulez y apparaître, ou rester anonyme ? Dites-le sur Discord ou par mail après votre don.</p>
+        {{thanks_donors}}
         <img class="badge" src="https://img.shields.io/liberapay/patrons/DokT.svg?logo=liberapay" alt="Liberapay patrons" height="20" loading="lazy">
       </div>
       <a class="btn liberapay" href="https://liberapay.com/DokT/donate" rel="noopener"><t>Donate<fr>Faire un don</t></a>

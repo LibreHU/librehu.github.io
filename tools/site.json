@@ -236,6 +236,151 @@
     "_": "Single files of a release that the pages link to (<a data-dl=\"file:<id>\">): repository, release tag, regular expression on the file name (Python and JavaScript syntax)",
     "car-tool": {"repo": "LibreHU/LibreHU-service", "tag": "latest-main", "match": "^librehu-car-tool\\.jar$"}
   },
+  "thanks": {
+    "_": "thanks.html, drawn by tools/build.py at build time ({{thanks}}). A person or a donor is listed only with their agreement (gserra: confirmed by the user on 14/12/2026, \"R8 ok\"). done / tags / credit: [English, French], HTML allowed.",
+    "people": [
+      {
+        "id": "reoauin",
+        "picture": "assets/people/reoauin.webp",
+        "name": "Reo Au In",
+        "handle": "@reoauin <span class=\"muted\">· Discord</span> · <a href=\"https://github.com/reo-auin\">@reo-auin</a> <span class=\"muted\">· GitHub</span>",
+        "tags": [
+          [
+            "Tester",
+            "Testeur"
+          ],
+          [
+            "Fixes",
+            "Correctifs"
+          ],
+          [
+            "AC8227L kernel",
+            "Noyau AC8227L"
+          ],
+          [
+            "Bug reports",
+            "Rapports de bugs"
+          ]
+        ],
+        "done": [
+          [
+            "<strong>LineageOS 16.0</strong>: found why the sound stayed off (LibreHU service could not open <code>/dev/gpios_ioctl</code>).",
+            "<strong>LineageOS 16.0</strong> : a trouvé pourquoi le son restait coupé (LibreHU service ne pouvait pas ouvrir <code>/dev/gpios_ioctl</code>)."
+          ],
+          [
+            "<strong>FM radio</strong>: analysis and first fix of RDS on the AC8257 (720-byte RDS records).",
+            "<strong>Radio FM</strong> : analyse et premier correctif du RDS sur l'AC8257 (enregistrements RDS de 720 octets)."
+          ],
+          [
+            "<strong>Old Android <code>su</code></strong> of some Jancar ROMs: fix in LibreHU service (versionCode 134).",
+            "<strong>Vieux <code>su</code> d'Android</strong> de certaines ROM Jancar : correctif dans LibreHU service (versionCode 134)."
+          ],
+          [
+            "<strong>Green video</strong> without <code>com.jancar.hd2cam</code>: report, fixes and tests of the ARM2 handover.",
+            "<strong>Vidéo verte</strong> sans <code>com.jancar.hd2cam</code> : rapport, correctifs et essais de la passation à l'ARM2."
+          ],
+          [
+            "<strong>Wi-Fi boot loop</strong> (chip id saved as 0x0000): report and fix on their unit, now handled by the kernel.",
+            "<strong>Redémarrages en boucle avec le Wi-Fi</strong> (identifiant de puce enregistré à 0x0000) : rapport et réparation sur son unité, désormais gérés par le noyau."
+          ],
+          [
+            "<strong>AC8227L kernel</strong>: 13 pull requests merged (USB host and OTG switch guards, drivers of the stock firmware), checked on their own AC8227L unit.",
+            "<strong>Noyau AC8227L</strong> : 13 pull requests fusionnées (protections de l'hôte USB et de la bascule OTG, pilotes du firmware d'origine), vérifiées sur sa propre unité AC8227L."
+          ],
+          [
+            "<strong>TWRP on the AC8227L</strong>: their own recovery for an AC8227L unit showed that TWRP needs the stock init to start; LibreHU's TWRP for the JCAC10003 now takes it.",
+            "<strong>TWRP sur l'AC8227L</strong> : sa propre recovery pour une unité AC8227L a montré que TWRP doit démarrer avec l'init d'origine ; le TWRP LibreHU du JCAC10003 la reprend désormais."
+          ],
+          [
+            "<strong>LineageOS 16.0 stuck on the boot animation</strong> and <strong>17.1 boot partition upgrade stopped</strong> (26/11/2026): reports that led to both fixes.",
+            "<strong>LineageOS 16.0 bloquée sur l'animation de démarrage</strong> et <strong>passage de la 17.1 à la partition boot de 32 Mio arrêté</strong> (26/11/2026) : rapports qui ont mené aux deux correctifs."
+          ],
+          [
+            "<strong>Vendor image of their unit</strong>, used to check the Bluetooth libraries LineageOS relies on.",
+            "<strong>Image vendor de son unité</strong>, utilisée pour vérifier les bibliothèques Bluetooth dont LineageOS dépend."
+          ]
+        ],
+        "credit": [
+          "Picture: @artivoxarts",
+          "Illustration : @artivoxarts"
+        ]
+      },
+      {
+        "id": "talikthevampire",
+        "picture": "assets/people/talikthevampire.webp",
+        "name": "TalikTheVampire",
+        "handle": "<a href=\"https://github.com/TalikTheVampire\">@TalikTheVampire</a> <span class=\"muted\">· GitHub</span>",
+        "tags": [
+          [
+            "Contributor",
+            "Contributeur"
+          ],
+          [
+            "Tester",
+            "Testeur"
+          ],
+          [
+            "Fixes",
+            "Correctifs"
+          ]
+        ],
+        "done": [
+          [
+            "<strong>Steering wheel keys of Raise CAN boxes</strong> (Clio 4): volume that repeats while held, every click of the stalk wheel, and <strong>Learn a button</strong> in the CAN tab (car data engine 2.9, LibreHU service v237).",
+            "<strong>Touches du volant des boîtiers CAN Raise</strong> (Clio 4) : volume qui se répète quand on le tient, chaque cran de la molette du commodo, et <strong>Apprendre un bouton</strong> dans l'onglet CAN (moteur des données voiture 2.9, LibreHU service v237)."
+          ],
+          [
+            "<strong>Tests on a 2 GB / 64 GB head unit</strong> and LibreHU Helper reports of its stock system.",
+            "<strong>Essais sur un autoradio 2 Go / 64 Go</strong> et rapports LibreHU Helper de son système d'origine."
+          ],
+          [
+            "<strong>Call audio</strong>: files of their unit that confirmed how the stock echo canceller is driven, used for LibreHU's own (WebRTC ECNR).",
+            "<strong>Son des appels</strong> : fichiers de son unité qui ont confirmé comment l'annulation d'écho d'origine est pilotée, base de celle de LibreHU (WebRTC ECNR)."
+          ],
+          [
+            "<strong>Fix in LibreHU service (beta)</strong>: a checked button of a connected button group keeps its rounded corners (12/2026).",
+            "<strong>Correctif dans LibreHU service (bêta)</strong> : le bouton coché d'un groupe de boutons liés garde ses coins arrondis (12/2026)."
+          ],
+          [
+            "<strong>Vendor files of their 2 GB unit</strong>, used to check the GPU and Bluetooth libraries of the LineageOS builds.",
+            "<strong>Fichiers vendor de son autoradio 2 Go</strong>, utilisés pour vérifier les bibliothèques GPU et Bluetooth des builds LineageOS."
+          ]
+        ],
+        "credit": [
+          "Picture: GitHub profile",
+          "Photo : profil GitHub"
+        ]
+      },
+      {
+        "id": "gserra",
+        "letter": "G",
+        "name": "gserra",
+        "handle": "gserra <span class=\"muted\">· Discord</span>",
+        "tags": [
+          [
+            "Tester",
+            "Testeur"
+          ],
+          [
+            "Bug reports",
+            "Rapports de bugs"
+          ]
+        ],
+        "done": [
+          [
+            "<strong>Screens of every size</strong>: the backup of their UJC201 with a 1024 × 600 screen (VW Passat) showed why TWRP and LineageOS were turned by 90° on it; the LineageOS builds of 13/12/2026 now set the picture and the touch for 1024 × 600, 800 × 480 and 1280 × 720 screens.",
+            "<strong>Écrans de toutes tailles</strong> : la sauvegarde de son UJC201 à écran 1024 × 600 (VW Passat) a montré pourquoi TWRP et LineageOS y étaient tournés de 90° ; les builds LineageOS du 13/12/2026 règlent l'image et le tactile pour les écrans 1024 × 600, 800 × 480 et 1280 × 720."
+          ],
+          [
+            "<strong>LineageOS 17.1 tests</strong> in the car: Android Auto, Bluetooth OBD adapters, 5 GHz Wi-Fi.",
+            "<strong>Essais de LineageOS 17.1</strong> en voiture : Android Auto, adaptateurs OBD Bluetooth, Wi-Fi 5 GHz."
+          ]
+        ]
+      }
+    ],
+    "donors": [],
+    "_donors": "Donors who agreed to be named: {\"name\": \"…\", \"note\": [en, fr] or null}. Empty: the page says the list is coming."
+  },
   "status": {
     "_": "Home page, 'Does it work on my head unit?': one answer per kind of head unit, plain words, no date (assets/site.js renderDeviceCheck). Update it when a device's state changes.",
     "devices": [

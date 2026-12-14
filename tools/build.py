@@ -168,8 +168,38 @@ INLINE = re.compile(r"<t>(.*?)<fr>(.*?)</t>", re.S)
 BLOCK = re.compile(r"<(\w+)((?:\s(?!bi[\s>])[^\s>]+)*)\sbi((?:\s[^>]*)?)>(.*?)<fr>(.*?)</\1>", re.S)
 
 
+def thanks_html(kind: str) -> str:
+    """thanks.html from tools/site.json "thanks": the people cards, or the donors (a note while the list is empty)."""
+    t = json.loads((ROOT / "tools" / "site.json").read_text(encoding="utf-8")).get("thanks", {})
+    if kind == "donors":
+        donors = t.get("donors", [])
+        if not donors:
+            return ('<p lang="en">The list is coming. Want to appear on it, or to stay anonymous? Say so on Discord or by mail '
+                    'after your donation.</p><p lang="fr">La liste arrive. Vous voulez y apparaître, ou rester anonyme ? Dites-le '
+                    'sur Discord ou par mail après votre don.</p>')
+        items = "".join(f'<li><strong>{d["name"]}</strong>' + (f' : {both(*d["note"])}' if d.get("note") else "") + "</li>"
+                        for d in donors)
+        return f'<ul class="donors">{items}</ul>'
+    out = []
+    for p in t.get("people", []):
+        if p.get("picture"):
+            avatar = (f'<figure class="avatar"><img src="{p["picture"]}" alt="{p["name"]}" width="96" height="96" '
+                      'loading="lazy"></figure>')
+        else:
+            avatar = f'<figure class="avatar letter" aria-hidden="true"><span>{p["letter"]}</span></figure>'
+        tags = " · ".join(both(*x) for x in p.get("tags", []))
+        done = "".join(f"<li>{both(*x)}</li>" for x in p.get("done", []))
+        credit = f'<p class="credit muted">{both(*p["credit"])}</p>' if p.get("credit") else ""
+        out.append(f'<article class="card person" id="{p["id"]}">{avatar}<div class="who"><h3>{p["name"]}</h3>'
+                   f'<p class="handle">{p["handle"]}</p><p class="tags">{tags}</p></div><ul class="done">{done}</ul>'
+                   f"{credit}</article>")
+    return "\n".join(out)
+
+
 def expand(text: str, page: str) -> str:
     up = "../" * page.count("/")
+    if "{{thanks_" in text:
+        text = text.replace("{{thanks_people}}", thanks_html("people")).replace("{{thanks_donors}}", thanks_html("donors"))
 
     def head(m):
         en, fr, desc = m.group(1).split("|", 2)

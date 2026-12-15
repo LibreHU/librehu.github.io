@@ -147,3 +147,18 @@
     if (el) seen.observe(el);
   });
 })();
+
+// Donations: the support cards' halo blooms once when they come into view (M3 Expressive hero moment, never a loop).
+(function () {
+  var cards = document.querySelectorAll(".community.support");
+  if (!cards.length) return;
+  if (!window.IntersectionObserver) { cards.forEach(function (c) { c.classList.add("lit"); }); return; }
+  var io = new IntersectionObserver(function (items) {
+    items.forEach(function (it) {
+      if (!it.isIntersecting) return;
+      it.target.classList.add("lit");
+      io.unobserve(it.target);
+    });
+  }, { threshold: 0.6 });
+  cards.forEach(function (c) { io.observe(c); });
+})();

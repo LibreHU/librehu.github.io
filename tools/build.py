@@ -148,7 +148,7 @@ def foot(up: str) -> str:
              (f"{up}developers.html", "Developers", "Développeurs"), (f"{up}thanks.html", "Thanks", "Remerciements"),
              (f"{up}developers.html#licences", "Licence", "Licence"),
              (f"{up}legal.html", "Legal notice and privacy", "Mentions légales et confidentialité")]
-    nav = "\n      ".join(f'<a href="{h}">{both(en, fr)}</a>' for h, en, fr in links)
+    nav = "\n      ".join(f'<a href="{h}"{' class="donate"' if h == LIBERAPAY else ""}>{both(en, fr)}</a>' for h, en, fr in links)
     return f"""
 <footer>
   <div class="wrap">

@@ -40,9 +40,9 @@
     themeBtn.addEventListener("click", function () {
       var next = dark() ? "light" : "dark";
       var apply = function () { html.setAttribute("data-theme", next); save("theme", next); showTheme(); };
-      var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (!document.startViewTransition || still) { apply(); return; }
-      // The new theme grows as a circle from the button (M3 Expressive: slow spatial movement, standard scheme).
+      if (!document.startViewTransition) { apply(); return; }
+      // The new theme grows as a circle from the button (M3 Expressive: slow spatial movement, standard scheme);
+      // with reduced motion the CSS turns it into a fade.
       var r = themeBtn.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
       html.style.setProperty("--vt-x", x + "px");
       html.style.setProperty("--vt-y", y + "px");

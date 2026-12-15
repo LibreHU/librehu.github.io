@@ -1,0 +1,27 @@
+# Design rules of the site (DESIGN_RULES.md): tokens, motion, shapes, type scale, two languages, images.
+# Pure Python, a few seconds; fails the push when a rule is broken.
+name: Design check
+
+on:
+  push:
+    branches: [main]
+    paths: ["src/**", "assets/**/*.css", "assets/**/*.js", "tools/check_design.py", ".github/workflows/design-check.yml"]
+  pull_request:
+    paths: ["src/**", "assets/**/*.css", "assets/**/*.js", "tools/check_design.py"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: design-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - name: Design rules
+        run: python3 tools/check_design.py

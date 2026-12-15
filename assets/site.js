@@ -177,7 +177,7 @@
       " (" + b.commits.length + ')</summary><ul class="commits">' + b.commits.map(function (c) {
         return '<li><a href="' + esc(c.u) + '" lang="en" class="keep-lang">' + esc(c.m) + "</a></li>";
       }).join("") + "</ul></details>" : "";
-    var notes = b.body ? "<details><summary>" + t("Release notes", "Notes de version") + '</summary><p class="notes" style="white-space: pre-line">' +
+    var notes = b.body ? "<details><summary>" + t("Release notes", "Notes de version") + '</summary><p class="notes">' +
       esc(b.body) + "</p></details>" : "";
     return '<article class="build-card"><header><h' + h + '><a href="' + esc(b.url) + '">' + esc(b.tag) + "</a></h" + h + ">" +
       '<span class="badge-new">' + t("latest", "dernier") + '</span><span class="meta">' + date(b.date) +
@@ -269,7 +269,7 @@
         seen[b.source + b.version] = 1;
         var m = mainAsset(b, "rom");
         cards.push('<div class="card"><span class="tag">' + both(r.conf.devices[s.device].name) + "</span><h3>LineageOS " + esc(b.version) +
-          '</h3><p class="meta">' + date(b.date) + " · <code>" + esc(b.tag.split("-").pop()) + '</code></p><p class="actions" style="margin-top: 16px">' +
+          '</h3><p class="meta">' + date(b.date) + " · <code>" + esc(b.tag.split("-").pop()) + '</code></p><p class="actions mt-16">' +
           (m ? '<a class="btn small" href="' + esc(m.url) + '">' + t("Download the zip", "Télécharger le zip") + " <small>" + size(m.size) + "</small></a>" : "") +
           '<a class="btn small text" href="lineageos.html#download">' + t("All files", "Tous les fichiers") + "</a></p></div>");
       });
@@ -338,7 +338,7 @@
       var tw = firstOf("twrp"), rom = firstOf("rom");
       if (tw) chips.push(["lineageos.html#download", "TWRP " + esc(tw.tag.replace(/^\D+/, "b")), tw.date]);
       if (rom) chips.push(["lineageos.html#download", "LineageOS " + esc(rom.version), rom.date]);
-      done(el, chips.length ? '<p class="live-note" style="margin: 24px 0 8px">' + t("Latest:", "Dernières sorties :") + '</p><nav class="chips" aria-label="Latest / Dernières sorties">' +
+      done(el, chips.length ? '<p class="live-note latest">' + t("Latest:", "Dernières sorties :") + '</p><nav class="chips" aria-label="Latest / Dernières sorties">' +
         chips.map(function (c) { return '<a href="' + c[0] + '"><span>' + c[1] + (c[2] ? " · " + date(c[2]) : "") + "</span></a>"; }).join("") + "</nav>" : "");
     }).catch(function () { done(el, ""); });
   }
@@ -496,7 +496,7 @@
           return '<li><a href="' + esc(c.u) + '" lang="en" class="keep-lang">' + esc(c.m) + "</a></li>";
         }).join("");
         // Release notes are written in French by the ROM CI: marked so, and always shown.
-        var notes = b.body ? "<details><summary>" + t("Release notes", "Notes de version") + '</summary><p class="notes keep-lang" lang="fr" style="white-space: pre-line">' +
+        var notes = b.body ? "<details><summary>" + t("Release notes", "Notes de version") + '</summary><p class="notes keep-lang" lang="fr">' +
           esc(b.body) + "</p></details>" : "";
         return '<div class="card"><span class="tag">' + both(dev.name) + "</span>" +
           "<h3>LineageOS " + esc(b.version) + " · " + date(b.date) + "</h3>" +

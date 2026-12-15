@@ -125,7 +125,7 @@ Discord in the page).
 ## Donations / Dons
 
 The top bar (Liberapay icon), the home page (« Support the project » card, `#donate`) and the footer link to
-<https://liberapay.com/DokT/donate>; the cards show the patron count (hidden at 0), read every hour from
+<https://liberapay.com/DokT/donate>; the cards show the patron count (0 included), read every hour from
 <https://liberapay.com/DokT/public.json> like the Discord count. No third-party script, image or request in the pages.
 Logo: `assets/liberapay.svg` (Simple Icons, CC0).
 

@@ -465,14 +465,14 @@
     }).catch(function () {});
   }
   // Discord members and Liberapay patrons: read by the hourly CI (tools/releases.py), so the browser only talks to GitHub.
-  // A count shows once it is known and above zero.
+  // A count shows once it is known, zero included (a missing count would look broken).
   function fillCommunity() {
     var slots = document.querySelectorAll("[data-community]");
     if (!slots.length) return;
     getWeb().then(function (w) {
       slots.forEach(function (s) {
         var v = (w.community || {})[s.getAttribute("data-community")];
-        if (!(v > 0)) return;
+        if (typeof v !== "number") return;
         s.textContent = Number(v).toLocaleString(lang() ? "fr" : "en");
         var wrap = s.closest("[data-community-wrap]");
         if (wrap) wrap.hidden = false;

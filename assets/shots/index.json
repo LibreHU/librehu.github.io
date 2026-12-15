@@ -671,6 +671,58 @@
     "fr": "Écran principal"
    }
   ],
+  "dashcam": [
+   {
+    "file": "dashcam/live.png",
+    "en": "Live",
+    "fr": "Direct"
+   },
+   {
+    "file": "dashcam/videos.png",
+    "en": "Videos",
+    "fr": "Vidéos"
+   },
+   {
+    "file": "dashcam/settings.png",
+    "en": "Settings",
+    "fr": "Réglages"
+   },
+   {
+    "file": "dashcam/settings-cameras.png",
+    "en": "Settings: cameras",
+    "fr": "Réglages : caméras"
+   },
+   {
+    "file": "dashcam/settings-add-camera.png",
+    "en": "Settings: add a camera",
+    "fr": "Réglages : ajouter une caméra"
+   },
+   {
+    "file": "dashcam/settings-overlay.png",
+    "en": "Settings: text in the picture",
+    "fr": "Réglages : texte dans l'image"
+   },
+   {
+    "file": "dashcam/settings-recording.png",
+    "en": "Settings: recording and storage",
+    "fr": "Réglages : enregistrement et stockage"
+   },
+   {
+    "file": "dashcam/settings-sound.png",
+    "en": "Settings: sound",
+    "fr": "Réglages : son"
+   },
+   {
+    "file": "dashcam/settings-startup.png",
+    "en": "Settings: start-up and background",
+    "fr": "Réglages : démarrage et arrière-plan"
+   },
+   {
+    "file": "dashcam/settings-racing.png",
+    "en": "Settings: racing",
+    "fr": "Réglages : racing"
+   }
+  ],
   "helper": [
    {
     "file": "helper/report.png",

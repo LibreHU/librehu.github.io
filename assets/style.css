@@ -289,16 +289,22 @@ img { max-width: 100%; height: auto; }
 .icon-btn:active { border-radius: var(--md-shape-md); }
 .icon-btn svg { width: 24px; height: 24px; }
 .discord-link { color: var(--md-discord); }
-/* Donations glow: --donate-pulse goes 0 → 1 → 0 forever (design-ok: continuous glow asked by the user, 15/12) and every
-   halo grows with it; a registered property, so browsers animate it smoothly. Reduced motion: still glow, no breathing. */
-@property --donate-pulse { syntax: "<number>"; inherits: true; initial-value: 0; }
-@keyframes donate-breathe { to { --donate-pulse: 1; } }
-.liberapay-link svg, .btn.liberapay, .community.support, footer nav a.donate {
-  animation: donate-breathe var(--md-donate-breathe-ms) ease-in-out infinite alternate; /* design-ok: see above */
+/* Donations glow (asked by the user, 15/12): every donation element has a still glow (box-shadow) and a brighter halo
+   on a pseudo-element whose OPACITY breathes forever. Only opacity moves, so the GPU compositor runs it: no style
+   recalculation and no repaint per frame (animating a custom property or box-shadow repainted the whole page at
+   every frame, trace of 15/12). Reduced motion: the halo stays still. */
+@keyframes donate-breathe { from { opacity: .2; } to { opacity: 1; } }
+.liberapay-link::after, .btn.liberapay::after, .community.support::after, footer nav a.donate::after {
+  content: ""; position: absolute; pointer-events: none; opacity: .6;
+  animation: donate-breathe var(--md-donate-breathe-ms) ease-in-out infinite alternate; /* design-ok: continuous glow asked by the user */
 }
 .liberapay-link svg {
   background: var(--md-liberapay); color: var(--md-on-liberapay); border-radius: var(--md-shape-xs);
-  box-shadow: 0 0 calc(8px + 10px * var(--donate-pulse)) calc(1px * var(--donate-pulse) + 1px) var(--md-donate-glow);
+  box-shadow: 0 0 8px 1px var(--md-donate-glow);
+}
+.liberapay-link::after {
+  left: 50%; top: 50%; width: 24px; height: 24px; margin: -12px 0 0 -12px; border-radius: var(--md-shape-xs);
+  box-shadow: 0 0 18px 5px var(--md-donate-glow);
 }
 .liberapay-link:hover svg, .liberapay-link:focus-visible svg { box-shadow: 0 0 0 2px var(--md-donate-glow), 0 0 22px 5px var(--md-donate-glow); }
 
@@ -386,10 +392,10 @@ img { max-width: 100%; height: auto; }
 .btn.small { min-height: 36px; padding: 0 16px; font-size: 14px; }
 .btn.discord { background: var(--md-discord); color: var(--md-on-discord); }
 .btn.liberapay {
-  background: var(--md-liberapay); color: var(--md-on-liberapay);
-  box-shadow: 0 0 0 calc(1px + 1px * var(--donate-pulse)) var(--md-donate-glow),
-              0 0 calc(16px + 20px * var(--donate-pulse)) calc(2px + 6px * var(--donate-pulse)) var(--md-donate-glow-soft);
+  position: relative; background: var(--md-liberapay); color: var(--md-on-liberapay);
+  box-shadow: 0 0 0 1px var(--md-donate-glow), 0 0 16px 2px var(--md-donate-glow-soft);
 }
+.btn.liberapay::after { inset: 0; border-radius: inherit; box-shadow: 0 0 0 2px var(--md-donate-glow), 0 0 36px 8px var(--md-donate-glow-soft); }
 .btn.liberapay:hover, .btn.liberapay:focus-visible {
   background: color-mix(in srgb, var(--md-on-liberapay) 8%, var(--md-liberapay));
   box-shadow: 0 0 0 2px var(--md-donate-glow), 0 0 28px 6px var(--md-donate-glow), 0 0 64px 12px var(--md-donate-glow-soft);
@@ -527,9 +533,14 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: 
 footer nav { display: flex; flex-wrap: wrap; gap: 4px 16px; }
 footer nav a { color: var(--md-on-surface); text-decoration: none; min-height: 32px; display: inline-flex; align-items: center; }
 footer nav a:hover { text-decoration: underline; }
+footer nav a.donate { position: relative; }
 footer nav a.donate::before {
   content: ""; width: 8px; height: 8px; margin-right: 8px; border-radius: var(--md-shape-full);
-  background: var(--md-liberapay); box-shadow: 0 0 calc(4px + 8px * var(--donate-pulse)) calc(1px + 2px * var(--donate-pulse)) var(--md-donate-glow);
+  background: var(--md-liberapay); box-shadow: 0 0 4px 1px var(--md-donate-glow);
+}
+footer nav a.donate::after {
+  left: 0; top: 50%; width: 8px; height: 8px; margin-top: -4px; border-radius: var(--md-shape-full);
+  box-shadow: 0 0 12px 3px var(--md-donate-glow);
 }
 
 /* ---- Long pages (docs, developers, tutorials) ------------------------------------------------------------------------ */
@@ -600,13 +611,14 @@ pre code { background: none; padding: 0; font-size: inherit; }
 .community p { margin: 0; color: var(--md-on-surface-variant); }
 .community .count { font-variant-numeric: tabular-nums; color: var(--md-on-surface); font-weight: 600; }
 .community + .community { margin-top: 16px; }
-.community.support { box-shadow: 0 0 0 1px var(--md-donate-glow-soft), 0 16px calc(40px + 24px * var(--donate-pulse)) -20px var(--md-donate-glow); }
+.community.support { position: relative; box-shadow: 0 0 0 1px var(--md-donate-glow-soft), 0 16px 40px -20px var(--md-donate-glow); }
+.community.support::after { inset: 0; border-radius: inherit; box-shadow: 0 0 0 1px var(--md-donate-glow), 0 16px 72px -16px var(--md-donate-glow); }
 .community.support svg {
   color: var(--md-on-liberapay); background: var(--md-liberapay); border-radius: var(--md-shape-md);
-  box-shadow: 0 0 0 1px var(--md-donate-glow), 0 0 calc(24px + 20px * var(--donate-pulse)) calc(4px + 6px * var(--donate-pulse)) var(--md-donate-glow-soft);
+  box-shadow: 0 0 0 1px var(--md-donate-glow), 0 0 32px 6px var(--md-donate-glow-soft);
 }
 /* Hero moment, once: when a support card comes into view (lang.js adds .lit), its icon springs (slow spatial); the
-   halo keeps breathing with the card. Reduced motion: no spring, no breathing, the glow stays. */
+   card's halo keeps breathing. Reduced motion: no spring, no breathing, the glow stays. */
 .community.support.lit svg {
   animation: donate-pop var(--md-motion-slow-spatial-ms) var(--md-motion-slow-spatial);
 }
@@ -770,9 +782,11 @@ p.notes { white-space: pre-line; }
 .hx-dot { position: absolute; right: 2%; top: 4%; width: 22%; aspect-ratio: 1; background: var(--md-tertiary);
   clip-path: var(--shape-softburst);
   /* design-ok: continuous slow spin asked by the user (15/12); stopped with reduced motion */
-  animation: hx-turn var(--md-motion-slow-spatial-ms) var(--md-motion-slow-spatial) both,
+  animation: hx-turn var(--md-motion-slow-spatial-ms) var(--md-motion-slow-spatial) backwards,
              hx-spin 24s linear var(--md-motion-slow-spatial-ms) infinite; }
-@keyframes hx-turn { from { transform: rotate(-90deg) scale(.6); } }
+/* The entrance moves rotate / scale, the spin moves transform: two different properties, so the GPU compositor runs
+   the spin alone (two animations of transform kept it on the main thread, every frame). */
+@keyframes hx-turn { from { rotate: -90deg; scale: .6; } }
 @keyframes hx-spin { to { transform: rotate(1turn); } }
 .hx-screen { position: relative; margin: 0; width: 88%; }
 .hx-screen img { display: block; width: 100%; height: auto; border-radius: var(--md-shape-xl); background: var(--md-scrim);
@@ -894,7 +908,7 @@ a.tile:hover .ico, a.tile:focus-visible .ico { clip-path: var(--shape-circle); t
   .m3-loader, .m3-loader::before { animation: none; }
   .m3-loader::before { clip-path: var(--shape-cookie9); }
   .hx-load .hx-shape, .hx-load .hx-screen, .hx-dot { animation: md-fade var(--md-motion-slow-effects-ms) var(--md-motion-slow-effects) both; }
-  .liberapay-link svg, .btn.liberapay, .community.support, footer nav a.donate { animation: none; }
+  .liberapay-link::after, .btn.liberapay::after, .community.support::after, footer nav a.donate::after { animation: none; }
   ::view-transition-new(root) { animation: md-fade var(--md-motion-slow-effects-ms) var(--md-motion-slow-effects); }
 }
 

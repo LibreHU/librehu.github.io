@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Motion check – LibreHU</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  /* Temporary diagnostic page (not linked, removed after the check). */
+  main { padding: 24px; }
+  .box { width: 96px; height: 96px; margin: 16px 0; background: var(--md-primary); border-radius: var(--md-shape-lg); }
+  .tok { animation: probe-move var(--md-motion-slow-spatial-ms) var(--md-motion-slow-spatial) infinite alternate; /* design-ok: probe */ }
+  .lit { animation: probe-move 1s ease-in-out infinite alternate; /* design-ok: probe */ }
+  @keyframes probe-move { to { transform: translateX(160px) rotate(90deg); } }
+  #out { font: 16px/24px var(--md-mono); white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Test des animations</h1>
+  <p>Carré 1 : jetons du site. Carré 2 : durée fixe (1 s). Envoie une capture de cette page.</p>
+  <div class="box tok"></div>
+  <div class="box lit"></div>
+  <p id="out">…</p>
+</main>
+<script>
+  (function () {
+    var m = function (q) { return window.matchMedia && window.matchMedia(q).matches; };
+    var cs = getComputedStyle(document.documentElement);
+    var tok = getComputedStyle(document.querySelector(".tok"));
+    var lines = [
+      "Mouvement réduit (prefers-reduced-motion: reduce) : " + (m("(prefers-reduced-motion: reduce)") ? "OUI" : "non"),
+      "Jeton --md-motion-slow-spatial-ms : " + cs.getPropertyValue("--md-motion-slow-spatial-ms").trim(),
+      "Carré 1, durée calculée : " + tok.animationDuration + ", courbe : " + tok.animationTimingFunction,
+      "Animations en cours : " + (document.getAnimations ? document.getAnimations().length : "?"),
+      "Navigateur : " + navigator.userAgent
+    ];
+    document.getElementById("out").textContent = lines.join("\n");
+  })();
+</script>
+</body>
+</html>

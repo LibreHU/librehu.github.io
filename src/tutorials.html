@@ -102,7 +102,7 @@
 
 <h3 id="t-offline" bi>3. Install or update without Internet<fr>3. Installer ou mettre à jour sans Internet</h3>
 <ol class="steps">
-  <li bi>On a PC, download the APKs (and zips) from the <a href="download.html">download page</a> onto a USB stick.<fr>Sur un PC, télécharger les APK (et zips) depuis le <a href="download.html">page de téléchargement</a> sur une clé USB.</li>
+  <li bi>On a PC, download the APKs (and zips) from the <a href="download.html">download page</a> onto a USB stick.<fr>Sur un PC, télécharger les APK (et zips) depuis la <a href="download.html">page de téléchargement</a> sur une clé USB.</li>
   <li bi>LibreHU Apps → Settings → <strong>USB stick (offline)</strong>: pick the files. APKs must carry the LibreHU key; images and zips must match a SHA-256 of the last list received online.<fr>LibreHU Apps → Réglages → <strong>Clé USB (hors ligne)</strong> : choisir les fichiers. Les APK doivent porter la clé LibreHU ; images et zips doivent correspondre à un SHA-256 de la dernière liste reçue en ligne.</li>
 </ol>
 
@@ -187,7 +187,7 @@ fastboot oem reboot-recovery</code></pre></li>
 <p bi>For the UJC201 with its stock Android. The JCAC10003 gets its kernel with LineageOS: nothing to do here.<fr>Pour l'UJC201 avec son Android d'origine. La JCAC10003 reçoit son noyau avec LineageOS : rien à faire ici.</p>
 <ol class="steps">
   <li bi>Tutorials 5 and 6 done (backup, TWRP).<fr>Tutos 5 et 6 faits (sauvegarde, TWRP).</li>
-  <li bi>Turn dm-verity off once: flash your stock <code>vbmeta.img</code> with <code>--disable-verity</code> (<a href="lineageos.html#vbmeta">how</a>). Without it, the zip stops and writes nothing.<fr>Couper dm-verity une fois : flasher votre <code>vbmeta.img</code> d'origine avec <code>--disable-verity</code> (<a href="lineageos.html#vbmeta">comment</a>). Sans cela, le zip s'arrête et n'écrit rien.</li>
+  <li bi>Turn dm-verity off once: flash your stock <code>vbmeta.img</code> with <code>--disable-verity</code> (<a href="lineageos.html#vbmeta">copy it, then flash it</a>). Without it, the zip stops and writes nothing.<fr>Couper dm-verity une fois : flasher votre <code>vbmeta.img</code> d'origine avec <code>--disable-verity</code> (<a href="lineageos.html#vbmeta">le copier, puis le flasher</a>). Sans cela, le zip s'arrête et n'écrit rien.</li>
   <li bi>LibreHU Apps → Zips → Kernel → <code>kernel-stable-4.9.337</code> → Install: the kernel, its Wi-Fi / Bluetooth / GPS / FM modules, KernelSU Next (root) and a boot menu (TWRP / Android / Fastboot).<fr>LibreHU Apps → Zips → Noyau → <code>kernel-stable-4.9.337</code> → Installer : le noyau, ses modules Wi-Fi / Bluetooth / GPS / FM, KernelSU Next (root) et un menu de démarrage (TWRP / Android / Fastboot).</li>
   <li bi>Reboot. To undo: TWRP → Install → Install Image → <code>/sdcard/LibreHU/backup/boot-&lt;date&gt;.img</code> → Boot, then the zip <code>conn-modules-stable-restore</code>.<fr>Redémarrer. Pour revenir en arrière : TWRP → Install → Install Image → <code>/sdcard/LibreHU/backup/boot-&lt;date&gt;.img</code> → Boot, puis le zip <code>conn-modules-stable-restore</code>.</li>
 </ol>

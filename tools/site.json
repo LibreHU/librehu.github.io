@@ -552,16 +552,16 @@
             "Streaming et réglages Bluetooth, AV IN 1 et 2, routage audio : en analyse"
           ],
           [
-            "5 GHz Wi-Fi: some access points (channel 100, DFS) are missing or refuse the link, and one 17.1 unit sees no 5 GHz network (being checked): see <a href=\"#trouble\">Troubleshooting</a>",
-            "Wi-Fi 5 GHz : certains points d'accès (canal 100, DFS) absents ou refusés, et une unité en 17.1 ne voit aucun réseau 5 GHz (en vérification) : voir <a href=\"#trouble\">Dépannage</a>"
+            "5 GHz Wi-Fi: access points on a radar channel (DFS, such as 100) refuse the link, and stay hidden until the time zone is set: see <a href=\"#trouble\">Troubleshooting</a>",
+            "Wi-Fi 5 GHz : les points d'accès sur un canal radar (DFS, comme le 100) refusent la liaison, et restent cachés tant que le fuseau horaire n'est pas réglé : voir <a href=\"#trouble\">Dépannage</a>"
           ],
           [
             "YouTube in VP9 1080p60 stutters, like on the stock ROM (hardware decoder limit): play 720p, 1080p30 or H.264",
             "YouTube en VP9 1080p60 saccade, comme sous la ROM d'origine (limite du décodeur matériel) : lire en 720p, 1080p30 ou H.264"
           ],
           [
-            "Car standby not reliable yet; the touch may not wake after the screen goes off",
-            "Veille de la voiture pas encore fiable ; le tactile peut ne pas se réveiller après l'extinction de l'écran"
+            "Car standby not reliable yet: a second standby in a row can fail",
+            "Veille de la voiture pas encore fiable : une deuxième veille de suite peut échouer"
           ]
         ]
       },
@@ -589,12 +589,12 @@
         ],
         "issues": [
           [
-            "LineageOS not started on a unit yet: keep a full SP Flash Tool backup before trying (<a href=\"https://github.com/LibreHU/android_device_alps_8227l_demo/blob/TWRP/scatter/README.en.md\">scatter and Readback list</a>)",
-            "LineageOS pas encore démarré sur un autoradio : gardez une sauvegarde complète SP Flash Tool avant d'essayer (<a href=\"https://github.com/LibreHU/android_device_alps_8227l_demo/blob/TWRP/scatter/README.md\">scatter et liste Readback</a>)"
+            "LineageOS not started on a unit yet: make the full SP Flash Tool backup first (<a href=\"tutorials.html#t-backup\">tutorial 5</a>)",
+            "LineageOS pas encore démarré sur un autoradio : faites d'abord la sauvegarde complète SP Flash Tool (<a href=\"tutorials.html#t-backup\">tuto 5</a>)"
           ],
           [
-            "system.img alone does not start (the stock boot stays): flash the zip, or boot.img with system.img",
-            "system.img seul ne démarre pas (le boot d'origine reste) : flashez le zip, ou boot.img avec system.img"
+            "system.img alone does not start (the stock boot stays): write boot.img with it",
+            "system.img seul ne démarre pas (le boot d'origine reste) : écrivez boot.img avec"
           ]
         ]
       }
@@ -726,23 +726,23 @@
     },
     "linux-stable-4.9.337": {
       "order": 0,
-      "en": "Kernel 4.9.337 (stable)",
-      "fr": "Noyau 4.9.337 (stable)"
+      "en": "LibreHU kernel 4.9.337 (the one to use)",
+      "fr": "Noyau LibreHU 4.9.337 (celui à utiliser)"
     },
     "kernel-librehu": {
       "order": 1,
-      "en": "LibreHU kernel 4.9.117",
-      "fr": "Noyau LibreHU 4.9.117"
+      "en": "Old LibreHU kernel 4.9.117",
+      "fr": "Ancien noyau LibreHU 4.9.117"
     },
     "kernel-connectivity": {
       "order": 2,
-      "en": "LibreHU kernel 4.9.117, connectivity built in (experimental)",
-      "fr": "Noyau LibreHU 4.9.117, connectivité intégrée (expérimental)"
+      "en": "Old LibreHU kernel 4.9.117, connectivity built in (experimental)",
+      "fr": "Ancien noyau LibreHU 4.9.117, connectivité intégrée (expérimental)"
     },
     "back-4.9.117": {
       "order": 3,
-      "en": "Back to kernel 4.9.117",
-      "fr": "Retour au noyau 4.9.117"
+      "en": "Back to the stock kernel modules (4.9.117)",
+      "fr": "Retour aux modules du noyau d'origine (4.9.117)"
     },
     "usb-net": {
       "order": 4,

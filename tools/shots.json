@@ -78,6 +78,12 @@
    "CarPlay receiver.",
    "Récepteur CarPlay."
   ],
+  "dashcam": [
+   "LibreHU Dashcam",
+   "LibreHU Dashcam",
+   "Loop recording, protected clips, racing view and every settings page.",
+   "Enregistrement en boucle, séquences protégées, vue racing et chaque page de réglages."
+  ],
   "helper": [
    "LibreHU Helper",
    "LibreHU Helper",
@@ -411,6 +417,46 @@
   "cars-search": [
    "Cars: search",
    "Voitures : recherche"
+  ],
+  "live": [
+   "Live",
+   "Direct"
+  ],
+  "videos": [
+   "Videos",
+   "Vidéos"
+  ],
+  "racing": [
+   "Racing view",
+   "Vue racing"
+  ],
+  "settings-cameras": [
+   "Settings: cameras",
+   "Réglages : caméras"
+  ],
+  "settings-add-camera": [
+   "Settings: add a camera",
+   "Réglages : ajouter une caméra"
+  ],
+  "settings-overlay": [
+   "Settings: text in the picture",
+   "Réglages : texte dans l'image"
+  ],
+  "settings-recording": [
+   "Settings: recording and storage",
+   "Réglages : enregistrement et stockage"
+  ],
+  "settings-sound": [
+   "Settings: sound",
+   "Réglages : son"
+  ],
+  "settings-startup": [
+   "Settings: start-up and background",
+   "Réglages : démarrage et arrière-plan"
+  ],
+  "settings-racing": [
+   "Settings: racing",
+   "Réglages : racing"
   ]
  },
  "order": {
@@ -535,11 +581,24 @@
   ],
   "carplay": [
    "main"
+  ],
+  "dashcam": [
+   "live",
+   "videos",
+   "racing",
+   "settings",
+   "settings-cameras",
+   "settings-add-camera",
+   "settings-overlay",
+   "settings-recording",
+   "settings-sound",
+   "settings-startup",
+   "settings-racing"
   ]
  },
  "intro": [
-  "Every LibreHU app, screen by screen. Taken automatically from the published APKs on an emulator at the head unit's resolution (1280 × 720, 160 dpi), in French: Android 9 like the head unit, Android 11 for the apps whose native code is ARM only (service, FM, Disc).",
-  "Chaque appli LibreHU, écran par écran. Prises automatiquement à partir des APK publiés sur un émulateur à la résolution de l'autoradio (1280 × 720, 160 dpi), en français : Android 9 comme l'autoradio, Android 11 pour les applis dont le code natif est ARM seulement (service, FM, Disc)."
+  "Every LibreHU app, screen by screen. Taken automatically from the published APKs on an emulator at the head unit's resolution (1280 × 720, 160 dpi), in French: Android 9 like the head unit, Android 11 for the apps whose native code is ARM only (service, FM, Disc, Dashcam).",
+  "Chaque appli LibreHU, écran par écran. Prises automatiquement à partir des APK publiés sur un émulateur à la résolution de l'autoradio (1280 × 720, 160 dpi), en français : Android 9 comme l'autoradio, Android 11 pour les applis dont le code natif est ARM seulement (service, FM, Disc, Dashcam)."
  ],
  "note": [
   "Emulator without the head unit: car, MCU and sensor values are empty. Screenshots are refreshed by the Screenshots workflow of LibreHU-OTA-app.",

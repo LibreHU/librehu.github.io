@@ -521,7 +521,9 @@ def can_data(can: dict, conf: dict) -> dict:
         proto = re.search(r"\(([^()]+)\)\s*$", p["name"])
         proto = proto.group(1) if proto else p.get("box", "")
         dec = [c["messages"][m] for m in dict.fromkeys(p["messages"]) if m in c["messages"]]
-        what = two(", ".join(x[0] for x in dec), ", ".join(x[1] for x in dec)) if dec else None
+        # Each item once: several messages can give the same thing ("Doors" and "Car info" both list doors).
+        items = lambda i: ", ".join(dict.fromkeys(w for x in dec for w in x[i].split(", ")))
+        what = two(items(0), items(1)) if dec else None
         brands = {}
         total += len(p["cars"])
         for car in p["cars"]:

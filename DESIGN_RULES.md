@@ -18,7 +18,7 @@ says why (spec value, loading indicator, editorial moment).
 | `colour-token` | Colours (`#hex`, `rgb()`, `hsl()`) only in the token blocks (`:root`, dark theme); everywhere else `var(--md-*)` roles | one palette, light and dark from the same roles |
 | `focus` | Never `outline: none` / `0` | keyboard users must see the focus (3 px ring) |
 | `motion-token` | `transition` / `animation` durations and curves from `--md-motion-<fast\|default\|slow>-<spatial\|effects>` (+ `-ms`); spatial for position, size, corners, shape; effects for colour and opacity | official web curves of the M3 Expressive springs; effects never overshoot |
-| `motion-loop` | `infinite` only for loading indicators | M3: looping motion is reserved for loading |
+| `motion-loop` | `infinite` only for loading indicators, plus the two loops the owner asked for (15/12): the home hero's pink shape spins slowly, the donations glow breathes; both stop with reduced motion | M3: looping motion is reserved for loading |
 | `shape-token` | `border-radius` from `--md-shape-*` (4, 8, 12, 16, 20, 28, 32, 48 px, full); organic shapes from the library (`assets/shapes.css`, `tools/shapes.py`) as `clip-path`, for decorative parts only | M3 corner scale and shape library |
 | `type-scale` | `font-size` on the M3 type scale (11, 12, 14, 16, 22, 24, 28, 32, 36, 45, 57 px); `clamp()` only between two of them; larger sizes only for one editorial moment | M3 type scale |
 | `inline-style` | No `style="…"` in `src/` pages; in scripts only a computed `width` (progress bars) | styles stay in the stylesheet, themes and tokens apply |

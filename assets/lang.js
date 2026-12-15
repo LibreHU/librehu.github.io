@@ -148,7 +148,7 @@
   });
 })();
 
-// Donations: the support cards' halo blooms once when they come into view (M3 Expressive hero moment, never a loop).
+// Donations: the support card's icon springs once when the card comes into view (its halo breathes in CSS).
 (function () {
   var cards = document.querySelectorAll(".community.support");
   if (!cards.length) return;

@@ -539,22 +539,22 @@
     "description_fr": "Noyaux et modules",
     "subcategories": [
      {
-      "id": "main",
-      "name": "LibreHU kernel 4.9.117",
-      "name_fr": "Noyau LibreHU 4.9.117",
-      "description_fr": "Le noyau testé sur l'unité, avec les modules d'origine."
+      "id": "stable",
+      "name": "LibreHU kernel 4.9.337 (use this one)",
+      "name_fr": "Noyau LibreHU 4.9.337 (celui à utiliser)",
+      "description_fr": "Le noyau LibreHU : linux-stable 4.9.337, KernelSU Next, menu de démarrage ; noyau + modules, ou modules seuls. dm-verity doit être désactivé d'abord."
      },
      {
-      "id": "stable",
-      "name": "linux-stable kernel 4.9.337",
-      "name_fr": "Noyau linux-stable 4.9.337",
-      "description_fr": "Correctifs officiels linux-stable jusqu'à 4.9.337 : noyau + modules, ou modules seuls. dm-verity doit être désactivé."
+      "id": "main",
+      "name": "Old LibreHU kernel 4.9.117",
+      "name_fr": "Ancien noyau LibreHU 4.9.117",
+      "description_fr": "Ancien noyau, plus mis à jour : préférer le noyau LibreHU 4.9.337."
      },
      {
       "id": "back",
-      "name": "Back to 4.9.117",
-      "name_fr": "Retour au noyau 4.9.117",
-      "description_fr": "Modules d'origine pour revenir au noyau GPL ou stock."
+      "name": "Back to the stock kernel modules (4.9.117)",
+      "name_fr": "Retour aux modules du noyau d'origine (4.9.117)",
+      "description_fr": "Modules d'origine pour revenir au noyau d'origine (ou GPL 4.9.117)."
      },
      {
       "id": "extra",

@@ -18,7 +18,7 @@
   "LibreHU/LibreHU-dialer-app@librehu-service": "2026-12-04T21:45:19Z",
   "LibreHU/LibreHU-dialer-app@main": "2026-12-01T14:27:00Z",
   "LibreHU/LibreHU-disc-app@main": "2026-12-01T14:27:27Z",
-  "LibreHU/LibreHU-flashablesZips@main": "2026-11-30T13:12:35Z",
+  "LibreHU/LibreHU-flashablesZips@main": "2026-12-15T00:53:01Z",
   "LibreHU/LibreHU-helper-app@main": "2026-12-05T02:19:29Z",
   "LibreHU/LibreHU-open-headunit-app@main": "2026-11-08T21:06:15Z",
   "LibreHU/LibreHU-service@main": "2026-12-13T12:45:08Z",
@@ -47,6 +47,7 @@
   "events"
  ],
  "entries": [
+{"a":"2026-12-15T00:53:01Z","b":["main"],"c":"zips","d":"2026-12-15T00:53:01Z","k":"commit","m":"categories: LibreHU kernel 4.9.337 first, 4.9.117 marked as old","s":"83e0a64ea814ed39981011d0e90f1437b9162c38","u":"https://github.com/LibreHU/LibreHU-flashablesZips/commit/83e0a64ea814ed39981011d0e90f1437b9162c38"},
 {"a":"2026-12-15T00:47:57Z","b":["main"],"c":"ota","d":"2026-12-15T00:47:57Z","k":"commit","m":"screenshots: add LibreHU Dashcam (Android 11 emulator, four tabs and every settings page)","s":"fa64149a92852cd3443c6873d878e0705a75f7cd","u":"https://github.com/LibreHU/LibreHU-OTA-app/commit/fa64149a92852cd3443c6873d878e0705a75f7cd"},
 {"a":"2026-12-14T12:17:13Z","b":["lineage-17.1"],"c":"lineage-8227l","d":"2026-12-14T12:17:13Z","k":"commit","m":"ci: actions on Node 24; docs: signing details, how to check a zip, Python 3.6 in the CI container","s":"29a53919e99881c764fa8e78fc0ddb5436cb22da","u":"https://github.com/LibreHU/android_device_alps_8227l_demo/commit/29a53919e99881c764fa8e78fc0ddb5436cb22da"},
 {"a":"2026-12-14T12:17:11Z","b":["lineage-16.0"],"c":"lineage-8227l","d":"2026-12-14T12:17:11Z","k":"commit","m":"ci: actions on Node 24; docs: signing details, how to check a zip, Python 3.6 in the CI container","s":"f5438bc0349843a6457ca7dc4274f6c3dc5da753","u":"https://github.com/LibreHU/android_device_alps_8227l_demo/commit/f5438bc0349843a6457ca7dc4274f6c3dc5da753"},

@@ -10,7 +10,7 @@
   "LibreHU/LibreHU-Launcher-App@ivi": "2026-12-01T14:26:51Z",
   "LibreHU/LibreHU-Launcher-App@librehu-service": "2026-12-01T14:26:49Z",
   "LibreHU/LibreHU-Launcher-App@main": "2026-12-01T14:26:46Z",
-  "LibreHU/LibreHU-OTA-app@main": "2026-12-05T02:17:40Z",
+  "LibreHU/LibreHU-OTA-app@main": "2026-12-15T00:47:57Z",
   "LibreHU/LibreHU-ViPER4Android-app@librehu-service": "2026-11-12T14:28:30Z",
   "LibreHU/LibreHU-bridge-app@main": "2026-12-13T12:49:45Z",
   "LibreHU/LibreHU-dashcam-app@main": "2026-12-06T14:29:20Z",
@@ -47,6 +47,7 @@
   "events"
  ],
  "entries": [
+{"a":"2026-12-15T00:47:57Z","b":["main"],"c":"ota","d":"2026-12-15T00:47:57Z","k":"commit","m":"screenshots: add LibreHU Dashcam (Android 11 emulator, four tabs and every settings page)","s":"fa64149a92852cd3443c6873d878e0705a75f7cd","u":"https://github.com/LibreHU/LibreHU-OTA-app/commit/fa64149a92852cd3443c6873d878e0705a75f7cd"},
 {"a":"2026-12-14T12:17:13Z","b":["lineage-17.1"],"c":"lineage-8227l","d":"2026-12-14T12:17:13Z","k":"commit","m":"ci: actions on Node 24; docs: signing details, how to check a zip, Python 3.6 in the CI container","s":"29a53919e99881c764fa8e78fc0ddb5436cb22da","u":"https://github.com/LibreHU/android_device_alps_8227l_demo/commit/29a53919e99881c764fa8e78fc0ddb5436cb22da"},
 {"a":"2026-12-14T12:17:11Z","b":["lineage-16.0"],"c":"lineage-8227l","d":"2026-12-14T12:17:11Z","k":"commit","m":"ci: actions on Node 24; docs: signing details, how to check a zip, Python 3.6 in the CI container","s":"f5438bc0349843a6457ca7dc4274f6c3dc5da753","u":"https://github.com/LibreHU/android_device_alps_8227l_demo/commit/f5438bc0349843a6457ca7dc4274f6c3dc5da753"},
 {"a":"2026-12-14T12:17:08Z","b":["lineage-15.1"],"c":"lineage-8227l","d":"2026-12-14T12:17:08Z","k":"commit","m":"ci: actions on Node 24; docs: signing details, how to check a zip, Python 3.6 in the CI container","s":"4188a94a9bf2898879ce6237c058c09815cbd290","u":"https://github.com/LibreHU/android_device_alps_8227l_demo/commit/4188a94a9bf2898879ce6237c058c09815cbd290"},

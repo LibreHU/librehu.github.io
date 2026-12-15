@@ -683,6 +683,11 @@
     "fr": "Vidéos"
    },
    {
+    "file": "dashcam/racing.png",
+    "en": "Racing view",
+    "fr": "Vue racing"
+   },
+   {
     "file": "dashcam/settings.png",
     "en": "Settings",
     "fr": "Réglages"

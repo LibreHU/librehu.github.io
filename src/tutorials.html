@@ -103,7 +103,7 @@
 <h3 id="t-offline" bi>3. Install or update without Internet<fr>3. Installer ou mettre à jour sans Internet</h3>
 <ol class="steps">
   <li bi>On a PC, download the APKs (and zips) from the <a href="download.html">download page</a> onto a USB stick.<fr>Sur un PC, télécharger les APK (et zips) depuis la <a href="download.html">page de téléchargement</a> sur une clé USB.</li>
-  <li bi>LibreHU Apps → Settings → <strong>USB stick (offline)</strong>: pick the files. APKs must carry the LibreHU key; images and zips must match a SHA-256 of the last list received online.<fr>LibreHU Apps → Réglages → <strong>Clé USB (hors ligne)</strong> : choisir les fichiers. Les APK doivent porter la clé LibreHU ; images et zips doivent correspondre à un SHA-256 de la dernière liste reçue en ligne.</li>
+  <li bi>LibreHU Apps → Settings → <strong>USB key (offline)</strong>: pick the files. APKs must carry the LibreHU key; images and zips must match a SHA-256 of the last list received online.<fr>LibreHU Apps → Réglages → <strong>Clé USB (hors ligne)</strong> : choisir les fichiers. Les APK doivent porter la clé LibreHU ; images et zips doivent correspondre à un SHA-256 de la dernière liste reçue en ligne.</li>
 </ol>
 
 <h3 id="t-generic" bi>4. LibreHU apps on another Android device<fr>4. Les applis LibreHU sur un autre appareil Android</h3>
@@ -211,7 +211,7 @@ fastboot oem reboot-recovery</code></pre></li>
 
 <h3 id="t-standby" bi>11. Standby when the ignition goes off<fr>11. Veille à la coupure du contact</h3>
 <ol class="steps">
-  <li bi>LibreHU service → System → <strong>Standby</strong> card: set the <strong>delay</strong> (3 s default) so a starter dip does not cut the screen.<fr>LibreHU service → Système → carte <strong>Veille</strong> : régler le <strong>délai</strong> (3 s par défaut) pour qu'une baisse de tension au démarreur ne coupe pas l'écran.</li>
+  <li bi>LibreHU service → System → <strong>Ignition off and standby</strong> card: set the <strong>Delay before cutting</strong> (3 s default) so a starter dip does not cut the screen.<fr>LibreHU service → Système → carte <strong>Coupure du contact et veille</strong> : régler le <strong>Délai avant coupure</strong> (3 s par défaut) pour qu'une baisse de tension au démarreur ne coupe pas l'écran.</li>
   <li bi>Pick the mode: screen off (cold start next time), <strong>standby</strong> (fast wake, 7 h to 14 days, airplane mode and GPS off while sleeping) or shutdown.<fr>Choisir le mode : écran éteint (démarrage à froid la fois suivante), <strong>veille</strong> (réveil rapide, 7 h à 14 jours, mode avion et GPS coupés pendant la veille) ou extinction.</li>
   <li bi><strong>Test it</strong> before relying on it: clear the <strong>Standby journal</strong>, press <strong>Test suspend</strong> (ignition on, 60 s, don't touch the screen), then turn the ignition off for 2 minutes and on again, then 30 minutes. <strong>Export</strong> the journal: it says whether the preparation fitted in the MCU's 15 s, whether the SoC really suspended (or which wakelocks held it) and how it woke up.<fr><strong>L'essayer</strong> avant de s'y fier : effacer le <strong>Journal de veille</strong>, appuyer sur <strong>Tester la suspension</strong> (contact mis, 60 s, sans toucher l'écran), puis couper le contact 2 minutes et le remettre, puis 30 minutes. <strong>Exporter</strong> le journal : il dit si la préparation a tenu dans les 15 s de la MCU, si le SoC s'est vraiment suspendu (ou quels wakelocks l'en ont empêché) et comment il s'est réveillé.</li>
   <li bi>The standby mode needs the LibreHU kernel (tutorial 7, or LineageOS): the stock kernel hangs or leaves the screen black on wake.<fr>Le mode veille demande le noyau LibreHU (tuto 7, ou LineageOS) : le noyau d'origine bloque ou laisse l'écran noir au réveil.</li>
@@ -310,7 +310,7 @@ fastboot oem reboot-recovery</code></pre></li>
 </ol>
 
 <h3 id="t-frontkeys" bi>26. Learn the front panel touch keys<fr>26. Apprendre les touches tactiles de façade</h3>
-<p bi>Touch panel page → front keys → add: hold the printed button for 2 s, then give it a short press action and either a long press action or "repeat while held" (good for volume). Actions include home, back, recent apps, volume, play / pause, screen off, open an app or any Android key code.<fr>Page Dalle tactile → touches de façade → ajouter : tenir le bouton sérigraphié 2 s, puis lui donner une action d'appui court et soit une action d'appui long, soit « répéter tant qu'on appuie » (bien pour le volume). Actions possibles : accueil, retour, applis récentes, volume, lecture / pause, écran éteint, ouvrir une appli ou n'importe quel code de touche Android.</p>
+<p bi>LibreHU service → Screen → Touch panel → Front panel keys → Add a key: hold the printed button for 2 s, then give it a short press action and either a long press action or "repeat while held" (good for volume). Actions include home, back, recent apps, volume, play / pause, screen off, open an app or any Android key code.<fr>LibreHU service → Écran → Dalle tactile → Touches de façade → Ajouter une touche : tenir le bouton sérigraphié 2 s, puis lui donner une action d'appui court et soit une action d'appui long, soit « répéter tant qu'on appuie » (bien pour le volume). Actions possibles : accueil, retour, applis récentes, volume, lecture / pause, écran éteint, ouvrir une appli ou n'importe quel code de touche Android.</p>
 
 <h2 id="media" bi>Media and projection<fr>Médias et projection</h2>
 
@@ -387,12 +387,12 @@ fastboot oem reboot-recovery</code></pre></li>
 
 <h3 id="t-logs" bi>39. Report a bug with logs<fr>39. Signaler un bug avec les journaux</h3>
 <ol class="steps">
-  <li bi>Right after the problem: phone app → Tools → <strong>Logs</strong> (LibreHU, full logcat, kernel), saved to the phone. Or LibreHU service → Advanced → Diagnostic → export log.<fr>Juste après le problème : appli téléphone → Outils → <strong>Journaux</strong> (LibreHU, logcat complet, noyau), enregistrés sur le téléphone. Ou LibreHU service → Avancé → Diagnostic → exporter le journal.</li>
+  <li bi>Right after the problem: phone app → Tools → <strong>Logs</strong> (LibreHU, full logcat, kernel), saved to the phone. Or LibreHU service → Advanced → Diagnostic → Service log → Export.<fr>Juste après le problème : appli téléphone → Outils → <strong>Journaux</strong> (LibreHU, logcat complet, noyau), enregistrés sur le téléphone. Ou LibreHU service → Avancé → Diagnostic → Journal du service → Exporter.</li>
   <li bi>Open an issue on the app's repository (or ask on <a href="https://discord.gg/aP4JZMavxB">Discord</a>): what you did, what happened, the logs, the app version (shown in LibreHU Apps).<fr>Ouvrir une issue sur le dépôt de l'appli (ou demander sur <a href="https://discord.gg/aP4JZMavxB">Discord</a>) : ce que vous avez fait, ce qui s'est passé, les journaux, la version de l'appli (affichée dans LibreHU Apps).</li>
 </ol>
 
 <h3 id="t-hang" bi>40. When Android hangs<fr>40. Quand Android est bloqué</h3>
-<p bi><strong>Reset SoC</strong> (phone app, or LibreHU service → System → Watchdog card) asks the MCU to power cycle the SoC: it works even when Android no longer responds. <strong>Safe shutdown</strong> mutes, pauses, writes data to disk and tells you when you can turn the ignition off.<fr><strong>Redémarrer le SoC</strong> (appli téléphone, ou LibreHU service → Système → carte Watchdog) demande à la MCU de couper et rallumer le SoC : ça marche même quand Android ne répond plus. <strong>Arrêt sécurisé</strong> coupe le son, met en pause, écrit les données et indique quand couper le contact.</p>
+<p bi><strong>Reset SoC</strong> (phone app, or LibreHU service → System → MCU watchdog card) asks the MCU to power cycle the SoC: it works even when Android no longer responds. <strong>Safe shutdown</strong> mutes, pauses, writes data to disk and tells you when you can turn the ignition off.<fr><strong>Redémarrer le SoC</strong> (appli téléphone, ou LibreHU service → Système → carte Watchdog MCU) demande à la MCU de couper et rallumer le SoC : ça marche même quand Android ne répond plus. <strong>Arrêt sécurisé</strong> coupe le son, met en pause, écrit les données et indique quand couper le contact.</p>
 
 <h3 id="t-port" bi>41. Help port LibreHU to your head unit<fr>41. Aider à porter LibreHU sur votre autoradio</h3>
 <ol class="steps">

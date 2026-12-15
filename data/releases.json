@@ -447,12 +447,12 @@
      "branch": "main",
      "label": null,
      "url": "https://github.com/LibreHU/LibreHU-dashcam-app/releases/download/latest-main/LibreHU-Dashcam-main.apk",
-     "versionCode": 11,
-     "versionName": "30cb257-main",
-     "date": "2026-12-06T14:32:13Z",
+     "versionCode": 12,
+     "versionName": "543850e-main",
+     "date": "2026-12-15T01:13:17Z",
      "size": 4014420,
-     "commit": "30cb25745225537447e1a38a4251645c28846b9d",
-     "summary": "Fix the crash at phone start-up on Android 14+"
+     "commit": "543850ecb6c91f9e4f002d826a1f169f4d934821",
+     "summary": "Racing: peaks text over the full width, reset button below"
     }
    ]
   },

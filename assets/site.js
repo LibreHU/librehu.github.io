@@ -479,15 +479,17 @@
       });
     }).catch(function () {});
   }
+  // A car model: a name, or [English, French] ("all models" of a make).
+  function name(n) { return Array.isArray(n) ? both(n) : esc(n); }
   function renderCanCars(el) {
     getJSON("data/can-web.json").then(function (c) {
       var body = c.rows.map(function (r) {
         return '<tr class="cat"><th colspan="3">' + esc(r.proto) + (r.what ? ' <span class="what">' + both(r.what) + "</span>" : "") + "</th></tr>" +
           r.makes.map(function (m) {
             var names = m[1].map(function (x) {
-              return esc(x[0]) + (x[1] ? ' <span class="ok" title="tried on a car / essayée sur une voiture">✓</span>' : "");
+              return name(x[0]) + (x[1] ? ' <span class="ok" title="tried on a car / essayée sur une voiture">✓</span>' : "");
             }).join(", ");
-            var other = m[3].length ? "<br><small>" + m[3].map(function (x) { return t(x[0] + ": v" + x[1], x[0] + " : v" + x[1]); }).join("; ") + "</small>" : "";
+            var other = m[3].length ? "<br><small>" + m[3].map(function (x) { var n = Array.isArray(x[0]) ? x[0] : [x[0], x[0]]; return t(n[0] + ": v" + x[1], n[1] + " : v" + x[1]); }).join("; ") + "</small>" : "";
             return "<tr><td><strong>" + esc(m[0]) + "</strong></td><td>" + names + '</td><td class="since">v' + esc(m[2]) + other + "</td></tr>";
           }).join("");
       }).join("");

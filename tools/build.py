@@ -349,6 +349,18 @@ def components(rel: dict, conf: dict) -> dict:
     return out
 
 
+# Where a car's model name ends: years (2016, 2010-2017, 2016~2023, Car Info's 102021 or 2008201803 codes,
+# MODELYEAR-2021), now / all, a note in brackets, "compatible" (兼容), "whole range" (全系), a date (9月14日).
+END_OF_MODEL = re.compile(
+    r"^(?:(?:19[5-9]\d|20[0-4]\d)\d?(?:[-~/(].*)?|\d{6,}|(?:now|present|all|[-~])$|modelyear.*|\(.*|兼容.*|compatible.*|全系.*|.*月.*)$",
+    re.IGNORECASE,
+)
+# Model names that look like years (Peugeot 2008…).
+YEAR_LIKE_MODELS = {"1007", "2008", "3008", "4007", "4008", "5008"}
+# Shown for a profile written for every model of a make (a key of its own, last in the list).
+ALL_MODELS = "\uffff"
+
+
 def car_display(name: str, c: dict):
     """(brand, model) shown for a car of a profile ("Renault Clio3 2005-2014, all trims" -> Renault, Clio 3); None
     for the catalogue's placeholders."""
@@ -365,12 +377,28 @@ def car_display(name: str, c: dict):
         if "|" in shown:
             brand, shown = shown.split("|", 1)
         return brand, shown
+    # The model ends at the years or a note (same rule as LibreHU Apps' filters, LibreHU-car-profiles
+    # tools/build_packs.py make_model): "Santafe 20062012" -> Santafe, "Baojun560 MODELYEAR-2015-NOW" -> 560.
+    rest = rest.split()
+    if rest and rest[0].lower() == brand.lower():
+        rest = rest[1:]
+    kept = []
+    for i, w in enumerate(rest):
+        if (i > 0 or w not in YEAR_LIKE_MODELS) and END_OF_MODEL.match(w):
+            break
+        kept.append(w)
+    kept = " ".join(kept).replace("_", " ").split()
+    if not kept:
+        return brand, ALL_MODELS  # "兼容 兼容": the profile is for every model of the make
+    glued = re.sub(r"[^a-z]", "", brand.lower())
+    if len(glued) >= 3 and kept[0].lower().startswith(glued) and len(kept[0]) - len(glued) >= 2:
+        kept[0] = kept[0][len(glued):]
     words = []
-    for w in model.replace("_", " ").split():
+    for w in kept:
         if w.isalpha() and (w.islower() or (w.isupper() and len(w) > 3)):
             w = w[:1].upper() + w[1:].lower()
         words.append(w)
-    return brand, " ".join(words) or model
+    return brand, " ".join(words)
 
 
 def two(en, fr=None) -> list:
@@ -543,8 +571,9 @@ def can_data(can: dict, conf: dict) -> dict:
             for _, v in models:
                 counts[v["since"]] = counts.get(v["since"], 0) + 1
             base = max(counts, key=lambda k: (counts[k], k))
-            out.append([brand, [[n, 1 if v["tried"] else 0] for n, v in models], base,
-                        [[n, v["since"]] for n, v in models if v["since"] != base]])
+            shown = lambda n: two("all models", "tous modèles") if n == ALL_MODELS else n
+            out.append([brand, [[shown(n), 1 if v["tried"] else 0] for n, v in models], base,
+                        [[shown(n), v["since"]] for n, v in models if v["since"] != base]])
         rows.append({"proto": proto, "what": what, "makes": out})
     return {"cars": total, "makes": len(makes), "profiles": len(can["profiles"]), "service": can.get("service", ""),
             "rows": rows}

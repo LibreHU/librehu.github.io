@@ -1,6 +1,7 @@
 // LibreHU site: everything that changes with the releases is read when the page opens, nothing is written in the pages.
 //
-//   data/web.json      downloads (apps, zips), device builds, CAN numbers   (tools/build.py, every hour by the CI)
+//   data/web.json      downloads (apps, zips), device builds, CAN numbers, Discord / Liberapay counts
+//                      (tools/build.py, every hour by the CI)
 //   data/log.json      the changelog                                         (same)
 //   data/can-web.json  cars decoded with a CAN box                           (same)
 //   GitHub API         the device builds (ROMs, TWRP, boot menu), live; the hourly copy above when it cannot be read
@@ -463,6 +464,21 @@
       });
     }).catch(function () {});
   }
+  // Discord members and Liberapay patrons: read by the hourly CI (tools/releases.py), so the browser only talks to GitHub.
+  // A count shows once it is known and above zero.
+  function fillCommunity() {
+    var slots = document.querySelectorAll("[data-community]");
+    if (!slots.length) return;
+    getWeb().then(function (w) {
+      slots.forEach(function (s) {
+        var v = (w.community || {})[s.getAttribute("data-community")];
+        if (!(v > 0)) return;
+        s.textContent = Number(v).toLocaleString(lang() ? "fr" : "en");
+        var wrap = s.closest("[data-community-wrap]");
+        if (wrap) wrap.hidden = false;
+      });
+    }).catch(function () {});
+  }
   function renderCanCars(el) {
     getJSON("data/can-web.json").then(function (c) {
       var body = c.rows.map(function (r) {
@@ -654,6 +670,7 @@
   });
   resolveLinks();
   fillCanNumbers();
+  fillCommunity();
   heroPicker();
   byDevice();
 })();

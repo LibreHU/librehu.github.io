@@ -117,15 +117,25 @@ before drawing: the saved choice (`localStorage`), else the browser's first Fren
 
 ## Discord
 
-The top bar links to the official server (<https://discord.gg/aP4JZMavxB>); the home page shows its member and online
-counts, read from Discord's public invite API in the browser. The server's own widget is disabled on Discord's side:
-enabling it (Server settings → Widget) would allow an embedded member list.
+The top bar links to the official server (<https://discord.gg/aP4JZMavxB>); the home page shows its member count, read
+every hour by `tools/releases.py` from Discord's public invite API (`community` in `data/releases.json`, then
+`data/web.json`): the visitor's browser never contacts Discord. The server's own widget stays off (it would load
+Discord in the page).
 
 ## Donations / Dons
 
 The top bar (Liberapay icon), the home page (« Support the project » card, `#donate`) and the footer link to
-<https://liberapay.com/DokT/donate>; the card shows the patron count as a Shields.io badge. No third-party script is
-loaded (Liberapay's own widgets need JavaScript from liberapay.com). Logo: `assets/liberapay.svg` (Simple Icons, CC0).
+<https://liberapay.com/DokT/donate>; the cards show the patron count (hidden at 0), read every hour from
+<https://liberapay.com/DokT/public.json> like the Discord count. No third-party script, image or request in the pages.
+Logo: `assets/liberapay.svg` (Simple Icons, CC0).
+
+## Privacy / Confidentialité
+
+`legal.html` (footer link): legal notice (non-professional publisher, anonymous as French law allows, LCEN art. 1-1 II;
+host GitHub, Inc.), data (nothing collected; GitHub logs IPs; `api.github.com` called live on a few pages), browser
+storage (`localStorage` choices, `sessionStorage` cache of 15 minutes, no cookie: no consent banner, CNIL exemption for
+interface personalisation), rights, trademarks, licences, accessibility. A new key in browser storage, a new
+third-party host or a form: update that page in the same commit.
 
 ## Licence
 

@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Legal notice and privacy – LibreHU</title>
+<meta name="title-en" content="Legal notice and privacy – LibreHU">
+<meta name="title-fr" content="Mentions légales et confidentialité – LibreHU">
+<meta name="description" content="Who publishes and hosts this site, and what happens to your data: LibreHU collects nothing.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fef7ff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141218" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/roboto-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  // Language and theme before drawing. Language: saved choice, else the browser's first French or English language,
+  // else English. Theme: saved choice (light / dark), else the system's.
+  (function () {
+    var l = null, t = null;
+    try { l = localStorage.getItem("lang"); t = localStorage.getItem("theme"); } catch (e) {}
+    if (l !== "fr" && l !== "en") {
+      l = "en";
+      var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"];
+      for (var i = 0; i < langs.length; i++) {
+        var c = String(langs[i]).toLowerCase().slice(0, 2);
+        if (c === "fr" || c === "en") { l = c; break; }
+      }
+    }
+    document.documentElement.setAttribute("data-lang", l);
+    document.documentElement.lang = l;
+    if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<link rel="stylesheet" href="assets/shapes.css?v=2a7f8e7188">
+<link rel="stylesheet" href="assets/style.css?v=8c7192363d">
+</head>
+<body>
+
+<a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="fr">Aller au contenu</span></a>
+<header class="appbar">
+  <div class="wrap">
+    <button class="icon-btn menu-btn" type="button" aria-controls="drawer" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="sr">Menu</span></button>
+    <a class="brand" href="index.html"><img src="assets/favicon.svg" alt="" width="32" height="32"> LibreHU</a>
+    <nav class="primary" aria-label="Sections">
+      <a class="navlink" href="download.html"><span lang="en">Download</span><span lang="fr">Télécharger</span></a>
+      <a class="navlink" href="lineageos.html"><span lang="en">LineageOS</span><span lang="fr">LineageOS</span></a>
+      <a class="navlink" href="changelog.html"><span lang="en">Changelog</span><span lang="fr">Nouveautés</span></a>
+      <a class="navlink" href="docs.html"><span lang="en">Docs</span><span lang="fr">Docs</span></a>
+      <a class="navlink" href="tutorials.html"><span lang="en">Tutorials</span><span lang="fr">Tutos</span></a>
+      <div class="more">
+        <button class="navlink" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="more-menu"><span lang="en">More</span><span lang="fr">Plus</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <ul class="menu-surface" id="more-menu" hidden>
+        <li><a class="item" href="engine.html"><span lang="en">Engine</span><span lang="fr">Moteur</span></a></li>
+        <li><a class="item" href="developers.html"><span lang="en">Developers</span><span lang="fr">Développeurs</span></a></li>
+        <li><a class="item" href="screenshots/index.html"><span lang="en">Screenshots</span><span lang="fr">Captures</span></a></li>
+        <li><a class="item" href="headunits.html"><span lang="en">Head units</span><span lang="fr">Autoradios</span></a></li>
+        <li><a class="item" href="roadmap.html"><span lang="en">Roadmap</span><span lang="fr">Feuille de route</span></a></li>
+        <li><a class="item" href="thanks.html"><span lang="en">Thanks</span><span lang="fr">Remerciements</span></a></li>
+        </ul>
+      </div>
+    </nav>
+    <div class="seg" role="group" aria-label="Language / Langue"><button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="fr" aria-pressed="false">FR</button></div>
+    <button class="icon-btn theme-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 0 18V3z"/><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="sr"><span lang="en">Dark theme</span><span lang="fr">Thème sombre</span></span></button>
+    <a class="icon-btn liberapay-link" href="https://liberapay.com/DokT/donate" rel="noopener" title="Liberapay"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2.32 0A2.321 2.321 0 0 0 0 2.32v19.36A2.321 2.321 0 0 0 2.32 24h19.36A2.32 2.32 0 0 0 24 21.68V2.32A2.32 2.32 0 0 0 21.68 0zm9.208 3.98l-2.27 9.405a2.953 2.953 0 0 0-.073.539.853.853 0 0 0 .09.432.7.7 0 0 0 .334.302c.157.077.378.126.661.147l-.49 2.008c-.772 0-1.38-.1-1.82-.3-.441-.203-.757-.477-.947-.826a2.391 2.391 0 0 1-.278-1.2c.005-.452.068-.933.188-1.445l2.074-8.67zm3.9 3.888c.61 0 1.135.092 1.576.277.44.185.802.438 1.085.76.283.32.493.696.629 1.126.136.43.204.89.204 1.379v.001c0 .794-.13 1.52-.392 2.179a5.16 5.16 0 0 1-1.086 1.706 4.84 4.84 0 0 1-1.665 1.118c-.648.267-1.353.4-2.114.4-.37 0-.74-.033-1.11-.098l-.735 2.956H9.403l2.71-11.298c.435-.13.934-.248 1.494-.351a10.045 10.045 0 0 1 1.821-.155zm-.31 2.041a4.67 4.67 0 0 0-.98.098l-1.143 4.752c.185.044.413.065.685.065.425 0 .812-.079 1.16-.237a2.556 2.556 0 0 0 .89-.661c.244-.283.435-.623.571-1.02a4.03 4.03 0 0 0 .204-1.315c0-.468-.104-.865-.31-1.192-.207-.326-.566-.49-1.077-.49z"/></svg><span class="sr"><span lang="en">Donate (Liberapay)</span><span lang="fr">Faire un don (Liberapay)</span></span></a>
+    <a class="icon-btn discord-link" href="https://discord.gg/aP4JZMavxB" rel="noopener" title="Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg><span class="sr">Discord</span></a>
+  </div>
+</header>
+<div class="scrim" hidden></div>
+<nav class="drawer" id="drawer" aria-label="Menu" aria-hidden="true">
+  <div class="drawer-head"><a class="brand" href="index.html"><img src="assets/favicon.svg" alt="" width="32" height="32"> LibreHU</a><button class="icon-btn drawer-close" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="sr"><span lang="en">Close the menu</span><span lang="fr">Fermer le menu</span></span></button></div>
+    <a class="navlink" href="download.html"><span lang="en">Download</span><span lang="fr">Télécharger</span></a>
+    <a class="navlink" href="lineageos.html"><span lang="en">LineageOS</span><span lang="fr">LineageOS</span></a>
+    <a class="navlink" href="changelog.html"><span lang="en">Changelog</span><span lang="fr">Nouveautés</span></a>
+    <a class="navlink" href="docs.html"><span lang="en">Docs</span><span lang="fr">Docs</span></a>
+    <a class="navlink" href="tutorials.html"><span lang="en">Tutorials</span><span lang="fr">Tutos</span></a>
+    <a class="navlink" href="engine.html"><span lang="en">Engine</span><span lang="fr">Moteur</span></a>
+    <a class="navlink" href="developers.html"><span lang="en">Developers</span><span lang="fr">Développeurs</span></a>
+    <a class="navlink" href="screenshots/index.html"><span lang="en">Screenshots</span><span lang="fr">Captures</span></a>
+    <a class="navlink" href="headunits.html"><span lang="en">Head units</span><span lang="fr">Autoradios</span></a>
+    <a class="navlink" href="roadmap.html"><span lang="en">Roadmap</span><span lang="fr">Feuille de route</span></a>
+    <a class="navlink" href="thanks.html"><span lang="en">Thanks</span><span lang="fr">Remerciements</span></a>
+  <div class="drawer-foot"><div class="seg" role="group" aria-label="Language / Langue"><button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="fr" aria-pressed="false">FR</button></div></div>
+</nav>
+
+<main id="main" class="wrap doc">
+<aside class="toc">
+  <details open>
+    <summary><span lang="en">Contents</span><span lang="fr">Sommaire</span></summary>
+    <ol>
+      <li><a href="#publisher"><span lang="en">Publisher</span><span lang="fr">Éditeur</span></a></li>
+      <li><a href="#host"><span lang="en">Host</span><span lang="fr">Hébergeur</span></a></li>
+      <li><a href="#data"><span lang="en">Your data</span><span lang="fr">Vos données</span></a></li>
+      <li><a href="#storage"><span lang="en">Kept in your browser</span><span lang="fr">Gardé dans votre navigateur</span></a></li>
+      <li><a href="#rights"><span lang="en">Your rights</span><span lang="fr">Vos droits</span></a></li>
+      <li><a href="#trademarks"><span lang="en">Trademarks</span><span lang="fr">Marques</span></a></li>
+      <li><a href="#licences"><span lang="en">Licences and warranty</span><span lang="fr">Licences et garantie</span></a></li>
+      <li><a href="#accessibility"><span lang="en">Accessibility</span><span lang="fr">Accessibilité</span></a></li>
+    </ol>
+  </details>
+</aside>
+
+<article>
+<h1><span lang="en">Legal notice and privacy</span><span lang="fr">Mentions légales et confidentialité</span></h1>
+<p class="lead"><span lang="en">In short: no account, no cookie, no tracking, no advertising. LibreHU collects nothing about you.</span><span lang="fr">En bref : pas de compte, pas de cookie, pas de pistage, pas de publicité. LibreHU ne collecte rien sur vous.</span></p>
+
+<h2 id="publisher"><span lang="en">Publisher</span><span lang="fr">Éditeur</span></h2>
+<p><span lang="en">This site is published by the LibreHU project: free and open-source software made by volunteers, with no commercial activity. French law lets a non-professional publisher stay anonymous (LCEN, article 1-1 II): the publisher's identity is held by the host and is not shown here.</span><span lang="fr">Ce site est édité par le projet LibreHU : des logiciels libres faits par des bénévoles, sans activité commerciale. La loi permet à un éditeur non professionnel de rester anonyme (LCEN, article 1-1 II) : l'hébergeur détient l'identité de l'éditeur, elle n'est pas affichée ici.</span></p>
+<p><span lang="en">Contact: <a href="mailto:librehu@proton.me">librehu@proton.me</a>, the issues of each <a href="https://github.com/LibreHU">GitHub repository</a>, or the <a href="https://discord.gg/aP4JZMavxB" rel="noopener">Discord server</a>.</span><span lang="fr">Contact : <a href="mailto:librehu@proton.me">librehu@proton.me</a>, les issues de chaque <a href="https://github.com/LibreHU">dépôt GitHub</a> ou le <a href="https://discord.gg/aP4JZMavxB" rel="noopener">serveur Discord</a>.</span></p>
+
+<h2 id="host"><span lang="en">Host</span><span lang="fr">Hébergeur</span></h2>
+<p><span lang="en"><a href="https://docs.github.com/en/pages">GitHub Pages</a>, a service of GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, United States.</span><span lang="fr"><a href="https://docs.github.com/fr/pages">GitHub Pages</a>, service de GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, États-Unis.</span></p>
+
+<h2 id="data"><span lang="en">Your data</span><span lang="fr">Vos données</span></h2>
+<ul>
+  <li><span lang="en"><strong>LibreHU</strong> has no account, no form, no cookie, no audience measurement and no advertising. It receives no data about you.</span><span lang="fr"><strong>LibreHU</strong> n'a ni compte, ni formulaire, ni cookie, ni mesure d'audience, ni publicité. Il ne reçoit aucune donnée sur vous.</span></li>
+  <li><span lang="en"><strong>The host</strong>: GitHub records the IP address of each visitor, for security (<a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub Pages, data collection</a>). GitHub is responsible for this record: see the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a>.</span><span lang="fr"><strong>L'hébergeur</strong> : GitHub enregistre l'adresse IP de chaque visiteur, pour la sécurité (<a href="https://docs.github.com/fr/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub Pages, collecte de données</a>). GitHub est responsable de cet enregistrement : voir la <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement">déclaration de confidentialité de GitHub</a>.</span></li>
+  <li><span lang="en"><strong>Latest builds</strong>: the Home, Download, LineageOS and Tutorials pages ask GitHub for the latest builds, straight from your browser (<code>api.github.com</code>). GitHub then sees your IP address, as when it hosts the page. If GitHub does not answer, the page shows the copy this site refreshes every hour.</span><span lang="fr"><strong>Derniers builds</strong> : les pages Accueil, Télécharger, LineageOS et Tutos demandent les derniers builds à GitHub, directement depuis votre navigateur (<code>api.github.com</code>). GitHub voit alors votre adresse IP, comme quand il héberge la page. Si GitHub ne répond pas, la page montre la copie que ce site met à jour toutes les heures.</span></li>
+  <li><span lang="en"><strong>Downloads</strong> come from GitHub's servers, only when you click them.</span><span lang="fr"><strong>Les téléchargements</strong> viennent des serveurs de GitHub, seulement quand vous cliquez.</span></li>
+  <li><span lang="en"><strong>Other sites</strong> (Discord, Liberapay, forums, manufacturers…) are only contacted when you click a link; their own rules then apply. The Discord and Liberapay numbers on this site are read by the hourly update, not by your browser.</span><span lang="fr"><strong>Les autres sites</strong> (Discord, Liberapay, forums, fabricants…) ne sont contactés que si vous cliquez sur un lien ; leurs propres règles s'appliquent alors. Les chiffres Discord et Liberapay de ce site sont lus par la mise à jour horaire, pas par votre navigateur.</span></li>
+  <li><span lang="en"><strong>Donations</strong> go through <a href="https://liberapay.com/about/privacy">Liberapay</a>, which handles the payment. A donor appears on the <a href="thanks.html">Thanks</a> page only if they agree.</span><span lang="fr"><strong>Les dons</strong> passent par <a href="https://liberapay.com/about/privacy">Liberapay</a>, qui gère le paiement. Un donateur n'apparaît sur la page <a href="thanks.html">Remerciements</a> que s'il est d'accord.</span></li>
+</ul>
+
+<h2 id="storage"><span lang="en">Kept in your browser</span><span lang="fr">Gardé dans votre navigateur</span></h2>
+<p><span lang="en">No cookie. The site keeps only your choices, in your browser's storage on your device. They are never sent anywhere.</span><span lang="fr">Aucun cookie. Le site garde seulement vos choix, dans le stockage de votre navigateur, sur votre appareil. Ils ne sont jamais envoyés nulle part.</span></p>
+<div class="table" tabindex="0" role="region" aria-label="Table / Tableau: Kept in your browser">
+  <table>
+    <thead><tr><th lang="en">Entry</th><th lang="fr">Entrée</th><th lang="en">What for</th><th lang="fr">À quoi ça sert</th><th lang="en">How long</th><th lang="fr">Durée</th></tr></thead>
+    <tbody>
+      <tr><td><code>lang</code>, <code>theme</code></td><td><span lang="en">Language, light or dark theme</span><span lang="fr">Langue, thème clair ou sombre</span></td><td><span lang="en">Until you clear it</span><span lang="fr">Jusqu'à ce que vous l'effaciez</span></td></tr>
+      <tr><td><code>device</code>, <code>edition</code>, <code>check-device</code>, <code>build-group:…</code></td><td><span lang="en">Your head unit and the choices made on the Download, LineageOS and Tutorials pages</span><span lang="fr">Votre autoradio et les choix faits sur les pages Télécharger, LineageOS et Tutos</span></td><td><span lang="en">Until you clear it</span><span lang="fr">Jusqu'à ce que vous l'effaciez</span></td></tr>
+      <tr><td><code>gh-releases:…</code></td><td><span lang="en">Copy of the GitHub build list, so that GitHub is not asked again on every page</span><span lang="fr">Copie de la liste des builds de GitHub, pour ne pas la redemander à chaque page</span></td><td><span lang="en">15 minutes, erased when the tab closes</span><span lang="fr">15 minutes, effacée à la fermeture de l'onglet</span></td></tr>
+    </tbody>
+  </table>
+</div>
+<p><span lang="en">They only personalise the site. The French data protection authority exempts this use from consent (<a href="https://www.cnil.fr/fr/cookies-comment-mettre-mon-site-web-en-conformite">CNIL</a>): no banner needed. To clear them: your browser's settings, data of the site <code>librehu.github.io</code>.</span><span lang="fr">Ils servent seulement à personnaliser le site. La CNIL exempte cet usage de consentement (<a href="https://www.cnil.fr/fr/cookies-comment-mettre-mon-site-web-en-conformite">CNIL</a>) : pas de bandeau. Pour les effacer : réglages du navigateur, données du site <code>librehu.github.io</code>.</span></p>
+
+<h2 id="rights"><span lang="en">Your rights</span><span lang="fr">Vos droits</span></h2>
+<p><span lang="en">The GDPR gives you rights over the data about you: access, correction, deletion, objection. LibreHU holds none. For GitHub's records, ask GitHub (privacy statement above). You can also complain to the <a href="https://www.cnil.fr/fr/plaintes">CNIL</a> or to the data protection authority of your country.</span><span lang="fr">Le RGPD vous donne des droits sur les données qui vous concernent : accès, rectification, effacement, opposition. LibreHU n'en détient aucune. Pour les enregistrements de GitHub, adressez-vous à GitHub (déclaration de confidentialité plus haut). Vous pouvez aussi saisir la <a href="https://www.cnil.fr/fr/plaintes">CNIL</a> ou l'autorité de protection des données de votre pays.</span></p>
+
+<h2 id="trademarks"><span lang="en">Trademarks</span><span lang="fr">Marques</span></h2>
+<p><span lang="en">Jancar, Autochips, MediaTek, Android, Android Auto, Google, Apple, CarPlay, LineageOS, TWRP and the other names cited belong to their owners. They are used only to say what LibreHU works with. LibreHU is not linked to these companies or projects, and is not endorsed by them.</span><span lang="fr">Jancar, Autochips, MediaTek, Android, Android Auto, Google, Apple, CarPlay, LineageOS, TWRP et les autres noms cités appartiennent à leurs propriétaires. Ils servent seulement à dire avec quoi LibreHU fonctionne. LibreHU n'a aucun lien avec ces sociétés ou projets, qui ne l'approuvent pas.</span></p>
+
+<h2 id="licences"><span lang="en">Licences and warranty</span><span lang="fr">Licences et garantie</span></h2>
+<p><span lang="en">Code, site and car profiles: licences listed on the <a href="developers.html#licences">Developers</a> page (this site: CC BY-SA 4.0).</span><span lang="fr">Code, site et fiches voitures : licences listées sur la page <a href="developers.html#licences">Développeurs</a> (ce site : CC BY-SA 4.0).</span></p>
+<p><span lang="en">Everything is provided as is, without warranty. Flashing a head unit can make it unusable: back it up first (<a href="tutorials.html#t-backup">tutorial 5</a>), then follow the tutorials step by step.</span><span lang="fr">Tout est fourni tel quel, sans garantie. Flasher un autoradio peut le rendre inutilisable : sauvegardez-le d'abord (<a href="tutorials.html#t-backup">tuto 5</a>), puis suivez les tutos pas à pas.</span></p>
+
+<h2 id="accessibility"><span lang="en">Accessibility</span><span lang="fr">Accessibilité</span></h2>
+<p><span lang="en">The site aims at WCAG 2.2 level AA. Each change is checked with axe (0 error), with the keyboard, in both themes and with reduced motion. A problem? Report it on <a href="https://github.com/LibreHU/librehu.github.io/issues">GitHub</a> or Discord.</span><span lang="fr">Le site vise le niveau AA des WCAG 2.2. Chaque changement est vérifié avec axe (0 erreur), au clavier, dans les deux thèmes et avec les animations réduites. Un problème ? Signalez-le sur <a href="https://github.com/LibreHU/librehu.github.io/issues">GitHub</a> ou Discord.</span></p>
+</article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><span lang="en">LibreHU — independent project, not affiliated with Jancar, Autochips, Google or Apple.</span><span lang="fr">LibreHU — projet indépendant, sans lien avec Jancar, Autochips, Google ou Apple.</span></p>
+    <nav aria-label="Links / Liens">
+      <a href="https://github.com/LibreHU">GitHub</a>
+      <a href="https://discord.gg/aP4JZMavxB">Discord</a>
+      <a href="mailto:librehu@proton.me">Contact</a>
+      <a href="https://liberapay.com/DokT/donate"><span lang="en">Donate</span><span lang="fr">Faire un don</span></a>
+      <a href="docs.html">Docs</a>
+      <a href="tutorials.html"><span lang="en">Tutorials</span><span lang="fr">Tutos</span></a>
+      <a href="developers.html"><span lang="en">Developers</span><span lang="fr">Développeurs</span></a>
+      <a href="thanks.html"><span lang="en">Thanks</span><span lang="fr">Remerciements</span></a>
+      <a href="developers.html#licences">Licence</a>
+      <a href="legal.html"><span lang="en">Legal notice and privacy</span><span lang="fr">Mentions légales et confidentialité</span></a>
+    </nav>
+  </div>
+</footer>
+
+<script src="assets/lang.js?v=5a2b5062e9"></script>
+<script src="assets/site.js?v=13f617c6a7"></script>
+</body>
+</html>
+

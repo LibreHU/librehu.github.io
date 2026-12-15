@@ -146,7 +146,8 @@ def foot(up: str) -> str:
              ("mailto:librehu@proton.me", "Contact", "Contact"), (LIBERAPAY, "Donate", "Faire un don"),
              (f"{up}docs.html", "Docs", "Docs"), (f"{up}tutorials.html", "Tutorials", "Tutos"),
              (f"{up}developers.html", "Developers", "Développeurs"), (f"{up}thanks.html", "Thanks", "Remerciements"),
-             (f"{up}developers.html#licences", "Licence", "Licence")]
+             (f"{up}developers.html#licences", "Licence", "Licence"),
+             (f"{up}legal.html", "Legal notice and privacy", "Mentions légales et confidentialité")]
     nav = "\n      ".join(f'<a href="{h}">{both(en, fr)}</a>' for h, en, fr in links)
     return f"""
 <footer>
@@ -578,6 +579,7 @@ def web_data() -> None:
         "builds": builds_data(rel, log, conf),
         "can": can_numbers(can),
         "status": conf.get("status", {}),
+        "community": rel.get("community", {}),
         "files": {k: {"url": v["url"], "size": v["size"], "date": v["date"][:10]}
                   for k, v in sorted((rel.get("files") or {}).items())},
     })

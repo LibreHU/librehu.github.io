@@ -433,10 +433,28 @@ def rom_builds() -> list:
     return sorted(out, key=lambda b: b["date"], reverse=True)
 
 
+def community(old: dict) -> dict:
+    """Discord members and Liberapay patrons, read here every hour so that the visitors' browsers never contact
+    Discord or Liberapay (privacy: the pages only talk to GitHub). A count that cannot be read keeps its last value."""
+    out = dict(old or {})
+    for key, url, field in (("discord_members", "https://discord.com/api/v10/invites/aP4JZMavxB?with_counts=true",
+                             "approximate_member_count"),
+                            ("liberapay_patrons", "https://liberapay.com/DokT/public.json", "npatrons")):
+        try:
+            value = (json.loads(get(url) or "null") or {}).get(field)
+            if isinstance(value, int):
+                out[key] = value
+        except Exception as e:  # noqa: BLE001
+            print(f"warning: {key}: {e}")
+    return out
+
+
 def main() -> None:
     DATA.mkdir(exist_ok=True)
+    old_rel = DATA / "releases.json"
+    old_rel = json.loads(old_rel.read_text(encoding="utf-8")) if old_rel.exists() else {}
     releases = {"apps": apps(), "zips": zips(), "twrp": twrp_builds(), "builds": builds(), "roms": rom_builds(),
-                "files": files()}
+                "files": files(), "community": community(old_rel.get("community"))}
     path = DATA / "changelog.json"
     old = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
     state = {"cursors": old.get("cursors", {}), "seeded": old.get("seeded", [])}

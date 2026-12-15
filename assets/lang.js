@@ -1,4 +1,4 @@
-// Top app bar and page chrome: language, theme, "More" menu, navigation drawer, Discord counts, contents of long pages.
+// Top app bar and page chrome: language, theme, "More" menu, navigation drawer, contents of long pages.
 // The language and theme are chosen in the page's <head> (before drawing) and kept in localStorage.
 (function () {
   var html = document.documentElement;
@@ -121,25 +121,6 @@
     });
   }
 })();
-
-// Discord: member and online counts from the public invite (shown only when the request works).
-(function () {
-  var slots = document.querySelectorAll("[data-discord]");
-  if (!slots.length || !window.fetch) return;
-  fetch("https://discord.com/api/v10/invites/aP4JZMavxB?with_counts=true")
-    .then(function (r) { return r.ok ? r.json() : null; })
-    .then(function (d) {
-      if (!d || d.approximate_member_count == null) return;
-      slots.forEach(function (el) {
-        var v = el.dataset.discord === "online" ? d.approximate_presence_count : d.approximate_member_count;
-        el.textContent = String(v);
-        var wrap = el.closest("[data-discord-counts]");
-        if (wrap) wrap.hidden = false;
-      });
-    })
-    .catch(function () {});
-})();
-
 // Contents of long pages: folded on small screens, folded again after following a link; the section on screen marked.
 (function () {
   var toc = document.querySelector(".toc details");

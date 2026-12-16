@@ -1046,6 +1046,15 @@
  },
  "twrp": [
   {
+   "component": "twrp-8227l",
+   "tag": "twrp-8227l-build-16",
+   "version": "b16",
+   "stable": false,
+   "date": "2026-12-16T19:59:37Z",
+   "commit": "1db2a89f7d2576d305148db41437b0dc85721853",
+   "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/tag/twrp-8227l-build-16"
+  },
+  {
    "component": "twrp",
    "tag": "twrp-build-22",
    "version": "b22",
@@ -1290,6 +1299,72 @@
   }
  ],
  "builds": [
+  {
+   "source": "twrp-jcac10003",
+   "version": "",
+   "tag": "twrp-8227l-build-16",
+   "name": "TWRP JCAC10003 (AC8227L) - build 16",
+   "pre": true,
+   "date": "2026-12-16T19:59:37Z",
+   "commit": "1db2a89f7d2576d305148db41437b0dc85721853",
+   "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/tag/twrp-8227l-build-16",
+   "body": "Branche TWRP, commit 1db2a89f7d2576d305148db41437b0dc85721853. Version affichée par TWRP : 8227L-b16-1db2a89.\nTWRP pour Jancar JCAC10003 (Autochips AC8227L, 1024 x 600), manifeste omni twrp-9.0,\nDeux images, même TWRP :\n- `twrp_8227l.img` : noyau stock V1.1.21R7 (3.18.79, 07/05/2024), celui de l'unité JCAC10003 ;\n- `twrp_8227l_librehu_kernel.img` : noyau LibreHU AC8227L r78-3da995cfb (latest-main), qui démarre\n  Android depuis RECOVERY avec écran et tactile sur la JCAC10003 ; `clk_ignore_unused` en plus.\nAjouts repris du TWRP UJC201 : MCU Jancar sur /dev/ttyMT1 (`/sbin/jacfix` : ACC, version, horloge,\ntouches de façade et molette avec la table apprise par Jancar sur la JCAC10003, touches au volant\napprises par `wheelkeys learn` -> navigation aux touches), ligne d'état CPU + état du véhicule à droite,\nfenêtres, menus Advanced (tableau de bord véhicule / MCU, infos MCU, touches, USB hôte / PC), textes en\n19 langues, navigation au clavier USB, entrée « System Image », `getprop ro.librehu.twrp`.\n\nNON TESTÉ SUR UNE UNITÉ. Avant de flasher :\n- sauvegarder la partition RECOVERY (SP Flash Tool, onglet Readback uniquement) ;\n- image sans signature Jancar : le LK peut la refuser si sa politique vérifie le recovery (écran rouge) ;\n  le démarrage normal reste intact. Une TWRP non signée a démarré depuis RECOVERY sur une autre AC8227L\n  (pas une Jancar), pas encore essayé sur une JCAC10003.\n- /init, init.rc et ueventd.rc du recovery stock V1.1.21R7 (l'init de TWRP bloque au coldboot avec le\n  noyau stock 3.18 sur une AC8227L).\nFlash : SP Flash Tool, onglet Download, cocher SEULEMENT « RECOVERY » (jamais Format All / Firmware Upgrade),\nou depuis Android root avec `dd` après `echo 0 > /sys/kernel/debug/mmc0/sw_wp_en` (protection d'écriture\nAutochips, la remettre à 1 ensuite) : voir docs/RECOVERY.md.",
+   "assets": [
+    {
+     "name": "SHA256SUMS",
+     "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/download/twrp-8227l-build-16/SHA256SUMS",
+     "size": 177
+    },
+    {
+     "name": "twrp_8227l.img",
+     "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/download/twrp-8227l-build-16/twrp_8227l.img",
+     "size": 15259648
+    },
+    {
+     "name": "twrp_8227l_librehu_kernel.img",
+     "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/download/twrp-8227l-build-16/twrp_8227l_librehu_kernel.img",
+     "size": 15423488
+    }
+   ]
+  },
+  {
+   "source": "bootmenu-jcac10003",
+   "version": "",
+   "tag": "bootmenu-8227l-4",
+   "name": "Boot menu AC8227L 4",
+   "pre": true,
+   "date": "2026-12-16T19:44:00Z",
+   "commit": "1db2a89f7d2576d305148db41437b0dc85721853",
+   "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/tag/bootmenu-8227l-4",
+   "body": "Branche TWRP, commit 1db2a89f7.\nNoyau et ramdisk **stock** JCAC10003-OC2-V1.1.21R7 (unité JCAC10003), menu de démarrage\nTWRP / Android / Fastboot en /init (Android automatique au bout de 3 s).\n\nNON TESTÉ SUR UNE UNITÉ.\n- `boot_stock_v1.1.21r7.img` : l'image stock telle quelle (avec sa signature) : retour arrière.\n- `boot_stock_v1.1.21r7_bootmenu.img` : la même avec le menu. **Pas de signature** : un LK verrouillé qui\n  vérifie l'image la refusera ; reflasher alors `boot_stock_v1.1.21r7.img` (SP Flash Tool, onglet Download,\n  seulement BOOTIMG, jamais Format All ni Firmware Upgrade).\n- TWRP = `boot-recovery` dans MISC (démarre la partition RECOVERY) ; Fastboot = `bootonce-bootloader`\n  dans MISC (LK modifié seulement). Sortir de fastboot : `fastboot continue` (tools/bootmenu/README.md).\n- Le menu se teste d'abord dans TWRP (`/sbin/bootmenu` dans les builds TWRP récents) :\n  `adb shell /sbin/bootmenu --test`.",
+   "assets": [
+    {
+     "name": "bootmenu",
+     "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/download/bootmenu-8227l-4/bootmenu",
+     "size": 198024
+    },
+    {
+     "name": "bootmenu.png",
+     "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/download/bootmenu-8227l-4/bootmenu.png",
+     "size": 39240
+    },
+    {
+     "name": "boot_stock_v1.1.21r7.img",
+     "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/download/bootmenu-8227l-4/boot_stock_v1.1.21r7.img",
+     "size": 6998272
+    },
+    {
+     "name": "boot_stock_v1.1.21r7_bootmenu.img",
+     "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/download/bootmenu-8227l-4/boot_stock_v1.1.21r7_bootmenu.img",
+     "size": 16777216
+    },
+    {
+     "name": "SHA256SUMS",
+     "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/download/bootmenu-8227l-4/SHA256SUMS",
+     "size": 345
+    }
+   ]
+  },
   {
    "source": "rom-ujc201",
    "version": "17.1",
@@ -1709,29 +1784,6 @@
      "name": "SHA256SUMS",
      "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/download/bootmenu-8227l-3/SHA256SUMS",
      "size": 345
-    }
-   ]
-  },
-  {
-   "source": "twrp-jcac10003",
-   "version": "",
-   "tag": "twrp-8227l-build-6",
-   "name": "TWRP JCAC10003 (AC8227L) - build 6",
-   "pre": true,
-   "date": "2026-12-08T10:40:15Z",
-   "commit": "074fdc85422cdde536a37ca006e4a0098c0c799f",
-   "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/tag/twrp-8227l-build-6",
-   "body": "Branche TWRP, commit 074fdc85422cdde536a37ca006e4a0098c0c799f. Version affichée par TWRP : 8227L-b6-074fdc8.\nTWRP pour Jancar JCAC10003 (Autochips AC8227L, 1024 x 600), manifeste omni twrp-9.0,\nnoyau stock V1.1.21R7 (3.18.79, 07/05/2024), celui de l'unité JCAC10003.\n\nNON TESTÉ SUR UNE UNITÉ. Avant de flasher :\n- sauvegarder la partition RECOVERY (SP Flash Tool, onglet Readback uniquement) ;\n- image sans signature Jancar : le LK peut la refuser si sa politique vérifie le recovery (écran rouge) ;\n  le démarrage normal reste intact. Une TWRP non signée a démarré depuis RECOVERY sur une autre AC8227L\n  (pas une Jancar), pas encore essayé sur une JCAC10003.\n- /init, init.rc et ueventd.rc du recovery stock V1.1.21R7 (l'init de TWRP bloque au coldboot avec le\n  noyau stock 3.18 sur une AC8227L).\nFlash : SP Flash Tool, onglet Download, cocher SEULEMENT « RECOVERY » (jamais Format All / Firmware Upgrade),\nou depuis Android root avec `dd` après `echo 0 > /sys/kernel/debug/mmc0/sw_wp_en` (protection d'écriture\nAutochips, la remettre à 1 ensuite) : voir docs/RECOVERY.md.",
-   "assets": [
-    {
-     "name": "SHA256SUMS",
-     "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/download/twrp-8227l-build-6/SHA256SUMS",
-     "size": 81
-    },
-    {
-     "name": "twrp_8227l.img",
-     "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/download/twrp-8227l-build-6/twrp_8227l.img",
-     "size": 15208448
     }
    ]
   },

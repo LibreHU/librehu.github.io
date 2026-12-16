@@ -27,7 +27,7 @@
   "LibreHU/LibreHU-widget-app@main": "2026-12-01T14:27:11Z",
   "LibreHU/LibreHU-xcertplay-app@master": "2026-12-05T18:42:07Z",
   "LibreHU/MCU-tools-app@main": "2026-12-01T14:27:49Z",
-  "LibreHU/android_device_alps_8227l_demo@TWRP": "2026-12-16T13:55:11Z",
+  "LibreHU/android_device_alps_8227l_demo@TWRP": "2026-12-16T19:42:48Z",
   "LibreHU/android_device_alps_8227l_demo@lineage-15.1": "2026-12-16T13:55:27Z",
   "LibreHU/android_device_alps_8227l_demo@lineage-16.0": "2026-12-16T13:55:13Z",
   "LibreHU/android_device_alps_8227l_demo@lineage-17.1": "2026-12-14T12:17:13Z",
@@ -36,7 +36,7 @@
   "LibreHU/android_device_alps_ac8257_demo@lineage-17.1": "2026-12-14T12:15:22Z",
   "LibreHU/android_device_alps_ac8257_demo@twrp": "2026-12-14T12:15:42Z",
   "LibreHU/android_kernel_autochips_AC8227L@ac8257-parity": "2026-12-13T02:15:31Z",
-  "LibreHU/android_kernel_autochips_AC8227L@main": "2026-12-16T13:58:19Z",
+  "LibreHU/android_kernel_autochips_AC8227L@main": "2026-12-16T19:37:23Z",
   "LibreHU/android_kernel_autochips_ac8257_4.9@LibreHU-main": "2026-11-17T17:01:49Z",
   "LibreHU/android_kernel_autochips_ac8257_4.9@connectivity-builtin": "2026-11-17T17:01:54Z",
   "LibreHU/android_kernel_autochips_ac8257_4.9@experimental-4.19.325": "2026-11-24T22:27:47Z",
@@ -47,6 +47,9 @@
   "events"
  ],
  "entries": [
+{"c":"twrp-8227l","d":"2026-12-16T19:59:37Z","id":"twrp:twrp-8227l-build-16","k":"release","stable":false,"u":"https://github.com/LibreHU/android_device_alps_8227l_demo/releases/tag/twrp-8227l-build-16","v":"b16"},
+{"a":"2026-12-16T19:42:48Z","b":["TWRP"],"c":"twrp-8227l","d":"2026-12-16T19:42:48Z","k":"commit","m":"twrp: portrait MIPI panels mounted sideways (720x1280, 800x1280), as on the UJC201","s":"1db2a89f7d2576d305148db41437b0dc85721853","u":"https://github.com/LibreHU/android_device_alps_8227l_demo/commit/1db2a89f7d2576d305148db41437b0dc85721853"},
+{"a":"2026-12-16T19:37:23Z","b":["main"],"c":"kernel-8227l","d":"2026-12-16T19:37:23Z","k":"commit","m":"lcm: MetaZone MIPI DSI panel driver (stock nt35532_fhd_dsi_vdo_truly)","s":"3da995cfb7e000963623ac73470c4cb8929495eb","u":"https://github.com/LibreHU/android_kernel_autochips_AC8227L/commit/3da995cfb7e000963623ac73470c4cb8929495eb"},
 {"a":"2026-12-16T13:58:19Z","b":["main"],"c":"kernel-8227l","d":"2026-12-16T13:58:19Z","k":"commit","m":"docs: MISSING wording","s":"c211e18b47406709ed56ff8ad65d1404c9951f7d","u":"https://github.com/LibreHU/android_kernel_autochips_AC8227L/commit/c211e18b47406709ed56ff8ad65d1404c9951f7d"},
 {"a":"2026-12-16T13:58:10Z","b":["main"],"c":"kernel-8227l","d":"2026-12-16T13:58:10Z","k":"commit","m":"docs: what the AC8227L kernel still lacks after the Jancar AC8257 fixes","s":"fa4bb29c13b12ebc5dc44b0502ae81c31cdb2ae0","u":"https://github.com/LibreHU/android_kernel_autochips_AC8227L/commit/fa4bb29c13b12ebc5dc44b0502ae81c31cdb2ae0"},
 {"a":"2026-12-16T13:55:27Z","b":["lineage-15.1"],"c":"lineage-8227l","d":"2026-12-16T13:55:27Z","k":"commit","m":"scatter: preloader and pgpt not writable; tested-units warning and Write Memory restore","s":"1ce834f8502076b150f65a4d375e402e8a5d9f2b","u":"https://github.com/LibreHU/android_device_alps_8227l_demo/commit/1ce834f8502076b150f65a4d375e402e8a5d9f2b"},

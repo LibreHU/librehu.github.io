@@ -13,7 +13,7 @@
   "LibreHU/LibreHU-OTA-app@main": "2026-12-15T00:47:57Z",
   "LibreHU/LibreHU-ViPER4Android-app@librehu-service": "2026-11-12T14:28:30Z",
   "LibreHU/LibreHU-bridge-app@main": "2026-12-13T12:49:45Z",
-  "LibreHU/LibreHU-dashcam-app@main": "2026-12-15T01:10:25Z",
+  "LibreHU/LibreHU-dashcam-app@main": "2026-12-15T01:29:05Z",
   "LibreHU/LibreHU-dialer-app@ivi": "2026-12-04T21:45:19Z",
   "LibreHU/LibreHU-dialer-app@librehu-service": "2026-12-04T21:45:19Z",
   "LibreHU/LibreHU-dialer-app@main": "2026-12-01T14:27:00Z",
@@ -41,12 +41,17 @@
   "LibreHU/android_kernel_autochips_ac8257_4.9@connectivity-builtin": "2026-11-17T17:01:54Z",
   "LibreHU/android_kernel_autochips_ac8257_4.9@experimental-4.19.325": "2026-11-24T22:27:47Z",
   "LibreHU/android_kernel_autochips_ac8257_4.9@rc-4.19.325": "2026-12-01T10:06:19Z",
-  "LibreHU/android_kernel_autochips_ac8257_4.9@stable-4.9.337": "2026-12-01T10:09:02Z"
+  "LibreHU/android_kernel_autochips_ac8257_4.9@stable-4.9.337": "2026-12-15T10:36:58Z"
  },
  "seeded": [
   "events"
  ],
  "entries": [
+{"a":"2026-12-15T10:36:58Z","b":["stable-4.9.337"],"c":"kernel","d":"2026-12-15T10:36:58Z","k":"commit","m":"docs(touch): ILITEK V3 3.0.7 source, Sitronix register map cross-check","s":"3f67ed302bffed2c660d533faff504a812b04ca2","u":"https://github.com/LibreHU/android_kernel_autochips_ac8257_4.9/commit/3f67ed302bffed2c660d533faff504a812b04ca2"},
+{"a":"2026-12-15T10:32:33Z","b":["stable-4.9.337"],"c":"kernel","d":"2026-12-15T10:32:33Z","k":"commit","m":"docs(touch): public sources for Synaptics TCM2 / DSX, Jadard protocol","s":"5b19e4c7e8d17e74b9524cef79a2f5314e334a59","u":"https://github.com/LibreHU/android_kernel_autochips_ac8257_4.9/commit/5b19e4c7e8d17e74b9524cef79a2f5314e334a59"},
+{"a":"2026-12-15T09:40:47Z","b":["stable-4.9.337"],"c":"kernel","d":"2026-12-15T09:40:47Z","k":"commit","m":"docs(touch): document Sitronix ST7123 protocol from espp and stock #72","s":"c3c074ba3ceaaee4a2739c2485bad8a683e49e2f","u":"https://github.com/LibreHU/android_kernel_autochips_ac8257_4.9/commit/c3c074ba3ceaaee4a2739c2485bad8a683e49e2f"},
+{"a":"2026-12-15T09:34:08Z","b":["stable-4.9.337"],"c":"kernel","d":"2026-12-15T09:34:08Z","k":"commit","m":"docs: touch drivers of the stock #72 kernel measured against public sources","s":"45becb018309405a32a1006a29ab71989a06ed16","u":"https://github.com/LibreHU/android_kernel_autochips_ac8257_4.9/commit/45becb018309405a32a1006a29ab71989a06ed16"},
+{"a":"2026-12-15T09:01:32Z","b":["stable-4.9.337"],"c":"kernel","d":"2026-12-15T09:01:32Z","k":"commit","m":"docs: touch drivers still missing, leads from a 2024 stock kernel and Samsung sources","s":"477df481f16084cddb65037c905d286c8abd39a5","u":"https://github.com/LibreHU/android_kernel_autochips_ac8257_4.9/commit/477df481f16084cddb65037c905d286c8abd39a5"},
 {"c":"dashcam","d":"2026-12-15T01:13:17Z","id":"app:dashcam:main:12","k":"release","n":"543850e-main","u":"https://github.com/LibreHU/LibreHU-dashcam-app/releases/download/latest-main/LibreHU-Dashcam-main.apk","v":12},
 {"a":"2026-12-15T01:10:25Z","b":["main"],"c":"dashcam","d":"2026-12-15T01:10:25Z","k":"commit","m":"Racing: peaks text over the full width, reset button below","s":"543850ecb6c91f9e4f002d826a1f169f4d934821","u":"https://github.com/LibreHU/LibreHU-dashcam-app/commit/543850ecb6c91f9e4f002d826a1f169f4d934821"},
 {"a":"2026-12-15T00:53:01Z","b":["main"],"c":"zips","d":"2026-12-15T00:53:01Z","k":"commit","m":"categories: LibreHU kernel 4.9.337 first, 4.9.117 marked as old","s":"83e0a64ea814ed39981011d0e90f1437b9162c38","u":"https://github.com/LibreHU/LibreHU-flashablesZips/commit/83e0a64ea814ed39981011d0e90f1437b9162c38"},

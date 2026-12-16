@@ -248,7 +248,7 @@
     {"repo": "LibreHU/LibreHU-car-profiles", "what": ["car profiles for CAN boxes (packs read by LibreHU Apps)", "profils de voitures pour boîtiers CAN (paquets lus par LibreHU Apps)"], "branches": ["main"]}
   ],
   "thanks": {
-    "_": "thanks.html, drawn by tools/build.py at build time ({{thanks}}). A person or a donor is listed only with their agreement (gserra: confirmed by the user on 14/12/2026, \"R8 ok\"). done / tags / credit: [English, French], HTML allowed.",
+    "_": "thanks.html, drawn by tools/build.py at build time ({{thanks}}). A person or a donor is listed only with their agreement (gserra: confirmed by the user on 14/12/2026, \"R8 ok\"; explosive0379: asked by the user on 16/12/2026). done / tags / credit: [English, French], HTML allowed.",
     "people": [
       {
         "id": "reoauin",
@@ -385,6 +385,44 @@
           [
             "<strong>LineageOS 17.1 tests</strong> in the car: Android Auto, Bluetooth OBD adapters, 5 GHz Wi-Fi.",
             "<strong>Essais de LineageOS 17.1</strong> en voiture : Android Auto, adaptateurs OBD Bluetooth, Wi-Fi 5 GHz."
+          ]
+        ]
+      },
+      {
+        "id": "explosive0379",
+        "letter": "E",
+        "name": "explosive0379",
+        "handle": "@explosive0379",
+        "tags": [
+          [
+            "Tester",
+            "Testeur"
+          ],
+          [
+            "AC8227L, 1280 × 720 screen",
+            "AC8227L, écran 1280 × 720"
+          ],
+          [
+            "Logs and backups",
+            "Journaux et sauvegardes"
+          ],
+          [
+            "Bug reports",
+            "Rapports de bugs"
+          ]
+        ],
+        "done": [
+          [
+            "<strong>First AC8227L board with a 1280 × 720 screen</strong> (JAC_8229C2, the same portrait panel as the UJC201, mounted sideways): full backup of the unit and logs as root. They showed that this screen is a MIPI panel set up from the unit's MetaZone, which the LibreHU 8227L kernel did not drive.",
+            "<strong>Première carte AC8227L à écran 1280 × 720</strong> (JAC_8229C2, la même dalle portrait que l'UJC201, montée de côté) : sauvegarde complète de l'autoradio et journaux en root. Ils ont montré que cet écran est une dalle MIPI réglée par la MetaZone de l'unité, que le noyau LibreHU 8227L ne savait pas piloter."
+          ],
+          [
+            "<strong>MIPI screen driver</strong>: tried the LibreHU 8227L kernel r78 with the unit's own V1.1.80R6 boot files and the boot menu: <strong>the screen works</strong> (16/12/2026). Also reported the deeper blacks of the LibreHU kernel, which led to the Jancar picture settings found missing in the kernel.",
+            "<strong>Pilote d'écran MIPI</strong> : a essayé le noyau LibreHU 8227L r78 avec les fichiers de démarrage V1.1.80R6 de son autoradio et le menu de démarrage : <strong>l'écran marche</strong> (16/12/2026). A aussi signalé les noirs plus profonds du noyau LibreHU, ce qui a fait trouver les réglages d'image Jancar absents du noyau."
+          ],
+          [
+            "<strong>Recovery of a unit that kept rebooting</strong>, with SP Flash Tool: their reports led to the safer AC8227L scatter file and to the warnings of tutorials 5 and 6.",
+            "<strong>Réparation d'un autoradio qui redémarrait en boucle</strong>, avec SP Flash Tool : ses retours ont mené au fichier scatter AC8227L plus sûr et aux avertissements des tutos 5 et 6."
           ]
         ]
       }

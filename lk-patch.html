@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patch the LK (JCAC10003) – LibreHU</title>
+<meta name="title-en" content="Patch the LK (JCAC10003) – LibreHU">
+<meta name="title-fr" content="Patcher le LK (JCAC10003) – LibreHU">
+<meta name="description" content="Make a patched bootloader for your Jancar JCAC10003 from your own backup, in your browser: no reboot loop, fastboot with adb.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fef7ff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141218" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/roboto-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  // Language and theme before drawing. Language: saved choice, else the browser's first French or English language,
+  // else English. Theme: saved choice (light / dark), else the system's.
+  (function () {
+    var l = null, t = null;
+    try { l = localStorage.getItem("lang"); t = localStorage.getItem("theme"); } catch (e) {}
+    if (l !== "fr" && l !== "en") {
+      l = "en";
+      var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"];
+      for (var i = 0; i < langs.length; i++) {
+        var c = String(langs[i]).toLowerCase().slice(0, 2);
+        if (c === "fr" || c === "en") { l = c; break; }
+      }
+    }
+    document.documentElement.setAttribute("data-lang", l);
+    document.documentElement.lang = l;
+    if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<link rel="stylesheet" href="assets/shapes.css?v=2a7f8e7188">
+<link rel="stylesheet" href="assets/style.css?v=ee214be3ed">
+</head>
+<body>
+
+<a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="fr">Aller au contenu</span></a>
+<header class="appbar">
+  <div class="wrap">
+    <button class="icon-btn menu-btn" type="button" aria-controls="drawer" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="sr">Menu</span></button>
+    <a class="brand" href="index.html"><img src="assets/favicon.svg" alt="" width="32" height="32"> LibreHU</a>
+    <nav class="primary" aria-label="Sections">
+      <a class="navlink" href="download.html"><span lang="en">Download</span><span lang="fr">Télécharger</span></a>
+      <a class="navlink" href="lineageos.html"><span lang="en">LineageOS</span><span lang="fr">LineageOS</span></a>
+      <a class="navlink" href="changelog.html"><span lang="en">Changelog</span><span lang="fr">Nouveautés</span></a>
+      <a class="navlink" href="docs.html"><span lang="en">Docs</span><span lang="fr">Docs</span></a>
+      <a class="navlink" href="tutorials.html"><span lang="en">Tutorials</span><span lang="fr">Tutos</span></a>
+      <div class="more">
+        <button class="navlink" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="more-menu"><span lang="en">More</span><span lang="fr">Plus</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <ul class="menu-surface" id="more-menu" hidden>
+        <li><a class="item" href="engine.html"><span lang="en">Engine</span><span lang="fr">Moteur</span></a></li>
+        <li><a class="item" href="developers.html"><span lang="en">Developers</span><span lang="fr">Développeurs</span></a></li>
+        <li><a class="item" href="screenshots/index.html"><span lang="en">Screenshots</span><span lang="fr">Captures</span></a></li>
+        <li><a class="item" href="headunits.html"><span lang="en">Head units</span><span lang="fr">Autoradios</span></a></li>
+        <li><a class="item" href="roadmap.html"><span lang="en">Roadmap</span><span lang="fr">Feuille de route</span></a></li>
+        <li><a class="item" href="thanks.html"><span lang="en">Thanks</span><span lang="fr">Remerciements</span></a></li>
+        </ul>
+      </div>
+    </nav>
+    <div class="seg" role="group" aria-label="Language / Langue"><button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="fr" aria-pressed="false">FR</button></div>
+    <button class="icon-btn theme-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 0 18V3z"/><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="sr"><span lang="en">Dark theme</span><span lang="fr">Thème sombre</span></span></button>
+    <a class="icon-btn liberapay-link" href="https://liberapay.com/DokT/donate" rel="noopener" title="Liberapay"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2.32 0A2.321 2.321 0 0 0 0 2.32v19.36A2.321 2.321 0 0 0 2.32 24h19.36A2.32 2.32 0 0 0 24 21.68V2.32A2.32 2.32 0 0 0 21.68 0zm9.208 3.98l-2.27 9.405a2.953 2.953 0 0 0-.073.539.853.853 0 0 0 .09.432.7.7 0 0 0 .334.302c.157.077.378.126.661.147l-.49 2.008c-.772 0-1.38-.1-1.82-.3-.441-.203-.757-.477-.947-.826a2.391 2.391 0 0 1-.278-1.2c.005-.452.068-.933.188-1.445l2.074-8.67zm3.9 3.888c.61 0 1.135.092 1.576.277.44.185.802.438 1.085.76.283.32.493.696.629 1.126.136.43.204.89.204 1.379v.001c0 .794-.13 1.52-.392 2.179a5.16 5.16 0 0 1-1.086 1.706 4.84 4.84 0 0 1-1.665 1.118c-.648.267-1.353.4-2.114.4-.37 0-.74-.033-1.11-.098l-.735 2.956H9.403l2.71-11.298c.435-.13.934-.248 1.494-.351a10.045 10.045 0 0 1 1.821-.155zm-.31 2.041a4.67 4.67 0 0 0-.98.098l-1.143 4.752c.185.044.413.065.685.065.425 0 .812-.079 1.16-.237a2.556 2.556 0 0 0 .89-.661c.244-.283.435-.623.571-1.02a4.03 4.03 0 0 0 .204-1.315c0-.468-.104-.865-.31-1.192-.207-.326-.566-.49-1.077-.49z"/></svg><span class="sr"><span lang="en">Donate (Liberapay)</span><span lang="fr">Faire un don (Liberapay)</span></span></a>
+    <a class="icon-btn discord-link" href="https://discord.gg/aP4JZMavxB" rel="noopener" title="Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg><span class="sr">Discord</span></a>
+  </div>
+</header>
+<div class="scrim" hidden></div>
+<nav class="drawer" id="drawer" aria-label="Menu" aria-hidden="true">
+  <div class="drawer-head"><a class="brand" href="index.html"><img src="assets/favicon.svg" alt="" width="32" height="32"> LibreHU</a><button class="icon-btn drawer-close" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="sr"><span lang="en">Close the menu</span><span lang="fr">Fermer le menu</span></span></button></div>
+    <a class="navlink" href="download.html"><span lang="en">Download</span><span lang="fr">Télécharger</span></a>
+    <a class="navlink" href="lineageos.html"><span lang="en">LineageOS</span><span lang="fr">LineageOS</span></a>
+    <a class="navlink" href="changelog.html"><span lang="en">Changelog</span><span lang="fr">Nouveautés</span></a>
+    <a class="navlink" href="docs.html"><span lang="en">Docs</span><span lang="fr">Docs</span></a>
+    <a class="navlink" href="tutorials.html"><span lang="en">Tutorials</span><span lang="fr">Tutos</span></a>
+    <a class="navlink" href="engine.html"><span lang="en">Engine</span><span lang="fr">Moteur</span></a>
+    <a class="navlink" href="developers.html"><span lang="en">Developers</span><span lang="fr">Développeurs</span></a>
+    <a class="navlink" href="screenshots/index.html"><span lang="en">Screenshots</span><span lang="fr">Captures</span></a>
+    <a class="navlink" href="headunits.html"><span lang="en">Head units</span><span lang="fr">Autoradios</span></a>
+    <a class="navlink" href="roadmap.html"><span lang="en">Roadmap</span><span lang="fr">Feuille de route</span></a>
+    <a class="navlink" href="thanks.html"><span lang="en">Thanks</span><span lang="fr">Remerciements</span></a>
+  <div class="drawer-foot"><div class="seg" role="group" aria-label="Language / Langue"><button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="fr" aria-pressed="false">FR</button></div></div>
+</nav>
+
+<main id="main" class="wrap doc">
+<aside class="toc">
+  <details open>
+    <summary><span lang="en">Contents</span><span lang="fr">Sommaire</span></summary>
+    <ol>
+      <li><a href="#what"><span lang="en">What it changes</span><span lang="fr">Ce que ça change</span></a></li>
+      <li><a href="#make"><span lang="en">Make your LK</span><span lang="fr">Fabriquer votre LK</span></a></li>
+      <li><a href="#flash"><span lang="en">Write it</span><span lang="fr">L'écrire</span></a></li>
+      <li><a href="#use"><span lang="en">Use it</span><span lang="fr">S'en servir</span></a></li>
+      <li><a href="#back"><span lang="en">Way back</span><span lang="fr">Revenir en arrière</span></a></li>
+      <li><a href="#how"><span lang="en">How it works</span><span lang="fr">Comment ça marche</span></a></li>
+    </ol>
+  </details>
+</aside>
+
+<article>
+<h1><span lang="en">Patch the LK (JCAC10003)</span><span lang="fr">Patcher le LK (JCAC10003)</span></h1>
+<p class="lead"><span lang="en">The LK is the bootloader that starts Android. This page makes a patched copy of <strong>your own</strong> LK, from the backup of tutorial 5: no more reboot loop into recovery, and fastboot with a simple <code>adb reboot bootloader</code>. For the Jancar JCAC10003 (Autochips AC8227L) only.</span><span lang="fr">Le LK est le chargeur de démarrage qui lance Android. Cette page fabrique une copie patchée de <strong>votre</strong> LK, à partir de la sauvegarde du tuto 5 : plus de boucle de redémarrage en recovery, et fastboot avec un simple <code>adb reboot bootloader</code>. Pour la Jancar JCAC10003 (Autochips AC8227L) seulement.</span></p>
+<p class="note warn"><span lang="en"><strong>Experimental.</strong> The patched LK has not started on a unit yet: it is checked on two firmwares (V1.1.21R7 and V1.1.80R6) by comparing it with an LK patched by hand that works, and by running its new code in an emulator. Keep your backup: if the unit does not start, the <a href="#back">way back</a> takes five minutes with SP Flash Tool (the preloader is never touched).</span><span lang="fr"><strong>Expérimental.</strong> Le LK patché n'a pas encore démarré sur une unité : il est vérifié sur deux firmwares (V1.1.21R7 et V1.1.80R6) en le comparant à un LK patché à la main qui marche, et en faisant tourner son nouveau code dans un émulateur. Gardez votre sauvegarde : si l'unité ne démarre pas, le <a href="#back">retour en arrière</a> prend cinq minutes avec SP Flash Tool (le preloader n'est jamais touché).</span></p>
+
+<h2 id="what"><span lang="en">What it changes</span><span lang="fr">Ce que ça change</span></h2>
+<div class="table" tabindex="0" role="region" aria-label="Table / Tableau: What it changes">
+  <table>
+    <thead><tr><th lang="en">Stock LK</th><th lang="fr">LK d'origine</th><th lang="en">Patched LK</th><th lang="fr">LK patché</th></tr></thead>
+    <tbody>
+      <tr><td><span lang="en"><code>adb reboot recovery</code> sets a flag that the LK never clears: the unit goes back to recovery at every start, even after a reflash.</span><span lang="fr"><code>adb reboot recovery</code> pose un drapeau que le LK n'efface jamais : l'unité repart en recovery à chaque démarrage, même après un reflash.</span></td><td><span lang="en">The flag works once, then it is cleared.</span><span lang="fr">Le drapeau sert une fois, puis il est effacé.</span></td></tr>
+      <tr><td><span lang="en">A recovery command left in the <code>MISC</code> partition (recovery stopped halfway) also loops.</span><span lang="fr">Une commande de recovery restée dans la partition <code>MISC</code> (recovery coupé en route) boucle aussi.</span></td><td><span lang="en">The command works once.</span><span lang="fr">La commande sert une fois.</span></td></tr>
+      <tr><td><span lang="en">After 5 starts that Jancar's Android did not confirm, the LK forces recovery (LineageOS never confirms).</span><span lang="fr">Après 5 démarrages que l'Android de Jancar n'a pas confirmés, le LK force le recovery (LineageOS ne confirme jamais).</span></td><td><span lang="en">Counter off.</span><span lang="fr">Compteur coupé.</span></td></tr>
+      <tr><td><span lang="en"><code>adb reboot bootloader</code> just restarts Android.</span><span lang="fr"><code>adb reboot bootloader</code> redémarre simplement Android.</span></td><td><span lang="en">It opens fastboot, once.</span><span lang="fr">Il ouvre fastboot, une fois.</span></td></tr>
+      <tr><td><span lang="en"><code>fastboot flashing unlock</code> waits for a volume key the JCAC10003 does not have, then erases your data.</span><span lang="fr"><code>fastboot flashing unlock</code> attend une touche volume que la JCAC10003 n'a pas, puis efface vos données.</span></td><td><span lang="en">Unlock and lock work without keys and keep your data.</span><span lang="fr">Déverrouiller et verrouiller marchent sans touche et gardent vos données.</span></td></tr>
+      <tr><td><span lang="en">Unlocked: 5 s "Orange State" screen at every start.</span><span lang="fr">Déverrouillé : écran « Orange State » de 5 s à chaque démarrage.</span></td><td><span lang="en">Skipped, unless you tick the box below.</span><span lang="fr">Sauté, sauf si vous cochez la case plus bas.</span></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="make"><span lang="en">Make your LK</span><span lang="fr">Fabriquer votre LK</span></h2>
+<ol class="steps">
+  <li><span lang="en">Do <a href="tutorials.html#t-backup">tutorial 5</a> first (full backup with SP Flash Tool). You need its <code>emmc_user.bin</code>.</span><span lang="fr">Faire d'abord le <a href="tutorials.html#t-backup">tuto 5</a> (sauvegarde complète avec SP Flash Tool). Il faut son <code>emmc_user.bin</code>.</span></li>
+  <li><span lang="en">Choose <code>emmc_user.bin</code> (or an LK image: <code>lk.bin</code>, <code>lk.img</code>). The file stays on your computer: it is read and patched in this page, nothing is sent.</span><span lang="fr">Choisir <code>emmc_user.bin</code> (ou une image LK : <code>lk.bin</code>, <code>lk.img</code>). Le fichier reste sur votre ordinateur : il est lu et patché dans cette page, rien n'est envoyé.</span>
+    <div class="lk-pick">
+      <label class="file-pick"><input type="file" id="lk-file" aria-describedby="lk-out"><span class="btn lg"><span lang="en">Choose the backup</span><span lang="fr">Choisir la sauvegarde</span></span></label>
+      <label class="check"><input type="checkbox" id="lk-keep"> <span lang="en">Keep the "Orange State" screen</span><span lang="fr">Garder l'écran « Orange State »</span></label>
+    </div>
+  </li>
+  <li><span lang="en">Download <code>lk-librehu.bin</code>, and <code>lk-stock.bin</code> (your stock LK, the way back).</span><span lang="fr">Télécharger <code>lk-librehu.bin</code>, et <code>lk-stock.bin</code> (votre LK d'origine, le retour en arrière).</span></li>
+</ol>
+<div id="lk-out" class="lk-out" aria-live="polite"></div>
+
+<h2 id="flash"><span lang="en">Write it</span><span lang="fr">L'écrire</span></h2>
+<ol class="steps">
+  <li><span lang="en">SP Flash Tool, <strong>Download</strong> tab, the scatter of tutorial 5 loaded: untick every line, tick <strong>only LK</strong>, double-click its <em>Location</em> and choose <code>lk-librehu.bin</code>.</span><span lang="fr">SP Flash Tool, onglet <strong>Download</strong>, le scatter du tuto 5 chargé : tout décocher, cocher <strong>seulement LK</strong>, double-cliquer son <em>Location</em> et choisir <code>lk-librehu.bin</code>.</span></li>
+  <li><span lang="en">Click <strong>Download</strong>, then plug the switched-off unit by USB. Wait for <em>Download OK</em>, unplug, start the unit.</span><span lang="fr">Cliquer <strong>Download</strong>, puis brancher l'autoradio éteint en USB. Attendre <em>Download OK</em>, débrancher, démarrer l'autoradio.</span></li>
+</ol>
+<p class="note warn"><span lang="en">Never <strong>Format All</strong> or <strong>Firmware Upgrade</strong>, and never another unit's LK.</span><span lang="fr">Jamais <strong>Format All</strong> ni <strong>Firmware Upgrade</strong>, et jamais le LK d'une autre unité.</span></p>
+
+<h2 id="use"><span lang="en">Use it</span><span lang="fr">S'en servir</span></h2>
+<ul>
+  <li><span lang="en"><strong>Fastboot</strong>: <code>adb reboot bootloader</code>, then <code>fastboot devices</code>. Leave with <code>fastboot reboot</code> (or switch off: the next start is normal).</span><span lang="fr"><strong>Fastboot</strong> : <code>adb reboot bootloader</code>, puis <code>fastboot devices</code>. Sortir avec <code>fastboot reboot</code> (ou éteindre : le démarrage suivant est normal).</span></li>
+  <li><span lang="en"><strong>Unlock</strong> (to write partitions with fastboot, e.g. TWRP): Android, Developer options, <em>OEM unlocking</em> on; then <code>adb reboot bootloader</code> and <code>fastboot flashing unlock</code>. Your data stays.</span><span lang="fr"><strong>Déverrouiller</strong> (pour écrire des partitions avec fastboot, par ex. TWRP) : Android, Options pour les développeurs, <em>Déverrouillage OEM</em> activé ; puis <code>adb reboot bootloader</code> et <code>fastboot flashing unlock</code>. Vos données restent.</span></li>
+  <li><span lang="en"><strong>Recovery</strong>: <code>adb reboot recovery</code> opens it once; the following start is Android again.</span><span lang="fr"><strong>Recovery</strong> : <code>adb reboot recovery</code> l'ouvre une fois ; le démarrage suivant revient à Android.</span></li>
+</ul>
+
+<h2 id="back"><span lang="en">Way back</span><span lang="fr">Revenir en arrière</span></h2>
+<p><span lang="en">Same as <a href="#flash">Write it</a>, with <code>lk-stock.bin</code>. Or put the whole backup back (end of tutorial 5): it also locks the bootloader again.</span><span lang="fr">Comme <a href="#flash">L'écrire</a>, avec <code>lk-stock.bin</code>. Ou remettre toute la sauvegarde (fin du tuto 5) : elle reverrouille aussi le bootloader.</span></p>
+
+<h2 id="how"><span lang="en">How it works</span><span lang="fr">Comment ça marche</span></h2>
+<p><span lang="en">Each firmware has its own LK: the same changes are not at the same place. The patcher finds each place by the shape of the code (texts, instruction patterns), recomputes the addresses for your file, and stops without producing anything if one place is missing or found twice. The new code (one-shot flags and commands, fastboot) goes into an unused part of a table of the LK. Same tool for the command line, with its source code and the code added: <a href="https://github.com/LibreHU/android_device_alps_8227l_demo/tree/main/tools/lkpatch">tools/lkpatch</a>. Background: <a href="https://github.com/LibreHU/android_kernel_autochips_ac8227l/blob/main/docs/LK.md">LK.md</a>.</span><span lang="fr">Chaque firmware a son propre LK : les mêmes modifications ne sont pas au même endroit. Le patcheur trouve chaque endroit par la forme du code (textes, suites d'instructions), recalcule les adresses pour votre fichier, et s'arrête sans rien produire si un endroit manque ou est trouvé deux fois. Le nouveau code (drapeaux et commandes à usage unique, fastboot) va dans une partie inutilisée d'une table du LK. Même outil en ligne de commande, avec son code source et le code ajouté : <a href="https://github.com/LibreHU/android_device_alps_8227l_demo/tree/main/tools/lkpatch">tools/lkpatch</a>. Contexte : <a href="https://github.com/LibreHU/android_kernel_autochips_ac8227l/blob/main/docs/LK.md">LK.md</a>.</span></p>
+</article>
+</main>
+
+<script src="assets/lkpatch.js"></script>
+<script src="assets/lkpatch-page.js"></script>
+
+<footer>
+  <div class="wrap">
+    <p><span lang="en">LibreHU — independent project, not affiliated with Jancar, Autochips, Google or Apple.</span><span lang="fr">LibreHU — projet indépendant, sans lien avec Jancar, Autochips, Google ou Apple.</span></p>
+    <nav aria-label="Links / Liens">
+      <a href="https://github.com/LibreHU">GitHub</a>
+      <a href="https://discord.gg/aP4JZMavxB">Discord</a>
+      <a href="mailto:librehu@proton.me">Contact</a>
+      <a href="https://liberapay.com/DokT/donate" class="donate"><span lang="en">Donate</span><span lang="fr">Faire un don</span></a>
+      <a href="docs.html">Docs</a>
+      <a href="tutorials.html"><span lang="en">Tutorials</span><span lang="fr">Tutos</span></a>
+      <a href="developers.html"><span lang="en">Developers</span><span lang="fr">Développeurs</span></a>
+      <a href="thanks.html"><span lang="en">Thanks</span><span lang="fr">Remerciements</span></a>
+      <a href="developers.html#licences">Licence</a>
+      <a href="legal.html"><span lang="en">Legal notice and privacy</span><span lang="fr">Mentions légales et confidentialité</span></a>
+    </nav>
+  </div>
+</footer>
+
+<script src="assets/lang.js?v=3ab89c7f37"></script>
+<script src="assets/site.js?v=8d3f8207f7"></script>
+</body>
+</html>
+

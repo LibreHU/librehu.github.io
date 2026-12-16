@@ -182,6 +182,7 @@ fastboot oem reboot-recovery</code></pre></li>
   <li bi>Click <strong>Download</strong>, then plug the switched-off unit by USB. Then start TWRP from Android: <code>adb reboot recovery</code>.<fr>Cliquer <strong>Download</strong>, puis brancher l'autoradio éteint en USB. Puis démarrer TWRP depuis Android : <code>adb reboot recovery</code>.</li>
   <li bi>Red screen or no TWRP: the unit refuses the image. Write your <code>recovery.img</code> back the same way.<fr>Écran rouge ou pas de TWRP : l'autoradio refuse l'image. Réécrire votre <code>recovery.img</code> de la même façon.</li>
 </ol>
+<p class="note info" bi><strong>Recovery at every start?</strong> With the stock LK, <code>adb reboot recovery</code> leaves a flag that is never cleared: the unit goes back to recovery until all its power (permanent +12 V too) is cut for a few minutes. The <a href="lk-patch.html">patched LK</a> (experimental) uses this flag once, and opens fastboot with <code>adb reboot bootloader</code>.<fr><strong>Recovery à chaque démarrage ?</strong> Avec le LK d'origine, <code>adb reboot recovery</code> laisse un drapeau jamais effacé : l'unité repart en recovery tant que toute son alimentation (+12 V permanent compris) n'est pas coupée quelques minutes. Le <a href="lk-patch.html">LK patché</a> (expérimental) n'utilise ce drapeau qu'une fois, et ouvre fastboot avec <code>adb reboot bootloader</code>.</p>
 </section>
 </div>
 

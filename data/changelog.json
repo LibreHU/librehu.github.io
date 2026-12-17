@@ -47,6 +47,7 @@
   "events"
  ],
  "entries": [
+{"c":"lineage-8227l","d":"2026-12-17T17:46:27Z","id":"rom:lineage-17.1-8227l-20261217-1337-0923c5d","k":"release","n":"LineageOS 17.1","pre":true,"u":"https://github.com/LibreHU/android_device_alps_8227l_demo/releases/tag/lineage-17.1-8227l-20261217-1337-0923c5d","v":"0923c5d"},
 {"c":"lineage-8227l","d":"2026-12-17T16:38:12Z","id":"rom:lineage-16.0-8227l-20261217-1332-2b05dff","k":"release","n":"LineageOS 16.0","pre":true,"u":"https://github.com/LibreHU/android_device_alps_8227l_demo/releases/tag/lineage-16.0-8227l-20261217-1332-2b05dff","v":"2b05dff"},
 {"c":"lineage-8227l","d":"2026-12-17T16:37:10Z","id":"rom:lineage-15.1-8227l-20261217-1244-2873afd","k":"release","n":"LineageOS 15.1","pre":true,"u":"https://github.com/LibreHU/android_device_alps_8227l_demo/releases/tag/lineage-15.1-8227l-20261217-1244-2873afd","v":"2873afd"},
 {"a":"2026-12-17T13:12:05Z","b":["lineage-16.0"],"c":"lineage-8227l","d":"2026-12-17T13:12:05Z","k":"commit","m":"AC8227L: port the TWRP b16 installer fix and native boot menu to LineageOS 16.0","s":"2b05dfff57d5b4a84911bf6f71f5a9db00911663","u":"https://github.com/LibreHU/android_device_alps_8227l_demo/commit/2b05dfff57d5b4a84911bf6f71f5a9db00911663"},

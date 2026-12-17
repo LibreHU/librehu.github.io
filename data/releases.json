@@ -1301,6 +1301,92 @@
  "builds": [
   {
    "source": "rom-jcac10003",
+   "version": "16.0",
+   "tag": "lineage-16.0-8227l-20261217-1332-2b05dff",
+   "name": "LineageOS 16.0 JCAC10003 (AC8227L), 17/12/2026 (2b05dff)",
+   "pre": true,
+   "date": "2026-12-17T16:38:12Z",
+   "commit": "2b05dfff57d5b4a84911bf6f71f5a9db00911663",
+   "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/tag/lineage-16.0-8227l-20261217-1332-2b05dff",
+   "body": "LineageOS 16.0 EXPERIMENTALE pour la Jancar JCAC10003 (Autochips AC8227L), arbre 2b05dff (branche lineage-16.0). Noyau LibreHU AC8227L (branche main, r81-4aa66db66), partition vendor de l'unite.\n\nInstallation : sauvegarde TWRP (system, boot, data) puis, dans TWRP, Installer le zip LibreHU-LineageOS-16.0-8227l_demo-20261217-2b05dff.zip. Il ecrit system (ANDROID), boot (BOOTIMG, noyau LibreHU et menu de demarrage LibreHU : TWRP / Android / Fastboot, Android au bout de 3 s) et la TWRP du zip (8227L-b16-1db2a89) dans RECOVERY seulement si elle est plus recente que celle installee (sauf LibreHU/keep-recovery dans la memoire interne). Sauvegardes de boot et recovery dans LibreHU/backup. Premiere installation : Wipe > Format Data. Mises a jour ensuite : appli Mises a jour de LineageOS (flux lineage-16.0-8227l-ota).\n\nSignee avec les release-keys de LibreHU (memes cles que les ROM de l'UJC201), zip compris. Images a part : boot-bootmenu.img (BOOTIMG), system.img.zst (ANDROID, zstd -d). Si le noyau LibreHU ne demarre pas : boot-bootmenu-stockkernel.img (meme boot avec le noyau stock V1.1.21R7) sur BOOTIMG depuis TWRP ; apres plusieurs demarrages rates, le LK lance seul la recovery (compteur MetaZone 0x101A2, remis a zero par mtz_bootok quand Android demarre). Jamais Format All ni Firmware Upgrade dans SP Flash Tool.",
+   "assets": [
+    {
+     "name": "boot-bootmenu-stockkernel.img",
+     "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/download/lineage-16.0-8227l-20261217-1332-2b05dff/boot-bootmenu-stockkernel.img",
+     "size": 16777216
+    },
+    {
+     "name": "boot-bootmenu.img",
+     "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/download/lineage-16.0-8227l-20261217-1332-2b05dff/boot-bootmenu.img",
+     "size": 16777216
+    },
+    {
+     "name": "build.prop",
+     "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/download/lineage-16.0-8227l-20261217-1332-2b05dff/build.prop",
+     "size": 3014
+    },
+    {
+     "name": "LibreHU-LineageOS-16.0-8227l_demo-20261217-2b05dff.zip",
+     "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/download/lineage-16.0-8227l-20261217-1332-2b05dff/LibreHU-LineageOS-16.0-8227l_demo-20261217-2b05dff.zip",
+     "size": 492028983
+    },
+    {
+     "name": "SHA256SUMS",
+     "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/download/lineage-16.0-8227l-20261217-1332-2b05dff/SHA256SUMS",
+     "size": 459
+    },
+    {
+     "name": "system.img.zst",
+     "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/download/lineage-16.0-8227l-20261217-1332-2b05dff/system.img.zst",
+     "size": 431194874
+    }
+   ]
+  },
+  {
+   "source": "rom-jcac10003",
+   "version": "15.1",
+   "tag": "lineage-15.1-8227l-20261217-1244-2873afd",
+   "name": "LineageOS 15.1 JCAC10003 (AC8227L), 17/12/2026 (2873afd)",
+   "pre": true,
+   "date": "2026-12-17T16:37:10Z",
+   "commit": "2873afdfb4c349a5665202b3f4efbc4d6d90bd2c",
+   "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/tag/lineage-15.1-8227l-20261217-1244-2873afd",
+   "body": "LineageOS 15.1 EXPERIMENTALE pour la Jancar JCAC10003 (Autochips AC8227L), arbre 2873afd (branche lineage-15.1). Noyau LibreHU AC8227L (branche main, r81-4aa66db66), partition vendor de l'unite.\n\nInstallation : sauvegarde TWRP (system, boot, data) puis, dans TWRP, Installer le zip LibreHU-LineageOS-15.1-8227l_demo-20261217-2873afd.zip. Il ecrit system (ANDROID), boot (BOOTIMG, noyau LibreHU et menu de demarrage LibreHU : TWRP / Android / Fastboot, Android au bout de 3 s) et la TWRP du zip (8227L-b16-1db2a89) dans RECOVERY seulement si elle est plus recente que celle installee (sauf LibreHU/keep-recovery dans la memoire interne). Sauvegardes de boot et recovery dans LibreHU/backup. Premiere installation : Wipe > Format Data. Mises a jour ensuite : appli Mises a jour de LineageOS (flux lineage-15.1-8227l-ota).\n\nSignee avec les release-keys de LibreHU (memes cles que les ROM de l'UJC201), zip compris. Images a part : boot-bootmenu.img (BOOTIMG), system.img.zst (ANDROID, zstd -d). Si le noyau LibreHU ne demarre pas : boot-bootmenu-stockkernel.img (meme boot avec le noyau stock V1.1.21R7) sur BOOTIMG depuis TWRP ; apres plusieurs demarrages rates, le LK lance seul la recovery (compteur MetaZone 0x101A2, remis a zero par mtz_bootok quand Android demarre). Jamais Format All ni Firmware Upgrade dans SP Flash Tool.",
+   "assets": [
+    {
+     "name": "boot-bootmenu-stockkernel.img",
+     "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/download/lineage-15.1-8227l-20261217-1244-2873afd/boot-bootmenu-stockkernel.img",
+     "size": 16777216
+    },
+    {
+     "name": "boot-bootmenu.img",
+     "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/download/lineage-15.1-8227l-20261217-1244-2873afd/boot-bootmenu.img",
+     "size": 16777216
+    },
+    {
+     "name": "build.prop",
+     "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/download/lineage-15.1-8227l-20261217-1244-2873afd/build.prop",
+     "size": 2888
+    },
+    {
+     "name": "LibreHU-LineageOS-15.1-8227l_demo-20261217-2873afd.zip",
+     "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/download/lineage-15.1-8227l-20261217-1244-2873afd/LibreHU-LineageOS-15.1-8227l_demo-20261217-2873afd.zip",
+     "size": 364802762
+    },
+    {
+     "name": "SHA256SUMS",
+     "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/download/lineage-15.1-8227l-20261217-1244-2873afd/SHA256SUMS",
+     "size": 459
+    },
+    {
+     "name": "system.img.zst",
+     "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/download/lineage-15.1-8227l-20261217-1244-2873afd/system.img.zst",
+     "size": 312451245
+    }
+   ]
+  },
+  {
+   "source": "rom-jcac10003",
    "version": "15.1",
    "tag": "lineage-15.1-8227l-20261217-0844-a47c3fd",
    "name": "LineageOS 15.1 JCAC10003 (AC8227L), 17/12/2026 (a47c3fd)",
@@ -2636,6 +2722,24 @@
   }
  ],
  "roms": [
+  {
+   "component": "lineage-8227l",
+   "tag": "lineage-16.0-8227l-20261217-1332-2b05dff",
+   "name": "LineageOS 16.0",
+   "commit": "2b05dff",
+   "pre": true,
+   "date": "2026-12-17T16:38:12Z",
+   "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/tag/lineage-16.0-8227l-20261217-1332-2b05dff"
+  },
+  {
+   "component": "lineage-8227l",
+   "tag": "lineage-15.1-8227l-20261217-1244-2873afd",
+   "name": "LineageOS 15.1",
+   "commit": "2873afd",
+   "pre": true,
+   "date": "2026-12-17T16:37:10Z",
+   "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/tag/lineage-15.1-8227l-20261217-1244-2873afd"
+  },
   {
    "component": "lineage-8227l",
    "tag": "lineage-15.1-8227l-20261217-0844-a47c3fd",

@@ -471,12 +471,12 @@
      "branch": "main",
      "label": null,
      "url": "https://github.com/LibreHU/LibreHU-OTA-app/releases/download/latest-main/LibreHU-OTA-main.apk",
-     "versionCode": 87,
-     "versionName": "55846d0-main",
-     "date": "2026-12-05T02:20:09Z",
+     "versionCode": 90,
+     "versionName": "fdf3d48-main",
+     "date": "2026-12-19T19:16:42Z",
      "size": 4515120,
-     "commit": "55846d01a4270028ab630b54d6d80cb8f8e07573",
-     "summary": "i18n: translate car pack errors and catalogue texts"
+     "commit": "fdf3d4817974e7e83ed3cb3a814e13d775e38475",
+     "summary": "catalog: beta channel for every LibreHU app (MCU Toolkit excepted)"
     }
    ]
   },
@@ -3260,7 +3260,7 @@
   }
  },
  "community": {
-  "discord_members": 70,
+  "discord_members": 71,
   "liberapay_patrons": 1
  }
 }

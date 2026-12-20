@@ -5,9 +5,9 @@ name: Design check
 on:
   push:
     branches: [main]
-    paths: ["src/**", "assets/**/*.css", "assets/**/*.js", "tools/check_design.py", ".github/workflows/design-check.yml"]
+    paths: ["src/**", "tools/toolbox/src/**", "assets/**/*.css", "assets/**/*.js", "tools/check_design.py", ".github/workflows/design-check.yml"]
   pull_request:
-    paths: ["src/**", "assets/**/*.css", "assets/**/*.js", "tools/check_design.py"]
+    paths: ["src/**", "tools/toolbox/src/**", "assets/**/*.css", "assets/**/*.js", "tools/check_design.py"]
   workflow_dispatch:
 
 permissions:

@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.invitations/
+.env*
+*.local
+*.lhu
+*.txt
+*.log
+*.zip
+*.bin
+*.img
+*.xpi
+*.pem
+*.key
+reports/
+invitations/

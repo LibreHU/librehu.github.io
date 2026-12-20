@@ -16,6 +16,18 @@ Site de LibreHU, publié par GitHub Pages sur <https://librehu.github.io>.
 | `headunits.html` | Android head unit chips, real and displayed Android versions, sources |
 | `changelog.html` | every change of the apps, kernel, TWRP, ROMs and zips (commits, versions published), with a filter and a search |
 
+## LibreHU Toolbox
+
+[Tools and diagnostics](tools/toolbox/README.md) contains the offline application, the optional
+[upload relay](tools/toolbox/DEPLOYMENT.md), tests and packaging. This repository owns the code.
+The private diagnostics repository receives encrypted reports only. GitHub Pages does not run the relay.
+Building the website does not enable uploads or publish the Toolbox.
+
+[Outils et diagnostics](tools/toolbox/README.md) regroupe l’application hors ligne, le
+[relais d’envoi](tools/toolbox/DEPLOYMENT.md) facultatif, les tests et la création du ZIP.
+Le code est maintenu ici. Le dépôt privé de diagnostic reçoit uniquement les rapports chiffrés.
+GitHub Pages n’exécute pas le relais. La compilation du site ne publie pas la Toolbox et n’active aucun envoi.
+
 ## Sources and build
 
 The pages are written in `src/` and expanded by `tools/build.py` (Python 3, no dependency) into the HTML files at the

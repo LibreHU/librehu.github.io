@@ -1,0 +1,21 @@
+{
+  "name": "librehu-toolbox",
+  "version": "1.0.0",
+  "description": "Standalone eMMC readback planning and Android diagnostics for LibreHU",
+  "scripts": {
+    "test": "node --test tests.mjs",
+    "build": "node build.mjs"
+  },
+  "license": "AGPL-3.0-or-later",
+  "type": "commonjs",
+  "dependencies": {
+    "@yume-chan/adb": "^2.6.4",
+    "@yume-chan/adb-credential-web": "^2.1.0",
+    "@yume-chan/adb-daemon-webusb": "^2.3.2",
+    "axe-core": "^4.14.1",
+    "esbuild": "^0.28.2",
+    "fflate": "^0.8.2",
+    "lucide": "^0.468.0"
+  },
+  "private": true
+}

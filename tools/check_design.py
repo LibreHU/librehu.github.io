@@ -143,6 +143,15 @@ for page in sorted((ROOT / "src").rglob("*.html")):
 for js in sorted((ROOT / "assets").glob("*.js")):
     check_js(js)
 
+# The offline Toolbox is built separately and shares the website's design rules.
+toolbox = ROOT / "tools/toolbox/src"
+for css in sorted(toolbox.glob("*.css")):
+    check_css(css)
+for page in sorted(toolbox.glob("*.html")):
+    check_html(page)
+for js in sorted(toolbox.glob("*.mjs")):
+    check_js(js)
+
 if problems:
     print("\n".join(problems))
     print(f"\n{len(problems)} design problem(s): see DESIGN_RULES.md")

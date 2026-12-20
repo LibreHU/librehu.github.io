@@ -47,6 +47,8 @@
   "events"
  ],
  "entries": [
+{"c":"viper","d":"2026-12-19T23:43:30Z","id":"app:viper:librehu-service:325","k":"release","n":"da6b67a-librehu-service","u":"https://github.com/LibreHU/LibreHU-ViPER4Android-app/releases/download/latest-librehu-service/ViPER4Android-LibreHU-librehu-service.apk","v":325},
+{"a":"2026-12-19T23:39:21Z","b":["librehu-service"],"c":"viper","d":"2026-12-19T23:39:21Z","k":"commit","m":"i18n: drop the old excluded_apps_* translations (release lint)","s":"da6b67a180b639229b4b0496ecf0ce6101444aab","u":"https://github.com/LibreHU/LibreHU-ViPER4Android-app/commit/da6b67a180b639229b4b0496ecf0ce6101444aab"},
 {"c":"ota","d":"2026-12-19T19:16:42Z","id":"app:ota:main:90","k":"release","n":"fdf3d48-main","u":"https://github.com/LibreHU/LibreHU-OTA-app/releases/download/latest-main/LibreHU-OTA-main.apk","v":90},
 {"a":"2026-12-19T19:15:58Z","b":["librehu-service"],"c":"viper","d":"2026-12-19T19:15:58Z","k":"commit","m":"i18n: per-app audio filtering strings in the LibreHU languages","s":"ab9598ee10ace3e38748ac324c56aa0f5e878f53","u":"https://github.com/LibreHU/LibreHU-ViPER4Android-app/commit/ab9598ee10ace3e38748ac324c56aa0f5e878f53"},
 {"a":"2026-12-04T02:59:23Z","b":["librehu-service"],"c":"viper","d":"2026-12-19T19:15:08Z","k":"commit","m":"feat: Support Include (whitelist) per-app audio filtering mode (#77)","s":"64a1f82edcb151f9aeaa50fc3437e972248badba","u":"https://github.com/LibreHU/LibreHU-ViPER4Android-app/commit/64a1f82edcb151f9aeaa50fc3437e972248badba"},

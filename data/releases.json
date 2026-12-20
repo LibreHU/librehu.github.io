@@ -327,12 +327,12 @@
      "branch": "librehu-service",
      "label": null,
      "url": "https://github.com/LibreHU/LibreHU-ViPER4Android-app/releases/download/latest-librehu-service/ViPER4Android-LibreHU-librehu-service.apk",
-     "versionCode": 318,
-     "versionName": "a58c567-librehu-service",
-     "date": "2026-12-05T18:40:50Z",
-     "size": 5424320,
-     "commit": "a58c56738c246e2dbdea8a236d346e91c1df0bb9",
-     "summary": "i18n: add the 10 brand and model names missing from the French strings"
+     "versionCode": 325,
+     "versionName": "da6b67a-librehu-service",
+     "date": "2026-12-19T23:43:30Z",
+     "size": 5448896,
+     "commit": "da6b67a180b639229b4b0496ecf0ce6101444aab",
+     "summary": "i18n: drop the old excluded_apps_* translations (release lint)"
     }
    ]
   },

@@ -10,7 +10,7 @@
   "LibreHU/LibreHU-Launcher-App@ivi": "2026-12-01T14:26:51Z",
   "LibreHU/LibreHU-Launcher-App@librehu-service": "2026-12-01T14:26:49Z",
   "LibreHU/LibreHU-Launcher-App@main": "2026-12-01T14:26:46Z",
-  "LibreHU/LibreHU-OTA-app@main": "2026-12-19T19:13:59Z",
+  "LibreHU/LibreHU-OTA-app@main": "2026-12-20T12:18:47Z",
   "LibreHU/LibreHU-ViPER4Android-app@librehu-service": "2026-11-12T14:28:30Z",
   "LibreHU/LibreHU-bridge-app@main": "2026-12-13T12:49:45Z",
   "LibreHU/LibreHU-dashcam-app@main": "2026-12-15T01:29:05Z",
@@ -47,6 +47,8 @@
   "events"
  ],
  "entries": [
+{"c":"ota","d":"2026-12-20T12:23:51Z","id":"app:ota:main:91","k":"release","n":"ecc7094-main","u":"https://github.com/LibreHU/LibreHU-OTA-app/releases/download/latest-main/LibreHU-OTA-main.apk","v":91},
+{"a":"2026-12-20T12:16:32Z","b":["main"],"c":"ota","d":"2026-12-20T12:18:47Z","k":"commit","m":"fix(transfers): no crash when a transfer ends before the service is in front","s":"ecc70941936aef8b4b2355273bcadc87ffd68131","u":"https://github.com/LibreHU/LibreHU-OTA-app/commit/ecc70941936aef8b4b2355273bcadc87ffd68131"},
 {"c":"viper","d":"2026-12-19T23:43:30Z","id":"app:viper:librehu-service:325","k":"release","n":"da6b67a-librehu-service","u":"https://github.com/LibreHU/LibreHU-ViPER4Android-app/releases/download/latest-librehu-service/ViPER4Android-LibreHU-librehu-service.apk","v":325},
 {"a":"2026-12-19T23:39:21Z","b":["librehu-service"],"c":"viper","d":"2026-12-19T23:39:21Z","k":"commit","m":"i18n: drop the old excluded_apps_* translations (release lint)","s":"da6b67a180b639229b4b0496ecf0ce6101444aab","u":"https://github.com/LibreHU/LibreHU-ViPER4Android-app/commit/da6b67a180b639229b4b0496ecf0ce6101444aab"},
 {"c":"ota","d":"2026-12-19T19:16:42Z","id":"app:ota:main:90","k":"release","n":"fdf3d48-main","u":"https://github.com/LibreHU/LibreHU-OTA-app/releases/download/latest-main/LibreHU-OTA-main.apk","v":90},

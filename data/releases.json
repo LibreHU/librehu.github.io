@@ -471,12 +471,12 @@
      "branch": "main",
      "label": null,
      "url": "https://github.com/LibreHU/LibreHU-OTA-app/releases/download/latest-main/LibreHU-OTA-main.apk",
-     "versionCode": 90,
-     "versionName": "fdf3d48-main",
-     "date": "2026-12-19T19:16:42Z",
+     "versionCode": 91,
+     "versionName": "ecc7094-main",
+     "date": "2026-12-20T12:23:51Z",
      "size": 4515120,
-     "commit": "fdf3d4817974e7e83ed3cb3a814e13d775e38475",
-     "summary": "catalog: beta channel for every LibreHU app (MCU Toolkit excepted)"
+     "commit": "ecc70941936aef8b4b2355273bcadc87ffd68131",
+     "summary": "fix(transfers): no crash when a transfer ends before the service is in front"
     }
    ]
   },

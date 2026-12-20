@@ -89,34 +89,34 @@
      "branch": "librehu-service",
      "label": null,
      "url": "https://github.com/LibreHU/LibreHU-dialer-app/releases/download/latest-librehu-service/LibreHU-Dialer-librehu-service.apk",
-     "versionCode": 119,
-     "versionName": "a9b8184-librehu-service",
-     "date": "2026-12-04T21:47:48Z",
+     "versionCode": 120,
+     "versionName": "d78af46-librehu-service",
+     "date": "2026-12-20T17:40:11Z",
      "size": 3631056,
-     "commit": "a9b8184b8447a1d6451da6eee7e57a635112f149",
-     "summary": "i18n: translate the librehu-service edition's service status messages into the 18 other languages"
+     "commit": "d78af4646271f5f78ff2d544ea6227036ec6b668",
+     "summary": "fix(dialer): no crash on Android 14+ when the call watcher starts"
     },
     {
      "branch": "ivi",
      "label": null,
      "url": "https://github.com/LibreHU/LibreHU-dialer-app/releases/download/latest-ivi/LibreHU-Dialer-ivi.apk",
-     "versionCode": 185,
-     "versionName": "be3b4f7-ivi",
-     "date": "2026-12-04T21:48:19Z",
+     "versionCode": 186,
+     "versionName": "d6105ce-ivi",
+     "date": "2026-12-20T17:40:07Z",
      "size": 3610576,
-     "commit": "be3b4f7ee157c3d047e44a57fadc907a99584424",
-     "summary": "i18n: translate the ivi edition's service status messages into the 18 other languages"
+     "commit": "d6105ceaf56f94c6fbb89a1edb11e7f90bf2242d",
+     "summary": "fix(dialer): no crash on Android 14+ when the call watcher starts"
     },
     {
      "branch": "main",
      "label": null,
      "url": "https://github.com/LibreHU/LibreHU-dialer-app/releases/download/latest-main/LibreHU-Dialer-main.apk",
-     "versionCode": 89,
-     "versionName": "97e7fa6-main",
-     "date": "2026-12-01T14:42:39Z",
+     "versionCode": 90,
+     "versionName": "a4cbb30-main",
+     "date": "2026-12-20T17:40:29Z",
      "size": 3614672,
-     "commit": "97e7fa669c12e84110d0f055483fd1ff2c0a1281",
-     "summary": "Retire the first LibreHU key: APK Signature Scheme v3 with the apps key 2026"
+     "commit": "a4cbb30ad65cd6641a0d8910a4c042474cd5a3e5",
+     "summary": "fix(dialer): no crash on Android 14+ when the call watcher starts"
     }
    ]
   },

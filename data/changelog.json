@@ -14,9 +14,9 @@
   "LibreHU/LibreHU-ViPER4Android-app@librehu-service": "2026-11-12T14:28:30Z",
   "LibreHU/LibreHU-bridge-app@main": "2026-12-13T12:49:45Z",
   "LibreHU/LibreHU-dashcam-app@main": "2026-12-15T01:29:05Z",
-  "LibreHU/LibreHU-dialer-app@ivi": "2026-12-04T21:45:19Z",
-  "LibreHU/LibreHU-dialer-app@librehu-service": "2026-12-04T21:45:19Z",
-  "LibreHU/LibreHU-dialer-app@main": "2026-12-01T14:27:00Z",
+  "LibreHU/LibreHU-dialer-app@ivi": "2026-12-20T17:32:01Z",
+  "LibreHU/LibreHU-dialer-app@librehu-service": "2026-12-20T17:32:01Z",
+  "LibreHU/LibreHU-dialer-app@main": "2026-12-20T17:32:01Z",
   "LibreHU/LibreHU-disc-app@main": "2026-12-01T14:27:27Z",
   "LibreHU/LibreHU-flashablesZips@main": "2026-12-15T00:53:01Z",
   "LibreHU/LibreHU-helper-app@main": "2026-12-05T02:19:29Z",
@@ -47,6 +47,8 @@
   "events"
  ],
  "entries": [
+{"c":"dialer","d":"2026-12-20T17:40:11Z","id":"app:dialer:librehu-service:120","k":"release","n":"d78af46-librehu-service","u":"https://github.com/LibreHU/LibreHU-dialer-app/releases/download/latest-librehu-service/LibreHU-Dialer-librehu-service.apk","v":120},
+{"a":"2026-12-20T17:32:01Z","b":["ivi","librehu-service","main"],"c":"dialer","d":"2026-12-20T17:32:01Z","k":"commit","m":"fix(dialer): no crash on Android 14+ when the call watcher starts","s":"d78af4646271f5f78ff2d544ea6227036ec6b668","u":"https://github.com/LibreHU/LibreHU-dialer-app/commit/d78af4646271f5f78ff2d544ea6227036ec6b668"},
 {"c":"ota","d":"2026-12-20T12:23:51Z","id":"app:ota:main:91","k":"release","n":"ecc7094-main","u":"https://github.com/LibreHU/LibreHU-OTA-app/releases/download/latest-main/LibreHU-OTA-main.apk","v":91},
 {"a":"2026-12-20T12:16:32Z","b":["main"],"c":"ota","d":"2026-12-20T12:18:47Z","k":"commit","m":"fix(transfers): no crash when a transfer ends before the service is in front","s":"ecc70941936aef8b4b2355273bcadc87ffd68131","u":"https://github.com/LibreHU/LibreHU-OTA-app/commit/ecc70941936aef8b4b2355273bcadc87ffd68131"},
 {"c":"viper","d":"2026-12-19T23:43:30Z","id":"app:viper:librehu-service:325","k":"release","n":"da6b67a-librehu-service","u":"https://github.com/LibreHU/LibreHU-ViPER4Android-app/releases/download/latest-librehu-service/ViPER4Android-LibreHU-librehu-service.apk","v":325},

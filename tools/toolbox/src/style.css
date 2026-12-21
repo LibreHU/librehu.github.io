@@ -250,3 +250,10 @@ dialog.share { width:min(1072px,96%); max-height:94dvh }
 #quickStatus { font-weight:600; overflow-wrap:anywhere }
 #quickStatus:empty { display:none }
 #antiBot { width:100%; min-width:0; height:78px; border:0; display:block; margin-top:12px }
+/* LK patch: the options of lkpatch.py, the changes found, the script's lines for a help request */
+.lk-options label:not(.tick) { display:block; margin:12px 0 6px }
+.tick code, .lk-options label code { font-family:var(--md-mono); font-size:.9em; color:var(--md-on-surface-variant) }
+.tick > span { min-width:0 } .tick code, .lk-options label code { display:inline-block; white-space:nowrap }
+.lk-edits, .lk-scope { margin:12px 0 0; padding-left:20px } .lk-edits li, .lk-scope li { margin:4px 0 }
+.lk-log { margin-top:12px } .lk-log summary { cursor:pointer; min-height:44px; display:flex; align-items:center }
+.lk-log pre { max-height:320px; overflow:auto; margin:8px 0 0; padding:12px; background:var(--md-surface-container); color:var(--md-on-surface); border-radius:var(--md-shape-md); font:12px/1.5 var(--md-mono); white-space:pre }

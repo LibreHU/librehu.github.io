@@ -4,14 +4,14 @@ import {setupChallenge} from './captcha.mjs'
 import {usableFolder,reportDestination,filingPath,reportPath,families,infer,folder,validFolder,ticketText} from './report.mjs'
 import {Volume2,Usb,Cpu,X,Download,FileUp,Copy,ShieldCheck,Check,ArrowRight,ChevronDown,Info,RotateCcw,TriangleAlert,FileCode2,Plug,FolderOpen,LockKeyhole,FileDown} from 'lucide'
 import {devices,number,plan,scatter,report,reportCmd,hex,xml,csv,verifyFiles} from './core.mjs'
-import {identify,patch,supportedBuilds} from './boot.mjs'
+import {identify,patch,supportedBuilds,defaultName,outputName} from './boot.mjs'
 import {ticketFor,receiptCode,proof,newCode,seal,unseal} from './private.mjs'
 import {repositoryZip,profiles,pcScript,redact,planLogs,desktop,prepareRoot,live,archive,readZip,limit} from './logs.mjs'
 import {inspect,collect,usbFailure} from './usb.mjs'
 const $=s=>document.querySelector(s)
 const icon=(i,n=19)=>'<svg aria-hidden="true" width="'+n+'" height="'+n+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">'+i[2].map(([tag,attr])=>'<'+tag+' '+Object.entries(attr).map(([k,v])=>k+'="'+v+'"').join(' ')+' />').join('')+'</svg>'
 const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
-let fr=document.documentElement.lang==='fr', tab='read',busy=false,device=null,lk=null,patched=null,lkError='',adbError='',phase='',current=null,toastTimer,loadGen=0
+let fr=document.documentElement.lang==='fr', tab='read',busy=false,device=null,lk=null,patched=null,lkError='',lkDetail=null,adbError='',phase='',current=null,toastTimer,loadGen=0
 let state={}
 const t=(f,e)=>fr?f:e
 function preset(id){
@@ -36,6 +36,8 @@ function message(code){
     gpt:t('Table GPT introuvable au début de la sauvegarde.','No GPT found at the start of this backup.'),
     output:t('Contrôle de sortie en échec. Aucun fichier patché produit.','Output check failed. No patched file was produced.'),
     unknown:t('Empreinte inconnue ou LK déjà modifié. Patch bloqué.','Unknown fingerprint or previously modified LK. Patching blocked.'),
+    same:t('Le fichier produit aurait le nom de votre fichier d’origine : choisissez un autre nom (-o).','The output would have the name of your input file: choose another name (-o).'),
+    stock:t('Le fichier produit remplacerait la copie d’origine lk-stock.bin (le retour en arrière) : choisissez un autre nom (-o).','The output would overwrite the stock copy lk-stock.bin (the way back): choose another name (-o).'),
     format:t('Format invalide ou non pris en charge.','Invalid or unsupported format.')
   })[code]||t('Lecture impossible. Vérifiez le format des données.','Cannot read the data. Check the format.')
 }
@@ -301,37 +303,59 @@ function adbView(){
     go('read')
   }
 }
-let checkingFile=false,patching=false
+let checkingFile=false,patching=false,patchGen=0
+// Options of lkpatch.py: --keep-orange, --check, -o (file name only: the browser saves into its download folder).
+const lkOpt={keep:false,only:false,name:defaultName}
 function lkView(){
   const known=lk?.build
-  $('main').innerHTML=title(t('Patch du LK','LK patch'),t('Créez un LK modifié à partir de la sauvegarde de votre JCAC10003.','Create a modified LK from your JCAC10003 backup.'))+
+  const tick=(id,on,label,arg)=>'<label class="tick"><input id="'+id+'" type="checkbox" '+(on?'checked':'')+'><span>'+label+' <code>'+arg+'</code></span></label>'
+  const edits=patched?'<ul class="lk-edits">'+patched.edits.map(e=>'<li>'+t(esc(e.fr),esc(e.en))+'</li>').join('')+'</ul>':''
+  const log=patched?'<details class="lk-log"><summary>'+t('Détails pour une demande d’aide (les lignes de lkpatch.py)','Details for a help request (the lines of lkpatch.py)')+'</summary><pre tabindex="0">'+esc(patched.log)+'</pre></details>':''
+  $('main').innerHTML=title(t('Patch du LK','LK patch'),t('Créez un LK modifié à partir de la sauvegarde de votre JCAC10003, avec les options du script lkpatch.py.','Create a modified LK from your JCAC10003 backup, with the options of the lkpatch.py script.'))+
   '<div class="columns"><section class="card">'+panel(t('Image d’origine','Original image'))+
   '<div id="drop" class="drop"><h3>'+t('Déposez un fichier ici','Drop a file here')+'</h3><p>lk.bin · lk.img · emmc_user.bin</p>'+
   fileButton('lk',t('Choisir un fichier','Choose file'),'.bin,.img','primary')+'</div>'+
-  '<p class="small">'+t('LK de 384 Kio ou sauvegarde EMMC_USER commençant à 0x0. Seule la tranche utile est lue.','384 KiB LK or EMMC_USER backup starting at 0x0. Only the required slices are read.')+'</p>'+
-  '</section><section class="card map">'+panel(t('Contrôle de compatibilité','Compatibility check'))+
+  '<p class="small">'+t('LK de 384 Kio ou sauvegarde EMMC_USER commençant à 0x0 (la partition LK est trouvée par la table GPT). Seule la tranche utile est lue.','384 KiB LK or EMMC_USER backup starting at 0x0 (the LK partition is found through the GPT). Only the required slices are read.')+'</p>'+
+  '</section><section class="card lk-options">'+panel(t('Options (celles de lkpatch.py)','Options (those of lkpatch.py)'))+
+  tick('lkKeep',lkOpt.keep,t('Garder l’écran « Orange State » de 5 s','Keep the 5 s “Orange State” screen'),'--keep-orange')+
+  tick('lkOnly',lkOpt.only,t('Vérifier seulement : lister les modifications, ne fabriquer aucun fichier','Check only: list the changes, make no file'),'--check')+
+  '<label for="lkName">'+t('Nom du fichier produit','Output file name')+' <code>-o</code></label>'+
+  '<input id="lkName" maxlength="96" autocomplete="off" spellcheck="false" placeholder="'+defaultName+'" value="'+esc(lkOpt.name===defaultName?'':lkOpt.name)+'"'+(lkOpt.only?' disabled':'')+'>'+
+  '<p class="small">'+t('Vide : '+defaultName+', comme le script.','Empty: '+defaultName+', as the script.')+'</p>'+
+  '</section></div><div class="columns"><section class="card map">'+panel(t('Contrôle de compatibilité','Compatibility check'))+
   (lk?'<h3>'+esc(lk.name)+'</h3><p class="small">SHA-256 · '+t('Original','Original')+'</p><code class="hash">'+lk.hash+'</code>':'')+
-  (known?'<p class="valid">'+icon(Check)+' '+known[0]+'</p><div class="actions">'+button('original',Download,t('LK d’origine','Stock LK'),'light')+(patched?button('patched',Download,t('LK patché','Patched LK'),'primary'):button('patch',Cpu,patching?t('Création…','Creating…'):t('Créer la copie','Create copy'),'primary'))+'</div>'+
-    (patched?'<p class="small">SHA-256 · '+t('Copie expérimentale','Experimental copy')+'</p><code class="hash">'+patched.digest+'</code>':''):'')+
-  (lkError?note(message(lkError),true):(!known?(checkingFile?'<p role="status">'+t('Vérification du fichier…','Checking file…')+'</p>':
+  (known?'<p class="valid">'+icon(Check)+' '+known[0]+'</p><div class="actions">'+button('original',Download,t('LK d’origine','Stock LK'),'light')+
+    (patched&&!patched.check?button('patched',Download,esc(patched.name),'primary'):button('patch',lkOpt.only?ShieldCheck:Cpu,patching?(lkOpt.only?t('Vérification…','Checking…'):t('Création…','Creating…')):(lkOpt.only?t('Vérifier','Check'):t('Créer la copie','Create copy')),'primary'))+'</div>'+
+    (patched?(patched.check?'<p class="valid" role="status">'+icon(Check)+' '+t('Vérification OK : chaque modification a été trouvée une fois. Aucun fichier fabriqué (--check).','Check OK: every change was found once. No file made (--check).')+'</p>'
+      :'<p class="small">SHA-256 · '+esc(patched.name)+'</p><code class="hash">'+patched.digest+'</code>')+edits+log:''):'')+
+  (lkError?note(lkDetail?t(esc(lkDetail.fr),esc(lkDetail.en))+'. '+t('Rien n’a été produit : gardez votre LK d’origine.','Nothing was produced: keep your stock LK.'):message(lkError),true):(!known?(checkingFile?'<p role="status">'+t('Vérification du fichier…','Checking file…')+'</p>':
     '<p>'+t('L’empreinte SHA-256 du LK doit correspondre à une version d’origine.','The LK’s SHA-256 digest must match a stock version.')+'</p>'+
     '<dl class="builds">'+supportedBuilds.map(({name,hash})=>'<dt>'+esc(name)+'</dt><dd><span class="sr">SHA-256 </span>'+hash+'</dd>').join('')+'</dl>'):''))+
-  '</section></div><section class="card tablecard">'+panel(t('Portée du patch','Patch scope'))+
-  '<p>'+t('Correction des boucles de recovery, désactivation du compteur de démarrages MetaZone et prise en compte du redémarrage vers le bootloader. Le verrouillage et son écran d’avertissement restent inchangés.','Handles repeated recovery requests, disables the MetaZone boot counter and honors reboot to bootloader. Lock state and the warning screen remain unchanged.')+'</p>'+
-  note(t('Version expérimentale non testée sur matériel. Une erreur de bootloader peut empêcher le démarrage. Conservez une sauvegarde complète. Cet outil ne flashe rien.','Experimental version untested on hardware. A bootloader error can prevent startup. Keep a full backup. This tool performs no flashing.'),true)+'</section>'
+  '</section><section class="card tablecard">'+panel(t('Portée du patch','Patch scope'))+
+  '<ul class="lk-scope"><li>'+t('« adb reboot bootloader » ouvre fastboot (une fois).','“adb reboot bootloader” opens fastboot (once).')+'</li>'+
+  '<li>'+t('« adb reboot recovery » et la commande « boot-recovery » de MISC ne servent qu’une fois : plus de boucle de recovery.','“adb reboot recovery” and the “boot-recovery” command in MISC are one-shot: no recovery loop.')+'</li>'+
+  '<li>'+t('Le compteur de démarrages MetaZone ne force plus le recovery après 5 démarrages.','The MetaZone boot counter no longer forces recovery after 5 boots.')+'</li>'+
+  '<li>'+t('« fastboot flashing unlock » / « lock » marchent sans les touches de volume et sans effacer userdata.','“fastboot flashing unlock” / “lock” work without the volume keys and without erasing userdata.')+'</li>'+
+  '<li>'+t('L’écran « Orange State » de 5 s est sauté, sauf avec --keep-orange.','The 5 s “Orange State” screen is skipped, unless --keep-orange.')+'</li></ul>'+
+  note(t('Le fichier produit est celui de lkpatch.py avec les mêmes options (empreinte contrôlée). Une erreur de bootloader peut empêcher le démarrage : gardez votre sauvegarde complète et le LK d’origine. Cet outil ne flashe rien.','The output is the file lkpatch.py makes with the same options (digest checked). A bootloader error can prevent startup: keep your full backup and the stock LK. This tool performs no flashing.'),true)+'</section></div>'
   async function load(file){
     if(!file)return
     const generation=++loadGen
-    checkingFile=true;patching=false;lk=null;patched=null;lkError='';render()
+    checkingFile=true;patching=false;lk=null;patched=null;lkError='';lkDetail=null;render()
     try{
       const data=await identify(file)
       if(generation!==loadGen)return
       lk={...data,name:file.name}
       if(!lk.build)lkError='unknown'
-    }catch(e){if(generation===loadGen)lkError=e.message}
+    }catch(e){if(generation===loadGen){lkError=e.message;lkDetail=e.detail||null}}
     if(generation===loadGen)checkingFile=false
     if(tab==='lk')render()
   }
+  // An option changed: the result shown no longer matches it.
+  const changed=()=>{patched=null;if(lkError!=='unknown'&&!lkDetail)lkError='';patchGen++;patching=false;render()}
+  $('#lkKeep').onchange=e=>{lkOpt.keep=e.target.checked;changed()}
+  $('#lkOnly').onchange=e=>{lkOpt.only=e.target.checked;changed()}
+  $('#lkName').onchange=e=>{lkOpt.name=e.target.value.trim()||defaultName;changed()}
   $('#lk').onclick=()=>$('#lkFile').click()
   $('#lkFile').onchange=e=>load(e.target.files[0])
   $('#drop').ondragover=e=>{e.preventDefault();e.currentTarget.classList.add('over')}
@@ -339,14 +363,17 @@ function lkView(){
   $('#drop').ondrop=e=>{e.preventDefault();load(e.dataTransfer.files[0])}
   if(known){
     $('#original').onclick=()=>save('lk-stock.bin',lk.bytes)
-    if(patched)$('#patched').onclick=()=>save('lk-librehu-boot-test.bin',patched.bytes)
+    if(patched&&!patched.check)$('#patched').onclick=()=>save(patched.name,patched.bytes)
     else if(patching)$('#patch').disabled=true
     else $('#patch').onclick=async()=>{
+      lkError='';lkDetail=null
+      let name
+      try{name=lkOpt.only?defaultName:outputName(lkOpt.name,lk)}catch(e){lkError=e.message;render();return}
       patching=true;render()
-      const generation=loadGen
-      try{const data=await patch(lk);if(generation===loadGen)patched=data}
-      catch{if(generation===loadGen)lkError='output'}
-      if(generation===loadGen)patching=false
+      const generation=loadGen,run=++patchGen,live=()=>generation===loadGen&&run===patchGen
+      try{const data=await patch(lk,{keep:lkOpt.keep,only:lkOpt.only,name});if(live())patched=data}
+      catch(e){if(live()){lkError=e.message==='engine'?'engine':'output';lkDetail=e.detail||null}}
+      if(live())patching=false
       if(tab==='lk')render()
     }
   }

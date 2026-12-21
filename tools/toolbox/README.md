@@ -32,11 +32,14 @@ Les valeurs initiales et la sélection d’un profil chargent un **exemple**, ja
   locales du navigateur. Sur poste partagé, révoquer les autorisations de débogage sur l’appareil et effacer
   les données du site. Si l’ouverture du fichier local ne permet pas WebUSB, servir ce dossier sur localhost
   ou utiliser le relevé manuel dans adb shell. L’accès USB réel et les pilotes restent à valider sur matériel.
-- **LK** — Uniquement les partitions stock complètes JCAC10003 JAC_829C1 21R7 et JAC_8229C2 80R6
-  reconnues par SHA-256. Accepte un LK de 384 Kio ou une sauvegarde EMMC_USER commençant à zéro avec signature
-  GPT et LK à la position documentée. Le patch traite les boucles de recovery et la sélection du démarrage.
-  Il conserve les fonctions de verrouillage et les avertissements. La copie obtenue est expérimentale.
-  L’empreinte vérifie la reproductibilité, elle ne garantit pas le démarrage. Aucun LK n’est fourni.
+- **LK** — Le moteur de `lkpatch.py` (`assets/lkpatch.js` du site, mêmes fichiers que le script) avec ses
+  options en cases à cocher : `--keep-orange` (garder l’écran « Orange State » de 5 s), `--check` (lister les
+  modifications sans rien fabriquer) et `-o` (nom du fichier produit, `lk-librehu.bin` par défaut, mêmes refus que
+  le script). Uniquement les LK stock JCAC10003 JAC_829C1 21R7 et JAC_8229C2 80R6 reconnus par SHA-256 ; l’empreinte
+  du fichier produit est contrôlée pour chaque option (calculée avec `lkpatch.py`). Accepte un LK ou une sauvegarde
+  EMMC_USER commençant à zéro (partition LK trouvée par la table GPT). Le patch : fastboot une fois, recovery une
+  fois, compteur MetaZone coupé, `fastboot flashing unlock / lock` sans les touches ni effacement, écran Orange
+  sauté. L’empreinte vérifie la reproductibilité, elle ne garantit pas le démarrage. Aucun LK n’est fourni.
 
 ## English
 
@@ -52,9 +55,11 @@ A fixed query reads the Android properties and eMMC layout. The connection close
 stores an ADB key locally. Revoke USB debugging permissions and clear site data on shared computers.
 Use localhost or the manual adb shell report if local file mode lacks USB support. Real hardware is untested.
 
-The optional LK patch is restricted to the two known stock JCAC10003 builds, 21R7 and 80R6. It changes boot
-and recovery handling, leaving the lock controls and warnings untouched. Checksum matching does not guarantee
-a successful boot. Keep a complete backup. No firmware is distributed.
+The optional LK patch runs the engine of `lkpatch.py` (the site's `assets/lkpatch.js`, the same files as the
+script) with its options as checkboxes: `--keep-orange`, `--check` and `-o` (output name, same refusals). It is
+restricted to the two known stock JCAC10003 builds, 21R7 and 80R6, and the output digest of each option is pinned
+(computed with `lkpatch.py`). Checksum matching does not guarantee a successful boot. Keep a complete backup. No
+firmware is distributed.
 
 ## Logs LibreHU
 
@@ -264,6 +269,7 @@ preferences apply to this origin. Save your logs before reloading. The offline d
 
 - [AC8227L scatter](https://github.com/LibreHU/android_device_alps_8227l_demo/tree/main/scatter)
 - [AC8257 layouts](https://github.com/LibreHU/android_device_alps_ac8257_demo/tree/twrp/scatter)
-- [LibreHU LK source](https://github.com/LibreHU/librehu.github.io/blob/71453a0/assets/lkpatch.js), modified for boot/recovery only.
+- [LibreHU LK engine](https://github.com/LibreHU/librehu.github.io/blob/main/assets/lkpatch.js), used as is (same output as
+  [lkpatch.py](https://github.com/LibreHU/android_device_alps_8227l_demo/tree/main/tools/lkpatch)).
 - AGPL-3.0-or-later. Individual third-party notices for Roboto Flex, Lucide, fflate and the Tango ADB libraries
   are embedded in the HTML under About & licenses.

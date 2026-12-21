@@ -9,13 +9,13 @@ repo = here.parents[1]
 shared = [
     "LICENSE", "LICENSE-ADDITIONAL-TERMS.md", "LICENSES/OFL-1.1-RobotoFlex.txt",
     "tools/build.py", "assets/discord.svg", "assets/liberapay.svg", "assets/favicon.svg",
-    "assets/shapes.css", "assets/style.css", "assets/lang.js",
+    "assets/shapes.css", "assets/style.css", "assets/lang.js", "assets/lkpatch.js",
     "assets/fonts/roboto-flex-latin.woff2", "assets/fonts/roboto-flex-latin-ext.woff2",
 ]
 modules = [
     "README.md", "DEPLOYMENT.md", "build.mjs", "shell.py", "package.json", "package-lock.json",
     "reports-page.mjs", "tests.mjs", "relay.mjs", "relay-test.mjs", "usb-test.cjs", "package.py",
-    "wrangler.jsonc", "worker.mjs", "worker-test.mjs", "src/envelope.mjs", "desktop.mjs", "src/github.mjs", "desktop-test.mjs", "src/captcha.mjs", "src/app.mjs", "src/boot.mjs", "src/core.mjs", "src/lk.js", "src/logs.mjs", "src/page.html",
+    "wrangler.jsonc", "worker.mjs", "worker-test.mjs", "src/envelope.mjs", "desktop.mjs", "src/github.mjs", "desktop-test.mjs", "src/captcha.mjs", "src/app.mjs", "src/boot.mjs", "src/core.mjs", "src/logs.mjs", "src/page.html",
     "src/private.mjs", "src/report.mjs", "src/style.css", "src/usb.mjs",
 ]
 entries = {name: repo / name for name in shared}

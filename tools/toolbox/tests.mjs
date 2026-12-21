@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {report,plan,devices,number,scatter,xml,csv,verifyFiles} from './src/core.mjs'
-import {identify,patch} from './src/boot.mjs'
+import {identify,patch,outputName,defaultName} from './src/boot.mjs'
 function example(id){
  const {start,total,tail}=devices[id]
  return {id,start,total,length:total-start-tail}
@@ -61,9 +61,22 @@ test('ADB diagnostic parsing uses 512-byte sectors',()=>{
 })
 test('reject truncated dumps and unknown LK',async()=>{
  await assert.rejects(identify(new Blob(['x'])))
- const result=await identify(new Blob([new Uint8Array(0x60000)]))
+ // neither an LK image nor a backup with a GPT: refused with the engine's text (as lkpatch.py)
+ await assert.rejects(identify(new Blob([new Uint8Array(0x60000)])),e=>e.message==='engine'&&/no GPT/.test(e.detail.en))
+ // an LK image of no known build: identified, never patched
+ const lk=new Uint8Array(0x60000),dv=new DataView(lk.buffer)
+ dv.setUint32(0,0x58881688,true);dv.setUint32(4,0x5fe00,true);lk.set([0x6c,0x6b],8)
+ const result=await identify(new Blob([lk]))
  assert.equal(result.build,undefined)
- await assert.rejects(patch(result))
+ await assert.rejects(patch(result),/unknown/)
+ await assert.rejects(patch(result,{keep:true,only:true}),/unknown/)
+})
+test('LK options: -o refusals of lkpatch.py',()=>{
+ assert.equal(outputName('',{name:'lk.bin',kind:'lk'}),defaultName)
+ assert.equal(outputName('  dir/my-lk.bin ',{name:'lk.bin',kind:'lk'}),'my-lk.bin')
+ assert.throws(()=>outputName('lk.bin',{name:'lk.bin',kind:'lk'}),/same/)
+ assert.throws(()=>outputName('lk-stock.bin',{name:'emmc.bin',kind:'backup'}),/stock/)
+ assert.equal(outputName('lk-stock.bin',{name:'lk.bin',kind:'lk'}),'lk-stock.bin')
 })
 import {profiles,planLogs,prepareRoot,live,redact,archive,readZip,desktop,classify} from './src/logs.mjs'
 import {zipSync,strToU8} from 'fflate'

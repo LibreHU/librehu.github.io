@@ -1,4 +1,4 @@
-# LibreHU Toolbox · prototype autonome / standalone prototype
+# LibreHU Toolbox · GitHub Pages
 
 Sources dans `LibreHU/librehu.github.io`, dossier `tools/toolbox`. Les rapports chiffrés
 vont uniquement dans le dépôt privé de diagnostic. [Configuration du relais](DEPLOYMENT.md).
@@ -102,7 +102,17 @@ des numéros dans les traces. Relire le contenu avant envoi. Pour des journaux i
 utiliser **Masquer pour partager**, puis vérifier la version affichée. Les noms de fichiers inconnus
 sont remplacés. Les rapports USB collectés sans masquage ne sont pas directement envoyables.
 
-### Rapports privés et relais facultatif
+### GitHub Pages et dépôt privé
+
+1. Dans **Logs**, collecter ou importer puis masquer les journaux. Vérifier le résultat avant de cliquer sur **Rapport privé**.
+2. Corriger le modèle et le firmware, saisir un pseudo et décrire la panne. Conserver le code généré hors du dépôt. Remplir le CAPTCHA et télécharger le fichier `.lhu` (12 Mio maximum). Aucune transmission automatique.
+3. Remettre le fichier en privé à un mainteneur et le code par un canal privé distinct. Ne publier ni le fichier ni le code dans une issue.
+4. Le mainteneur ouvre le `.lhu` dans **Ouvrir des logs**, le déchiffre, contrôle le chemin puis choisit **Préparer le ZIP GitHub**. Le ZIP contient le fichier chiffré original sous `reports/<plateforme>/<modèle>/<firmware>/<date UTC>_<référence>.lhu`. Aucun journal en clair ni code dans ce ZIP.
+5. Extraire ce ZIP dans un dossier vide. Suivre le lien d’ajout de fichier. Vérifier le dépôt privé **LibreHU/LibreHU-diagnostics**, glisser uniquement le dossier `reports` à sa racine et confirmer le commit. Pour relire, télécharger le ZIP du dépôt privé via **Rapports reçus** puis l’ouvrir dans la Toolbox.
+
+Le CAPTCHA fonctionne dans le navigateur. La lecture audio utilise une voix locale si disponible. Il n’autorise aucun accès GitHub. Seuls les comptes disposant des droits d’écriture peuvent ajouter un fichier. Le site ne possède ni jeton ni adresse de dépôt anonyme.
+
+### Relais facultatif (inactif sur GitHub Pages)
 
 Dans l’aperçu propriétaire, **Créer mon invitation** enregistre une invitation de 48 heures
 et télécharge son fichier TXT. Si vous venez de générer un code local dans cette fenêtre, le même
@@ -163,6 +173,8 @@ mémoire de l’interface. **Vider la liste** retire le catalogue local sans mod
 
 ## Log capture and private reports
 
+The public site has no anonymous upload endpoint. Create a private report, keep the generated code, complete the local CAPTCHA and give the encrypted file to a maintainer. Send the code separately. Only GitHub write permissions authorize uploads. The maintainer opens the .lhu with its code, checks the path, selects **Prepare GitHub ZIP**, extracts it and drags the encrypted `reports` directory to the root of the private repository. Commit the files, then use **Received reports** to download and read the private repository ZIP. No external hosting is needed.
+
 Choose **Logs**, reproduce the issue and capture a snapshot or copy the raw desktop ADB commands.
 Review the results and any permission, timeout or clipping warnings. Masking is partial. Review the
 actual files before sharing. Open a ZIP, TXT, LOG or encrypted LHU in the viewer. Keep the report
@@ -212,12 +224,12 @@ driver are still required to establish physical compatibility. No third-party ex
 ## Interface / Theme
 
 Basé sur LibreHU – https://github.com/LibreHU · Version modifiée autonome.
-Le prototype intègre les feuilles de style, les polices et le logo du site. Les menus ouvrent les pages du site
+La Toolbox intègre les feuilles de style, les polices et le logo du site. Les menus ouvrent les pages du site
 dans un nouvel onglet. La langue et le thème sont enregistrés pour cette origine. Enregistrez les journaux
 avant de recharger la page. La version téléchargée fonctionne hors ligne, sans accès au relais privé.
 
 Based on LibreHU – https://github.com/LibreHU · Standalone modified version.
-The prototype embeds the site stylesheets, fonts and logo. Site links open a new tab. Language and theme
+The Toolbox embeds the site stylesheets, fonts and logo. Site links open a new tab. Language and theme
 preferences apply to this origin. Save your logs before reloading. The offline download has no private relay.
 
 ## Sources

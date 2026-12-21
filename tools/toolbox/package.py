@@ -1,6 +1,8 @@
 """Package the offline page and its build inputs. Never walk the working directory."""
 from pathlib import Path
-from zipfile import ZIP_DEFLATED, ZipFile
+import sys
+from shutil import copyfile
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 here = Path(__file__).resolve().parent
 repo = here.parents[1]
@@ -13,7 +15,7 @@ shared = [
 modules = [
     "README.md", "DEPLOYMENT.md", "build.mjs", "shell.py", "package.json", "package-lock.json",
     "reports-page.mjs", "tests.mjs", "relay.mjs", "relay-test.mjs", "usb-test.cjs", "package.py",
-    "src/app.mjs", "src/boot.mjs", "src/core.mjs", "src/lk.js", "src/logs.mjs", "src/page.html",
+    "src/captcha.mjs", "src/app.mjs", "src/boot.mjs", "src/core.mjs", "src/lk.js", "src/logs.mjs", "src/page.html",
     "src/private.mjs", "src/report.mjs", "src/style.css", "src/usb.mjs",
 ]
 entries = {name: repo / name for name in shared}
@@ -23,4 +25,16 @@ with ZipFile(here / "dist/LibreHU-Toolbox.zip", "w", ZIP_DEFLATED) as out:
     for name, file in entries.items():
         if file.resolve(strict=True) != file:
             raise ValueError(f"Unexpected symlink in {name}")
-        out.write(file, name)
+        entry = ZipInfo(name)
+        entry.external_attr = 0o100644 << 16
+        out.writestr(entry, file.read_bytes(), compress_type=ZIP_DEFLATED)
+
+if sys.argv[1:] == ["--pages"]:
+    # Only the local build is published. This must not contain relay or owner flags.
+    html = entries["index.html"].read_text()
+    if "connect-src 'none'" not in html or 'name="librehu-relay"' in html or 'name="owner-preview"' in html:
+        raise ValueError("Expected a network-disabled Toolbox")
+    public = repo / "toolbox"
+    public.mkdir(exist_ok=True)
+    for name in ("index.html", "LibreHU-Toolbox.zip"):
+        copyfile(here / "dist" / name, public / name)

@@ -1,5 +1,7 @@
-import {reportPath,families,infer,folder,validFolder,ticketText} from './report.mjs'
-import {Usb,Cpu,X,Download,FileUp,Copy,ShieldCheck,Check,ArrowRight,ChevronDown,Info,RotateCcw,TriangleAlert,FileCode2,Plug,FolderOpen,LockKeyhole,FileDown} from 'lucide'
+import {zipSync} from 'fflate'
+import {setupChallenge} from './captcha.mjs'
+import {filingPath,reportPath,families,infer,folder,validFolder,ticketText} from './report.mjs'
+import {Volume2,Usb,Cpu,X,Download,FileUp,Copy,ShieldCheck,Check,ArrowRight,ChevronDown,Info,RotateCcw,TriangleAlert,FileCode2,Plug,FolderOpen,LockKeyhole,FileDown} from 'lucide'
 import {devices,number,plan,scatter,report,reportCmd,hex,xml,csv,verifyFiles} from './core.mjs'
 import {identify,patch,supportedBuilds} from './boot.mjs'
 import {ticketFor,receiptCode,proof,newCode,seal,unseal} from './private.mjs'
@@ -350,6 +352,7 @@ function lkView(){
 }
 for(const ev of ['drop','dragover'])window.addEventListener(ev,e=>e.preventDefault())
 let profile='basic',mask=true,asRoot=true,capture=null,stage='',logError='',records=[],meta=null,reading=false
+let repositoryFile=null
 let selected='',query='',errorsOnly=false,searchTimer
 const logPlan=()=>planLogs(profile)
 function logLabels(){
@@ -421,14 +424,14 @@ function logsView(){
     (ready?'<div class="actions">'+(meta?button('zip',Download,t('Télécharger le ZIP','Download ZIP'),'primary'):'')+(!meta&&records.some(r=>r.file!=='manifest.json')?button('prepare',ShieldCheck,t('Masquer pour partager','Mask for sharing'),'primary'):'')+(meta?.masked&&crypto.subtle?button('private',LockKeyhole,t('Rapport privé','Private report'),'light'):'')+button('eraseLogs',X,t('Fermer','Close'),'light')+'</div>':'')+
     '<p class="small">'+(!available&&!ready?t('Masquage disponible après import.','Masking available after import.'):ready&&!meta?t('Les fichiers importés sont affichés tels quels.','Imported files are shown as supplied.'):
       (meta?.masked??mask)?t('Masquage partiel. Vérifiez le contenu avant de partager le ZIP.','Partial masking. Review the content before sharing the ZIP.'):t('Journaux bruts. Ils peuvent contenir des données personnelles.','Raw logs may contain personal data.'))+'</p></section></div>'+
-    (ready?issueSummary()+'<section class="card tablecard" id="viewer">'+panel(t('Lecteur de logs','Log viewer'))+
+    (ready?issueSummary()+filingPanel()+'<section class="card tablecard" id="viewer">'+panel(t('Lecteur de logs','Log viewer'))+
       '<div class="viewerbar"><div><label for="source">'+t('Journal','Log')+'</label>'+select('source',t('Journal','Log'),[['',t('Tous les fichiers','All files')],...records.map(r=>[esc(r.file),esc(r.file)])],esc(selected))+'</div>'+
       '<div><label for="find">'+t('Rechercher','Search')+'</label><input id="find" type="search" maxlength="120" placeholder="LibreHU, Goodix, MCU…" value="'+esc(query)+'"></div>'+
       check('errorsOnly',t('Erreurs et alertes','Errors and warnings'),errorsOnly)+'</div><p class="small" role="status" id="count"></p><pre id="lines" tabindex="0"></pre></section>':'')+
     '<section class="card tablecard">'+panel(t('Rapports privés','Private reports'))+
     '<p class="small">'+t('Ouvrez un fichier .lhu avec son code, un ZIP ou des fichiers TXT et LOG. Après masquage, utilisez « Rapport privé » pour chiffrer les journaux.','Open an .lhu file with its code, a ZIP, or TXT and LOG files. After masking, use “Private report” to encrypt the logs.')+'</p>'+
     (ownerPreview?'<div class="actions pcbar">'+button('issueCode',FileDown,t('Créer une invitation','Create invitation'),'mini')+'<a href="https://github.com/LibreHU/LibreHU-diagnostics/tree/main/reports" rel="noreferrer" target="_blank">'+t('Consulter le dépôt privé','Browse private repository')+'</a></div>':'')+
-    '<p class="small">'+(relayEnabled?t('Envoi sur invitation au dépôt privé LibreHU/LibreHU-diagnostics.','Invitation-only uploads to the private LibreHU/LibreHU-diagnostics repository.'):t('Relais GitHub non connecté. Les rapports restent sur cet appareil.','GitHub relay disconnected. Reports stay on this device.'))+'</p></section>'+
+    '<p class="small">'+(relayEnabled?t('Envoi sur invitation au dépôt privé LibreHU/LibreHU-diagnostics.','Invitation-only uploads to the private LibreHU/LibreHU-diagnostics repository.'):t('Transmettez le .lhu en privé au mainteneur et le code séparément. Ouvrez le .lhu ici pour préparer son classement dans le dépôt privé.','Give the maintainer the .lhu privately and the code separately. Open the .lhu here to prepare it for the private repository.'))+'</p></section>'+
     '<section class="card tablecard">'+panel(t('Depuis un PC','From a PC'))+
     '<p class="small">'+t('Avec ADB installé, ouvrez un dossier vide dans PowerShell ou un terminal. Les commandes créent des fichiers bruts sur le PC, sans masquage.','With ADB installed, open an empty folder in PowerShell or a terminal. Commands save raw, unmasked files on your PC.')+'</p>'+
     (available?desktopLogs():'')+
@@ -478,6 +481,10 @@ function logsView(){
       logsView();$('#viewer').scrollIntoView()
     }
     if($('#private'))$('#private').onclick=shareReport
+    if($('#packReport'))$('#packReport').onclick=()=>{
+      const {path,bytes,ticket}=repositoryFile
+      save('LibreHU-GitHub-'+ticket+'.zip',zipSync({[path]:bytes},{level:0}),'application/zip')
+    }
     if(meta)$('#zip').onclick=()=>save('LibreHU-'+meta.profile+'-'+meta.start.replace(/[:.]/g,'-')+'.zip',archive(records,meta),'application/zip')
     for(const b of document.querySelectorAll('[data-log]'))b.onclick=()=>{
       selected=records[b.dataset.log].file;$('#source').value=selected;showLines();$('#lines').focus()
@@ -491,7 +498,7 @@ function logsView(){
 function clearLogs(){
   clearTimeout(searchTimer)
   selected=query=logError=stage=''
-  errorsOnly=false;records=[];meta=null
+  errorsOnly=false;records=[];meta=null;repositoryFile=null
 }
 function showLines(){
   if(!$('#lines'))return
@@ -519,9 +526,13 @@ async function openLogs(files){
   try{
     const isZip=files.length===1&&/\.zip$/i.test(files[0].name)
     if(files.length>100||files.reduce((n,f)=>n+f.size,0)>limit*(isZip?4:2)||new Set(files.map(f=>f.name)).size!==files.length)throw Error()
-    let items
+    let items,filing=null
     if(files.length===1&&/\.lhu$/i.test(files[0].name)){
-      items=await unlock(new Uint8Array(await files[0].arrayBuffer()))
+      const bytes=new Uint8Array(await files[0].arrayBuffer())
+      items=await unlock(bytes,'',(rows,ticket)=>{
+        const path=filingPath(rows,ticket)
+        if(path&&bytes.length<=12*1024*1024)filing={path,bytes,ticket}
+      })
       if(!items)return
     }
     else if(isZip){
@@ -535,7 +546,7 @@ async function openLogs(files){
       items=await Promise.all(files.map(async f=>({file:f.name,text:await f.text(),status:'import'})))
     }
     if(items.some(r=>/^LibreHU · [0-9a-f]{16}\r?\nExpiration UTC · /.test(r.text)))throw Error('invite')
-    clearLogs();records=items
+    clearLogs();records=items;repositoryFile=filing
   }catch(e){logError=e.message==='invite'?'invite':'import'}
   finally{reading=false;if(tab==='logs')logsView()}
 }
@@ -611,6 +622,18 @@ function issueSummary(){
   return '<section id="issueSummary" class="card tablecard">'+panel(t('Signalement','Bug report'))+'<pre>'+esc(issue.text.slice(0,4400))+'</pre></section>'
 }
 
+const diagnostics='https://github.com/LibreHU/LibreHU-diagnostics'
+const githubLink=(route,label)=>'<a href="'+diagnostics+route+'" target="_blank" rel="noopener noreferrer">'+label+'</a>'
+function filingPanel(){
+  if(!repositoryFile)return ''
+  return '<section class="card repo-pack">'+panel(t('Classer dans le dépôt privé','File in private repository'))+
+    '<p class="small">'+t('Mainteneurs uniquement. Vérifiez le chemin. Le ZIP contient uniquement le rapport chiffré, sans son code.','Maintainers only. Check the path. The ZIP contains only the encrypted report, without its code.')+'</p>'+
+    '<p><code>'+esc(repositoryFile.path)+'</code></p>'+
+    '<div class="actions">'+button('packReport',Download,t('Préparer le ZIP GitHub','Prepare GitHub ZIP'),'primary')+
+    githubLink('/upload/main',t('Ouvrir le dépôt pour ajouter le dossier','Open the repository to add the folder'))+'</div>'+
+    '<p class="small">'+t('Décompressez le ZIP. Dans LibreHU/LibreHU-diagnostics, vérifiez la mention Private. Glissez le dossier reports à la racine et confirmez le commit. Le fichier reste dans l’historique Git.','Extract the ZIP. Check that LibreHU/LibreHU-diagnostics is marked Private. Drop the reports folder at the root and commit. Git history retains the file.')+'</p></section>'
+}
+
 function shareReport(){
   const local=!relayEnabled
   const dlg=document.createElement('dialog')
@@ -619,31 +642,37 @@ function shareReport(){
   dlg.innerHTML='<div class="line"><h2 id="sendTitle">'+icon(LockKeyhole)+t('Rapport privé','Private report')+'</h2>'+tiny('closeSend',X,t('Fermer','Close'))+'</div>'+
     '<div class="report-layout"><section><h3>'+t('Votre signalement','Your report')+'</h3>'+reportFields()+'</section>'+
     '<section><h3>'+(local?t('Copie chiffrée','Encrypted copy'):t('Invitation et envoi','Invitation and submission'))+'</h3>'+
-    (local?note(t('Relais déconnecté. Vous pouvez télécharger une copie chiffrée et la rouvrir en ligne.','Relay disconnected. Download an encrypted copy to reopen online.')):
+    (local?note(t('Le fichier reste sur votre appareil. Envoyez le .lhu en privé au mainteneur et le code par un canal séparé.','The file stays on your device. Share the .lhu privately with the maintainer and send the code separately.')):
       '<p class="small">'+t('Sur invitation, le rapport chiffré est conservé dans l’historique Git du dépôt privé LibreHU/LibreHU-diagnostics.','By invitation, encrypted reports are stored in the Git history of the private LibreHU/LibreHU-diagnostics repository.')+'</p>')+
-    '<div class="actions invitationActions">'+
+    (local?'':'<div class="actions invitationActions">'+
     (ownerPreview?button('ownInvite',FileDown,t('Créer mon invitation','Create my invitation'),'mini'):'')+
-    fileButton('sendReceipt',t('Charger l’invitation','Load invitation'),'.txt','light')+'</div>'+
+    fileButton('sendReceipt',t('Charger l’invitation','Load invitation'),'.txt','light')+'</div>')+
     '<label for="invite">'+t('Code privé de 64 caractères','64-character private code')+'</label><input id="invite" type="password" maxlength="64" autocomplete="off" spellcheck="false">'+
-    '<p class="small">'+(ownerPreview?t('Une invitation permet un envoi sous 48 h. Gardez le TXT pour relire le rapport.','One submission per invitation within 48 hours. Keep the TXT to reopen the report.'):t('Pour un envoi, utilisez l’invitation LibreHU. Conservez votre code pour relire le fichier.','Use your LibreHU invitation to submit. Keep your code to reopen the file.'))+'</p>'+
-    '<div class="actions">'+button('generate',LockKeyhole,t('Générer un code local','Generate local code'),'mini')+button('copyCode',Copy,t('Copier le code','Copy code'),'mini')+'</div>'+
+    '<p class="small">'+(local?t('Un code unique a été généré. Conservez-le pour pouvoir ouvrir le fichier.','A unique code was generated. Save it to reopen the file.'):ownerPreview?t('Une invitation permet un envoi sous 48 h. Gardez le TXT pour relire le rapport.','One submission per invitation within 48 hours. Keep the TXT to reopen the report.'):t('Pour un envoi, utilisez l’invitation LibreHU. Conservez votre code pour relire le fichier.','Use your LibreHU invitation to submit. Keep your code to reopen the file.'))+'</p>'+
+    '<div class="actions">'+button('generate',LockKeyhole,(local?t('Changer le code','New code'):t('Générer un code local','Generate local code')),'mini')+button('copyCode',Copy,t('Copier le code','Copy code'),'mini')+'</div>'+
     '<p class="small">'+t('Le masquage est partiel. Vérifiez les journaux avant de les partager.','Masking is partial. Check your logs before sharing.')+'</p>'+
+    (local?'<div class="challenge"><label for="captcha">'+t('CAPTCHA · recopiez les cinq chiffres','CAPTCHA · enter the five digits')+'</label>'+
+      '<div class="line"><canvas width="320" height="96" role="img" aria-label="'+t('Cinq chiffres à recopier. Utilisez le bouton Écouter pour la version audio.','Five digits. Use Listen for audio.')+'"></canvas>'+
+      tiny('reloadChallenge',RotateCcw,t('Changer de CAPTCHA','New CAPTCHA'))+tiny('listenChallenge',Volume2,t('Écouter les chiffres','Listen to digits'))+'</div>'+
+      '<input id="captcha" maxlength="5" autocomplete="off" inputmode="numeric" aria-describedby="challengeHint"><p id="challengeHint" class="small" role="status"></p></div>':'')+
     '<label class="tick"><input id="consent" type="checkbox">'+t('J’ai vérifié les données et conservé le code.','I reviewed the logs and saved the code.')+'</label>'+
-    (!local?'<div role="status" id="sendWhy" class="note info"></div>':'')+
+    '<div role="status" id="sendWhy" class="note info"></div>'+
     '<div class="actions">'+button('seal',Download,t('Télécharger .lhu','Download .lhu'),local?'primary':'light')+
     (!local?button('submitLog',ShieldCheck,t('Envoyer à LibreHU','Send to LibreHU'),'primary'):'')+'</div><p role="status" id="sendState"></p></section></div>'
   document.body.append(dlg)
   let sending=false,generated=false,sent=false
   dlg.oncancel=e=>{if(sending)e.preventDefault()}
-  dlg.onclose=()=>dlg.remove()
+  dlg.onclose=()=>{challenge?.stop();input.value='';dlg.remove()}
   $('#closeSend').onclick=()=>dlg.close()
   const input=$('#invite'),status=$('#sendState')
+  let challenge=null
+  if(local){input.value=newCode();input.readOnly=true}
   const sync=()=>{
     const valid=/^[a-f0-9]{64}$/.test(input.value)
     $('#seal').disabled=sending||!valid||!$('#consent').checked
     const issue=reportData(),path=folder(issue)
-    $('#folder').textContent=validFolder(path)?'reports/'+path+'/':t('Modèle et version requis pour l’envoi.','Model and version required for submission.')
-    if(!local){
+    $('#folder').textContent=validFolder(path)?'reports/'+path+'/':t('Modèle et version requis pour le classement.','Model and version required for filing.')
+    {
       const needs=[]
       const [,model,version]=path.split('/')
       if(!model)needs.push(t('modèle','device model'))
@@ -652,24 +681,27 @@ function shareReport(){
       if(!issue.description)needs.push(t('description du bug','bug description'))
       const reasons=[]
       if(needs.length)reasons.push(t('Champs à remplir — ','Complete these fields — ')+needs.join(', ')+'.')
-      if(generated)reasons.push(ownerPreview?
+      if(local){
+        if(!challenge?.valid())reasons.push(t('Recopiez les cinq chiffres.','Enter the five digits.'))
+      }else if(generated)reasons.push(ownerPreview?
         t('Ce code est local. Cliquez sur « Créer mon invitation » pour l’autoriser à envoyer ce rapport.','This code is local. Click “Create my invitation” to authorize it for submission.'):
         t('Ce code sert au téléchargement local. Chargez une invitation de LibreHU pour envoyer le rapport.','This code is for local downloads. Load a LibreHU invitation to submit.'))
       else if(!valid)reasons.push(input.value?
         t('Le code doit contenir 64 caractères hexadécimaux.','The code must contain 64 hexadecimal characters.'):
         ownerPreview?t('Créez ou chargez une invitation.','Create or load an invitation.'):t('Chargez une invitation ou saisissez son code.','Load an invitation or enter its code.'))
       if(!$('#consent').checked)reasons.push(t('Confirmez la vérification du rapport.','Confirm that you reviewed the report.'))
-      $('#submitLog').disabled=sending||sent||reasons.length>0||!validFolder(path)
+      const submitButton=$(local?'#seal':'#submitLog')
+      submitButton.disabled=sending||sent||reasons.length>0||!validFolder(path)||!valid
       $('#sendWhy').textContent=sent||sending?'':reasons.join(' ')
       $('#sendWhy').hidden=!$('#sendWhy').textContent
-      $('#submitLog').setAttribute('aria-describedby','sendWhy sendState')
+      submitButton.setAttribute('aria-describedby','sendWhy sendState')
     }
     if(ownerPreview){
       $('#ownInvite').disabled=sending
       $('#ownInvite').hidden=!!input.value&&!generated
     }
     $('#copyCode').disabled=!valid||sending
-    for(const id of ['#closeSend','#generate','#sendReceipt','#invite','#consent','#platform','#unitModel','#firmware','#nickname','#description'])$(id).disabled=sending
+    for(const id of ['#closeSend','#generate','#sendReceipt','#invite','#consent','#platform','#unitModel','#firmware','#nickname','#description'])if($(id))$(id).disabled=sending
   }
   for(const id of ['#platform','#unitModel','#firmware','#nickname','#description'])$(id).oninput=()=>{$('#consent').checked=false;sync()}
   input.oninput=()=>{generated=false;sent=false;status.textContent='';$('#consent').checked=false;sync()}
@@ -685,8 +717,8 @@ function shareReport(){
     }catch{status.textContent=t('Création impossible. Vérifiez la connexion au relais. Aucun rapport envoyé.','Could not create an invitation. Check the relay. No report sent.')}
     finally{sending=false;sync()}
   }
-  $('#sendReceipt').onclick=()=>$('#sendReceiptFile').click()
-  $('#sendReceiptFile').onchange=async e=>{
+  if(!local)$('#sendReceipt').onclick=()=>$('#sendReceiptFile').click()
+  if(!local)$('#sendReceiptFile').onchange=async e=>{
     const f=e.target.files[0];e.target.value=''
     if(!f)return
     input.value='';input.oninput()
@@ -698,7 +730,12 @@ function shareReport(){
     }catch{status.textContent=t('Fichier d’invitation invalide.','Invalid invitation file.')}
   }
   $('#generate').onclick=()=>{sent=false;generated=true;input.value=newCode();$('#consent').checked=false;sync();status.textContent=t('Copiez le code avant de fermer.','Copy the code before closing.')}
-  $('#copyCode').onclick=()=>copy(input.value)
+  $('#copyCode').onclick=async()=>{
+    try{
+      await navigator.clipboard.writeText(input.value)
+      status.textContent=t('Code copié. Conservez-le hors du dépôt.','Code copied. Store it outside the repository.')
+    }catch{prompt(t('Copiez ce code privé','Copy this private code'),input.value)}
+  }
   $('#consent').onchange=sync
   const submit=async send=>{
     const code=input.value
@@ -709,7 +746,13 @@ function shareReport(){
       const files=[{file:'signalement.txt',text:ticketText(issue),status:'ok'},...records]
       const payload=await seal(archive(files,{...meta,issue}),code)
       if(!send){
-        save('LibreHU-'+new Date().toISOString().slice(0,10)+'.lhu',payload)
+        if(local&&payload.length>12*1024*1024){
+          status.textContent=t('Rapport supérieur à 12 Mio. Choisissez un profil plus court.','Report exceeds 12 MiB. Choose a smaller profile.')
+          return
+        }
+        const ticket=await ticketFor(code)
+        save('LibreHU-'+new Date().toISOString().slice(0,10)+'_'+ticket+'.lhu',payload)
+        challenge?.refresh()
         status.textContent=t('Fichier chiffré. Conservez le code séparément.','Encrypted file. Keep the code separately.')
         return
       }
@@ -728,7 +771,11 @@ function shareReport(){
     }catch{status.textContent=t('Opération non confirmée. Gardez une copie locale et votre code.','Operation unconfirmed. Keep a local copy and your code.')}
     finally{sending=false;sync()}
   }
-  $('#seal').onclick=()=>submit(false)
+  if(local){
+    challenge=setupChallenge($('.challenge'),t,sync)
+    challenge.refresh()
+  }
+  $('#seal').onclick=()=>{if(!local||challenge.valid())submit(false)}
   if(!local)$('#submitLog').onclick=()=>submit(true)
   sync();dlg.showModal()
 }
@@ -747,6 +794,7 @@ function browseInbox(local=null){
   dlg.innerHTML='<div class="line"><h2 id="inboxTitle">'+icon(LockKeyhole,22)+t('Rapports reçus','Received reports')+'</h2>'+
     button('leaveInbox',ArrowRight,t('Fermer','Close'),'mini')+'</div>'+
     '<p class="small">'+t('Choisissez un rapport, puis ouvrez-le avec son invitation ou son code privé.','Select a report and unlock it with its invitation file or private code.')+'</p>'+
+    (ownerPreview?'':'<p class="small">'+githubLink('/archive/refs/heads/main.zip',t('Télécharger le ZIP privé sur GitHub','Download private ZIP from GitHub'))+' · '+t('Accès réservé aux membres autorisés.','Authorized members only.')+'</p>')+
     '<div class="actions">'+(ownerPreview?button('remoteInbox',RotateCcw,t('Charger depuis GitHub','Load from GitHub'),'light'):'')+
     fileButton('localInbox',t('Archive du dépôt','Repository ZIP'),'.zip','light')+
     button('clearInbox',RotateCcw,t('Vider la liste','Clear list'),'mini')+'</div>'+
@@ -847,7 +895,7 @@ function browseInbox(local=null){
   if(local||(!catalogue&&ownerPreview))load(local)
 }
 
-async function unlock(bytes,ticket=''){
+async function unlock(bytes,ticket='',onVerified=null){
   const dlg=document.createElement('dialog')
   dlg.setAttribute('aria-labelledby','decryptTitle')
   dlg.innerHTML='<h2 id="decryptTitle">'+icon(LockKeyhole)+t('Ouvrir le rapport privé','Open private report')+'</h2>'+
@@ -879,7 +927,9 @@ async function unlock(bytes,ticket=''){
         if(ticket&&await ticketFor(code)!==ticket)throw Error('ticket')
         const input=typeof bytes==='function'?await bytes(code):bytes
         const data=await unseal(input,code)
-        if(dlg.open){resolve(readZip(data));dlg.close()}
+        const rows=readZip(data)
+        const reference=onVerified?await ticketFor(code):ticket
+        if(dlg.open){onVerified?.(rows,reference);resolve(rows);dlg.close()}
       }catch(e){
         if(dlg.open)error.textContent=e.message==='fetch'?t('Rapport inaccessible. Vérifiez le relais.','Report unavailable. Check the relay.'):t('Code incorrect ou rapport endommagé.','Wrong code or damaged report.')
       }finally{secret.disabled=decrypt.disabled=receipt.disabled=false}

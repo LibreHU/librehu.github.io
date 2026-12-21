@@ -8,7 +8,7 @@ from build import bar, foot
 
 site = "https://librehu.github.io/"
 page = Path("src/page.html").read_text(encoding="utf-8")
-nav = bar("toolbox", site).replace(site + "assets/favicon.svg", "FAVICON_HERE")
+nav = bar("toolbox/index.html", site).replace(site + "assets/favicon.svg", "FAVICON_HERE")
 footer = foot(site).split("</footer>", 1)[0] + "</footer>"
 
 

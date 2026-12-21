@@ -1,6 +1,6 @@
 # Relais de diagnostic LibreHU — configuration serveur
 
-Essais locaux uniquement. Aucun déploiement. Conserver la page publique et le service privé séparés.
+Ce relais facultatif reste désactivé sur GitHub Pages. Le parcours publié est décrit dans [README.md](README.md#github-pages-et-dépôt-privé).
 
 ## Service
 

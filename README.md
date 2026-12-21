@@ -21,12 +21,19 @@ Site de LibreHU, publié par GitHub Pages sur <https://librehu.github.io>.
 [Tools and diagnostics](tools/toolbox/README.md) contains the offline application, the optional
 [upload relay](tools/toolbox/DEPLOYMENT.md), tests and packaging. This repository owns the code.
 The private diagnostics repository receives encrypted reports only. GitHub Pages does not run the relay.
-Building the website does not enable uploads or publish the Toolbox.
+The [published Toolbox](https://librehu.github.io/toolbox/index.html#logs) uses local encryption and manual filing by a maintainer.
 
 [Outils et diagnostics](tools/toolbox/README.md) regroupe l’application hors ligne, le
 [relais d’envoi](tools/toolbox/DEPLOYMENT.md) facultatif, les tests et la création du ZIP.
 Le code est maintenu ici. Le dépôt privé de diagnostic reçoit uniquement les rapports chiffrés.
-GitHub Pages n’exécute pas le relais. La compilation du site ne publie pas la Toolbox et n’active aucun envoi.
+GitHub Pages n’exécute pas le relais. La [Toolbox publiée](https://librehu.github.io/toolbox/index.html#logs) chiffre les fichiers localement. Un mainteneur les classe sur GitHub.
+
+Rebuild the Toolbox after changing its code or shared assets. Commit the two generated files under `toolbox/`.
+Après une modification des outils ou du thème commun, régénérer et versionner les deux fichiers de `toolbox/`.
+
+```sh
+(cd tools/toolbox && npm ci && npm run build && npm test && python3 package.py --pages)
+```
 
 ## Sources and build
 

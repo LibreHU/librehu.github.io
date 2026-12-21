@@ -144,3 +144,12 @@ test('receipt import requires a matching reference and secret',async()=>{
   await assert.rejects(receiptCode(file(newCode())))
   await assert.rejects(receiptCode(file('')))
 })
+
+import {filingPath} from './src/report.mjs'
+test('private filing uses validated, normalized metadata only',()=>{
+  const issue={family:'AC8227L',model:'jcac10003',firmware:'Test 1',nickname:'test',description:'UI'}
+  const path=(patch={},masked=true)=>filingPath([{file:'manifest.json',text:JSON.stringify({masked,issue:{...issue,...patch}})},{file:'signalement.txt'}],'0123456789abcdef',new Date('2026-03-01T10:00:00Z'))
+  assert.equal(path(),'reports/AC8227L/JCAC10003/test-1/2026-03-01_0123456789abcdef.lhu')
+  for(const item of [{model:'..'},{family:'other/secret'},{model:'CON'},{description:' '},{nickname:''},{firmware:'../'}])assert.equal(path(item),null)
+  assert.equal(path({},false),null)
+})

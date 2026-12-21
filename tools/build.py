@@ -74,6 +74,7 @@ NAV = [
     ("tutorials.html", "Tutorials", "Tutos"),
 ]
 MORE = [
+    ("toolbox/index.html", "Toolbox", "Outils"),
     ("engine.html", "Engine", "Moteur"),
     ("developers.html", "Developers", "Développeurs"),
     ("screenshots/index.html", "Screenshots", "Captures"),

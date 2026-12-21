@@ -31,3 +31,18 @@ export function reportPath(path){
   const [family,model,firmware]=m[1].split('/')
   return {path,family,model,firmware,date:m[2],ticket:m[3]}
 }
+
+// Generate a repository path only after the caller has authenticated the .lhu.
+// The original file name and free-text fields never determine any path component.
+export function filingPath(items,ticket,date=new Date()){
+  try{
+    const manifests=items.filter(x=>x.file==='manifest.json')
+    if(manifests.length!==1||!items.some(x=>x.file==='signalement.txt'))return null
+    const {issue,masked}=JSON.parse(manifests[0].text)
+    if(!masked||!issue?.nickname?.trim()||!issue.description?.trim())return null
+    const classification=folder(issue)
+    if(!validFolder(classification)||classification.split('/').some(s=>/^(con|prn|aux|nul|com[1-9]|lpt[1-9])([.]|$)/i.test(s)))return null
+    const path='reports/'+classification+'/'+date.toISOString().slice(0,10)+'_'+ticket+'.lhu'
+    return reportPath(path)?.path??null
+  }catch{return null}
+}

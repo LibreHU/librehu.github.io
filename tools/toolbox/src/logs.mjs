@@ -125,7 +125,8 @@ export function repositoryZip(bytes){
   if(bytes.length>128*1024*1024)throw Error('size')
   const entries=new Map()
   unzipSync(bytes,{filter:f=>{
-    const row=reportPath(f.name.replace(/^LibreHU-diagnostics-[A-Za-z0-9._-]+\//,''))
+    // GitHub's API prefixes the ZIP with the organization, unlike Download ZIP.
+    const row=reportPath(f.name.replace(/^(?:LibreHU-)?LibreHU-diagnostics-[A-Za-z0-9._-]+\//,''))
     if(!row)return false
     if(entries.has(row.path)||entries.size>=10000||f.originalSize>12*1024*1024||![0,8].includes(f.compression))throw Error('invalid')
     entries.set(row.path,f.name)

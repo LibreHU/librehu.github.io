@@ -135,6 +135,10 @@ test('private repository ZIP exposes only well-formed file names and opens one s
   assert.equal(reportPath(path).firmware,'fw-1')
   assert.deepEqual(rows.read(path),sample)
   assert.throws(()=>rows.read('private.txt'))
+  const api=repositoryZip(zipSync({['LibreHU-LibreHU-diagnostics-'+('a'.repeat(40))+'/'+path]:sample,
+    ['unknown-LibreHU-diagnostics-main/'+path]:sample}))
+  assert.deepEqual(api.paths,[path])
+  assert.deepEqual(api.read(path),sample)
 })
 test('receipt import requires a matching reference and secret',async()=>{
   const code=newCode()

@@ -74,7 +74,7 @@ test('browser to Worker to private report reader without a tester login or key',
   p.setDefaultTimeout(7500)
   const {state,network}=fixture()
   const offline=await readFile('dist/index.html','utf8')
-  let page=offline
+  let page=offline,connected=false
   const errors=[]
   p.on('pageerror',e=>errors.push(e.message))
   await p.route(site+'/**',route=>route.fulfill({contentType:'text/html',body:page}))
@@ -83,7 +83,7 @@ test('browser to Worker to private report reader without a tester login or key',
     const headers=await req.allHeaders()
     const body=req.postDataBuffer()
     if(body)headers['content-length']=String(body.length)
-    const result=await receive(new Request(req.url(),{method:req.method(),headers,body}),env,network)
+    const result=await receive(new Request(req.url(),{method:req.method(),headers,body}),connected?env:{...env,GITHUB_TOKEN:''},network)
     await route.fulfill({status:result.status,headers:Object.fromEntries(result.headers),body:Buffer.from(await result.arrayBuffer())})
   })
   await p.route('https://challenges.cloudflare.com/**',r=>r.fulfill({contentType:'text/javascript',body:"window.turnstile={render:(id,opts)=>opts.callback('mock')};ready()"}))
@@ -105,6 +105,14 @@ test('browser to Worker to private report reader without a tester login or key',
   await p.fill('#quickBug','radio test')
   assert.equal(await p.locator('#private,#invite,#secret').count(),0)
   assert.equal(state.writes.length,0)
+  await p.waitForSelector('#savePrivate')
+  assert(!await p.isVisible('#sendNow'))
+  const [backup]=await Promise.all([p.waitForEvent('download'),p.click('#savePrivate')])
+  const encrypted=await readFile(await backup.path())
+  assert.equal(encrypted.subarray(0,4).toString(),'LHU2')
+  assert.equal(state.writes.length,0)
+  connected=true
+  await p.click('#checkAgain')
   await p.waitForFunction(()=>window.frames.length===1)
   await p.waitForLoadState('networkidle')
   await p.click('#sendNow')
@@ -112,6 +120,7 @@ test('browser to Worker to private report reader without a tester login or key',
   assert.match(await p.innerText('#quickStatus'),/Rapport reçu/)
   assert.equal(state.writes.length,1)
   const {bytes}=state.writes[0]
+  assert.deepEqual(bytes,encrypted)
   assert(!bytes.includes('test-user'))
   const rows=readZip(await unwrapReport(bytes,keys.reader))
   assert(rows.find(r=>r.file==='signalement.txt').text.includes('radio test'))

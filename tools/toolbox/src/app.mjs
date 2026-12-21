@@ -417,20 +417,51 @@ function testerFields(){
     '<label for="quickModel">'+t('Modèle','Device model')+'</label><input id="quickModel" maxlength="48" value="'+esc(issue.model)+'">'+
     '<label for="quickFW">'+t('Version du firmware','Firmware version')+'</label><input id="quickFW" maxlength="96" value="'+esc(issue.firmware)+'"></details>'+
     '<p class="small">'+t('Vérifiez les logs avant de les envoyer. LibreHU recevra votre message et les logs chiffrés. Le modèle et la version serviront au classement.','Check your logs before sending. LibreHU will receive your message and encrypted logs. Model and version are used for filing.')+'</p>'+
-    (worker&&!draft.done?'<iframe id="antiBot" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin" title="'+t('Vérification anti-robot','Bot check')+'" src="'+esc(worker.content)+'/check"></iframe>':'')+
-    '<div class="actions"><button type="submit" class="btn" id="sendNow">'+icon(ArrowRight)+t('Envoyer à LibreHU','Send to LibreHU')+'</button></div>'+
+    (worker&&!draft.done?'<div id="botFrame"></div><p class="small" id="availability" role="status"></p>':'')+
+    '<div class="actions"><button type="submit" class="btn" id="sendNow">'+icon(ArrowRight)+t('Envoyer à LibreHU','Send to LibreHU')+'</button>'+
+    (worker&&!draft.done?'<button type="submit" class="btn" id="savePrivate" hidden>'+icon(Download)+t('Enregistrer le rapport chiffré','Save encrypted report')+'</button>'+
+      '<button type="button" class="btn ghost" id="checkAgain" hidden>'+icon(RotateCcw)+t('Réessayer','Retry')+'</button>':'')+'</div>'+
     '<p role="status" id="quickStatus"></p></form>'
 }
 function bindTester(){
   verification=''
   const form=$('#quickReport'),state=draft
+  let mode=worker?'checking':'send'
+  async function checkReceiver(){
+    mode='checking'
+    const hint=form.querySelector('#availability')
+    state.status=''
+    hint.textContent=t('Vérification de la connexion…','Checking connection…')
+    show()
+    try{
+      const response=await fetch(worker.content+'/ready',{credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(10000)})
+      if(response.status!==204)throw Error()
+      if(!form.isConnected)return
+      mode='send'
+      hint.textContent=''
+      const frame=document.createElement('iframe')
+      frame.id='antiBot';frame.referrerPolicy='no-referrer'
+      frame.sandbox='allow-scripts allow-same-origin'
+      frame.title=t('Vérification anti-robot','Bot check')
+      frame.src=worker.content+'/check'
+      form.querySelector('#botFrame').replaceChildren(frame)
+    }catch{
+      mode='save'
+      hint.textContent=t('Envoi indisponible. Gardez une copie chiffrée ou réessayez. Aucun rapport envoyé.','Sending unavailable. Save an encrypted copy or retry. No report was sent.')
+    }
+    show()
+  }
   const fields={quickNick:'nickname',quickBug:'description',quickFamily:'family',quickModel:'model',quickFW:'firmware'}
   function show(){
     if(!form.isConnected){if(draft===state&&tab==='logs'&&!state.pending)logsView();return}
     for(const element of form.elements)element.disabled=state.pending||state.done
     for(const id of ['#capture','#openLogs','#eraseLogs','#logProfile','#mask','#root'])if($(id))$(id).disabled=state.pending||reading
     form.querySelector('#quickStatus').textContent=state.status
-    form.querySelector('#sendNow').hidden=state.done
+    form.querySelector('#sendNow').hidden=state.done||mode!=='send'
+    if(worker&&form.querySelector('#savePrivate')){
+      form.querySelector('#savePrivate').hidden=mode!=='save'||state.done
+      form.querySelector('#checkAgain').hidden=mode!=='save'||state.done
+    }
   }
   for(const [id,k] of Object.entries(fields))$('#'+id).oninput=e=>{
     state.issue[k]=e.target.value
@@ -451,11 +482,12 @@ function bindTester(){
       form.querySelector('details').open=true
       state.status=t('Vérifiez le modèle et la version du firmware.','Check the model and firmware version.');show();return
     }
-    if(worker&&!verification){
+    if(mode==='checking'||(mode==='save'&&e.submitter?.id!=='savePrivate'))return
+    if(mode==='send'&&worker&&!verification){
       state.status=t('La vérification anti-robot n’est pas terminée. Vérifiez votre connexion ou votre bloqueur de contenu.','Bot check incomplete. Check your connection or content blocker.');show();return
     }
     state.pending=true
-    state.status=t('Envoi en cours…','Sending…');show()
+    state.status=mode==='save'?t('Chiffrement…','Encrypting…'):t('Envoi en cours…','Sending…');show()
     try{
       const files=[{file:'signalement.txt',text:ticketText(issue),status:'ok'},...records]
       if(!state.payload){
@@ -470,6 +502,11 @@ function bindTester(){
       if(state.payload.length>12*1024*1024){
         state.status=t('Rapport trop volumineux. Choisissez un profil plus court.','Report too large. Choose a smaller profile.');return
       }
+      if(mode==='save'){
+        save('LibreHU-'+state.ticket+'.lhu',state.payload)
+        state.status=t('Copie chiffrée enregistrée. Seul LibreHU peut la lire.','Encrypted copy saved. Only LibreHU can open it.')
+        return
+      }
       const auth=worker?{'X-LibreHU-Ticket':state.ticket,'X-LibreHU-Challenge':verification}:{'X-LibreHU-Invite':await proof(code)}
       const result=await fetch(worker?worker.content+'/api/reports':reportsUrl,{method:'POST',headers:{
         'Content-Type':'application/octet-stream','X-LibreHU-Folder':path,...auth},body:state.payload,
@@ -480,7 +517,7 @@ function bindTester(){
       if(ticket!==state.ticket)throw Error()
       state.done=true;state.payload=null
       state.status=t('Rapport reçu. Merci ! Référence ','Report received. Thank you! Reference ')+ticket
-    }catch{state.status=t('Envoi non confirmé. Vos logs sont toujours ici. Réessayez.','Delivery unconfirmed. Your logs are still here. Try again.')}
+    }catch{state.status=mode==='save'?t('Enregistrement impossible.','Could not save report.'):t('Envoi non confirmé. Vos logs sont toujours ici. Réessayez.','Delivery unconfirmed. Your logs are still here. Try again.')}
     finally{
       const frame=form.querySelector('#antiBot')
       if(frame){
@@ -491,7 +528,10 @@ function bindTester(){
       state.pending=false;show()
     }
   }
-  show()
+  if(worker&&!state.done){
+    form.querySelector('#checkAgain').onclick=checkReceiver
+    checkReceiver()
+  }else show()
 }
 function logsView(){
   const available=usbReady()

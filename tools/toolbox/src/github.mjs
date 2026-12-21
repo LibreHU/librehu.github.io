@@ -18,11 +18,7 @@ function base64(bytes){
   return blocks.join('')
 }
 
-// Create only. A timeout after a successful write must never lead to a replacement.
-export async function publish({path,bytes},token,request=fetch){
-  const report=reportPath(path)
-  if(!report||!(bytes instanceof Uint8Array)||bytes.length<=32||bytes.length>12*1024*1024||
-      (!isEnvelope(bytes)&&new TextDecoder().decode(bytes.subarray(0,4))!=='LHU1'))fail('invalid')
+export async function repositoryAccess(token,request=fetch){
   if(!token||/\s/.test(token))fail('auth')
   const call=(suffix,body,raw=false)=>request(api+suffix,{
     method:body?'PUT':'GET',body,redirect:'error',referrerPolicy:'no-referrer',credentials:'omit',
@@ -37,6 +33,15 @@ export async function publish({path,bytes},token,request=fetch){
   if(metadata.id!==1503825869||metadata.full_name!==repo||metadata.default_branch!=='main'||
       metadata.private!==true||metadata.visibility!=='private'||metadata.archived||metadata.disabled||
       metadata.permissions?.push!==true)fail('access')
+  return call
+}
+
+// Create only. A timeout after a successful write must never lead to a replacement.
+export async function publish({path,bytes},token,request=fetch){
+  const report=reportPath(path)
+  if(!report||!(bytes instanceof Uint8Array)||bytes.length<=32||bytes.length>12*1024*1024||
+      (!isEnvelope(bytes)&&new TextDecoder().decode(bytes.subarray(0,4))!=='LHU1'))fail('invalid')
+  const call=await repositoryAccess(token,request)
   const suffix='/contents/'+path
   const body=JSON.stringify({branch:'main',message:'diagnostics: receive encrypted report '+report.ticket,
     committer:identity,author:identity,content:base64(bytes)})

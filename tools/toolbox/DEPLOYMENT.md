@@ -1,8 +1,8 @@
 # Relais de diagnostic LibreHU — configuration serveur
 
-Ce relais facultatif reste désactivé sur GitHub Pages. Le parcours publié est décrit dans [README.md](README.md#github-pages-et-dépôt-privé).
+La page en ligne utilise [Cloudflare Workers](#cloudflare-workers-free--public-submissions). Le relais Node.js sur invitation reste désactivé sur GitHub Pages. Le parcours publié est décrit dans [README.md](README.md#github-pages-et-dépôt-privé).
 
-## Service
+## Service Node.js facultatif
 
 - Node 22 ou 24, HTTPS, stockage persistant pour les invitations, une instance. Seuls relay.mjs, src/github.mjs, src/report.mjs, src/private.mjs et leurs licences sont nécessaires au service. Ne jamais copier le dossier de travail, les fichiers de test, la session de prévisualisation ou un jeton de développement sur un serveur.
 - Configurer LIBREHU_ORIGIN=https://librehu.github.io sans barre finale, LIBREHU_INVITES avec le chemin absolu d’un répertoire privé existant (mode 0700, hors du dépôt et de la zone servie), PORT et HOST en fonction du proxy. Le secret LIBREHU_GITHUB_TOKEN doit être un jeton dédié au seul dépôt privé LibreHU/LibreHU-diagnostics avec Contents en lecture/écriture et lecture des métadonnées. Le fournir via le gestionnaire de secrets de l’hébergeur.
@@ -47,6 +47,8 @@ The public page only enables submissions when a maintainer provisions the receiv
 3. In the Cloudflare dashboard set `GITHUB_TOKEN` as an encrypted secret. Use an expiring fine-grained GitHub credential restricted to **LibreHU/LibreHU-diagnostics** with repository contents read/write and metadata read. Never use a general development credential, paste the token in chat, add it to HTML or store it in Git. Rotate before expiry.
 4. Create `tools/toolbox/receiver.json` containing only `{"origin":"https://librehu-diagnostics.ACCOUNT.workers.dev","recipient":"PUBLIC_SPKI_BASE64"}` with the actual public values. Run the normal Toolbox build. The Pages version uses only that origin for the check frame and uploads. The ZIP and offline.html retain their strict local CSP. Check both versions before deploying.
 5. On the official site verify a synthetic submission with a real Turnstile result, read it back with the private JSON, and test the free CPU budget with representative sizes. 12 MiB is an application ceiling, not a guarantee under the free CPU limit. Disable submissions by removing the configuration and rebuilding if needed. No paid fallback.
+
+The site checks `GET /ready` before showing the submit button. Only a 204 from the configured Worker enables the CAPTCHA. The Worker checks its secret bindings, GitHub repository identity, private visibility and push permissions. Results are cached in memory per isolate for at most two minutes. This check does not write or guarantee that a scoped token can create files. If unavailable, the form offers an encrypted local copy. Retry checks availability without submitting. Keep existing secret and plain-text bindings on redeploy.
 
 The public path uses a fresh AES-GCM key per report wrapped by the maintainer’s RSA-OAEP public key. Only the encrypted envelope, platform, model, firmware and reference are submitted. Turnstile runs in a separate origin. The Worker verifies the challenge, hostname, action, private repository and destination. Network providers can observe connection metadata. The receiver cannot authenticate the contents of encrypted files. Treat reports as untrusted inputs. GitHub retains history.
 

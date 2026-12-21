@@ -21,15 +21,15 @@ Site de LibreHU, publié par GitHub Pages sur <https://librehu.github.io>.
 [Tools and diagnostics](tools/toolbox/README.md) contains the offline application, the optional
 [upload relay](tools/toolbox/DEPLOYMENT.md), tests and packaging. This repository owns the code.
 The private diagnostics repository receives encrypted reports only. GitHub Pages does not run the relay.
-The [published Toolbox](https://librehu.github.io/toolbox/index.html#logs) encrypts locally. Use GitHub mode from the ZIP for direct uploads with GitHub CLI and write access.
+The [published Toolbox](https://librehu.github.io/toolbox/index.html#logs) encrypts locally. Testers use **Send to LibreHU** without a GitHub account. The Worker forwards encrypted reports to the private repository.
 
 [Outils et diagnostics](tools/toolbox/README.md) regroupe l’application hors ligne, le
 [relais d’envoi](tools/toolbox/DEPLOYMENT.md) facultatif, les tests et la création du ZIP.
 Le code est maintenu ici. Le dépôt privé de diagnostic reçoit uniquement les rapports chiffrés.
-GitHub Pages n’exécute pas le relais. La [Toolbox publiée](https://librehu.github.io/toolbox/index.html#logs) chiffre les fichiers localement. Le mode GitHub du ZIP les envoie via GitHub CLI avec les droits d’écriture du mainteneur.
+GitHub Pages n’exécute pas le relais. La [Toolbox publiée](https://librehu.github.io/toolbox/index.html#logs) chiffre les fichiers localement. Les testeurs utilisent **Envoyer à LibreHU** sans compte GitHub. Le Worker transmet les rapports chiffrés au dépôt privé.
 
-Rebuild the Toolbox after changing its code or shared assets. Commit the two generated files under `toolbox/`.
-Après une modification des outils ou du thème commun, régénérer et versionner les deux fichiers de `toolbox/`.
+Rebuild the Toolbox after changing its code or shared assets. Commit all generated files under `toolbox/`.
+Après une modification des outils ou du thème commun, régénérer et versionner les fichiers de `toolbox/`.
 
 ```sh
 (cd tools/toolbox && npm ci && npm run build && npm test && python3 package.py --pages)

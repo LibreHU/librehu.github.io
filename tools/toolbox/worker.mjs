@@ -1,6 +1,6 @@
 // Cloudflare Workers Free. The only upstreams are Turnstile and the private repository.
 import {usableFolder} from './src/report.mjs'
-import {publish} from './src/github.mjs'
+import {publish,repositoryAccess} from './src/github.mjs'
 import {isEnvelope} from './src/envelope.mjs'
 const site='https://librehu.github.io'
 const verify='https://challenges.cloudflare.com/turnstile/v0/siteverify'
@@ -29,6 +29,16 @@ async function edgeFetch(url,{method,headers,body,signal}){
   if(res.status>=300&&res.status<400)throw Error('redirect')
   return res
 }
+// Cache only a boolean per isolate. Every write still checks GitHub independently.
+let lastCheck=0,available=false
+async function ready(env,network){
+  if(!env.GITHUB_TOKEN||!env.TURNSTILE_SECRET||!env.TURNSTILE_SITE_KEY)return false
+  if(network===edgeFetch&&Date.now()-lastCheck<120000)return available
+  let ok=false
+  try{await repositoryAccess(env.GITHUB_TOKEN,network);ok=true}catch{}
+  if(network===edgeFetch){lastCheck=Date.now();available=ok}
+  return ok
+}
 export async function receive(request,env,network=edgeFetch){
   const headers={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff',
     'Referrer-Policy':'no-referrer','Access-Control-Allow-Origin':site,'Vary':'Origin'}
@@ -45,7 +55,11 @@ function ready(){turnstile.render('#check',{sitekey:'${env.TURNSTILE_SITE_KEY}',
 </script><div id="check"></div><script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=ready&render=explicit"></script>`,
       {headers:{...headers,'Content-Type':'text/html;charset=utf-8','Content-Security-Policy':csp}})
   }
-  if(url.pathname!=='/api/reports' ||url.search)return reply(404)
+  if(url.pathname==='/ready'&&request.method==='GET'&&!url.search){
+    if(request.headers.get('Origin')!==site)return reply(403)
+    return reply(await ready(env,network)?204:503)
+  }
+  if(url.pathname!=='/api/reports'||url.search)return reply(404)
   const get=k=>request.headers.get(k)||''
   if(get('Origin')!==site)return reply(403)
   if(request.method==='OPTIONS'){

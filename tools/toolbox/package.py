@@ -32,7 +32,7 @@ with ZipFile(here / "dist/LibreHU-Toolbox.zip", "w", ZIP_DEFLATED) as out:
         out.writestr(entry, file.read_bytes(), compress_type=ZIP_DEFLATED)
 
 if sys.argv[1:] == ["--pages"]:
-    # Only the local build is published. This must not contain relay or owner flags.
+    # Build offline first. Inject only the validated public receiver settings into Pages.
     html = entries["index.html"].read_text()
     if "connect-src 'none'" not in html or 'name="librehu-relay"' in html or 'name="owner-preview"' in html:
         raise ValueError("Expected a network-disabled Toolbox")

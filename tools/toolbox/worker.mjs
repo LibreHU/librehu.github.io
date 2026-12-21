@@ -4,7 +4,32 @@ import {publish} from './src/github.mjs'
 import {isEnvelope} from './src/envelope.mjs'
 const site='https://librehu.github.io'
 const verify='https://challenges.cloudflare.com/turnstile/v0/siteverify'
-export async function receive(request,env,network=fetch){
+const maxSize=12*1024*1024
+async function readBody(request,size){
+  if(!request.body)return null
+  const stream=request.body.getReader()
+  const parts=[]
+  let total=0
+  while(true){
+    const {value,done}=await stream.read()
+    if(done)break
+    total+=value.length
+    if(total>maxSize||(size!==null&&total>size)){await stream.cancel();return null}
+    parts.push(value)
+  }
+  if(size!==null&&total!==size)return null
+  const bytes=new Uint8Array(total)
+  let offset=0
+  for(const part of parts){bytes.set(part,offset);offset+=part.length}
+  return bytes
+}
+// workerd requires manual redirects. Never forward a credential to Location.
+async function edgeFetch(url,{method,headers,body,signal}){
+  const res=await fetch(url,{method,headers,body,signal,redirect:'manual'})
+  if(res.status>=300&&res.status<400)throw Error('redirect')
+  return res
+}
+export async function receive(request,env,network=edgeFetch){
   const headers={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff',
     'Referrer-Policy':'no-referrer','Access-Control-Allow-Origin':site,'Vary':'Origin'}
   const reply=(status,ticket)=>new Response(ticket?JSON.stringify({ticket}):null,{status,headers})
@@ -32,8 +57,8 @@ function ready(){turnstile.render('#check',{sitekey:'${env.TURNSTILE_SITE_KEY}',
   if(!env.GITHUB_TOKEN||!env.TURNSTILE_SECRET)return reply(503)
   const ticket=get('X-LibreHU-Ticket'),folder=get('X-LibreHU-Folder'),challenge=get('X-LibreHU-Challenge')
   if(!/^[a-f0-9]{16}$/.test(ticket)||!usableFolder(folder)||!challenge||challenge.length>2048)return reply(400)
-  const size=Number(get('Content-Length'))
-  if(!Number.isSafeInteger(size)||size<=292||size>12*1024*1024)return reply(413)
+  const size=request.headers.has('Content-Length')?Number(get('Content-Length')):null
+  if(size!==null&&(!Number.isSafeInteger(size)||size<=292||size>maxSize))return reply(413)
   if(get('Content-Type')!=='application/octet-stream')return reply(415)
   try{
     const response=await network(verify,{method:'POST',redirect:'error',signal:AbortSignal.timeout(10000),
@@ -41,8 +66,9 @@ function ready(){turnstile.render('#check',{sitekey:'${env.TURNSTILE_SITE_KEY}',
     if(!response.ok)return reply(503)
     const result=await response.json()
     if(result.success!==true||result.hostname!==url.hostname||result.action!=='diagnostics')return reply(403)
-    const bytes=new Uint8Array(await request.arrayBuffer())
-    if(bytes.length!==size||!isEnvelope(bytes)||new TextDecoder().decode(bytes.subarray(260,264))!=='LHU1')return reply(400)
+    const bytes=await readBody(request,size)
+    if(!bytes)return reply(413)
+    if(!isEnvelope(bytes)||new TextDecoder().decode(bytes.subarray(260,264))!=='LHU1')return reply(400)
     const path='reports/'+folder+'/'+new Date().toISOString().slice(0,10)+'_'+ticket+'.lhu'
     await publish({path,bytes},env.GITHUB_TOKEN,network)
     return reply(201,ticket)

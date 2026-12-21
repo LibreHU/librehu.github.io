@@ -85,7 +85,7 @@ $('main').addEventListener('click',e=>{
 $('.skip').onclick=e=>{e.preventDefault();$('main').focus()}
 if(location.protocol==='file:')$('#license a').hidden=true
 $('#credits').onclick=()=>$('#license').showModal()
-document.addEventListener('librehu:lang',()=>{fr=document.documentElement.lang==='fr';render()})
+document.addEventListener('librehu:lang',()=>{fr=document.documentElement.lang==='fr';if(location.hash==='#reader')readerSetup();else render()})
 function render(){
   if(tab==='read')readView()
   if(tab==='adb')adbView()
@@ -1112,16 +1112,45 @@ async function unlock(bytes,ticket='',onVerified=null){
   })
 }
 
+let currentRecipient=''
 function readerSetup(){
   $('main').innerHTML=title(t('Clé de lecture LibreHU','LibreHU reading key'),t('Réservé au responsable des rapports.','For the reports administrator only.'))+
     '<section class="card logform"><p>'+t('Gardez le fichier JSON en lieu sûr. Sans lui, les rapports seront illisibles. Partagez uniquement la clé publique affichée ci-dessous.','Keep the JSON file safe. Without it reports cannot be opened. Share only the public key shown below.')+'</p>'+
-    '<div class="actions">'+button('makeKey',Download,t('Créer et télécharger ma clé','Create and download my key'),'primary')+'</div>'+
-    '<label for="publicKey">'+t('Clé publique','Public key')+'</label><textarea rows="6" readonly id="publicKey"></textarea></section>'
+    '<div class="actions">'+button('makeKey',Download,t('Créer et télécharger ma clé','Create and download my key'),'primary')+
+    fileButton('loadReader',t('J’ai déjà le fichier JSON','I already have the JSON file'),'.json','light')+'</div>'+
+    '<p role="status" id="keyStatus"></p><label for="publicKey">'+t('Clé publique','Public key')+'</label><textarea rows="6" readonly id="publicKey"></textarea>'+
+    '<div class="actions">'+button('copyRecipient',Copy,t('Copier la clé publique','Copy public key'),'mini')+'</div></section>'
+  const show=()=>{
+    $('#publicKey').value=currentRecipient
+    $('#copyRecipient').disabled=!currentRecipient
+    $('#makeKey').disabled=!!currentRecipient
+  }
+  show()
+  $('#copyRecipient').onclick=()=>copy(currentRecipient)
+  $('#loadReader').onclick=()=>$('#loadReaderFile').click()
+  $('#loadReaderFile').onchange=async e=>{
+    const f=e.target.files[0];e.target.value=''
+    if(!f)return
+    $('#loadReader').disabled=$('#makeKey').disabled=true
+    try{
+      if(f.size>8192)throw Error()
+      const {recipient,reader}=JSON.parse(await f.text())
+      if(typeof recipient!=='string'||typeof reader!=='string'||recipient.length!==392)throw Error()
+      const probe=await wrapReport(new Uint8Array([1]),recipient)
+      await unwrapReport(probe.bytes,reader,probe.ticket)
+      currentRecipient=recipient
+      $('#keyStatus').textContent=t('Clé vérifiée sur cet appareil.','Key verified on this device.')
+    }catch{if($('#keyStatus'))$('#keyStatus').textContent=t('Fichier de clé incorrect.','Invalid reading key file.')}
+    finally{if($('#loadReader')){$('#loadReader').disabled=false;show()}}
+  }
   $('#makeKey').onclick=async e=>{
-    e.currentTarget.disabled=true
-    const keys=await makeReader()
-    save('LibreHU-private-reader.json',JSON.stringify(keys),'application/json')
-    $('#publicKey').value=keys.recipient
+    e.currentTarget.disabled=$('#loadReader').disabled=true
+    try{
+      const keys=await makeReader()
+      save('LibreHU-private-reader.json',JSON.stringify(keys),'application/json')
+      currentRecipient=keys.recipient
+    }catch{if($('#keyStatus'))$('#keyStatus').textContent=t('Création impossible. Réessayez.','Could not create key. Try again.')}
+    finally{if($('#loadReader')){$('#loadReader').disabled=false;show()}}
   }
 }
 function route(){

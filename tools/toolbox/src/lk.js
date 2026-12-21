@@ -129,9 +129,11 @@
     if (out.length !== 1) fail("string " + JSON.stringify(s) + ": expected 1, found " + out.length);
     return out[0];
   };
+  // Literal address of a Thumb "ldr rX, [pc, #imm]" at [ldr]: unsigned, the image is above 0x80000000 and "& ~3"
+  // alone gives a negative number there (a literal past the end then passed the "lit + 4 <= end" test).
+  function litAddr(ldr, g) { return (((ldr + 4) & ~3) >>> 0) + (g & 0xFF) * 4; }
   P.pcValue = function (ldr, add) {
-    var lit = ((ldr + 4) & ~3) + (this.u16(ldr) & 0xFF) * 4;
-    return (this.u32(lit >>> 0) + add + 4) >>> 0;
+    return (this.u32(litAddr(ldr, this.u16(ldr))) + add + 4) >>> 0;
   };
   P.pcRefs = function (target) {
     var out = [], img = this.img;
@@ -144,8 +146,8 @@
         if (a < BASE) break;
         var g = this.u16(a);
         if ((g & 0xF800) === 0x4800 && ((g >> 8) & 7) === rd) {
-          var lit = ((a + 4) & ~3) + (g & 0xFF) * 4;
-          if (lit + 4 <= this.end && ((this.u32(lit >>> 0) + add + 4) >>> 0) === target) out.push([a, add]);
+          var lit = litAddr(a, g);
+          if (lit + 4 <= this.end && ((this.u32(lit) + add + 4) >>> 0) === target) out.push([a, add]);
           break;
         }
       }

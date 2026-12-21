@@ -122,6 +122,8 @@ Le CAPTCHA fonctionne dans le navigateur. La lecture audio utilise une voix loca
 
 ### Relais facultatif (inactif sur GitHub Pages)
 
+Avec un [lien privé](DEPLOYMENT.md#envoi-direct-sur-invitation), récupérer les logs masqués. Indiquer un pseudo et décrire la panne. Vérifier le modèle et la version puis cliquer sur **Envoyer à LibreHU**. La référence confirme la réception. Le lien remplace la saisie du code et ne doit pas être publié.
+
 Dans l’aperçu propriétaire, **Créer mon invitation** enregistre une invitation de 48 heures
 et télécharge son fichier TXT. Si vous venez de générer un code local dans cette fenêtre, le même
 code est conservé. Cette action seule n’envoie aucun rapport. Vérifier le modèle, la version du firmware,
@@ -182,6 +184,8 @@ mémoire de l’interface. **Vider la liste** retire le catalogue local sans mod
 ## Log capture and private reports
 
 **GitHub mode on a computer.** With write access to the private repository, install Node.js 22+ and GitHub CLI. Run `gh auth login --hostname github.com` once. Extract [the official Toolbox ZIP](https://librehu.github.io/toolbox/LibreHU-Toolbox.zip) and open `LibreHU-GitHub.cmd` on Windows or run `node LibreHU-GitHub.mjs`. Never run programs supplied by a reporter. In the local window, open an encrypted report with its code or capture logs and choose **Private report**. Review the destination, keep the code separately, then choose **Send to GitHub**. A link confirms receipt. Retry in the same window if interrupted. An identical file is recognized, and other files are never replaced. Stop the local session with Ctrl+C. Only the local process uses GitHub CLI credentials. The decryption code stays in the browser.
+
+On a connected installation with a private test link, capture masked logs, enter a nickname and description, check the device details and choose **Send to LibreHU**. The receipt confirms delivery. Keep the link private. It contains the decryption code.
 
 The public site has no anonymous upload endpoint. Create a private report, keep the generated code, complete the local CAPTCHA and give the encrypted file to a maintainer. Send the code separately. Only GitHub write permissions authorize uploads. The maintainer opens the .lhu with its code, checks the path, selects **Prepare GitHub ZIP**, extracts it and drags the encrypted `reports` directory to the root of the private repository. Commit the files, then use **Received reports** to download and read the private repository ZIP. No external hosting is needed.
 

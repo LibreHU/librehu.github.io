@@ -4,11 +4,17 @@ Ce relais facultatif reste désactivé sur GitHub Pages. Le parcours publié est
 
 ## Service
 
-- Node 22 ou 24, HTTPS, stockage persistant pour les invitations, une instance. Seuls relay.mjs, src/report.mjs, src/private.mjs et leurs licences sont nécessaires au service. Ne jamais copier le dossier de travail, les fichiers de test, la session de prévisualisation ou un jeton de développement sur un serveur.
+- Node 22 ou 24, HTTPS, stockage persistant pour les invitations, une instance. Seuls relay.mjs, src/github.mjs, src/report.mjs, src/private.mjs et leurs licences sont nécessaires au service. Ne jamais copier le dossier de travail, les fichiers de test, la session de prévisualisation ou un jeton de développement sur un serveur.
 - Configurer LIBREHU_ORIGIN=https://librehu.github.io sans barre finale, LIBREHU_INVITES avec le chemin absolu d’un répertoire privé existant (mode 0700, hors du dépôt et de la zone servie), PORT et HOST en fonction du proxy. Le secret LIBREHU_GITHUB_TOKEN doit être un jeton dédié au seul dépôt privé LibreHU/LibreHU-diagnostics avec Contents en lecture/écriture et lecture des métadonnées. Le fournir via le gestionnaire de secrets de l’hébergeur.
 - Lancer node relay.mjs api. N’exposer via HTTPS que POST et OPTIONS /api/reports. Limiter le débit et les tailles (12 Mio). Ne pas journaliser corps, identifiants, en-têtes ou chemins de classement. L’origine vérifiée limite les navigateurs. Chaque dépôt exige aussi une invitation à usage unique.
 - Créer une invitation depuis une console privée avec node relay.mjs invite et le même volume. Conserver le code privé pour déchiffrer le rapport. Il expire pour l’envoi après 48 h. Ne jamais le copier dans un ticket, une commande shell ou un journal de déploiement. Une invitation de la maquette ne fonctionne pas sur un autre stockage.
 - Vérifier la persistance après redémarrage, la rotation du secret et les limites du proxy. Après un incident, rapprocher les fichiers .pending du stockage privé et les rapports du dépôt avant toute réactivation. Archiver ou supprimer les invitations expirées.
+
+## Envoi direct sur invitation
+
+Sur une installation déjà reliée au dépôt, définir `LIBREHU_TOOLBOX_URL` avec l’URL complète de la page HTTPS configurée pour ce relais. Son origine doit correspondre à `LIBREHU_ORIGIN`. Depuis la console privée, exécuter `node relay.mjs invite`. Conserver le lien dans le gestionnaire de mots de passe et le transmettre en privé à une seule personne. La partie qui suit `#logs/` est aussi le code de déchiffrement. Ne jamais le publier ni le raccourcir. La page l’efface de la barre d’adresse. Après un rechargement, rouvrir le lien d’origine.
+
+Le testeur récupère ses logs masqués, renseigne son pseudo et le problème, vérifie les informations détectées puis clique sur **Envoyer à LibreHU**. Le lien donne droit à un seul fichier sous 48 h. En cas de coupure, réessayer sans modifier les champs. Le relais accepte la preuve du même envoi jusqu’à expiration et refuse un autre contenu. Le dépôt ne reçoit ni lien ni code. Cette fonction exige une page connectée. Elle est inactive dans la version autonome.
 
 ## Site
 

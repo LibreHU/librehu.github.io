@@ -243,3 +243,9 @@ dialog.share { width:min(1072px,96%); max-height:94dvh }
 .repo-pack code { white-space:normal; overflow-wrap:anywhere }
 .repo-pack a, #inbox a { display:inline-flex; min-height:44px; align-items:center }
 .report-layout #folder[hidden] { display:none }
+#quickReport { margin-top:16px; padding-top:16px; border-top:1px solid var(--md-outline-variant) }
+#quickReport label { display:block; margin:12px 0 6px }
+#quickReport summary { cursor:pointer; padding-block:12px; overflow-wrap:anywhere }
+#quickReport details { margin-top:12px }
+#quickStatus { font-weight:600; overflow-wrap:anywhere }
+#quickStatus:empty { display:none }

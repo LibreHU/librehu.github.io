@@ -32,13 +32,13 @@ async function fixture(t,ownerPreview=false,site=''){
     }
     if(opt.method!=='PUT'){
       assert.equal(url,'https://api.github.com/repos/'+repo)
-      return Response.json({full_name:repo,private:state.private,visibility:state.private?'private':'public',permissions:{push:true,pull:true}})
+      return Response.json({id:1503825869,default_branch:'main',full_name:repo,private:state.private,visibility:state.private?'private':'public',permissions:{push:true,pull:true}})
     }
     const path=url.split('/contents/')[1]
     assert.match(path,/^reports\/AC8227L\/JCAC10003\/lineage-15.1\/20[0-9-]+_[a-f0-9]{16}\.lhu$/)
     state.path=path
     state.writes.push(Buffer.from(JSON.parse(opt.body).content,'base64'))
-    return Response.json({content:{path}},{status:201})
+    return Response.json({content:{path,size:state.writes.at(-1).length},commit:{sha:'a'.repeat(40)}},{status:201})
   }
   const s=createServer().listen(0,'127.0.0.1')
   await once(s,'listening')
@@ -60,8 +60,12 @@ test('relay blocks wrong origin, replay, public repo and raw files, GitHub gets 
   state.private=false;assert.equal(await post(),502)
   assert.equal(state.writes.length,0)
   state.private=true
-  assert.deepEqual((await Promise.all([post(),post()])).sort(),[201,403])
-  assert.equal(await post(),403)
+  const race=await Promise.all([post(),post()])
+  assert.equal(race.filter(status=>status===201).length,1)
+  assert(race.every(status=>[200,201,403].includes(status)))
+  assert.equal(await post(),200)
+  assert.equal(await post(headers,await seal(data,code)),403)
+  assert.equal(await post({...headers,'X-LibreHU-Folder':'AC8257/UJC201/fw'}),403)
   assert.equal(state.writes.length,1)
   await assert.rejects(unseal(body,newCode()))
   body[18]^=1
@@ -295,4 +299,57 @@ test('refuse invitation storage under the website, including symlinks',async t=>
   const link=join(tmp,'site')
   await symlink(process.cwd(),link,'dir')
   assert.throws(()=>server({origin:'https://librehu.github.io',directory:link,token}),/outside the site/)
+})
+
+test('private test link: one send action, no account, retry, and confirmed receipt',{skip:!process.env.TEST_BROWSER},async t=>{
+  const {chromium,firefox}=createRequire(import.meta.url)('playwright')
+  let page
+  const site=createServer((req,res)=>{
+    res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'})
+    res.end(page)
+  }).listen(0,'127.0.0.1')
+  await once(site,'listening')
+  t.after(()=>{site.close();site.closeAllConnections()})
+  const url='http://127.0.0.1:'+site.address().port
+  const {origin,state,code,ticket}=await fixture(t,false,url)
+  page=reportsPage(await readFile('dist/index.html','utf8'),origin)
+  const b=process.env.TEST_BROWSER==='firefox'?await firefox.launch():await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox']})
+  t.after(()=>b.close())
+  const p=await b.newPage({locale:'fr-FR',viewport:{width:360,height:720}})
+  p.setDefaultTimeout(7500)
+  const requests=[],errors=[]
+  p.on('pageerror',e=>errors.push(e.message))
+  p.on('request',req=>requests.push(req))
+  await p.goto(url+'/#logs/'+code)
+  await p.waitForSelector('#openLogs')
+  assert.equal(p.url(),url+'/#logs')
+  assert.equal(await p.locator('#browseInbox,#issueCode').count(),0)
+  await p.setInputFiles('#openLogsFile',{name:'versions.txt',mimeType:'text/plain',buffer:Buffer.from('Lineage-15.1\ntest\nJCAC10003\nAC8227L')})
+  await p.click('#prepare')
+  assert.equal(await p.locator('#private,#invite,#ownInvite,#sendReceipt').count(),0)
+  assert.equal(await p.inputValue('#quickModel'),'JCAC10003')
+  assert.equal(await p.inputValue('#quickFW'),'Lineage-15.1')
+  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0)
+  assert(!await p.locator('main').innerText().then(s=>/GitHub CLI|Node.js/.test(s)))
+  await p.fill('#quickNick','fiction')
+  await p.fill('#quickBug','radio test')
+  assert(!requests.some(r=>r.method()==='POST'))
+  state.private=false
+  await p.click('#sendNow')
+  await p.waitForFunction(()=>document.querySelector('#quickStatus').textContent.includes('non confirmé'))
+  assert.equal(state.writes.length,0)
+  state.private=true
+  await p.click('#sendNow')
+  await p.waitForFunction(t=>document.querySelector('#quickStatus').textContent.includes(t),ticket)
+  assert.equal(await p.isVisible('#sendNow'),false)
+  assert.equal(state.writes.length,1)
+  assert.equal(requests.filter(r=>r.method()==='POST').length,2)
+  for(const req of requests){
+    assert(!req.url().includes(code)&&!JSON.stringify(req.headers()).includes(code))
+    assert(!req.postDataBuffer()?.includes(code))
+  }
+  assert.equal(state.writes[0].includes('fiction'),false)
+  const rows=readZip(await unseal(state.writes[0],code))
+  assert.match(rows.find(r=>r.file==='signalement.txt').text,/radio test/)
+  assert.deepEqual(errors,[])
 })

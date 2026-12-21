@@ -1,8 +1,9 @@
+import {publish} from './src/github.mjs'
 import {validFolder,reportPath} from './src/report.mjs'
 // Run behind TLS. Owner features require a preview protected by an upstream login.
 import {createServer} from 'node:http'
 import {createHash} from 'node:crypto'
-import {readFile,writeFile,rename,unlink} from 'node:fs/promises'
+import {readFile,writeFile,rename} from 'node:fs/promises'
 import {existsSync,realpathSync} from 'node:fs'
 import {isAbsolute,join,resolve,sep} from 'node:path'
 import {fileURLToPath} from 'node:url'
@@ -60,16 +61,6 @@ async function inbox(token,auth,request){
   const bytes=Buffer.from(await data.arrayBuffer())
   if(bytes.length!==item.size||bytes.toString('ascii',0,4)!=='LHU1')throw Error('invalid')
   return bytes
-}
-export async function push(token,ticket,bytes,folder,request=fetch){
-  const github=await privateRepository(token,request,true)
-  const identity={name:'Dok-T',email:'librehu@proton.me'}
-  if(!validFolder(folder)||!/^[a-f0-9]{16}$/.test(ticket))throw Error('invalid')
-  const path='reports/'+folder+'/'+new Date().toISOString().slice(0,10)+'_'+ticket+'.lhu'
-  const result=await github(base+'/contents/'+path,{method:'PUT',body:JSON.stringify({
-    message:'diagnostics: receive encrypted report '+ticket,author:identity,committer:identity,content:bytes.toString('base64')
-  })})
-  if(result.status!==201||(await result.json()).content?.path!==path)throw Error('failed')
 }
 export function server({origin,token,directory=dir,request=fetch,ownerPreview=false,apiOnly=false,listener}){
   if(!origin||new URL(origin).origin!==origin||!/^https:\/\/|^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin))throw Error('Set LIBREHU_ORIGIN to an HTTPS origin or localhost without trailing slash')
@@ -142,25 +133,49 @@ export function server({origin,token,directory=dir,request=fetch,ownerPreview=fa
       pending++
       try{
         const id=idFor(auth),path=join(directory,id),ticket=id.slice(0,16)
-        const expires=Number(await readFile(path,'utf8').catch(()=>0))
+        const record=await readFile(path,'utf8').catch(()=>'')
+        const [expiry,receipt]=record.split(' ')
+        const expires=Number(expiry)
         if(!(expires>Date.now()))return reply(403)
         const blocks=[]
         for await(const chunk of req)blocks.push(chunk)
         const data=Buffer.concat(blocks)
         if(data.length!==len||!data.subarray(0,4).equals(Buffer.from('LHU1')))return reply(400)
+        // A lost browser response can be recovered only with the same ciphertext
+        // and destination. A receipt can never authorize another GitHub write.
+        const digest=createHash('sha256').update(folder).update(data).digest('hex')
+        if(receipt)return receipt===digest?reply(200,{ticket}):reply(403)
         // Atomically claim this invitation before talking to GitHub.
         const claim=path+'.pending'
         try{await rename(path,claim)}catch{return reply(403)}
-        try{await push(token,ticket,data,folder,request)}
+        // A slower concurrent request may have read the invitation before
+        // another finished. Never treat its newly written receipt as a grant.
+        if(await readFile(claim,'utf8')!==record||expires<=Date.now()){
+          await rename(claim,path)
+          return reply(403)
+        }
+        const destination='reports/'+folder+'/'+new Date().toISOString().slice(0,10)+'_'+ticket+'.lhu'
+        try{await publish({path:destination,bytes:data},token,request)}
         catch{await rename(claim,path);return reply(502)}
-        await unlink(claim).catch(()=>{})
+        await writeFile(claim,expires+' '+digest,{mode:0o600})
+        await rename(claim,path)
         return reply(201,{ticket})
       }finally{pending--}
     }catch{reply(500)}
   })
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
-  if(process.argv[2]==='invite')console.log(JSON.stringify(await invite()))
+  if(process.argv[2]==='invite'){
+    const {code,ticket,expires}=await invite()
+    const {LIBREHU_TOOLBOX_URL:page}=process.env
+    if(page){
+      const url=new URL(page)
+      if(url.protocol!=='https:'||url.origin!==process.env.LIBREHU_ORIGIN||url.username||url.password||url.search||url.hash)
+        throw Error('Expected the HTTPS Toolbox URL on LIBREHU_ORIGIN')
+      url.hash='logs/'+code
+      console.log(JSON.stringify({ticket,expires,link:url.href}))
+    }else console.log(JSON.stringify({code,ticket,expires}))
+  }
   else {
     const apiOnly=process.argv[2]==='api'
     if(process.argv[2]&&!apiOnly)throw Error('Expected api, invite or no argument')

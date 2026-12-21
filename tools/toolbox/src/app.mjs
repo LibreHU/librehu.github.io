@@ -391,9 +391,81 @@ function desktopLogs(){
     '<p class="small">'+t('Sous Linux et macOS, lancez','On Linux and macOS, run')+' <code>sh LibreHU-'+profile+'.sh</code>. '+t('Ouvrez le ZIP obtenu avec « Ouvrir des logs », puis « Masquer pour partager ». Les fichiers du PC restent bruts.','Select the ZIP under “Open logs”, then “Mask for sharing”. Local PC files remain unmasked.')+'</p>'
 }
 
+// A tester opens a private link. Never accept a destination from that link.
+let testerCode='',draft=null
+function testerFields(){
+  if(!draft){
+    const data=infer(records)
+    draft={issue:{...data,nickname:'',description:''},pending:false,status:'',done:false}
+  }
+  const {issue}=draft
+  const auto=usableFolder(folder(issue))
+  return '<form id="quickReport">'+
+    '<label for="quickNick">'+t('Pseudo','Nickname')+'</label><input id="quickNick" required maxlength="40" autocomplete="off" value="'+esc(issue.nickname)+'">'+
+    '<label for="quickBug">'+t('Que s’est-il passé ?','What happened?')+'</label><textarea id="quickBug" required maxlength="4000" rows="2">'+esc(issue.description)+'</textarea>'+
+    '<details '+(auto?'':'open')+'><summary>'+esc(auto?issue.model+' · '+issue.firmware:t('Vérifier mon autoradio','Check my device'))+'</summary>'+
+    '<label for="quickFamily">'+t('Plateforme','Platform')+'</label>'+select('quickFamily',t('Plateforme','Platform'),families.map(f=>[f,f==='OTHER'?t('Autre','Other'):f]),issue.family)+
+    '<label for="quickModel">'+t('Modèle','Device model')+'</label><input id="quickModel" maxlength="48" value="'+esc(issue.model)+'">'+
+    '<label for="quickFW">'+t('Version du firmware','Firmware version')+'</label><input id="quickFW" maxlength="96" value="'+esc(issue.firmware)+'"></details>'+
+    '<p class="small">'+t('Vérifiez les logs avant de les envoyer. LibreHU recevra votre message et les logs chiffrés. Le modèle et la version serviront au classement.','Check your logs before sending. LibreHU will receive your message and encrypted logs. Model and version are used for filing.')+'</p>'+
+    '<div class="actions"><button type="submit" class="btn" id="sendNow">'+icon(ArrowRight)+t('Envoyer à LibreHU','Send to LibreHU')+'</button></div>'+
+    '<p role="status" id="quickStatus"></p></form>'
+}
+function bindTester(){
+  const form=$('#quickReport'),state=draft
+  const fields={quickNick:'nickname',quickBug:'description',quickFamily:'family',quickModel:'model',quickFW:'firmware'}
+  function show(){
+    if(!form.isConnected){if(draft===state&&tab==='logs'&&!state.pending)logsView();return}
+    for(const element of form.elements)element.disabled=state.pending||state.done
+    for(const id of ['#capture','#openLogs','#eraseLogs','#logProfile','#mask','#root'])if($(id))$(id).disabled=state.pending||reading
+    form.querySelector('#quickStatus').textContent=state.status
+    form.querySelector('#sendNow').hidden=state.done
+  }
+  for(const [id,k] of Object.entries(fields))$('#'+id).oninput=e=>{
+    state.issue[k]=e.target.value
+    state.payload=null
+    state.status=''
+    const issue=state.issue
+    form.querySelector('summary').textContent=usableFolder(folder(issue))?issue.model+' · '+issue.firmware:t('Vérifier mon autoradio','Check my device')
+    show()
+  }
+  form.onsubmit=async e=>{
+    e.preventDefault()
+    if(state.done||state.pending||!testerCode||!meta?.masked||state!==draft)return
+    const code=testerCode,issue={...state.issue}
+    for(const k of Object.keys(issue))issue[k]=issue[k].trim()
+    if(!issue.nickname||!issue.description){state.status=t('Précisez votre pseudo et le problème.','Enter your nickname and describe the problem.');show();return}
+    const path=folder(issue)
+    if(!usableFolder(path)){
+      form.querySelector('details').open=true
+      state.status=t('Vérifiez le modèle et la version du firmware.','Check the model and firmware version.');show();return
+    }
+    state.pending=true
+    state.status=t('Envoi en cours…','Sending…');show()
+    try{
+      const files=[{file:'signalement.txt',text:ticketText(issue),status:'ok'},...records]
+      state.payload??=await seal(archive(files,{...meta,issue}),code)
+      if(state.payload.length>12*1024*1024){
+        state.status=t('Rapport trop volumineux. Choisissez un profil plus court.','Report too large. Choose a smaller profile.');return
+      }
+      const result=await fetch(reportsUrl,{method:'POST',headers:{'Content-Type':'application/octet-stream',
+        'X-LibreHU-Invite':await proof(code),'X-LibreHU-Folder':path},body:state.payload,
+        redirect:'error',referrerPolicy:'no-referrer',credentials:'omit',signal:AbortSignal.timeout(80000)})
+      if(result.status===403){state.status=t('Lien expiré ou déjà utilisé. Demandez un nouveau lien à LibreHU.','Link expired or already used. Ask LibreHU for a new link.');return}
+      if(![200,201].includes(result.status))throw Error()
+      const {ticket}=await result.json()
+      if(ticket!==await ticketFor(code))throw Error()
+      state.done=true;state.payload=null
+      state.status=t('Rapport reçu. Merci ! Référence ','Report received. Thank you! Reference ')+ticket
+    }catch{state.status=t('Envoi non confirmé. Vos logs sont toujours ici. Réessayez.','Delivery unconfirmed. Your logs are still here. Try again.')}
+    finally{state.pending=false;show()}
+  }
+  show()
+}
 function logsView(){
   const available=usbReady()
   const plan=logPlan(),ready=records.length&&!capture
+  const quick=!!(testerCode&&ready&&meta?.masked&&crypto.subtle)
   const check=(id,label,on)=>'<label class="tick"><input id="'+id+'" type="checkbox" '+(on?'checked':'')+'>'+label+'</label>'
   const commands=[...(asRoot?prepareRoot:[]),...plan.map(({cmd,file})=>desktop(cmd,file))]
   const row=(cmd,id)=>'<div class="cmdrow"><code>'+esc(cmd)+'</code>'+tiny(id,Copy,t('Copier ','Copy ')+esc(cmd))+'</div>'
@@ -421,7 +493,8 @@ function logsView(){
       const status=r?logLabels()[r.status]+(r.clipped?t(' · tronqué',' · clipped'):''):file===stage?'…':''
       return '<button data-log="'+i+'" '+(ready?'':'disabled')+'><span>'+esc(file)+'</span>'+(status?'<b class="log-result '+(r?.status==='ok'&&!r.clipped?'done':!r||r.status==='import'?'plan':'wip')+'">'+status+'</b>':'')+'</button>'
     }).join('')+'</div>'+
-    (ready?'<div class="actions">'+(meta?button('zip',Download,t('Télécharger le ZIP','Download ZIP'),'light'):'')+(!meta&&records.some(r=>r.file!=='manifest.json')?button('prepare',ShieldCheck,t('Masquer pour partager','Mask for sharing'),'primary'):'')+(meta?.masked&&crypto.subtle?button('private',LockKeyhole,t('Rapport privé','Private report'),'primary'):'')+button('eraseLogs',X,t('Fermer','Close'),'light')+'</div>':'')+
+    (quick?testerFields():'')+
+    (ready?'<div class="actions">'+(meta?button('zip',Download,t('Télécharger le ZIP','Download ZIP'),'light'):'')+(!meta&&records.some(r=>r.file!=='manifest.json')?button('prepare',ShieldCheck,t('Masquer pour partager','Mask for sharing'),'primary'):'')+(!quick&&meta?.masked&&crypto.subtle?button('private',LockKeyhole,t('Rapport privé','Private report'),'primary'):'')+button('eraseLogs',X,t('Fermer','Close'),'light')+'</div>':'')+
     '<p class="small">'+(!available&&!ready?t('Masquage disponible après import.','Masking available after import.'):ready&&!meta?t('Les fichiers importés sont affichés tels quels.','Imported files are shown as supplied.'):
       (meta?.masked??mask)?t('Masquage partiel. Vérifiez le contenu avant de partager le ZIP.','Partial masking. Review the content before sharing the ZIP.'):t('Journaux bruts. Ils peuvent contenir des données personnelles.','Raw logs may contain personal data.'))+'</p></section></div>'+
     (ready?issueSummary()+filingPanel()+'<section class="card tablecard" id="viewer">'+panel(t('Lecteur de logs','Log viewer'))+
@@ -468,6 +541,7 @@ function logsView(){
   commands.forEach((c,i)=>$('#pc'+i).onclick=()=>copy(c))
   if(asRoot)$('#liveRoot').onclick=()=>copy(prepareRoot.join('\n'))
   live.forEach((c,i)=>$('#live'+i).onclick=()=>copy(c))
+  if(quick)bindTester()
   if(ready){
     $('#eraseLogs').onclick=()=>{clearLogs();logsView()}
     if($('#prepare'))$('#prepare').onclick=()=>{
@@ -503,6 +577,7 @@ function logsView(){
   }
 }
 function clearLogs(){
+  draft=null
   clearTimeout(searchTimer)
   selected=query=logError=stage=''
   errorsOnly=false;records=[];meta=null;repositoryFile=null
@@ -807,7 +882,7 @@ function shareReport(){
       const result=await fetch(reportsUrl,{method:'POST',headers:{'Content-Type':'application/octet-stream','X-LibreHU-Invite':await proof(code),'X-LibreHU-Folder':path},
         body:payload,redirect:'error',referrerPolicy:'no-referrer',credentials:endpoint==='enabled'?'same-origin':'omit',signal:AbortSignal.timeout(80000)})
       if(result.status===403){status.textContent=t('Invitation invalide, expirée ou déjà utilisée. Chargez une nouvelle invitation ou effacez le code pour en créer une.','Invalid, expired or used invitation. Load a new invitation or clear the code to create one.');return}
-      if(result.status!==201)throw Error()
+      if(![200,201].includes(result.status))throw Error()
       const {ticket}=await result.json()
       if(ticket!==await ticketFor(code))throw Error()
       status.textContent=t('Rapport reçu · référence ','Report received · reference ')+ticket
@@ -983,6 +1058,11 @@ async function unlock(bytes,ticket='',onVerified=null){
 }
 
 function route(){
+  const invite=/^#logs\/([a-f0-9]{64})$/.exec(location.hash)
+  if(invite){
+    history.replaceState(null,'',location.pathname+location.search+'#logs')
+    if(relayEnabled&&!ownerPreview&&!draft?.pending){testerCode=invite[1];draft=null}
+  }
   const next=location.hash.slice(1)
   tab=['logs','adb','lk','read'].includes(next)?next:'read'
   render()

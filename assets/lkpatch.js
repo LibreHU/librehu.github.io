@@ -225,10 +225,18 @@
     var refs = lk.pcRefs(lk.stringVA("close Check RTC to know if system want to reboot to Fastboot", false));
     if (refs.length !== 1) fail("boot mode selection: expected 1 reference, found " + refs.length);
     var add = refs[0][1];
-    var p = lk.findOne("?? ?? ?? ?? ?? ?? ?? ?? ?? b1 ?? 4b 02 22 7b 44 1b 68 1a 60 08 bd 08 bd ?? ?? ?? ?? 00 28 ?? d1 bd e8 08 40 ?? ?? ?? ??",
-      "boot mode selection tail", add, add + 0x60);
-    var rtc = p + 4, counter = p + 0x18, tail = p + 0x24;
-    if (!(lk.isBL(p) && lk.isBL(rtc) && lk.isBL(counter) && lk.isBW(tail))) fail("boot mode selection: unexpected instructions");
+    var head = "?? ?? ?? ?? ?? ?? ?? ?? ?? b1 ?? 4b 02 22 7b 44 1b 68 1a 60 08 bd 08 bd ";
+    // V1.1.21R7 / V1.1.80R6: the MetaZone boot counter (INTO_RECOVERY_COUNT) can still send to recovery.
+    // Older LKs (JCAC10S08 "CMLPLAY 9010A", 2020) have no counter: the RTC check is followed by the tail.
+    var withCounter = lk.findAll(head + "?? ?? ?? ?? 00 28 ?? d1 bd e8 08 40 ?? ?? ?? ??", add, add + 0x60);
+    var without = lk.findAll(head + "bd e8 08 40 ?? ?? ?? ??", add, add + 0x60);
+    if (withCounter.length + without.length !== 1)
+      fail("boot mode selection tail: expected 1 match, found " + (withCounter.length + without.length));
+    var p, counter, tail;
+    if (withCounter.length) { p = withCounter[0]; counter = p + 0x18; tail = p + 0x24; }
+    else { p = without[0]; counter = null; tail = p + 0x1C; }
+    var rtc = p + 4;
+    if (!(lk.isBL(p) && lk.isBL(rtc) && (counter === null || lk.isBL(counter)) && lk.isBW(tail))) fail("boot mode selection: unexpected instructions");
     return { rtcCall: rtc, reccheck: lk.blTarget(rtc), counterCall: counter, tail: tail, next: lk.t32Target(tail), bootmodeGot: lk.pcValue(p + 10, p + 14) };
   }
   function bcbCheck(lk) {
@@ -319,7 +327,7 @@
     lk.edit(bcb.detour, encT32(bcb.detour, cave + CAVE_BCB, false), "MISC: \"bootonce-bootloader\" opens fastboot, command cleared once read",
       "MISC : « bootonce-bootloader » ouvre fastboot, commande effacée une fois lue");
     lk.edit(bms.rtcCall, encT32(bms.rtcCall, cave + CAVE_RTC, true), "\"reboot recovery\" flag cleared once read", "drapeau « reboot recovery » effacé une fois lu");
-    lk.edit(bms.counterCall, hex("002000bf"), "MetaZone boot counter off", "compteur de démarrages MetaZone coupé");
+    if (bms.counterCall !== null) lk.edit(bms.counterCall, hex("002000bf"), "MetaZone boot counter off", "compteur de démarrages MetaZone coupé");
     lk.edit(bms.tail, encT32(bms.tail, cave + CAVE_FAST, false), "\"reboot bootloader\" opens fastboot (once)", "« reboot bootloader » ouvre fastboot (une fois)");
     lk.edits.sort(function (a, b) { return a.va - b.va; });
     return { cave: cave, size: lk.size };

@@ -1,3 +1,4 @@
+import {isEnvelope} from './envelope.mjs'
 import {reportPath} from './report.mjs'
 
 const repo='LibreHU/LibreHU-diagnostics'
@@ -10,6 +11,7 @@ const check=status=>{
   if(status===403||status===404)fail('access')
 }
 function base64(bytes){
+  if(bytes.toBase64)return bytes.toBase64()
   const blocks=[]
   for(let i=0;i<bytes.length;i+=24576)
     blocks.push(btoa(String.fromCharCode(...bytes.subarray(i,i+24576))))
@@ -20,12 +22,12 @@ function base64(bytes){
 export async function publish({path,bytes},token,request=fetch){
   const report=reportPath(path)
   if(!report||!(bytes instanceof Uint8Array)||bytes.length<=32||bytes.length>12*1024*1024||
-      new TextDecoder().decode(bytes.subarray(0,4))!=='LHU1')fail('invalid')
+      (!isEnvelope(bytes)&&new TextDecoder().decode(bytes.subarray(0,4))!=='LHU1'))fail('invalid')
   if(!token||/\s/.test(token))fail('auth')
   const call=(suffix,body,raw=false)=>request(api+suffix,{
     method:body?'PUT':'GET',body,redirect:'error',referrerPolicy:'no-referrer',credentials:'omit',
     signal:AbortSignal.timeout(60000),cache:'no-store',
-    headers:{Authorization:'Bearer '+token,Accept:raw?'application/vnd.github.raw+json':'application/vnd.github+json',
+    headers:{'User-Agent':'LibreHU-Toolbox',Authorization:'Bearer '+token,Accept:raw?'application/vnd.github.raw+json':'application/vnd.github+json',
       ...(body?{'Content-Type':'application/json'}:{})}
   })
   const info=await call('')

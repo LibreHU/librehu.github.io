@@ -1,3 +1,4 @@
+import {isEnvelope,wrapReport,unwrapReport,makeReader} from './envelope.mjs'
 import {zipSync} from 'fflate'
 import {setupChallenge} from './captcha.mjs'
 import {usableFolder,reportDestination,filingPath,reportPath,families,infer,folder,validFolder,ticketText} from './report.mjs'
@@ -70,7 +71,7 @@ function select(id,label,opts,value){
 function title(heading,subtitle,actions=''){
   const tools=[['read','Readback'],['adb',t('Diagnostic ADB','ADB diagnostics')],['logs','Logs'],['lk',t('Patch LK','LK patch')]]
   const links=tools.map(([key,label])=>'<button type="button" class="chip" data-tab="'+key+'" aria-pressed="'+(key===tab)+'">'+(key===tab?icon(Check,17):'')+label+'</button>').join('')
-  const offline=location.protocol==='file:'?'':'<span class="opts"><a class="chip" href="./index.html" download="LibreHU-Toolbox.html">'+icon(Download,17)+t('Version hors ligne','Offline version')+'</a></span>'
+  const offline=location.protocol==='file:'?'':'<span class="opts"><a class="chip" href="'+(worker?'./offline.html':'./index.html')+'" download="LibreHU-Toolbox.html">'+icon(Download,17)+t('Version hors ligne','Offline version')+'</a></span>'
   return '<div class="hero"><h1>'+heading+'</h1><p class="lead">'+subtitle+'</p>'+
     (actions?'<div class="actions">'+actions.replaceAll('class="btn ','class="btn lg ')+'</div>':'')+
     '<nav class="chips toolnav" aria-label="'+t('Outils LibreHU','LibreHU tools')+'">'+links+offline+'</nav></div>'
@@ -392,6 +393,14 @@ function desktopLogs(){
 }
 
 // A tester opens a private link. Never accept a destination from that link.
+const worker=document.querySelector('meta[name=librehu-worker]')
+let verification=''
+window.addEventListener('message',event=>{
+  const frame=$('#antiBot')
+  if(!worker||!frame||event.source!==frame.contentWindow||event.origin!==worker.content||event.data?.type!=='librehu-check')return
+  verification=typeof event.data.value==='string'?event.data.value:''
+  if(verification&&!draft?.done&&!draft?.pending&&$('#quickStatus'))$('#quickStatus').textContent=''
+})
 let testerCode='',draft=null
 function testerFields(){
   if(!draft){
@@ -408,10 +417,12 @@ function testerFields(){
     '<label for="quickModel">'+t('Modèle','Device model')+'</label><input id="quickModel" maxlength="48" value="'+esc(issue.model)+'">'+
     '<label for="quickFW">'+t('Version du firmware','Firmware version')+'</label><input id="quickFW" maxlength="96" value="'+esc(issue.firmware)+'"></details>'+
     '<p class="small">'+t('Vérifiez les logs avant de les envoyer. LibreHU recevra votre message et les logs chiffrés. Le modèle et la version serviront au classement.','Check your logs before sending. LibreHU will receive your message and encrypted logs. Model and version are used for filing.')+'</p>'+
+    (worker&&!draft.done?'<iframe id="antiBot" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin" title="'+t('Vérification anti-robot','Bot check')+'" src="'+esc(worker.content)+'/check"></iframe>':'')+
     '<div class="actions"><button type="submit" class="btn" id="sendNow">'+icon(ArrowRight)+t('Envoyer à LibreHU','Send to LibreHU')+'</button></div>'+
     '<p role="status" id="quickStatus"></p></form>'
 }
 function bindTester(){
+  verification=''
   const form=$('#quickReport'),state=draft
   const fields={quickNick:'nickname',quickBug:'description',quickFamily:'family',quickModel:'model',quickFW:'firmware'}
   function show(){
@@ -431,7 +442,7 @@ function bindTester(){
   }
   form.onsubmit=async e=>{
     e.preventDefault()
-    if(state.done||state.pending||!testerCode||!meta?.masked||state!==draft)return
+    if(state.done||state.pending||(!testerCode&&!worker)||!meta?.masked||state!==draft)return
     const code=testerCode,issue={...state.issue}
     for(const k of Object.keys(issue))issue[k]=issue[k].trim()
     if(!issue.nickname||!issue.description){state.status=t('Précisez votre pseudo et le problème.','Enter your nickname and describe the problem.');show();return}
@@ -440,32 +451,52 @@ function bindTester(){
       form.querySelector('details').open=true
       state.status=t('Vérifiez le modèle et la version du firmware.','Check the model and firmware version.');show();return
     }
+    if(worker&&!verification){
+      state.status=t('La vérification anti-robot n’est pas terminée. Vérifiez votre connexion ou votre bloqueur de contenu.','Bot check incomplete. Check your connection or content blocker.');show();return
+    }
     state.pending=true
     state.status=t('Envoi en cours…','Sending…');show()
     try{
       const files=[{file:'signalement.txt',text:ticketText(issue),status:'ok'},...records]
-      state.payload??=await seal(archive(files,{...meta,issue}),code)
+      if(!state.payload){
+        const data=archive(files,{...meta,issue})
+        if(worker){
+          const wrapped=await wrapReport(data,worker.dataset.recipient)
+          state.payload=wrapped.bytes;state.ticket=wrapped.ticket
+        }else{
+          state.payload=await seal(data,code);state.ticket=await ticketFor(code)
+        }
+      }
       if(state.payload.length>12*1024*1024){
         state.status=t('Rapport trop volumineux. Choisissez un profil plus court.','Report too large. Choose a smaller profile.');return
       }
-      const result=await fetch(reportsUrl,{method:'POST',headers:{'Content-Type':'application/octet-stream',
-        'X-LibreHU-Invite':await proof(code),'X-LibreHU-Folder':path},body:state.payload,
+      const auth=worker?{'X-LibreHU-Ticket':state.ticket,'X-LibreHU-Challenge':verification}:{'X-LibreHU-Invite':await proof(code)}
+      const result=await fetch(worker?worker.content+'/api/reports':reportsUrl,{method:'POST',headers:{
+        'Content-Type':'application/octet-stream','X-LibreHU-Folder':path,...auth},body:state.payload,
         redirect:'error',referrerPolicy:'no-referrer',credentials:'omit',signal:AbortSignal.timeout(80000)})
-      if(result.status===403){state.status=t('Lien expiré ou déjà utilisé. Demandez un nouveau lien à LibreHU.','Link expired or already used. Ask LibreHU for a new link.');return}
+      if(result.status===403){state.status=worker?t('Vérification expirée. Réessayez.','Check expired. Try again.'):t('Lien expiré ou déjà utilisé. Demandez un nouveau lien à LibreHU.','Link expired or already used. Ask LibreHU for a new link.');return}
       if(![200,201].includes(result.status))throw Error()
       const {ticket}=await result.json()
-      if(ticket!==await ticketFor(code))throw Error()
+      if(ticket!==state.ticket)throw Error()
       state.done=true;state.payload=null
       state.status=t('Rapport reçu. Merci ! Référence ','Report received. Thank you! Reference ')+ticket
     }catch{state.status=t('Envoi non confirmé. Vos logs sont toujours ici. Réessayez.','Delivery unconfirmed. Your logs are still here. Try again.')}
-    finally{state.pending=false;show()}
+    finally{
+      const frame=form.querySelector('#antiBot')
+      if(frame){
+        verification=''
+        if(state.done)frame.remove()
+        else frame.src=worker.content+'/check'
+      }
+      state.pending=false;show()
+    }
   }
   show()
 }
 function logsView(){
   const available=usbReady()
   const plan=logPlan(),ready=records.length&&!capture
-  const quick=!!(testerCode&&ready&&meta?.masked&&crypto.subtle)
+  const quick=!!((testerCode||worker)&&ready&&meta?.masked&&crypto.subtle)
   const check=(id,label,on)=>'<label class="tick"><input id="'+id+'" type="checkbox" '+(on?'checked':'')+'>'+label+'</label>'
   const commands=[...(asRoot?prepareRoot:[]),...plan.map(({cmd,file})=>desktop(cmd,file))]
   const row=(cmd,id)=>'<div class="cmdrow"><code>'+esc(cmd)+'</code>'+tiny(id,Copy,t('Copier ','Copy ')+esc(cmd))+'</div>'
@@ -950,13 +981,15 @@ function browseInbox(local=null){
       for(const b of results.querySelectorAll('[data-received]'))b.onclick=async()=>{
         const row=matches[start+Number(b.dataset.received)]
         const localRead=catalogue.local?.read
-        const items=await unlock(async code=>{
-          if(localRead)return localRead(row.path)
+        let localBytes
+        try{if(localRead)localBytes=localRead(row.path)}
+        catch{status.textContent=t('Fichier endommagé.','Damaged report.');return}
+        const items=await unlock(localBytes|| (async code=>{
           const res=await fromInbox(await proof(code))
           const bytes=new Uint8Array(await res.arrayBuffer())
           if(bytes.length>12*1024*1024)throw Error('fetch')
           return bytes
-        },row.ticket)
+        }),row.ticket)
         if(!items||!dlg.open)return
         dlg.close();clearLogs();records=items
         if(tab==='logs'){logsView();($('#issueSummary')||$('#viewer')).scrollIntoView()}
@@ -1015,6 +1048,28 @@ function browseInbox(local=null){
 }
 
 async function unlock(bytes,ticket='',onVerified=null){
+  if(typeof bytes!=='function'&&isEnvelope(bytes)){
+    const dlg=document.createElement('dialog')
+    dlg.setAttribute('aria-labelledby','readerTitle')
+    dlg.innerHTML='<h2 id="readerTitle">'+t('Rapport LibreHU','LibreHU report')+'</h2><p>'+t('Choisissez votre clé de lecture LibreHU. Elle reste sur cet appareil.','Choose your LibreHU reading key. It stays on this device.')+'</p>'+
+      '<div class="actions">'+fileButton('readerKey',t('Ouvrir avec ma clé','Open with my key'),'.json','primary')+button('leaveReader',X,t('Annuler','Cancel'),'light')+'</div><p role="alert"></p>'
+    document.body.append(dlg)
+    return new Promise(resolve=>{
+      dlg.onclose=()=>{dlg.remove();resolve(null)}
+      $('#leaveReader').onclick=()=>dlg.close()
+      $('#readerKey').onclick=()=>$('#readerKeyFile').click()
+      $('#readerKeyFile').onchange=async e=>{
+        const file=e.target.files[0];e.target.value=''
+        try{
+          if(!file||file.size>8192)throw Error()
+          const {reader}=JSON.parse(await file.text())
+          const rows=readZip(await unwrapReport(bytes,reader,ticket))
+          if(dlg.open){resolve(rows);dlg.close()}
+        }catch{dlg.querySelector('[role=alert]').textContent=t('Clé incorrecte ou rapport endommagé.','Wrong key or damaged report.')}
+      }
+      dlg.showModal()
+    })
+  }
   const dlg=document.createElement('dialog')
   dlg.setAttribute('aria-labelledby','decryptTitle')
   dlg.innerHTML='<h2 id="decryptTitle">'+icon(LockKeyhole)+t('Ouvrir le rapport privé','Open private report')+'</h2>'+
@@ -1057,7 +1112,20 @@ async function unlock(bytes,ticket='',onVerified=null){
   })
 }
 
+function readerSetup(){
+  $('main').innerHTML=title(t('Clé de lecture LibreHU','LibreHU reading key'),t('Réservé au responsable des rapports.','For the reports administrator only.'))+
+    '<section class="card logform"><p>'+t('Gardez le fichier JSON en lieu sûr. Sans lui, les rapports seront illisibles. Partagez uniquement la clé publique affichée ci-dessous.','Keep the JSON file safe. Without it reports cannot be opened. Share only the public key shown below.')+'</p>'+
+    '<div class="actions">'+button('makeKey',Download,t('Créer et télécharger ma clé','Create and download my key'),'primary')+'</div>'+
+    '<label for="publicKey">'+t('Clé publique','Public key')+'</label><textarea rows="6" readonly id="publicKey"></textarea></section>'
+  $('#makeKey').onclick=async e=>{
+    e.currentTarget.disabled=true
+    const keys=await makeReader()
+    save('LibreHU-private-reader.json',JSON.stringify(keys),'application/json')
+    $('#publicKey').value=keys.recipient
+  }
+}
 function route(){
+  if(location.hash==='#reader'){readerSetup();return}
   const invite=/^#logs\/([a-f0-9]{64})$/.exec(location.hash)
   if(invite){
     history.replaceState(null,'',location.pathname+location.search+'#logs')

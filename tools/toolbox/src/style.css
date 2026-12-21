@@ -249,3 +249,4 @@ dialog.share { width:min(1072px,96%); max-height:94dvh }
 #quickReport details { margin-top:12px }
 #quickStatus { font-weight:600; overflow-wrap:anywhere }
 #quickStatus:empty { display:none }
+#antiBot { width:100%; min-width:0; height:78px; border:0; display:block; margin-top:12px }

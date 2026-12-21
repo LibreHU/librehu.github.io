@@ -138,7 +138,7 @@ export function repositoryZip(bytes){
       const name=entries.get(path)
       if(!name)throw Error('invalid')
       const data=unzipSync(bytes,{filter:f=>f.name===name})[name]
-      if(strFromU8(data.subarray(0,4))!=='LHU1')throw Error('invalid')
+      if(!['LHU1','LHU2'].includes(strFromU8(data.subarray(0,4))))throw Error('invalid')
       return data
     }
   }

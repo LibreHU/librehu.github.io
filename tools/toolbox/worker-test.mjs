@@ -131,3 +131,15 @@ test('browser to Worker to private report reader without a tester login or key',
   assert.match(await p.innerText('#issueSummary'),/test-user/)
   assert.deepEqual(errors,[])
 })
+
+test('Wrangler inherits both secrets and declares only the public Turnstile site key',async()=>{
+  const config=JSON.parse(await readFile(new URL('./wrangler.jsonc',import.meta.url),'utf8'))
+  assert.equal(config.name,'librehu-diagnostics')
+  assert.equal(config.main,'worker.mjs')
+  assert.equal(config.workers_dev,true)
+  assert.equal(config.preview_urls,false)
+  assert.equal(config.observability.enabled,false)
+  assert.deepEqual(Object.keys(config.vars),['TURNSTILE_SITE_KEY'])
+  assert.match(config.vars.TURNSTILE_SITE_KEY,/^0x[A-Za-z0-9_-]{10,98}$/)
+  assert.deepEqual(config.secrets,{required:['GITHUB_TOKEN','TURNSTILE_SECRET']})
+})

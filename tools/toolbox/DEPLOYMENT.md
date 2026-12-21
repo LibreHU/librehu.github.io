@@ -43,10 +43,22 @@ and document the processing, retention and deletion policy on the site.
 The public page only enables submissions when a maintainer provisions the receiver. Until then keep `receiver.json` absent. The offline download always blocks network requests.
 
 1. On a trusted device open the Toolbox with `#reader`. Generate the reading key once. Protect the downloaded JSON, keep an offline backup and verify recovery on another device. Only the displayed **public** key may enter the site build. Keep previous private keys for older files.
-2. Use Workers Free and Turnstile Free only. Do not enable paid features, logs, traces, persistent storage or third-party analytics. Bundle the module with `./node_modules/.bin/esbuild worker.mjs --bundle --platform=browser --target=es2022 --format=esm --outfile=dist/worker.js`. Deploy to a dedicated Worker called `librehu-diagnostics` on workers.dev. Disable public previews. Set a managed Turnstile widget restricted to the exact Worker hostname. Set `TURNSTILE_SITE_KEY` as a variable and `TURNSTILE_SECRET` as a Worker secret.
+2. Use Workers Free and Turnstile Free only. The production configuration is [wrangler.jsonc](wrangler.jsonc). Keep previews and observability disabled. The managed Turnstile widget is restricted to the exact Worker hostname. The only plain variable is its public site key. Keep both required secrets in Cloudflare.
 3. In the Cloudflare dashboard set `GITHUB_TOKEN` as an encrypted secret. Use an expiring fine-grained GitHub credential restricted to **LibreHU/LibreHU-diagnostics** with repository contents read/write and metadata read. Never use a general development credential, paste the token in chat, add it to HTML or store it in Git. Rotate before expiry.
 4. Create `tools/toolbox/receiver.json` containing only `{"origin":"https://librehu-diagnostics.ACCOUNT.workers.dev","recipient":"PUBLIC_SPKI_BASE64"}` with the actual public values. Run the normal Toolbox build. The Pages version uses only that origin for the check frame and uploads. The ZIP and offline.html retain their strict local CSP. Check both versions before deploying.
 5. On the official site verify a synthetic submission with a real Turnstile result, read it back with the private JSON, and test the free CPU budget with representative sizes. 12 MiB is an application ceiling, not a guarantee under the free CPU limit. Disable submissions by removing the configuration and rebuilding if needed. No paid fallback.
+
+### Redeployment
+
+Run these commands from `tools/toolbox` with Wrangler 4.176.0 or a compatible version. Check that the signed-in Cloudflare account owns the existing Worker before deploying.
+
+```sh
+npx wrangler@4.176.0 deploy --dry-run
+npx wrangler@4.176.0 deploy
+curl -sS -o /dev/null -w '%{http_code}\n' -H 'Origin: https://librehu.github.io' https://librehu-diagnostics.librehu.workers.dev/ready
+```
+
+Wrangler inherits `GITHUB_TOKEN` and `TURNSTILE_SECRET` from the existing Worker. Rotate them in Cloudflare as secrets. Never copy their values from a dashboard snippet into `vars`. A token previously saved as plain text should be replaced and revoked, as old deployments may retain its value.
 
 The site checks `GET /ready` before showing the submit button. Only a 204 from the configured Worker enables the CAPTCHA. The Worker checks its secret bindings, GitHub repository identity, private visibility and push permissions. Results are cached in memory per isolate for at most two minutes. This check does not write or guarantee that a scoped token can create files. If unavailable, the form offers an encrypted local copy. Retry checks availability without submitting. Keep existing secret and plain-text bindings on redeploy.
 
@@ -55,3 +67,5 @@ The public path uses a fresh AES-GCM key per report wrapped by the maintainer’
 ## Réception publique
 
 Utiliser uniquement les offres gratuites. La page `#reader` crée la clé de lecture sur le poste du mainteneur. Conserver le JSON privé et sa sauvegarde hors du dépôt. Seule la clé publique affichée rejoint la configuration du site. Les secrets Turnstile et GitHub restent dans les secrets du Worker. Aucune clé de lecture privée ne passe par Cloudflare. Pour ouvrir un rapport, récupérer le fichier chiffré dans le dépôt privé, choisir **Ouvrir des logs** puis le fichier de clé. Le navigateur déchiffre le rapport localement.
+
+Pour redéployer depuis `tools/toolbox`, utiliser les commandes ci-dessus. Dans `wrangler.jsonc`, seule la clé publique Turnstile figure dans `vars`. Les deux noms de secrets obligatoires permettent à Wrangler de reprendre les valeurs chiffrées existantes. Renouveler les jetons dans Cloudflare, puis révoquer les anciens sur GitHub.

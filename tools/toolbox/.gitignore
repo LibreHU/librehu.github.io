@@ -14,3 +14,6 @@ dist/
 *.key
 reports/
 invitations/
+.wrangler/
+.dev.vars*
+LibreHU-private-reader*.json

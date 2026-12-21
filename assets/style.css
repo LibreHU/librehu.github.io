@@ -954,6 +954,8 @@ ol.steps > li > .table, ol.steps > li > pre { margin-top: 12px; }
 .lk-opt small code, .lk-name small code { white-space: nowrap; }
 .lk-name { display: grid; gap: 6px; max-width: 400px; padding: 10px 0 0; }
 .lk-name label { font-weight: 500; }
+/* Same measure as the steps and notes around it (.doc article li / p: 76ch). */
+.lk-out details { max-width: 76ch; }
 /* M3 filled text field: small top corners, active indicator line */
 .lk-name input { min-height: 56px; padding: 0 16px; border: 0; border-bottom: 1px solid var(--md-on-surface-variant);
   border-radius: var(--md-shape-xs) var(--md-shape-xs) 0 0; background: var(--md-surface-container-highest); color: var(--md-on-surface);

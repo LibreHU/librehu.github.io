@@ -73,8 +73,8 @@
         '<p class="note info">' + from + " " + verdict + "</p>" +
         "<ul>" + items + "</ul>" +
         (opt.check ? "" : '<p class="dl-row">' + link(lk.data, opt.name, "") + (stock.kind === "backup" ? " " + link(stock.data, "lk-stock.bin", "tonal") : "") + "</p>") +
-        (h[0] ? "<p><small>" + t("SHA-256 of your stock LK", "SHA-256 de votre LK d'origine") + ": <code>" + h[0] + "</code>" +
-          (h[1] ? "<br>" + t("SHA-256 of " + opt.name, "SHA-256 de " + opt.name) + ": <code>" + h[1] + "</code>" : "") + "</small></p>" : "") +
+        (h[0] ? "<p><small>" + t("SHA-256 of your stock LK:", "SHA-256 de votre LK d'origine :") + " <code>" + h[0] + "</code>" +
+          (h[1] ? "<br>" + t("SHA-256 of " + opt.name + ":", "SHA-256 de " + opt.name + " :") + " <code>" + h[1] + "</code>" : "") + "</small></p>" : "") +
         '<details class="lk-log"><summary>' + t("Details for a help request (the lines of lkpatch.py)", "Détails pour une demande d'aide (les lignes de lkpatch.py)") +
         '</summary><pre tabindex="0" role="region" aria-label="lkpatch.py">' + esc(log) + "</pre></details>";
     }).catch(function (e) {

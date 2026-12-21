@@ -38,11 +38,18 @@ export function filingPath(items,ticket,date=new Date()){
   try{
     const manifests=items.filter(x=>x.file==='manifest.json')
     if(manifests.length!==1||!items.some(x=>x.file==='signalement.txt'))return null
-    const {issue,masked}=JSON.parse(manifests[0].text)
-    if(!masked||!issue?.nickname?.trim()||!issue.description?.trim())return null
-    const classification=folder(issue)
-    if(!validFolder(classification)||classification.split('/').some(s=>/^(con|prn|aux|nul|com[1-9]|lpt[1-9])([.]|$)/i.test(s)))return null
-    const path='reports/'+classification+'/'+date.toISOString().slice(0,10)+'_'+ticket+'.lhu'
-    return reportPath(path)?.path??null
+    return reportDestination(JSON.parse(manifests[0].text),ticket,date)
   }catch{return null}
+}
+export function reportDestination({issue,masked,start},ticket,date=new Date()){
+  if(masked!==true||!issue?.nickname?.trim()||!issue.description?.trim())return null
+  const classification=folder(issue)
+  if(!usableFolder(classification))return null
+  // Use the authenticated capture date so reopening a file tomorrow cannot duplicate it.
+  if(typeof start==='string'&&/^\d{4}-\d{2}-\d{2}T/.test(start)&&Number.isFinite(Date.parse(start)))date=new Date(start)
+  const path='reports/'+classification+'/'+date.toISOString().slice(0,10)+'_'+ticket+'.lhu'
+  return reportPath(path)?.path??null
+}
+export function usableFolder(classification){
+  return validFolder(classification)&&!classification.split('/').some(s=>/^(con|prn|aux|nul|com[1-9]|lpt[1-9])([.]|$)/i.test(s))
 }

@@ -1,6 +1,6 @@
 import {zipSync} from 'fflate'
 import {setupChallenge} from './captcha.mjs'
-import {filingPath,reportPath,families,infer,folder,validFolder,ticketText} from './report.mjs'
+import {usableFolder,reportDestination,filingPath,reportPath,families,infer,folder,validFolder,ticketText} from './report.mjs'
 import {Volume2,Usb,Cpu,X,Download,FileUp,Copy,ShieldCheck,Check,ArrowRight,ChevronDown,Info,RotateCcw,TriangleAlert,FileCode2,Plug,FolderOpen,LockKeyhole,FileDown} from 'lucide'
 import {devices,number,plan,scatter,report,reportCmd,hex,xml,csv,verifyFiles} from './core.mjs'
 import {identify,patch,supportedBuilds} from './boot.mjs'
@@ -431,7 +431,7 @@ function logsView(){
     '<section class="card tablecard">'+panel(t('Rapports privés','Private reports'))+
     '<p class="small">'+t('Ouvrez un fichier .lhu avec son code, un ZIP ou des fichiers TXT et LOG. Après masquage, utilisez « Rapport privé » pour chiffrer les journaux.','Open an .lhu file with its code, a ZIP, or TXT and LOG files. After masking, use “Private report” to encrypt the logs.')+'</p>'+
     (ownerPreview?'<div class="actions pcbar">'+button('issueCode',FileDown,t('Créer une invitation','Create invitation'),'mini')+'<a href="https://github.com/LibreHU/LibreHU-diagnostics/tree/main/reports" rel="noreferrer" target="_blank">'+t('Consulter le dépôt privé','Browse private repository')+'</a></div>':'')+
-    '<p class="small">'+(relayEnabled?t('Envoi sur invitation au dépôt privé LibreHU/LibreHU-diagnostics.','Invitation-only uploads to the private LibreHU/LibreHU-diagnostics repository.'):t('Transmettez le .lhu en privé au mainteneur et le code séparément. Ouvrez le .lhu ici pour préparer son classement dans le dépôt privé.','Give the maintainer the .lhu privately and the code separately. Open the .lhu here to prepare it for the private repository.'))+'</p></section>'+
+    '<p class="small">'+(desktopGitHub?t('Mode GitHub actif. Le bouton d’envoi classe le fichier chiffré dans LibreHU/LibreHU-diagnostics. Le code reste sur votre PC.','GitHub mode is on. Encrypted reports go to LibreHU/LibreHU-diagnostics. The code stays on your computer.'):relayEnabled?t('Envoi sur invitation au dépôt privé LibreHU/LibreHU-diagnostics.','Invitation-only uploads to the private LibreHU/LibreHU-diagnostics repository.'):t('Transmettez le .lhu en privé au mainteneur et le code séparément. Ouvrez le .lhu ici pour préparer son classement dans le dépôt privé.','Give the maintainer the .lhu privately and the code separately. Open the .lhu here to prepare it for the private repository.'))+'</p>'+(!relayEnabled&&!desktopGitHub&&!repositoryFile?githubGuide():'')+'</section>'+
     '<section class="card tablecard">'+panel(t('Depuis un PC','From a PC'))+
     '<p class="small">'+t('Avec ADB installé, ouvrez un dossier vide dans PowerShell ou un terminal. Les commandes créent des fichiers bruts sur le PC, sans masquage.','With ADB installed, open an empty folder in PowerShell or a terminal. Commands save raw, unmasked files on your PC.')+'</p>'+
     (available?desktopLogs():'')+
@@ -481,6 +481,11 @@ function logsView(){
       logsView();$('#viewer').scrollIntoView()
     }
     if($('#private'))$('#private').onclick=shareReport
+    if($('#fileGithub'))$('#fileGithub').onclick=async e=>{
+      const btn=e.currentTarget
+      btn.disabled=true
+      btn.disabled=await sendGithub(repositoryFile,$('#fileStatus'))
+    }
     if($('#packReport'))$('#packReport').onclick=()=>{
       const {path,bytes,ticket}=repositoryFile
       save('LibreHU-GitHub-'+ticket+'.zip',zipSync({[path]:bytes},{level:0}),'application/zip')
@@ -622,13 +627,43 @@ function issueSummary(){
   return '<section id="issueSummary" class="card tablecard">'+panel(t('Signalement','Bug report'))+'<pre>'+esc(issue.text.slice(0,4400))+'</pre></section>'
 }
 
+const desktopGitHub=location.hostname==='127.0.0.1'&&!!document.querySelector('meta[name=librehu-desktop]')
 const diagnostics='https://github.com/LibreHU/LibreHU-diagnostics'
 const githubLink=(route,label)=>'<a href="'+diagnostics+route+'" target="_blank" rel="noopener noreferrer">'+label+'</a>'
+function githubGuide(){
+  return '<details class="gh-guide"><summary>'+t('Envoyer sur GitHub · accès en écriture requis','Send to GitHub · write access required')+'</summary>'+
+    '<p class="small">'+t('GitHub Pages ne peut pas utiliser votre session GitHub. Gardez le .lhu et son code. Pour envoyer depuis le PC, utilisez le mode GitHub de la Toolbox.','GitHub Pages cannot use your GitHub session. Keep the .lhu and code. Use the Toolbox GitHub mode on your computer to send it.')+'</p>'+
+    '<ol><li>'+t('Installez','Install')+' <a target="_blank" rel="noreferrer" href="https://nodejs.org/">Node.js 22+</a> '+t('et','and')+' <a target="_blank" rel="noreferrer" href="https://cli.github.com/">GitHub CLI</a>. '+t('Connectez-vous avec','Sign in with')+' <code>gh auth login</code>.</li>'+
+    '<li><a href="https://librehu.github.io/toolbox/LibreHU-Toolbox.zip" rel="noreferrer" target="_blank">'+t('Téléchargez la Toolbox','Download the Toolbox')+'</a>. '+t('Décompressez le ZIP et lancez LibreHU-GitHub.cmd sous Windows ou','Extract the ZIP and open LibreHU-GitHub.cmd on Windows or run')+' <code>node LibreHU-GitHub.mjs</code>.</li>'+
+    '<li>'+t('Dans la fenêtre qui s’ouvre, ouvrez le .lhu avec son code ou collectez les logs, puis choisissez « Envoyer sur GitHub ».','In the new window, open the .lhu with its code or collect logs, then select “Send to GitHub”.')+'</li></ol></details>'
+}
+const githubLabel=()=>t('Envoyer sur GitHub','Send to GitHub')
+async function sendGithub({path,bytes,ticket},status){
+  status.textContent=t('Envoi à LibreHU/LibreHU-diagnostics…','Sending to LibreHU/LibreHU-diagnostics…')
+  try{
+    const response=await fetch('./send',{method:'POST',headers:{'Content-Type':'application/octet-stream','X-LibreHU-Path':path},
+      body:bytes,credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:AbortSignal.timeout(190000)})
+    const data=await response.json()
+    if(response.status!==200||data.ticket!==ticket||data.path!==path)throw Error(data.error||'network')
+    status.innerHTML=githubLink('/blob/main/'+path,t('Rapport vérifié sur GitHub · ','Verified on GitHub · ')+ticket)
+    return true
+  }catch(e){
+    status.textContent=({
+      auth:t('Reconnectez GitHub CLI avec gh auth login.','Sign in again using gh auth login.'),
+      access:t('Accès refusé. Vérifiez le compte GitHub et ses droits d’écriture sur le dépôt privé.','Access denied. Check your GitHub account and private repository write access.'),
+      invalid:t('Fichier ou chemin invalide.','Invalid file or path.'),
+      limit:t('Limite GitHub atteinte. Réessayez plus tard.','GitHub rate limit reached. Try later.'),
+      conflict:t('Une autre version existe déjà. Aucun fichier remplacé.','Another version exists. No file was replaced.')
+    })[e.message]||t('Envoi non confirmé. Gardez le .lhu et le code. Vérifiez la connexion et laissez le terminal ouvert pour réessayer.','Upload unconfirmed. Keep the .lhu and code. Check connectivity and leave the terminal open to retry.')
+    return false
+  }
+}
 function filingPanel(){
   if(!repositoryFile)return ''
   return '<section class="card repo-pack">'+panel(t('Classer dans le dépôt privé','File in private repository'))+
     '<p class="small">'+t('Mainteneurs uniquement. Vérifiez le chemin. Le ZIP contient uniquement le rapport chiffré, sans son code.','Maintainers only. Check the path. The ZIP contains only the encrypted report, without its code.')+'</p>'+
     '<p><code>'+esc(repositoryFile.path)+'</code></p>'+
+    (desktopGitHub?'<div class="actions">'+button('fileGithub',ShieldCheck,githubLabel(),'primary')+'</div><p role="status" id="fileStatus"></p>':githubGuide())+
     '<div class="actions">'+button('packReport',Download,t('Préparer le ZIP GitHub','Prepare GitHub ZIP'),'primary')+
     githubLink('/upload/main',t('Ouvrir le dépôt pour ajouter le dossier','Open the repository to add the folder'))+'</div>'+
     '<p class="small">'+t('Décompressez le ZIP. Dans LibreHU/LibreHU-diagnostics, vérifiez la mention Private. Glissez le dossier reports à la racine et confirmez le commit. Le fichier reste dans l’historique Git.','Extract the ZIP. Check that LibreHU/LibreHU-diagnostics is marked Private. Drop the reports folder at the root and commit. Git history retains the file.')+'</p></section>'
@@ -641,8 +676,8 @@ function shareReport(){
   dlg.className='share'
   dlg.innerHTML='<div class="line"><h2 id="sendTitle">'+icon(LockKeyhole)+t('Rapport privé','Private report')+'</h2>'+tiny('closeSend',X,t('Fermer','Close'))+'</div>'+
     '<div class="report-layout"><section><h3>'+t('Votre signalement','Your report')+'</h3>'+reportFields()+'</section>'+
-    '<section><h3>'+(local?t('Copie chiffrée','Encrypted copy'):t('Invitation et envoi','Invitation and submission'))+'</h3>'+
-    (local?note(t('Le fichier reste sur votre appareil. Envoyez le .lhu en privé au mainteneur et le code par un canal séparé.','The file stays on your device. Share the .lhu privately with the maintainer and send the code separately.')):
+    '<section><h3>'+(desktopGitHub?githubLabel():local?t('Copie chiffrée','Encrypted copy'):t('Invitation et envoi','Invitation and submission'))+'</h3>'+
+    (desktopGitHub?note(t('L’envoi enregistre le .lhu dans l’historique privé de LibreHU/LibreHU-diagnostics via GitHub CLI. Gardez le code séparément.','Sending stores the .lhu in the private history of LibreHU/LibreHU-diagnostics using GitHub CLI. Keep the code separately.')):local?note(t('Le fichier reste sur votre appareil. Envoyez le .lhu en privé au mainteneur et le code par un canal séparé.','The file stays on your device. Share the .lhu privately with the maintainer and send the code separately.')):
       '<p class="small">'+t('Sur invitation, le rapport chiffré est conservé dans l’historique Git du dépôt privé LibreHU/LibreHU-diagnostics.','By invitation, encrypted reports are stored in the Git history of the private LibreHU/LibreHU-diagnostics repository.')+'</p>')+
     (local?'':'<div class="actions invitationActions">'+
     (ownerPreview?button('ownInvite',FileDown,t('Créer mon invitation','Create my invitation'),'mini'):'')+
@@ -657,10 +692,10 @@ function shareReport(){
       '<input id="captcha" maxlength="5" autocomplete="off" inputmode="numeric" aria-describedby="challengeHint"><p id="challengeHint" class="small" role="status"></p></div>':'')+
     '<label class="tick"><input id="consent" type="checkbox">'+t('J’ai vérifié les données et conservé le code.','I reviewed the logs and saved the code.')+'</label>'+
     '<div role="status" id="sendWhy" class="note info"></div>'+
-    '<div class="actions">'+button('seal',Download,t('Télécharger .lhu','Download .lhu'),local?'primary':'light')+
-    (!local?button('submitLog',ShieldCheck,t('Envoyer à LibreHU','Send to LibreHU'),'primary'):'')+'</div><p role="status" id="sendState"></p></section></div>'
+    '<div class="actions">'+button('seal',Download,t('Télécharger .lhu','Download .lhu'),local&&!desktopGitHub?'primary':'light')+
+    (desktopGitHub?button('submitLog',ShieldCheck,githubLabel(),'primary'):!local?button('submitLog',ShieldCheck,t('Envoyer à LibreHU','Send to LibreHU'),'primary'):'')+'</div><p role="status" id="sendState"></p>'+(local&&!desktopGitHub?githubGuide():'')+'</section></div>'
   document.body.append(dlg)
-  let sending=false,generated=false,sent=false
+  let sending=false,generated=false,sent=false,prepared=null
   dlg.oncancel=e=>{if(sending)e.preventDefault()}
   dlg.onclose=()=>{challenge?.stop();input.value='';dlg.remove()}
   $('#closeSend').onclick=()=>dlg.close()
@@ -677,6 +712,8 @@ function shareReport(){
       const [,model,version]=path.split('/')
       if(!model)needs.push(t('modèle','device model'))
       if(!version)needs.push(t('version du firmware','firmware version'))
+      if(model&&version&&local&&!usableFolder(path))
+        needs.push(t('modèle ou firmware sans nom de fichier réservé','model or firmware without reserved file names'))
       if(!issue.nickname)needs.push(t('pseudo','nickname'))
       if(!issue.description)needs.push(t('description du bug','bug description'))
       const reasons=[]
@@ -691,7 +728,11 @@ function shareReport(){
         ownerPreview?t('Créez ou chargez une invitation.','Create or load an invitation.'):t('Chargez une invitation ou saisissez son code.','Load an invitation or enter its code.'))
       if(!$('#consent').checked)reasons.push(t('Confirmez la vérification du rapport.','Confirm that you reviewed the report.'))
       const submitButton=$(local?'#seal':'#submitLog')
-      submitButton.disabled=sending||sent||reasons.length>0||!validFolder(path)||!valid
+      submitButton.disabled=sending||(!desktopGitHub&&sent)||reasons.length>0||!validFolder(path)||!valid
+      if(desktopGitHub){
+        $('#submitLog').disabled=sent||submitButton.disabled
+        $('#submitLog').setAttribute('aria-describedby','sendWhy sendState')
+      }
       $('#sendWhy').textContent=sent||sending?'':reasons.join(' ')
       $('#sendWhy').hidden=!$('#sendWhy').textContent
       submitButton.setAttribute('aria-describedby','sendWhy sendState')
@@ -700,10 +741,11 @@ function shareReport(){
       $('#ownInvite').disabled=sending
       $('#ownInvite').hidden=!!input.value&&!generated
     }
+    if(desktopGitHub)for(const item of document.querySelectorAll('.challenge input,.challenge button'))item.disabled=sending
     $('#copyCode').disabled=!valid||sending
-    for(const id of ['#closeSend','#generate','#sendReceipt','#invite','#consent','#platform','#unitModel','#firmware','#nickname','#description'])if($(id))$(id).disabled=sending
+    for(const id of ['#closeSend','#generate','#sendReceipt','#invite','#consent','#platform','#unitModel','#firmware','#nickname','#description'])if($(id))$(id).disabled=sending||(desktopGitHub&&sent&&!['#closeSend','#generate','#consent'].includes(id))
   }
-  for(const id of ['#platform','#unitModel','#firmware','#nickname','#description'])$(id).oninput=()=>{$('#consent').checked=false;sync()}
+  for(const id of ['#platform','#unitModel','#firmware','#nickname','#description'])$(id).oninput=()=>{prepared=null;status.textContent='';$('#consent').checked=false;sync()}
   input.oninput=()=>{generated=false;sent=false;status.textContent='';$('#consent').checked=false;sync()}
   if(ownerPreview)$('#ownInvite').onclick=async()=>{
     if(sending||(input.value&&!generated))return
@@ -729,7 +771,7 @@ function shareReport(){
       status.textContent=t('Invitation chargée · ','Invitation loaded · ')+await ticketFor(code)
     }catch{status.textContent=t('Fichier d’invitation invalide.','Invalid invitation file.')}
   }
-  $('#generate').onclick=()=>{sent=false;generated=true;input.value=newCode();$('#consent').checked=false;sync();status.textContent=t('Copiez le code avant de fermer.','Copy the code before closing.')}
+  $('#generate').onclick=()=>{prepared=null;sent=false;generated=true;input.value=newCode();$('#consent').checked=false;sync();status.textContent=t('Copiez le code avant de fermer.','Copy the code before closing.')}
   $('#copyCode').onclick=async()=>{
     try{
       await navigator.clipboard.writeText(input.value)
@@ -740,11 +782,18 @@ function shareReport(){
   const submit=async send=>{
     const code=input.value
     sending=true;sync()
-    status.textContent=t('Chiffrement…','Encrypting…')
+    if(!sent)status.textContent=t('Chiffrement…','Encrypting…')
     try{
       const issue=reportData(),path=folder(issue)
       const files=[{file:'signalement.txt',text:ticketText(issue),status:'ok'},...records]
-      const payload=await seal(archive(files,{...meta,issue}),code)
+      const payload=prepared?.bytes??await seal(archive(files,{...meta,issue}),code)
+      if(desktopGitHub&&payload.length<=12*1024*1024){
+        const ticket=await ticketFor(code)
+        const dest=prepared?.path??reportDestination({...meta,issue},ticket)
+        if(!dest){status.textContent=t('Modèle ou firmware invalide.','Invalid model or firmware.');return}
+        prepared={path:dest,bytes:payload,ticket}
+        if(send){sent=await sendGithub(prepared,status);return}
+      }
       if(!send){
         if(local&&payload.length>12*1024*1024){
           status.textContent=t('Rapport supérieur à 12 Mio. Choisissez un profil plus court.','Report exceeds 12 MiB. Choose a smaller profile.')
@@ -752,8 +801,8 @@ function shareReport(){
         }
         const ticket=await ticketFor(code)
         save('LibreHU-'+new Date().toISOString().slice(0,10)+'_'+ticket+'.lhu',payload)
-        challenge?.refresh()
-        status.textContent=t('Fichier chiffré. Conservez le code séparément.','Encrypted file. Keep the code separately.')
+        if(!desktopGitHub)challenge?.refresh()
+        if(!sent)status.textContent=t('Fichier chiffré. Conservez le code séparément.','Encrypted file. Keep the code separately.')
         return
       }
       if(payload.length>12*1024*1024){
@@ -765,7 +814,7 @@ function shareReport(){
       if(result.status===403){status.textContent=t('Invitation invalide, expirée ou déjà utilisée. Chargez une nouvelle invitation ou effacez le code pour en créer une.','Invalid, expired or used invitation. Load a new invitation or clear the code to create one.');return}
       if(result.status!==201)throw Error()
       const {ticket}=await result.json()
-      if(!/^[a-f0-9]{16}$/.test(ticket))throw Error()
+      if(ticket!==await ticketFor(code))throw Error()
       status.textContent=t('Rapport reçu · référence ','Report received · reference ')+ticket
       sent=true;catalogue=null
     }catch{status.textContent=t('Opération non confirmée. Gardez une copie locale et votre code.','Operation unconfirmed. Keep a local copy and your code.')}
@@ -776,7 +825,7 @@ function shareReport(){
     challenge.refresh()
   }
   $('#seal').onclick=()=>{if(!local||challenge.valid())submit(false)}
-  if(!local)$('#submitLog').onclick=()=>submit(true)
+  if(!local||desktopGitHub)$('#submitLog').onclick=()=>{if(!sending&&!sent&&(!local||challenge.valid()))submit(true)}
   sync();dlg.showModal()
 }
 async function fromInbox(auth){

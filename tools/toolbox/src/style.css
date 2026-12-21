@@ -242,3 +242,7 @@ dialog.share { width:min(1072px,96%); max-height:94dvh }
 .repo-pack { margin-top:16px; overflow-wrap:anywhere }
 .repo-pack code { white-space:normal; overflow-wrap:anywhere }
 .repo-pack a, #inbox a { display:inline-flex; min-height:44px; align-items:center }
+.gh-guide { margin-top:16px; font-size:14px; line-height:21px; overflow-wrap:anywhere }
+.gh-guide summary { cursor:pointer; padding-block:12px; color:var(--md-primary); font-weight:600 }
+.gh-guide ol { padding-inline-start:22px; margin:8px 0 }
+.gh-guide li+li { margin-top:8px }

@@ -156,4 +156,67 @@ test('private filing uses validated, normalized metadata only',()=>{
   assert.equal(path(),'reports/AC8227L/JCAC10003/test-1/2026-03-01_0123456789abcdef.lhu')
   for(const item of [{model:'..'},{family:'other/secret'},{model:'CON'},{description:' '},{nickname:''},{firmware:'../'}])assert.equal(path(item),null)
   assert.equal(path({},false),null)
+  const rows=[{file:'manifest.json',text:JSON.stringify({masked:true,issue,start:'2026-03-01T22:00:00Z'})},{file:'signalement.txt'}]
+  assert.equal(filingPath(rows,'0123456789abcdef',new Date('2026-03-02T00:01:00Z')),path())
+})
+
+import {publish} from './src/github.mjs'
+const target='https://api.github.com/repos/LibreHU/LibreHU-diagnostics'
+const metadata={id:1503825869,full_name:'LibreHU/LibreHU-diagnostics',private:true,visibility:'private',
+  default_branch:'main',permissions:{push:true}}
+const sample={path:'reports/AC8227L/JCAC10003/los/2026-12-20_1234567890abcdef.lhu',
+  bytes:new Uint8Array(Buffer.concat([Buffer.from('LHU1'),Buffer.alloc(50000,203)]))}
+test('GitHub only accepts a classified encrypted report in the original private repository',async()=>{
+  for(const override of [{id:1},{private:false},{visibility:'public'},{archived:true},{disabled:true},
+    {permissions:{push:false}},{default_branch:'dev'},{full_name:'someone/else'}]){
+    let calls=0
+    await assert.rejects(publish(sample,'test',async url=>{
+      calls++;assert.equal(url,target)
+      return Response.json({...metadata,...override})
+    }),/access/)
+    assert.equal(calls,1)
+  }
+  for(const invalid of [{path:'../report'},{bytes:new Uint8Array(100)},{bytes:new Uint8Array(12582913)}])
+    await assert.rejects(publish({...sample,...invalid},'test',()=>assert.fail()),/invalid/)
+  for(const [status,reason] of [[401,/auth/],[403,/access/],[404,/access/],[429,/limit/]])
+    await assert.rejects(publish(sample,'test',async()=>new Response(null,{status})),reason)
+})
+test('GitHub requests contain ciphertext only and never update an existing file',async()=>{
+  const result=await publish(sample,'test',async(url,options)=>{
+    assert.equal(options.headers.Authorization,'Bearer test')
+    assert.equal(options.redirect,'error')
+    assert.equal(options.credentials,'omit')
+    assert.equal(options.referrerPolicy,'no-referrer')
+    if(url===target)return Response.json(metadata)
+    assert.equal(url,target+'/contents/'+sample.path)
+    assert.equal(options.method,'PUT')
+    const data=JSON.parse(options.body)
+    assert.equal(data.branch,'main')
+    assert.equal(data.sha,undefined)
+    assert.equal(data.content,Buffer.from(sample.bytes).toString('base64'))
+    assert.equal(data.committer.email,'librehu@proton.me')
+    return Response.json({content:{path:sample.path,size:sample.bytes.length},commit:{sha:'a'.repeat(40)}},{status:201})
+  })
+  assert.equal(result.ticket,'1234567890abcdef')
+  assert.equal(result.commit,'a'.repeat(40))
+})
+test('GitHub retries compare the exact encrypted bytes before reporting success',async()=>{
+  for(const status of [0,201,409,422]){
+    for(const same of [true,false]){
+      let writes=0
+      const operation=publish(sample,'test',async(url,{method})=>{
+        if(url===target)return Response.json(metadata)
+        if(method==='PUT'){
+          writes++
+          if(!status)throw Error('timeout')
+          return Response.json({},{status})
+        }
+        assert.equal(url,target+'/contents/'+sample.path+'?ref=main')
+        return new Response(same?sample.bytes:sample.bytes.slice(1))
+      })
+      if(same)assert.equal((await operation).path,sample.path)
+      else await assert.rejects(operation,/conflict/)
+      assert.equal(writes,1)
+    }
+  }
 })

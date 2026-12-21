@@ -104,10 +104,18 @@ sont remplacés. Les rapports USB collectés sans masquage ne sont pas directeme
 
 ### GitHub Pages et dépôt privé
 
+**Mode GitHub sur PC** — Le titulaire d’un accès en écriture à `LibreHU/LibreHU-diagnostics` peut envoyer sa collecte ou un rapport reçu directement sur GitHub. Installer Node.js 22+ et GitHub CLI. Lancer `gh auth login --hostname github.com` une fois. Télécharger et extraire [la Toolbox](https://librehu.github.io/toolbox/LibreHU-Toolbox.zip). Lancer `LibreHU-GitHub.cmd` sous Windows ou `node LibreHU-GitHub.mjs` dans le dossier extrait. Utiliser uniquement le programme téléchargé depuis LibreHU. Ne jamais exécuter un programme reçu avec des logs.
+
+Dans la fenêtre locale, ouvrir un `.lhu` avec son code, vérifier le chemin et cliquer sur **Envoyer sur GitHub**. Pour une nouvelle collecte, choisir **Rapport privé**, renseigner les champs, garder le code, remplir le CAPTCHA et confirmer l’envoi. Le lien du rapport apparaît après confirmation par GitHub. En cas de coupure, réessayer depuis la même fenêtre. Un fichier identique déjà présent est reconnu. Un fichier différent au même chemin est conservé. Pour terminer, fermer le terminal avec Ctrl+C.
+
+Le programme écoute sur une adresse aléatoire de la boucle locale du PC. La page communique uniquement avec ce processus. Seul celui-ci demande les identifiants à GitHub CLI. Il contrôle l’identité et le statut privé du dépôt avant de créer le fichier sur `main`. Il ne conserve ni journal ni jeton sur disque. Le code de déchiffrement ne quitte pas le navigateur.
+
+**Depuis le site ou sans accès en écriture**
+
 1. Dans **Logs**, collecter ou importer puis masquer les journaux. Vérifier le résultat avant de cliquer sur **Rapport privé**.
 2. Corriger le modèle et le firmware, saisir un pseudo et décrire la panne. Conserver le code généré hors du dépôt. Remplir le CAPTCHA et télécharger le fichier `.lhu` (12 Mio maximum). Aucune transmission automatique.
 3. Remettre le fichier en privé à un mainteneur et le code par un canal privé distinct. Ne publier ni le fichier ni le code dans une issue.
-4. Le mainteneur ouvre le `.lhu` dans **Ouvrir des logs**, le déchiffre, contrôle le chemin puis choisit **Préparer le ZIP GitHub**. Le ZIP contient le fichier chiffré original sous `reports/<plateforme>/<modèle>/<firmware>/<date UTC>_<référence>.lhu`. Aucun journal en clair ni code dans ce ZIP.
+4. Le mainteneur utilise le mode GitHub ci-dessus. Pour un ajout manuel, il ouvre le `.lhu` dans **Ouvrir des logs**, le déchiffre, contrôle le chemin puis choisit **Préparer le ZIP GitHub**. Le ZIP contient le fichier chiffré original sous `reports/<plateforme>/<modèle>/<firmware>/<date UTC>_<référence>.lhu`. Aucun journal en clair ni code dans ce ZIP.
 5. Extraire ce ZIP dans un dossier vide. Suivre le lien d’ajout de fichier. Vérifier le dépôt privé **LibreHU/LibreHU-diagnostics**, glisser uniquement le dossier `reports` à sa racine et confirmer le commit. Pour relire, télécharger le ZIP du dépôt privé via **Rapports reçus** puis l’ouvrir dans la Toolbox.
 
 Le CAPTCHA fonctionne dans le navigateur. La lecture audio utilise une voix locale si disponible. Il n’autorise aucun accès GitHub. Seuls les comptes disposant des droits d’écriture peuvent ajouter un fichier. Le site ne possède ni jeton ni adresse de dépôt anonyme.
@@ -172,6 +180,8 @@ mémoire de l’interface. **Vider la liste** retire le catalogue local sans mod
   l’archive locale ou un fichier .lhu. Le jeton GitHub ne fait pas partie du paquet.
 
 ## Log capture and private reports
+
+**GitHub mode on a computer.** With write access to the private repository, install Node.js 22+ and GitHub CLI. Run `gh auth login --hostname github.com` once. Extract [the official Toolbox ZIP](https://librehu.github.io/toolbox/LibreHU-Toolbox.zip) and open `LibreHU-GitHub.cmd` on Windows or run `node LibreHU-GitHub.mjs`. Never run programs supplied by a reporter. In the local window, open an encrypted report with its code or capture logs and choose **Private report**. Review the destination, keep the code separately, then choose **Send to GitHub**. A link confirms receipt. Retry in the same window if interrupted. An identical file is recognized, and other files are never replaced. Stop the local session with Ctrl+C. Only the local process uses GitHub CLI credentials. The decryption code stays in the browser.
 
 The public site has no anonymous upload endpoint. Create a private report, keep the generated code, complete the local CAPTCHA and give the encrypted file to a maintainer. Send the code separately. Only GitHub write permissions authorize uploads. The maintainer opens the .lhu with its code, checks the path, selects **Prepare GitHub ZIP**, extracts it and drags the encrypted `reports` directory to the root of the private repository. Commit the files, then use **Received reports** to download and read the private repository ZIP. No external hosting is needed.
 

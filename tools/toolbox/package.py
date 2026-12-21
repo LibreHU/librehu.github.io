@@ -15,11 +15,13 @@ shared = [
 modules = [
     "README.md", "DEPLOYMENT.md", "build.mjs", "shell.py", "package.json", "package-lock.json",
     "reports-page.mjs", "tests.mjs", "relay.mjs", "relay-test.mjs", "usb-test.cjs", "package.py",
-    "src/captcha.mjs", "src/app.mjs", "src/boot.mjs", "src/core.mjs", "src/lk.js", "src/logs.mjs", "src/page.html",
+    "desktop.mjs", "src/github.mjs", "desktop-test.mjs", "src/captcha.mjs", "src/app.mjs", "src/boot.mjs", "src/core.mjs", "src/lk.js", "src/logs.mjs", "src/page.html",
     "src/private.mjs", "src/report.mjs", "src/style.css", "src/usb.mjs",
 ]
 entries = {name: repo / name for name in shared}
 entries.update({"tools/toolbox/" + name: here / name for name in modules})
+for name in ("LibreHU-GitHub.mjs", "LibreHU-GitHub.cmd"):
+    entries[name] = here / name
 entries["index.html"] = here / "dist/index.html"
 with ZipFile(here / "dist/LibreHU-Toolbox.zip", "w", ZIP_DEFLATED) as out:
     for name, file in entries.items():

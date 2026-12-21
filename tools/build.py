@@ -689,7 +689,7 @@ def focusable(text: str) -> str:
     return re.sub(r"<main(?![^>]*\bid=)", '<main id="main"', text, count=1)
 
 
-ASSETS = re.compile(r'(assets/(?:site|lang)\.js|assets/(?:style|shapes)\.css)"')
+ASSETS = re.compile(r'(assets/(?:site|lang|lkpatch|lkpatch-page)\.js|assets/(?:style|shapes)\.css)"')
 
 
 def versioned(text: str) -> str:

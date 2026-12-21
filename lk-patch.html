@@ -32,7 +32,7 @@
   })();
 </script>
 <link rel="stylesheet" href="assets/shapes.css?v=2a7f8e7188">
-<link rel="stylesheet" href="assets/style.css?v=ee214be3ed">
+<link rel="stylesheet" href="assets/style.css?v=4dbf1437cb">
 </head>
 <body>
 
@@ -125,8 +125,13 @@
   <li><span lang="en">Choose <code>emmc_user.bin</code> (or an LK image: <code>lk.bin</code>, <code>lk.img</code>). The file stays on your computer: it is read and patched in this page, nothing is sent.</span><span lang="fr">Choisir <code>emmc_user.bin</code> (ou une image LK : <code>lk.bin</code>, <code>lk.img</code>). Le fichier reste sur votre ordinateur : il est lu et patché dans cette page, rien n'est envoyé.</span>
     <div class="lk-pick">
       <label class="file-pick"><input type="file" id="lk-file" aria-describedby="lk-out"><span class="btn lg"><span lang="en">Choose the backup</span><span lang="fr">Choisir la sauvegarde</span></span></label>
-      <label class="check"><input type="checkbox" id="lk-keep"> <span lang="en">Keep the "Orange State" screen</span><span lang="fr">Garder l'écran « Orange State »</span></label>
     </div>
+    <fieldset class="lk-opts">
+      <legend><span lang="en">Options</span><span lang="fr">Options</span></legend>
+      <label class="lk-opt"><input type="checkbox" id="lk-keep" aria-describedby="lk-keep-help"><span><span lang="en">Keep the "Orange State" screen</span><span lang="fr">Garder l'écran « Orange State »</span><small id="lk-keep-help"><span lang="en">The 5 s warning shown at each start once unlocked (<code>--keep-orange</code>).</span><span lang="fr">L'avertissement de 5 s affiché à chaque démarrage une fois déverrouillé (<code>--keep-orange</code>).</span></small></span></label>
+      <label class="lk-opt"><input type="checkbox" id="lk-check" aria-describedby="lk-check-help"><span><span lang="en">Only check my LK</span><span lang="fr">Seulement vérifier mon LK</span><small id="lk-check-help"><span lang="en">Shows whether every change is found, without making a file (<code>--check</code>).</span><span lang="fr">Montre si chaque modification est trouvée, sans fabriquer de fichier (<code>--check</code>).</span></small></span></label>
+      <div class="lk-name"><label for="lk-name"><span lang="en">Name of the patched file</span><span lang="fr">Nom du fichier patché</span></label><input type="text" id="lk-name" value="lk-librehu.bin" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="lk-name-help"><small id="lk-name-help"><span lang="en">Keep <code>lk-librehu.bin</code> to follow this page (<code>-o</code>).</span><span lang="fr">Gardez <code>lk-librehu.bin</code> pour suivre cette page (<code>-o</code>).</span></small></div>
+    </fieldset>
   </li>
   <li><span lang="en">Download <code>lk-librehu.bin</code>, and <code>lk-stock.bin</code> (your stock LK, the way back).</span><span lang="fr">Télécharger <code>lk-librehu.bin</code>, et <code>lk-stock.bin</code> (votre LK d'origine, le retour en arrière).</span></li>
 </ol>
@@ -150,12 +155,12 @@
 <p><span lang="en">Same as <a href="#flash">Write it</a>, with <code>lk-stock.bin</code>. Or put the whole backup back (end of tutorial 5): it also locks the bootloader again.</span><span lang="fr">Comme <a href="#flash">L'écrire</a>, avec <code>lk-stock.bin</code>. Ou remettre toute la sauvegarde (fin du tuto 5) : elle reverrouille aussi le bootloader.</span></p>
 
 <h2 id="how"><span lang="en">How it works</span><span lang="fr">Comment ça marche</span></h2>
-<p><span lang="en">Each firmware has its own LK: the same changes are not at the same place. The patcher finds each place by the shape of the code (texts, instruction patterns), recomputes the addresses for your file, and stops without producing anything if one place is missing or found twice. The new code (one-shot flags and commands, fastboot) goes into an unused part of a table of the LK. Same tool for the command line, with its source code and the code added: <a href="https://github.com/LibreHU/android_device_alps_8227l_demo/tree/main/tools/lkpatch">tools/lkpatch</a>. Background: <a href="https://github.com/LibreHU/android_kernel_autochips_ac8227l/blob/main/docs/LK.md">LK.md</a>.</span><span lang="fr">Chaque firmware a son propre LK : les mêmes modifications ne sont pas au même endroit. Le patcheur trouve chaque endroit par la forme du code (textes, suites d'instructions), recalcule les adresses pour votre fichier, et s'arrête sans rien produire si un endroit manque ou est trouvé deux fois. Le nouveau code (drapeaux et commandes à usage unique, fastboot) va dans une partie inutilisée d'une table du LK. Même outil en ligne de commande, avec son code source et le code ajouté : <a href="https://github.com/LibreHU/android_device_alps_8227l_demo/tree/main/tools/lkpatch">tools/lkpatch</a>. Contexte : <a href="https://github.com/LibreHU/android_kernel_autochips_ac8227l/blob/main/docs/LK.md">LK.md</a>.</span></p>
+<p><span lang="en">Each firmware has its own LK: the same changes are not at the same place. The patcher finds each place by the shape of the code (texts, instruction patterns), recomputes the addresses for your file, and stops without producing anything if one place is missing or found twice. The new code (one-shot flags and commands, fastboot) goes into an unused part of a table of the LK. Same tool for the command line, with the same options and the same file in the end, its source code and the code added: <a href="https://github.com/LibreHU/android_device_alps_8227l_demo/tree/main/tools/lkpatch">tools/lkpatch</a>. Background: <a href="https://github.com/LibreHU/android_kernel_autochips_ac8227l/blob/main/docs/LK.md">LK.md</a>.</span><span lang="fr">Chaque firmware a son propre LK : les mêmes modifications ne sont pas au même endroit. Le patcheur trouve chaque endroit par la forme du code (textes, suites d'instructions), recalcule les adresses pour votre fichier, et s'arrête sans rien produire si un endroit manque ou est trouvé deux fois. Le nouveau code (drapeaux et commandes à usage unique, fastboot) va dans une partie inutilisée d'une table du LK. Même outil en ligne de commande, avec les mêmes options et le même fichier à la fin, son code source et le code ajouté : <a href="https://github.com/LibreHU/android_device_alps_8227l_demo/tree/main/tools/lkpatch">tools/lkpatch</a>. Contexte : <a href="https://github.com/LibreHU/android_kernel_autochips_ac8227l/blob/main/docs/LK.md">LK.md</a>.</span></p>
 </article>
 </main>
 
-<script src="assets/lkpatch.js"></script>
-<script src="assets/lkpatch-page.js"></script>
+<script src="assets/lkpatch.js?v=7d9c059367"></script>
+<script src="assets/lkpatch-page.js?v=eff6ada560"></script>
 
 <footer>
   <div class="wrap">

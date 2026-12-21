@@ -21,6 +21,8 @@
     return b;
   }
   function h32(v) { return "0x" + (v >>> 0).toString(16); }
+  function hx(v, width) { var s = v.toString(16); while (s.length < width - 2) s = "0" + s; return "0x" + s; }   // Python {v:#0<width>x}
+  function pyrepr(s) { return "b'" + s.replace(/\\/g, "\\\\").replace(/'/g, "\\'").replace(/\n/g, "\\n") + "'"; }   // messages as lkpatch.py prints them
   function PatchError(en, fr) { this.en = en; this.fr = fr || en; }
   function fail(en, fr) { throw new PatchError(en, fr); }
   function sext(v, bits) { return v & (1 << (bits - 1)) ? v - (1 << bits) : v; }
@@ -32,7 +34,7 @@
     var size = dv.getUint32(4, true), name = "";
     for (var i = 8; i < 40 && data[i]; i++) name += String.fromCharCode(data[i]);
     if (dv.getUint32(0, true) !== MAGIC || name !== "lk")
-      fail("not a MediaTek LK image", "ce n'est pas une image LK MediaTek");
+      fail("not a MediaTek LK image (header magic 0x58881688, name \"lk\" expected)", "ce n'est pas une image LK MediaTek (en-tête 0x58881688, nom « lk » attendus)");
     if (HDR + size > data.length) fail("LK header size is larger than the file", "taille de l'en-tête LK plus grande que le fichier");
     this.data = new Uint8Array(data);          // copy: the input stays untouched
     this.size = size;
@@ -77,7 +79,7 @@
   P.blTarget = function (va) { if (!this.isBL(va)) fail("no BL at " + h32(va)); return this.t32Target(va); };
   function encT32(va, target, link) {
     var off = target - (va + 4);
-    if (off & 1 || off < -0x1000000 || off >= 0x1000000) fail("branch out of range");
+    if (off & 1 || off < -0x1000000 || off >= 0x1000000) fail("branch " + h32(va) + " -> " + h32(target) + " out of range");
     var imm = off & 0x1FFFFFF, s = (imm >> 24) & 1, i1 = (imm >> 23) & 1, i2 = (imm >> 22) & 1;
     var j1 = 1 - (i1 ^ s), j2 = 1 - (i2 ^ s);
     var h1 = 0xF000 | (s << 10) | ((imm >> 12) & 0x3FF);
@@ -126,12 +128,13 @@
       for (var k = 1; k < needle.length; k++) if (img[o + k] !== needle[k]) { ok = false; break; }
       if (ok && (o === 0 || img[o - 1] === 0)) out.push(BASE + o);
     }
-    if (out.length !== 1) fail("string " + JSON.stringify(s) + ": expected 1, found " + out.length);
+    if (out.length !== 1) fail("string " + pyrepr(s) + ": expected 1, found " + out.length);
     return out[0];
   };
+  // literal address of 'ldr rX, [pc, #imm]' (unsigned: '&' gives a signed 32-bit number above 0x80000000)
+  function litAddr(ldr, g) { return (((ldr + 4) & ~3) >>> 0) + (g & 0xFF) * 4; }
   P.pcValue = function (ldr, add) {
-    var lit = ((ldr + 4) & ~3) + (this.u16(ldr) & 0xFF) * 4;
-    return (this.u32(lit >>> 0) + add + 4) >>> 0;
+    return (this.u32(litAddr(ldr, this.u16(ldr))) + add + 4) >>> 0;
   };
   P.pcRefs = function (target) {
     var out = [], img = this.img;
@@ -144,8 +147,8 @@
         if (a < BASE) break;
         var g = this.u16(a);
         if ((g & 0xF800) === 0x4800 && ((g >> 8) & 7) === rd) {
-          var lit = ((a + 4) & ~3) + (g & 0xFF) * 4;
-          if (lit + 4 <= this.end && ((this.u32(lit >>> 0) + add + 4) >>> 0) === target) out.push([a, add]);
+          var lit = litAddr(a, g);
+          if (lit + 4 <= this.end && ((this.u32(lit) + add + 4) >>> 0) === target) out.push([a, add]);
           break;
         }
       }
@@ -170,7 +173,7 @@
   };
   P.refOne = function (s, what) {
     var r = this.pcRefs(this.stringVA(s));
-    if (r.length !== 1) fail(what + ": expected 1 reference, found " + r.length);
+    if (r.length !== 1) fail(what + ": expected 1 reference to " + pyrepr(s) + ", found " + r.length);
     return r[0];
   };
   P.edit = function (va, nw, en, fr) {
@@ -275,7 +278,7 @@
       for (var k = 0; k < pre.length; k++) if (img[o + k] !== pre[k]) { ok = false; break; }
       if (!ok) continue;
       var n = 0;
-      while (n < 128 && img[o + n * 0x50] !== 0) n++;
+      while (n < 128 && o + n * 0x50 < img.length && img[o + n * 0x50] !== 0) n++;
       var end = o + 128 * 0x50;
       if (n >= 20 && n < CAVE_ENTRY_INDEX - 8 && end <= img.length) {
         var zero = true;
@@ -297,7 +300,7 @@
 
   function patch(lk, keepOrange) {
     var txt = ""; for (var i = 0; i < lk.img.length; i++) if (lk.img[i] === 0x4c && String.fromCharCode.apply(null, lk.img.subarray(i, i + MARKER.length)) === MARKER) txt = MARKER;
-    if (txt) fail("this LK is already patched (use the stock LK from your backup)", "ce LK est déjà patché (prendre le LK d'origine de la sauvegarde)");
+    if (txt) fail("this LK is already patched by lkpatch.py (use the stock LK from your backup)", "ce LK est déjà patché par lkpatch (prendre le LK d'origine de la sauvegarde)");
     var unlock = keyLoop(lk, "Start unlock flow\n", "unlock", "unlock: confirm without volume keys", "déverrouillage : confirmé sans les touches volume");
     var lock = keyLoop(lk, "Start lock flow\n", "lock", "lock: confirm without volume keys", "verrouillage : confirmé sans les touches volume");
     var e1 = noErase(lk, unlock, "unlock", "unlock: keep userdata", "déverrouillage : données gardées");
@@ -322,29 +325,65 @@
     return { cave: cave, size: lk.size };
   }
 
+  // The lines lkpatch.py prints (file names instead of paths), for help requests and to compare both tools.
+  // o: { input: file name, inp: readInput() result, stockSha, lk, info: patch() result, check, output: file name, outSha }
+  function report(o) {
+    var inp = o.inp, lines = [];
+    lines.push("input   " + o.input + ": " + (inp.kind === "lk" ? "LK image"
+      : "LK partition of the eMMC backup (offset " + hx(inp.offset, 0) + ", size " + hx(inp.size, 0) + ")"));
+    lines.push("        stock LK sha256 " + o.stockSha);
+    lines.push("LK image size " + hx(o.lk.size, 0) + ", added code at " + hx(o.info.cave, 0));
+    o.lk.edits.forEach(function (e) {
+      var shown = e.bytes.length <= 8 ? Array.prototype.map.call(e.bytes, function (b) { return (b < 16 ? "0" : "") + b.toString(16); }).join("")
+        : e.bytes.length + " bytes";
+      lines.push("  " + hx(e.va, 10) + " (file " + hx(HDR + e.va - BASE, 7) + ")  " + e.en + "  [" + shown + "]");
+    });
+    if (o.check) {
+      lines.push("check OK: every patch site found once. Nothing written (--check).");
+    } else {
+      if (inp.kind === "backup") lines.push("stock   lk-stock.bin  (copy of your stock LK, the way back)");
+      lines.push("output  " + o.output + "  sha256 " + o.outSha);
+      lines.push("Flash: SP Flash Tool, Download tab, LK row only. Way back: same with your stock LK.");
+    }
+    return lines.join("\n");
+  }
+
   // Input: an LK image, or a full eMMC backup starting at 0x0 (GPT). read(offset, length) -> Promise<Uint8Array>.
   function readInput(read, total) {
     return read(0, Math.min(total, 0x4400)).then(function (head) {
       var dv = new DataView(head.buffer, head.byteOffset, head.byteLength);
       if (head.length >= 8 && dv.getUint32(0, true) === MAGIC) {
-        if (total > 0x800000) fail("LK image too large", "image LK trop grande");
+        // as Python, the whole file is the LK image; another MediaTek image (logo, boot…) is refused from its header
+        // before the whole file is read, with the message LK() would give
+        var name = "";
+        for (var i = 8; i < 40 && i < head.length && head[i]; i++) name += String.fromCharCode(head[i]);
+        if (total >= HDR + 0x1000 && name !== "lk") new LK(head);
         return read(0, total).then(function (d) { return { data: d, kind: "lk" }; });
       }
       var sig = String.fromCharCode.apply(null, head.subarray(0x200, 0x208));
       if (sig !== "EFI PART") fail("neither an LK image nor an eMMC backup starting at 0x0 (no GPT found)",
         "ni une image LK, ni une sauvegarde de l'eMMC qui commence à 0x0 (pas de table GPT)");
+      if (head.length < 0x258) fail("backup file is shorter than its GPT header", "fichier de sauvegarde plus court que son en-tête GPT");
       var entLba = dv.getUint32(0x248, true) + dv.getUint32(0x24C, true) * 4294967296;
       var nEnt = dv.getUint32(0x250, true), entSize = dv.getUint32(0x254, true);
-      return read(entLba * 512, nEnt * entSize).then(function (tab) {
-        var tv = new DataView(tab.buffer, tab.byteOffset, tab.byteLength);
+      if (nEnt * entSize > 0x100000 || entSize < 0x80) fail("GPT partition table size is not plausible", "taille de la table GPT invraisemblable");
+      // as Python: a table cut by the end of the file is read as far as it goes
+      var tabLen = Math.max(0, Math.min(nEnt * entSize, total - entLba * 512));
+      return (tabLen ? read(entLba * 512, tabLen) : Promise.resolve(new Uint8Array(0))).then(function (tab) {
         for (var i = 0; i < nEnt; i++) {
-          var e = i * entSize, name = "";
-          for (var c = 0; c < 36; c++) { var ch = tv.getUint16(e + 0x38 + 2 * c, true); if (!ch) break; name += String.fromCharCode(ch); }
+          var e = tab.subarray(Math.min(i * entSize, tab.length), Math.min((i + 1) * entSize, tab.length)), name = "";
+          for (var c = 0x38; c < Math.min(0x80, e.length); c += 2) {
+            if (c + 1 >= e.length) { name += "\ufffd"; break; }   // odd last byte: Python's decode('utf-16-le', 'replace')
+            var ch = e[c] | (e[c + 1] << 8);
+            if (!ch) break;
+            name += String.fromCharCode(ch);
+          }
           if (name.toUpperCase() === "LK") {
-            var first = tv.getUint32(e + 0x20, true) + tv.getUint32(e + 0x24, true) * 4294967296;
-            var last = tv.getUint32(e + 0x28, true) + tv.getUint32(e + 0x2C, true) * 4294967296;
+            var tv = new DataView(e.buffer, e.byteOffset, e.byteLength);
+            var first = tv.getUint32(0x20, true) + tv.getUint32(0x24, true) * 4294967296;
+            var last = tv.getUint32(0x28, true) + tv.getUint32(0x2C, true) * 4294967296;
             var size = (last - first + 1) * 512;
-            if (size < 0x1000 || size > 0x800000) fail("LK partition size is not plausible", "taille de la partition LK invraisemblable");
+            if (size < 0x1000 || size > 0x800000) fail("LK partition size " + hx(size, 0) + " is not plausible", "taille de la partition LK " + hx(size, 0) + " invraisemblable");
             if (first * 512 + size > total) fail("backup file is shorter than the LK partition", "fichier de sauvegarde plus court que la partition LK");
             return read(first * 512, size).then(function (d) { return { data: d, kind: "backup", offset: first * 512, size: size }; });
           }
@@ -354,7 +393,7 @@
     });
   }
 
-  var api = { LK: LK, patch: patch, readInput: readInput, PatchError: PatchError, BASE: BASE, HDR: HDR };
+  var api = { LK: LK, patch: patch, readInput: readInput, report: report, PatchError: PatchError, BASE: BASE, HDR: HDR };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.LKPatch = api;
 })(typeof self !== "undefined" ? self : this);

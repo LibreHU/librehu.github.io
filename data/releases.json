@@ -15,12 +15,12 @@
      "branch": "main",
      "label": null,
      "url": "https://github.com/LibreHU/LibreHU-service/releases/download/latest-main/LibreHU-service-main.apk",
-     "versionCode": 281,
-     "versionName": "9b64413-main",
-     "date": "2026-12-22T08:53:01Z",
+     "versionCode": 282,
+     "versionName": "ab3f7cb-main",
+     "date": "2026-12-22T13:22:00Z",
      "size": 8228806,
-     "commit": "9b644130a03e738a515e07b7411053c152b9bab5",
-     "summary": "clock: ignore the MCU's date while it was never set (2000 after a power cut)"
+     "commit": "ab3f7cb15742d3f1874b65c018d294ad5236243b",
+     "summary": "Metazone: a refused read is not a 0, a refused write is an error; safer root file write"
     }
    ]
   },
@@ -375,12 +375,12 @@
      "branch": "main",
      "label": null,
      "url": "https://github.com/LibreHU/LibreHU-helper-app/releases/download/latest-main/LibreHU-Helper-main.apk",
-     "versionCode": 28,
-     "versionName": "031bafd-main",
-     "date": "2026-12-05T02:22:14Z",
-     "size": 2678717,
-     "commit": "031bafd605a2c983d77ddb8e5fc8bbe69d596afd",
-     "summary": "i18n: translate vendor app roles and the Autochips platform label"
+     "versionCode": 29,
+     "versionName": "c9f7e8d-main",
+     "date": "2026-12-22T13:18:20Z",
+     "size": 2682813,
+     "commit": "c9f7e8d2771e105632fc454c77c364e9c640e2cd",
+     "summary": "Anonymised report: Wi-Fi names and Internet addresses masked too"
     }
    ]
   },
@@ -471,12 +471,12 @@
      "branch": "main",
      "label": null,
      "url": "https://github.com/LibreHU/LibreHU-OTA-app/releases/download/latest-main/LibreHU-OTA-main.apk",
-     "versionCode": 91,
-     "versionName": "ecc7094-main",
-     "date": "2026-12-20T12:23:51Z",
+     "versionCode": 92,
+     "versionName": "e089454-main",
+     "date": "2026-12-22T13:17:05Z",
      "size": 4515120,
-     "commit": "ecc70941936aef8b4b2355273bcadc87ffd68131",
-     "summary": "fix(transfers): no crash when a transfer ends before the service is in front"
+     "commit": "e0894547a74cb238157c420e885b54b3ade345c9",
+     "summary": "Kernel image written by the app: keep the LineageOS boot option, copy the AVB footer"
     }
    ]
   },
@@ -643,11 +643,11 @@
     "name": "Annulation d'écho et réduction de bruit WebRTC (appels)",
     "category": "drivers",
     "subcategory": "audio",
-    "version": "1.0-r4-f30081a",
+    "version": "1.0-r5-617b8c2",
     "order": 200,
     "restore": "ecnr-webrtc-restore",
     "url": "https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/ecnr-webrtc.zip",
-    "size": 968778
+    "size": 969417
    },
    {
     "id": "ecnr-webrtc-restore",
@@ -658,7 +658,7 @@
     "order": 201,
     "hidden": true,
     "url": "https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/ecnr-webrtc-restore.zip",
-    "size": 4507
+    "size": 5139
    },
    {
     "id": "viper4android-re",
@@ -669,7 +669,7 @@
     "order": 100,
     "restore": "viper4android-re-restore",
     "url": "https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/viper4android-re.zip",
-    "size": 614289
+    "size": 614921
    },
    {
     "id": "viper4android-re-restore",
@@ -680,7 +680,7 @@
     "order": 101,
     "hidden": true,
     "url": "https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/viper4android-re-restore.zip",
-    "size": 4414
+    "size": 5042
    },
    {
     "id": "wifi-wpa3",
@@ -748,7 +748,7 @@
     "order": 1327,
     "restore": "conn-modules-stable-restore",
     "url": "https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/conn-modules-stable-4.9.337.zip",
-    "size": 2323219
+    "size": 2323811
    },
    {
     "id": "conn-modules-stable-restore",
@@ -761,7 +761,7 @@
     "version": "2",
     "order": 300,
     "url": "https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/conn-modules-stable-restore.zip",
-    "size": 4703
+    "size": 5288
    },
    {
     "id": "conn-modules-stock-4.9.117",
@@ -774,7 +774,7 @@
     "version": "4.9.117-stock",
     "order": 301,
     "url": "https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/conn-modules-stock-4.9.117.zip",
-    "size": 1463758
+    "size": 1464345
    },
    {
     "id": "kernel-connectivity",
@@ -787,7 +787,7 @@
     "version": "r106-652a80d00",
     "order": 110,
     "url": "https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/kernel-connectivity.zip",
-    "size": 10060165
+    "size": 10060805
    },
    {
     "id": "kernel-connectivity-bootmenu",
@@ -800,7 +800,7 @@
     "version": "r106-652a80d00",
     "order": 111,
     "url": "https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/kernel-connectivity-bootmenu.zip",
-    "size": 10125228
+    "size": 10125867
    },
    {
     "id": "kernel-librehu",
@@ -813,7 +813,7 @@
     "version": "r105-aab700159",
     "order": 100,
     "url": "https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/kernel-librehu.zip",
-    "size": 9913928
+    "size": 9914577
    },
    {
     "id": "kernel-librehu-bootmenu",
@@ -826,7 +826,7 @@
     "version": "r105-aab700159",
     "order": 101,
     "url": "https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/kernel-librehu-bootmenu.zip",
-    "size": 9962974
+    "size": 9963623
    },
    {
     "id": "kernel-stable-4.9.337",
@@ -840,7 +840,7 @@
     "order": 1326,
     "restore": "conn-modules-stable-restore",
     "url": "https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/kernel-stable-4.9.337.zip",
-    "size": 12103512
+    "size": 12104101
    },
    {
     "id": "usb-net",
@@ -851,7 +851,7 @@
     "order": 400,
     "restore": "usb-net-restore",
     "url": "https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/usb-net.zip",
-    "size": 197347
+    "size": 197968
    },
    {
     "id": "usb-net-restore",
@@ -862,7 +862,7 @@
     "order": 401,
     "hidden": true,
     "url": "https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/usb-net-restore.zip",
-    "size": 4080
+    "size": 4711
    },
    {
     "id": "twrp-ujc201",
@@ -875,7 +875,7 @@
     "version": "v18",
     "order": 100,
     "url": "https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/twrp-ujc201.zip",
-    "size": 29702542
+    "size": 29703186
    },
    {
     "id": "twrp-ujc201-beta",
@@ -885,10 +885,10 @@
     "group": "twrp",
     "group_name": "TWRP UJC201",
     "variant": "Bêta (touches au volant)",
-    "version": "b22",
+    "version": "b23",
     "order": 101,
     "url": "https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/twrp-ujc201-beta.zip",
-    "size": 29734754
+    "size": 29734714
    },
    {
     "id": "gapps-remove",
@@ -902,7 +902,7 @@
     "order": 300,
     "restore": "gapps-restore",
     "url": "https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/gapps-remove.zip",
-    "size": 7539
+    "size": 8172
    },
    {
     "id": "gapps-restore",
@@ -915,7 +915,7 @@
     "version": "1",
     "order": 301,
     "url": "https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/gapps-restore.zip",
-    "size": 4715
+    "size": 5345
    },
    {
     "id": "jancar-settings-provider",
@@ -925,11 +925,11 @@
     "group": "jancar-settings",
     "group_name": "Réglages Jancar remplacés",
     "variant": "Installer le fournisseur LibreHU",
-    "version": "9b64413-main",
+    "version": "ab3f7cb-main",
     "order": 500,
     "restore": "jancar-settings-provider-restore",
     "url": "https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/jancar-settings-provider.zip",
-    "size": 26108
+    "size": 26734
    },
    {
     "id": "jancar-settings-provider-restore",
@@ -942,7 +942,7 @@
     "version": "1",
     "order": 501,
     "url": "https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/jancar-settings-provider-restore.zip",
-    "size": 4132
+    "size": 4773
    },
    {
     "id": "no-deep-buffer",
@@ -953,7 +953,7 @@
     "order": 100,
     "restore": "no-deep-buffer-restore",
     "url": "https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/no-deep-buffer.zip",
-    "size": 4667
+    "size": 5307
    },
    {
     "id": "no-deep-buffer-restore",
@@ -964,7 +964,7 @@
     "order": 101,
     "hidden": true,
     "url": "https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/no-deep-buffer-restore.zip",
-    "size": 4014
+    "size": 4660
    },
    {
     "id": "qb-whitelist",
@@ -978,7 +978,7 @@
     "order": 400,
     "restore": "qb-whitelist-restore",
     "url": "https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/qb-whitelist.zip",
-    "size": 5488
+    "size": 6123
    },
    {
     "id": "qb-whitelist-restore",
@@ -991,7 +991,7 @@
     "version": "1",
     "order": 401,
     "url": "https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/qb-whitelist-restore.zip",
-    "size": 4183
+    "size": 4826
    },
    {
     "id": "supersu-remove",
@@ -1005,7 +1005,7 @@
     "order": 200,
     "restore": "supersu-restore",
     "url": "https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/supersu-remove.zip",
-    "size": 6054
+    "size": 6690
    },
    {
     "id": "supersu-restore",
@@ -1018,7 +1018,7 @@
     "version": "1",
     "order": 201,
     "url": "https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/supersu-restore.zip",
-    "size": 4711
+    "size": 5347
    },
    {
     "id": "usb-tethering",
@@ -1029,7 +1029,7 @@
     "order": 600,
     "restore": "usb-tethering-restore",
     "url": "https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/usb-tethering.zip",
-    "size": 8840
+    "size": 9477
    },
    {
     "id": "usb-tethering-restore",
@@ -1040,11 +1040,20 @@
     "order": 601,
     "hidden": true,
     "url": "https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/usb-tethering-restore.zip",
-    "size": 4047
+    "size": 4686
    }
   ]
  },
  "twrp": [
+  {
+   "component": "twrp",
+   "tag": "twrp-build-23",
+   "version": "b23",
+   "stable": false,
+   "date": "2026-12-22T13:11:22Z",
+   "commit": "eaa7fea41fe923d659fcdd2c10ba56d54251c029",
+   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/twrp-build-23"
+  },
   {
    "component": "twrp-8227l",
    "tag": "twrp-8227l-build-16",
@@ -1299,6 +1308,24 @@
   }
  ],
  "builds": [
+  {
+   "source": "twrp-ujc201",
+   "version": "",
+   "tag": "twrp-build-23",
+   "name": "TWRP UJC201 (AC8257) - build 23 (twrp)",
+   "pre": true,
+   "date": "2026-12-22T13:11:22Z",
+   "commit": "eaa7fea41fe923d659fcdd2c10ba56d54251c029",
+   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/twrp-build-23",
+   "body": "Branche twrp, commit eaa7fea41fe923d659fcdd2c10ba56d54251c029.\nVersion affichee par TWRP au demarrage et dans `getprop ro.librehu.twrp` : UJC201-b23-eaa7fea.\nVerifier le flash (Android, root) : `su -c \"sha256sum /dev/block/platform/bootdevice/by-name/recovery\"` = empreinte de twrp_ujc201.img (image de la taille exacte de la partition).\nTWRP pour Jancar UJC201 (AC8257, carte JAC_8258C), composants stock issus du firmware UJC201-V1.151R6-260122_0427-RH-C0-CYA.\nNoyau : Linux 4.9.117+ #72, compile le 22 janvier 2026.\nManifeste : twrp-12.1\nFichier a flasher : twrp_ujc201.img (post-traite, signature AVB du recovery stock).\nNE PAS flasher recovery.img brut (ecran noir).\nfastboot flash recovery twrp_ujc201.img   puis   fastboot oem reboot-recovery\nRetour arriere : fastboot flash recovery <recovery stock>.img",
+   "assets": [
+    {
+     "name": "twrp_ujc201.img",
+     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/twrp-build-23/twrp_ujc201.img",
+     "size": 33554432
+    }
+   ]
+  },
   {
    "source": "rom-ujc201",
    "version": "17.1",
@@ -2873,24 +2900,6 @@
      "size": 33554432
     }
    ]
-  },
-  {
-   "source": "twrp-ujc201",
-   "version": "",
-   "tag": "twrp-build-12",
-   "name": "TWRP UJC201 (AC8257) - build 12 (ccr-eca2d7b0-vz26un)",
-   "pre": true,
-   "date": "2026-10-24T02:07:17Z",
-   "commit": "3c5b078c2b8a7ea7f93800faa399069fc4cd77dd",
-   "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/twrp-build-12",
-   "body": "Branche ccr-eca2d7b0-vz26un, commit 3c5b078c2b8a7ea7f93800faa399069fc4cd77dd.\nVersion affichee par TWRP au demarrage et dans `getprop ro.librehu.twrp` : UJC201-b12-3c5b078.\nVerifier le flash (Android, root) : `su -c \"sha256sum /dev/block/platform/bootdevice/by-name/recovery\"` = empreinte de twrp_ujc201.img (image de la taille exacte de la partition).\nTWRP pour Jancar UJC201 (AC8257, carte JAC_8258C), composants stock issus du firmware UJC201-V1.151R6-260122_0427-RH-C0-CYA.\nNoyau : Linux 4.9.117+ #72, compile le 22 janvier 2026.\nManifeste : twrp-12.1\nFichier a flasher : twrp_ujc201.img (post-traite, signature AVB du recovery stock).\nNE PAS flasher recovery.img brut (ecran noir).\nfastboot flash recovery twrp_ujc201.img   puis   fastboot oem reboot-recovery\nRetour arriere : fastboot flash recovery <recovery stock>.img",
-   "assets": [
-    {
-     "name": "twrp_ujc201.img",
-     "url": "https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/download/twrp-build-12/twrp_ujc201.img",
-     "size": 33554432
-    }
-   ]
   }
  ],
  "roms": [
@@ -3430,7 +3439,7 @@
   "car-tool": {
    "url": "https://github.com/LibreHU/LibreHU-service/releases/download/latest-main/librehu-car-tool.jar",
    "size": 3359280,
-   "date": "2026-12-22T08:53:03Z"
+   "date": "2026-12-22T13:22:02Z"
   }
  },
  "community": {

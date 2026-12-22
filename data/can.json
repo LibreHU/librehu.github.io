@@ -1,5 +1,5 @@
 {
- "service": 281,
+ "service": 282,
  "source": "LibreHU/LibreHU-car-profiles",
  "coverage": {
   "source": "Car Info 1.0.3991 (com.can.activity)",
@@ -56,6 +56,7 @@
    "pack": "audi",
    "messages": [
     "Message 0x01",
+    "Message 0x21",
     "Message 0x31"
    ],
    "cars": [
@@ -72,8 +73,7 @@
    "pack": "audi",
    "messages": [
     "Message 0x72",
-    "Message 0x73",
-    "Wheel key"
+    "Message 0x73"
    ],
    "cars": [
     {
@@ -158,6 +158,8 @@
    "messages": [
     "Message 0x16",
     "Message 0x21",
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Message 0x26",
     "Wheel key"
@@ -192,6 +194,7 @@
    "pack": "audi",
    "messages": [
     "Message 0x21",
+    "Message 0x22",
     "Message 0x27",
     "Message 0x29",
     "Wheel key"
@@ -209,8 +212,8 @@
    "box": "hiworld-aa55",
    "pack": "audi",
    "messages": [
-    "Message 0x73",
-    "Wheel key"
+    "Message 0x72",
+    "Message 0x73"
    ],
    "cars": [
     {
@@ -231,6 +234,8 @@
    "messages": [
     "Message 0x16",
     "Message 0x21",
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Message 0x26",
     "Wheel key"
@@ -394,6 +399,8 @@
    "pack": "baojun",
    "messages": [
     "Message 0x25",
+    "Message 0x26",
+    "Message 0x27",
     "Message 0x28",
     "Message 0x30",
     "Wheel key"
@@ -417,7 +424,8 @@
    "messages": [
     "Message 0x11",
     "Message 0x12",
-    "Message 0x31"
+    "Message 0x31",
+    "Message 0x41"
    ],
    "cars": [
     {
@@ -477,6 +485,8 @@
    "pack": "baojun",
    "messages": [
     "Message 0x20",
+    "Message 0x26",
+    "Message 0x27",
     "Message 0x28",
     "Message 0x30",
     "Wheel key"
@@ -634,6 +644,8 @@
    "box": "raise",
    "pack": "bba",
    "messages": [
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Message 0x27",
     "Message 0x35",
@@ -772,6 +784,8 @@
    "box": "raise",
    "pack": "bentley",
    "messages": [
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Message 0x27",
     "Message 0x29",
@@ -867,7 +881,8 @@
     "Message 0x11",
     "Message 0x12",
     "Message 0x31",
-    "Message 0x32"
+    "Message 0x32",
+    "Message 0x41"
    ],
    "cars": [
     {
@@ -1018,6 +1033,8 @@
    "box": "raise",
    "pack": "benz",
    "messages": [
+    "Message 0x04",
+    "Message 0x05",
     "Message 0x21",
     "Message 0x22",
     "Wheel key"
@@ -1082,6 +1099,8 @@
    "messages": [
     "Message 0x21",
     "Message 0x22",
+    "Message 0x23",
+    "Message 0x25",
     "Message 0x26",
     "Wheel key"
    ],
@@ -1182,6 +1201,8 @@
    "messages": [
     "Message 0x06",
     "Message 0x21",
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Wheel key"
    ],
@@ -1625,8 +1646,8 @@
    "box": "hiworld-aa55",
    "pack": "besturn",
    "messages": [
-    "Message 0x73",
-    "Wheel key"
+    "Message 0x72",
+    "Message 0x73"
    ],
    "cars": [
     {
@@ -1764,7 +1785,6 @@
    "box": "raise-fd",
    "pack": "besturn",
    "messages": [
-    "Message 0x32",
     "Message 0xFD",
     "Wheel key"
    ],
@@ -1811,8 +1831,7 @@
    "box": "raise-fd",
    "pack": "besturn",
    "messages": [
-    "Message 0x10",
-    "Message 0x32"
+    "Message 0x10"
    ],
    "cars": [
     {
@@ -1862,6 +1881,8 @@
    "box": "raise",
    "pack": "bisu",
    "messages": [
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Message 0x26",
     "Message 0x29",
@@ -1929,6 +1950,8 @@
    "pack": "bj",
    "messages": [
     "Message 0x21",
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Wheel key"
    ],
@@ -1945,6 +1968,8 @@
    "box": "raise",
    "pack": "bj",
    "messages": [
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Wheel key"
    ],
@@ -1966,6 +1991,8 @@
    "pack": "bj",
    "messages": [
     "Message 0x21",
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Wheel key"
    ],
@@ -2094,6 +2121,8 @@
    "pack": "bjev",
    "messages": [
     "Message 0x23",
+    "Message 0x27",
+    "Message 0x28",
     "Message 0x40",
     "Message 0x51",
     "Wheel key"
@@ -2128,6 +2157,8 @@
    "pack": "bjev",
    "messages": [
     "Message 0x21",
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Wheel key"
    ],
@@ -2180,8 +2211,7 @@
    "pack": "bmw",
    "messages": [
     "Message 0x72",
-    "Message 0x73",
-    "Wheel key"
+    "Message 0x73"
    ],
    "cars": [
     {
@@ -2324,6 +2354,7 @@
    "pack": "bmw",
    "messages": [
     "Message 0x08",
+    "Message 0x1C",
     "Wheel key"
    ],
    "cars": [
@@ -2340,6 +2371,7 @@
    "pack": "bmw",
    "messages": [
     "Message 0x21",
+    "Message 0x22",
     "Wheel key"
    ],
    "cars": [
@@ -2362,6 +2394,7 @@
     "Message 0x10",
     "Message 0x11",
     "Message 0x12",
+    "Message 0x28",
     "Message 0x41",
     "Message 0x49",
     "Wheel key"
@@ -2385,6 +2418,7 @@
    "messages": [
     "Message 0x08",
     "Message 0x16",
+    "Message 0x1C",
     "Wheel key"
    ],
    "cars": [
@@ -2445,6 +2479,8 @@
    "pack": "bmw",
    "messages": [
     "Message 0x21",
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Message 0x29",
     "Wheel key"
@@ -2463,6 +2499,8 @@
    "pack": "bmw",
    "messages": [
     "Message 0x21",
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Message 0x29",
     "Wheel key"
@@ -2494,6 +2532,8 @@
    "messages": [
     "Message 0x16",
     "Message 0x21",
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x26",
     "Wheel key"
    ],
@@ -2668,6 +2708,8 @@
     "Message 0x03",
     "Message 0x13",
     "Message 0x1B",
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Message 0x26",
     "Message 0x65",
@@ -2874,6 +2916,8 @@
     "Message 0x0A",
     "Message 0x0B",
     "Message 0x0C",
+    "Message 0x2A",
+    "Message 0x2B",
     "Wheel key"
    ],
    "cars": [
@@ -2957,6 +3001,7 @@
     "Message 0x12",
     "Message 0x31",
     "Message 0x32",
+    "Message 0x41",
     "Message 0x68"
    ],
    "cars": [
@@ -3121,6 +3166,8 @@
    "pack": "buick",
    "messages": [
     "Message 0x03",
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Message 0x26",
     "Message 0x65",
@@ -3344,6 +3391,8 @@
    "pack": "byd",
    "messages": [
     "Message 0x1B",
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Message 0x26",
     "Message 0x65",
@@ -3362,6 +3411,7 @@
    "box": "raise",
    "pack": "byd",
    "messages": [
+    "Message 0x03",
     "Message 0x04",
     "Message 0x65",
     "Wheel key"
@@ -3384,6 +3434,7 @@
    "pack": "byd",
    "messages": [
     "Message 0x02",
+    "Message 0x03",
     "Message 0x04",
     "Message 0x65",
     "Wheel key"
@@ -3454,6 +3505,7 @@
    "box": "raise",
    "pack": "byd",
    "messages": [
+    "Message 0x1D",
     "Message 0x1E",
     "Message 0x24",
     "Message 0x28",
@@ -3614,6 +3666,7 @@
    "box": "raise",
    "pack": "byd",
    "messages": [
+    "Message 0x1D",
     "Message 0x1E",
     "Message 0x24",
     "Message 0x26",
@@ -3702,6 +3755,8 @@
    "pack": "byd",
    "messages": [
     "Message 0x21",
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Message 0x26",
     "Message 0x27",
@@ -3722,6 +3777,7 @@
    "messages": [
     "Message 0x12",
     "Message 0x31",
+    "Message 0x41",
     "Wheel key"
    ],
    "cars": [
@@ -3808,6 +3864,8 @@
    "pack": "cadillac",
    "messages": [
     "Message 0x21",
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x26",
     "Message 0x41",
     "Wheel key"
@@ -4007,6 +4065,8 @@
    "pack": "changan",
    "messages": [
     "Message 0x21",
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x28",
     "Message 0x29",
     "Message 0x66",
@@ -4405,6 +4465,8 @@
    "messages": [
     "Message 0x23",
     "Message 0x24",
+    "Message 0x27",
+    "Message 0x28",
     "Message 0x7D",
     "Wheel key"
    ],
@@ -4553,7 +4615,8 @@
    "messages": [
     "Message 0x11",
     "Message 0x12",
-    "Message 0x31"
+    "Message 0x31",
+    "Message 0x41"
    ],
    "cars": [
     {
@@ -4573,6 +4636,8 @@
    "pack": "chery",
    "messages": [
     "Message 0x21",
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Message 0x29",
     "Wheel key"
@@ -4595,6 +4660,8 @@
    "pack": "chery",
    "messages": [
     "Message 0x21",
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Message 0x52",
     "Wheel key"
@@ -4668,6 +4735,7 @@
    "box": "raise",
    "pack": "chery",
    "messages": [
+    "Message 0x1D",
     "Message 0x1E",
     "Message 0x24",
     "Message 0x28",
@@ -4695,6 +4763,8 @@
    "pack": "chery",
    "messages": [
     "Message 0x21",
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Message 0x29",
     "Wheel key"
@@ -4714,6 +4784,8 @@
    "messages": [
     "Message 0x10",
     "Message 0x21",
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Message 0x29",
     "Wheel key"
@@ -4768,6 +4840,8 @@
    "messages": [
     "Message 0x10",
     "Message 0x21",
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Wheel key"
    ],
@@ -4914,6 +4988,8 @@
    "messages": [
     "Message 0x03",
     "Message 0x1B",
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Message 0x26",
     "Message 0x32",
@@ -5145,6 +5221,7 @@
     "Message 0x11",
     "Message 0x12",
     "Message 0x31",
+    "Message 0x41",
     "Message 0x68"
    ],
    "cars": [
@@ -5700,6 +5777,8 @@
    "box": "raise",
    "pack": "chevrolet",
    "messages": [
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Message 0x27",
     "Message 0x29",
@@ -5740,6 +5819,8 @@
    "pack": "chevrolet",
    "messages": [
     "Message 0x20",
+    "Message 0x26",
+    "Message 0x27",
     "Message 0x28",
     "Message 0x30",
     "Wheel key"
@@ -5759,6 +5840,8 @@
    "messages": [
     "Message 0x03",
     "Message 0x13",
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Message 0x26",
     "Message 0x45",
@@ -6887,6 +6970,8 @@
    "messages": [
     "Message 0x03",
     "Message 0x07",
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Message 0x26",
     "Message 0x31",
@@ -7289,6 +7374,8 @@
    "pack": "dayun",
    "messages": [
     "Message 0x21",
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Message 0x25",
     "Message 0x29",
@@ -7327,6 +7414,7 @@
    "box": "raise",
    "pack": "dffd",
    "messages": [
+    "Message 0x22",
     "Message 0x24",
     "Message 0x28",
     "Wheel key"
@@ -7392,6 +7480,7 @@
    "pack": "dffg",
    "messages": [
     "Message 0x23",
+    "Message 0x24",
     "Message 0x25",
     "Message 0x28",
     "Message 0x36",
@@ -7637,6 +7726,8 @@
    "pack": "dffs",
    "messages": [
     "Message 0x23",
+    "Message 0x25",
+    "Message 0x26",
     "Message 0x28",
     "Message 0x30",
     "Message 0x36",
@@ -7660,6 +7751,8 @@
    "pack": "dffs",
    "messages": [
     "Message 0x23",
+    "Message 0x25",
+    "Message 0x26",
     "Message 0x28",
     "Message 0x30",
     "Message 0x36",
@@ -7846,6 +7939,8 @@
    "pack": "dffx",
    "messages": [
     "Message 0x23",
+    "Message 0x24",
+    "Message 0x25",
     "Message 0x28",
     "Message 0x36",
     "Wheel key"
@@ -7867,6 +7962,8 @@
    "box": "raise",
    "pack": "dffx",
    "messages": [
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x28",
     "Message 0x29",
     "Wheel key"
@@ -7885,6 +7982,8 @@
    "pack": "dffx",
    "messages": [
     "Message 0x23",
+    "Message 0x24",
+    "Message 0x25",
     "Message 0x36",
     "Wheel key"
    ],
@@ -7918,6 +8017,9 @@
    "pack": "dffx",
    "messages": [
     "Message 0x23",
+    "Message 0x24",
+    "Message 0x25",
+    "Message 0x26",
     "Message 0x28",
     "Message 0x36",
     "Wheel key"
@@ -8067,6 +8169,8 @@
     "Message 0x09",
     "Message 0x0A",
     "Message 0x15",
+    "Message 0x22",
+    "Message 0x23",
     "Wheel key"
    ],
    "cars": [
@@ -8108,6 +8212,8 @@
    "pack": "fiat",
    "messages": [
     "Message 0x1B",
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Message 0x26",
     "Message 0x65",
@@ -8206,6 +8312,7 @@
    "messages": [
     "Message 0x11",
     "Message 0x31",
+    "Message 0x41",
     "Message 0x48"
    ],
    "cars": [
@@ -8626,6 +8733,8 @@
    "pack": "fiat",
    "messages": [
     "Message 0x01",
+    "Message 0x04",
+    "Message 0x05",
     "Message 0x06",
     "Message 0x35",
     "Wheel key"
@@ -8652,6 +8761,8 @@
    "pack": "fiat",
    "messages": [
     "Message 0x21",
+    "Message 0x22",
+    "Message 0x23",
     "Wheel key"
    ],
    "cars": [
@@ -8676,6 +8787,8 @@
    "pack": "fiat",
    "messages": [
     "Message 0x21",
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Message 0x28",
     "Wheel key"
@@ -8738,6 +8851,8 @@
    "pack": "fiat",
    "messages": [
     "Message 0x21",
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Message 0x28",
     "Wheel key"
@@ -9120,6 +9235,8 @@
    "pack": "ford",
    "messages": [
     "Message 0x21",
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Message 0x66",
     "Message 0x6B",
@@ -9246,6 +9363,8 @@
     "Message 0x04",
     "Message 0x05",
     "Message 0x06",
+    "Message 0x2A",
+    "Message 0x2B",
     "Wheel key"
    ],
    "cars": [
@@ -9432,6 +9551,7 @@
    "pack": "ford",
    "messages": [
     "Message 0x21",
+    "Message 0x22",
     "Wheel key"
    ],
    "cars": [
@@ -9532,8 +9652,7 @@
    "pack": "ford",
    "messages": [
     "Message 0x72",
-    "Message 0x73",
-    "Wheel key"
+    "Message 0x73"
    ],
    "cars": [
     {
@@ -10047,8 +10166,7 @@
    "pack": "ford",
    "messages": [
     "Message 0x72",
-    "Message 0x73",
-    "Wheel key"
+    "Message 0x73"
    ],
    "cars": [
     {
@@ -10104,8 +10222,8 @@
    "pack": "ford",
    "messages": [
     "Message 0x12",
-    "Message 0x73",
-    "Wheel key"
+    "Message 0x72",
+    "Message 0x73"
    ],
    "cars": [
     {
@@ -10175,6 +10293,8 @@
    "pack": "ford",
    "messages": [
     "Message 0x21",
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Message 0x35",
     "Wheel key"
@@ -10197,6 +10317,8 @@
    "pack": "ford",
    "messages": [
     "Message 0x21",
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Message 0x26",
     "Message 0x35",
@@ -10215,6 +10337,8 @@
    "box": "raise",
    "pack": "ford",
    "messages": [
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Message 0x28",
     "Message 0x29",
@@ -10235,6 +10359,8 @@
    "box": "raise",
    "pack": "ford",
    "messages": [
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Message 0x28",
     "Message 0x29",
@@ -10256,6 +10382,8 @@
    "pack": "ford",
    "messages": [
     "Message 0x21",
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Message 0x29",
     "Message 0x63",
@@ -10938,6 +11066,8 @@
    "box": "raise",
    "pack": "ford",
    "messages": [
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Message 0x29",
     "Wheel key"
@@ -11084,6 +11214,8 @@
    "pack": "ford",
    "messages": [
     "Message 0x16",
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Message 0x26",
     "Message 0x29",
@@ -11199,6 +11331,8 @@
    "pack": "ford",
    "messages": [
     "Message 0x21",
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Message 0x35",
     "Wheel key"
@@ -11322,6 +11456,8 @@
    "messages": [
     "Message 0x16",
     "Message 0x21",
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Message 0x26",
     "Wheel key"
@@ -11348,6 +11484,8 @@
    "pack": "ford",
    "messages": [
     "Message 0x21",
+    "Message 0x22",
+    "Message 0x23",
     "Wheel key"
    ],
    "cars": [
@@ -11369,8 +11507,8 @@
    "messages": [
     "Message 0x11",
     "Message 0x12",
-    "Message 0x1A",
-    "Message 0x31"
+    "Message 0x31",
+    "Message 0x41"
    ],
    "cars": [
     {
@@ -11389,6 +11527,8 @@
    "box": "raise",
    "pack": "foton",
    "messages": [
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Message 0x28",
     "Wheel key"
@@ -11627,6 +11767,8 @@
    "messages": [
     "Message 0x23",
     "Message 0x24",
+    "Message 0x25",
+    "Message 0x26",
     "Message 0x30",
     "Message 0x52",
     "Wheel key"
@@ -11718,6 +11860,8 @@
    "messages": [
     "Message 0x23",
     "Message 0x24",
+    "Message 0x25",
+    "Message 0x26",
     "Message 0x30",
     "Message 0x52",
     "Wheel key"
@@ -11812,6 +11956,8 @@
     "Message 0x22",
     "Message 0x23",
     "Message 0x24",
+    "Message 0x25",
+    "Message 0x26",
     "Message 0x30",
     "Message 0x52",
     "Wheel key"
@@ -12251,6 +12397,8 @@
    "pack": "greatwall",
    "messages": [
     "Message 0x23",
+    "Message 0x26",
+    "Message 0x27",
     "Message 0x28",
     "Message 0x35",
     "Wheel key"
@@ -12466,6 +12614,7 @@
    "pack": "haima",
    "messages": [
     "Message 0x23",
+    "Message 0x24",
     "Message 0x30",
     "Wheel key"
    ],
@@ -12517,7 +12666,6 @@
    "box": "raise-fd",
    "pack": "haima",
    "messages": [
-    "Message 0x32",
     "Message 0xFD",
     "Wheel key"
    ],
@@ -12554,6 +12702,8 @@
    "box": "raise",
    "pack": "hanteng",
    "messages": [
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Message 0x28",
     "Message 0x29",
@@ -12590,6 +12740,8 @@
    "box": "raise",
    "pack": "hanteng",
    "messages": [
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Message 0x28",
     "Message 0x29",
@@ -12629,6 +12781,7 @@
     "Message 0x02",
     "Message 0x03",
     "Message 0x06",
+    "Message 0x09",
     "Message 0x13",
     "Message 0x67",
     "Message 0x68",
@@ -13069,6 +13222,8 @@
    "messages": [
     "Message 0x23",
     "Message 0x24",
+    "Message 0x26",
+    "Message 0x27",
     "Message 0x28",
     "Wheel key"
    ],
@@ -13091,6 +13246,7 @@
    "messages": [
     "Message 0x23",
     "Message 0x26",
+    "Message 0x27",
     "Message 0x28",
     "Message 0x35",
     "Wheel key"
@@ -13149,6 +13305,8 @@
    "pack": "haval",
    "messages": [
     "Message 0x23",
+    "Message 0x26",
+    "Message 0x27",
     "Message 0x28",
     "Message 0x35",
     "Wheel key"
@@ -13179,6 +13337,8 @@
    "pack": "haval",
    "messages": [
     "Message 0x23",
+    "Message 0x26",
+    "Message 0x27",
     "Message 0x28",
     "Message 0x35",
     "Wheel key"
@@ -13369,6 +13529,8 @@
    "pack": "haval",
    "messages": [
     "Message 0x23",
+    "Message 0x26",
+    "Message 0x27",
     "Message 0x28",
     "Message 0x34",
     "Message 0x35",
@@ -13408,6 +13570,8 @@
    "pack": "haval",
    "messages": [
     "Message 0x23",
+    "Message 0x26",
+    "Message 0x27",
     "Message 0x28",
     "Wheel key"
    ],
@@ -13441,6 +13605,8 @@
    "pack": "honda",
    "messages": [
     "Message 0x21",
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Wheel key"
    ],
@@ -13474,6 +13640,8 @@
    "pack": "honda",
    "messages": [
     "Message 0x21",
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Message 0x29",
     "Wheel key"
@@ -13555,6 +13723,8 @@
    "box": "raise",
    "pack": "honda",
    "messages": [
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Message 0x29",
     "Wheel key"
@@ -13636,7 +13806,8 @@
    "messages": [
     "Message 0x11",
     "Message 0x12",
-    "Message 0x31"
+    "Message 0x31",
+    "Message 0x41"
    ],
    "cars": [
     {
@@ -13691,7 +13862,8 @@
     "Message 0x11",
     "Message 0x12",
     "Message 0x16",
-    "Message 0x31"
+    "Message 0x31",
+    "Message 0x41"
    ],
    "cars": [
     {
@@ -14125,6 +14297,7 @@
     "Message 0x0C",
     "Message 0x14",
     "Message 0x62",
+    "Message 0x63",
     "Message 0x64",
     "Wheel key"
    ],
@@ -14159,7 +14332,8 @@
    "messages": [
     "Message 0x01",
     "Message 0x60",
-    "Message 0x61"
+    "Message 0x61",
+    "Message 0x63"
    ],
    "cars": [
     {
@@ -14197,6 +14371,8 @@
    "box": "raise",
    "pack": "honda",
    "messages": [
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Message 0x29",
     "Wheel key"
@@ -14227,6 +14403,8 @@
    "pack": "honda",
    "messages": [
     "Message 0x21",
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Message 0x29",
     "Message 0xD1",
@@ -14249,6 +14427,8 @@
    "box": "raise",
    "pack": "honda",
    "messages": [
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Message 0x29",
     "Wheel key"
@@ -14867,6 +15047,7 @@
    "pack": "honda",
    "messages": [
     "Message 0x21",
+    "Message 0x23",
     "Message 0x24",
     "Message 0x29",
     "Message 0xD1",
@@ -15009,6 +15190,7 @@
     "Message 0x03",
     "Message 0x06",
     "Message 0x09",
+    "Message 0x0C",
     "Wheel key"
    ],
    "cars": [
@@ -15046,6 +15228,7 @@
    "messages": [
     "Message 0x02",
     "Message 0x05",
+    "Message 0x06",
     "Message 0x0C",
     "Wheel key"
    ],
@@ -15064,6 +15247,7 @@
    "messages": [
     "Message 0x02",
     "Message 0x05",
+    "Message 0x06",
     "Wheel key"
    ],
    "cars": [
@@ -15143,6 +15327,8 @@
    "box": "raise",
    "pack": "hongqi",
    "messages": [
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Message 0x28",
     "Message 0x29",
@@ -15166,6 +15352,8 @@
    "box": "raise",
    "pack": "hongqi",
    "messages": [
+    "Message 0x22",
+    "Message 0x23",
     "Wheel key"
    ],
    "cars": [
@@ -15243,6 +15431,8 @@
    "messages": [
     "Message 0x1B",
     "Message 0x21",
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Message 0x27",
     "Message 0x2A",
@@ -15340,6 +15530,8 @@
    "messages": [
     "Message 0x16",
     "Message 0x21",
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Message 0x27",
     "Wheel key"
@@ -17156,7 +17348,6 @@
    "messages": [
     "Message 0x11",
     "Message 0x12",
-    "Message 0x1A",
     "Message 0x31",
     "Message 0x32",
     "Message 0x41",
@@ -17261,6 +17452,8 @@
    "pack": "jac",
    "messages": [
     "Message 0x11",
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x28",
     "Message 0x30",
     "Message 0x38",
@@ -17313,6 +17506,8 @@
    "pack": "jac",
    "messages": [
     "Message 0x11",
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x28",
     "Message 0x30",
     "Message 0x38",
@@ -17376,6 +17571,8 @@
    "pack": "jac",
    "messages": [
     "Message 0x11",
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x28",
     "Message 0x30",
     "Message 0x38",
@@ -17458,6 +17655,8 @@
    "box": "raise",
    "pack": "jaguar",
    "messages": [
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Message 0x27",
     "Message 0x29",
@@ -17499,6 +17698,8 @@
    "messages": [
     "Message 0x01",
     "Message 0x03",
+    "Message 0x04",
+    "Message 0x05",
     "Message 0x06",
     "Message 0x35",
     "Wheel key"
@@ -17523,6 +17724,7 @@
     "Message 0x03",
     "Message 0x05",
     "Message 0x06",
+    "Message 0x08",
     "Message 0x0A",
     "Message 0x12",
     "Message 0x14",
@@ -17610,7 +17812,8 @@
     "Message 0x11",
     "Message 0x12",
     "Message 0x31",
-    "Message 0x32"
+    "Message 0x32",
+    "Message 0x41"
    ],
    "cars": [
     {
@@ -17764,7 +17967,8 @@
     "Message 0x11",
     "Message 0x12",
     "Message 0x31",
-    "Message 0x32"
+    "Message 0x32",
+    "Message 0x41"
    ],
    "cars": [
     {
@@ -17825,6 +18029,8 @@
     "Message 0x09",
     "Message 0x0A",
     "Message 0x15",
+    "Message 0x22",
+    "Message 0x23",
     "Wheel key"
    ],
    "cars": [
@@ -17894,6 +18100,8 @@
     "Message 0x09",
     "Message 0x0A",
     "Message 0x15",
+    "Message 0x22",
+    "Message 0x23",
     "Wheel key"
    ],
    "cars": [
@@ -18287,6 +18495,8 @@
    "pack": "jeep",
    "messages": [
     "Message 0x21",
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Message 0x27",
     "Message 0x28",
@@ -18312,6 +18522,8 @@
    "pack": "jeep",
    "messages": [
     "Message 0x21",
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Message 0x28",
     "Message 0x29",
@@ -18480,6 +18692,8 @@
    "box": "raise",
    "pack": "jeep",
    "messages": [
+    "Message 0x04",
+    "Message 0x05",
     "Message 0x07",
     "Message 0x08",
     "Message 0x09",
@@ -18687,6 +18901,8 @@
    "box": "raise",
    "pack": "jmc",
    "messages": [
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Message 0x28",
     "Wheel key"
@@ -18820,6 +19036,8 @@
    "pack": "hyundai-kia",
    "messages": [
     "Message 0x21",
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Message 0x27",
     "Wheel key"
@@ -19068,6 +19286,8 @@
    "box": "raise",
    "pack": "lamborghini",
    "messages": [
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Message 0x26",
     "Message 0x55",
@@ -19166,6 +19386,8 @@
    "box": "raise",
    "pack": "landrover",
    "messages": [
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Message 0x26",
     "Message 0x55",
@@ -19189,6 +19411,8 @@
    "pack": "landrover",
    "messages": [
     "Message 0x21",
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Wheel key"
    ],
@@ -19209,6 +19433,8 @@
    "box": "raise",
    "pack": "landrover",
    "messages": [
+    "Message 0x1D",
+    "Message 0x1E",
     "Message 0x24",
     "Message 0x35",
     "Message 0x55",
@@ -19227,6 +19453,8 @@
    "box": "raise",
    "pack": "landwind",
    "messages": [
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Message 0x28",
     "Message 0x29",
@@ -19276,6 +19504,7 @@
     "Message 0x12",
     "Message 0x1A",
     "Message 0x31",
+    "Message 0x41",
     "Message 0x48"
    ],
    "cars": [
@@ -19718,6 +19947,7 @@
    "box": "raise",
    "pack": "maxus",
    "messages": [
+    "Message 0x22",
     "Message 0x24",
     "Wheel key"
    ],
@@ -19796,6 +20026,7 @@
    "pack": "mazda",
    "messages": [
     "Message 0x02",
+    "Message 0x08",
     "Message 0x68",
     "Wheel key"
    ],
@@ -19843,7 +20074,8 @@
     "Message 0x11",
     "Message 0x12",
     "Message 0x31",
-    "Message 0x32"
+    "Message 0x32",
+    "Message 0x41"
    ],
    "cars": [
     {
@@ -19911,7 +20143,6 @@
    "pack": "mazda",
    "messages": [
     "Message 0x10",
-    "Message 0x32",
     "Message 0x45",
     "Wheel key"
    ],
@@ -19937,6 +20168,8 @@
    "pack": "mazda",
    "messages": [
     "Message 0x21",
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Message 0x35",
     "Wheel key"
@@ -19972,7 +20205,6 @@
    "messages": [
     "Message 0x21",
     "Message 0x27",
-    "Message 0x32",
     "Message 0x40",
     "Wheel key"
    ],
@@ -20041,6 +20273,8 @@
    "box": "raise",
    "pack": "mazda",
    "messages": [
+    "Message 0x23",
+    "Message 0x24",
     "Message 0x26",
     "Message 0x28",
     "Message 0x29",
@@ -20221,6 +20455,7 @@
    "pack": "mazda",
    "messages": [
     "Message 0x21",
+    "Message 0x22",
     "Message 0x24",
     "Wheel key"
    ],
@@ -20241,6 +20476,8 @@
    "box": "raise",
    "pack": "mazda",
    "messages": [
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Wheel key"
    ],
@@ -20274,6 +20511,7 @@
    "pack": "mazda",
    "messages": [
     "Message 0x02",
+    "Message 0x08",
     "Wheel key"
    ],
    "cars": [
@@ -20327,6 +20565,7 @@
    "pack": "mg",
    "messages": [
     "Message 0x21",
+    "Message 0x22",
     "Message 0x24",
     "Wheel key"
    ],
@@ -20350,7 +20589,8 @@
     "Message 0x11",
     "Message 0x12",
     "Message 0x31",
-    "Message 0x36"
+    "Message 0x36",
+    "Message 0x41"
    ],
    "cars": [
     {
@@ -20373,6 +20613,7 @@
     "Message 0x13",
     "Message 0x31",
     "Message 0x32",
+    "Message 0x41",
     "Wheel key"
    ],
    "cars": [
@@ -20401,6 +20642,7 @@
    "pack": "mg",
    "messages": [
     "Message 0x21",
+    "Message 0x22",
     "Message 0x24",
     "Message 0x27",
     "Wheel key"
@@ -20472,6 +20714,8 @@
    "messages": [
     "Message 0x11",
     "Message 0x21",
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Message 0x27",
     "Message 0x52",
@@ -20631,6 +20875,7 @@
     "Message 0x1A",
     "Message 0x31",
     "Message 0x32",
+    "Message 0x41",
     "Message 0x48"
    ],
    "cars": [
@@ -20715,6 +20960,8 @@
    "pack": "mitsubishi",
    "messages": [
     "Message 0x21",
+    "Message 0x22",
+    "Message 0x23",
     "Wheel key"
    ],
    "cars": [
@@ -20807,6 +21054,8 @@
    "pack": "mitsubishi",
    "messages": [
     "Message 0x21",
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Message 0x29",
     "Wheel key"
@@ -20969,6 +21218,8 @@
    "pack": "nissan",
    "messages": [
     "Message 0x21",
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Wheel key"
    ],
@@ -21052,6 +21303,8 @@
    "box": "raise",
    "pack": "nissan",
    "messages": [
+    "Message 0x1D",
+    "Message 0x1E",
     "Message 0x24",
     "Message 0x52",
     "Message 0x55",
@@ -21213,6 +21466,7 @@
     "Message 0x16",
     "Message 0x31",
     "Message 0x32",
+    "Message 0x41",
     "Message 0x48"
    ],
    "cars": [
@@ -21346,6 +21600,7 @@
    "messages": [
     "Message 0x12",
     "Message 0x31",
+    "Message 0x41",
     "Wheel key"
    ],
    "cars": [
@@ -21680,6 +21935,8 @@
    "box": "raise",
    "pack": "nissan",
    "messages": [
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Message 0x27",
     "Message 0x29",
@@ -21894,6 +22151,8 @@
    "messages": [
     "Message 0x11",
     "Message 0x21",
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x27",
     "Message 0x28",
     "Message 0x29",
@@ -22328,6 +22587,8 @@
    "pack": "nissan",
    "messages": [
     "Message 0x21",
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Message 0x29",
     "Wheel key"
@@ -22623,8 +22884,12 @@
    "messages": [
     "Message 0x16",
     "Message 0x21",
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Message 0x26",
+    "Message 0x32",
+    "Message 0x33",
     "Wheel key"
    ],
    "cars": [
@@ -22643,6 +22908,7 @@
     "Message 0x11",
     "Message 0x12",
     "Message 0x31",
+    "Message 0x41",
     "Message 0x68"
    ],
    "cars": [
@@ -23394,6 +23660,7 @@
    "box": "raise",
    "pack": "psa",
    "messages": [
+    "Message 0x22",
     "Message 0x24",
     "Wheel key"
    ],
@@ -23701,7 +23968,8 @@
    "messages": [
     "Message 0x12",
     "Message 0x31",
-    "Message 0x32"
+    "Message 0x32",
+    "Message 0x41"
    ],
    "cars": [
     {
@@ -23722,7 +23990,8 @@
    "messages": [
     "Message 0x12",
     "Message 0x31",
-    "Message 0x32"
+    "Message 0x32",
+    "Message 0x41"
    ],
    "cars": [
     {
@@ -23753,6 +24022,8 @@
    "pack": "porsche",
    "messages": [
     "Message 0x01",
+    "Message 0x04",
+    "Message 0x05",
     "Message 0x06",
     "Message 0x35",
     "Wheel key"
@@ -23787,6 +24058,8 @@
    "pack": "porsche",
    "messages": [
     "Message 0x21",
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Message 0x27",
     "Message 0x29",
@@ -23810,8 +24083,11 @@
    "pack": "porsche",
    "messages": [
     "Message 0x21",
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Message 0x26",
+    "Message 0x32",
     "Wheel key"
    ],
    "cars": [
@@ -24409,6 +24685,7 @@
    "pack": "qoros",
    "messages": [
     "Message 0x16",
+    "Message 0x22",
     "Message 0x24",
     "Message 0x29",
     "Message 0x71",
@@ -24431,6 +24708,7 @@
    "box": "raise",
    "pack": "qoros",
    "messages": [
+    "Message 0x22",
     "Message 0x24",
     "Message 0x71",
     "Message 0xD1",
@@ -24463,6 +24741,8 @@
    "pack": "racing",
    "messages": [
     "Message 0x21",
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x29",
     "Message 0x3A",
     "Message 0x3C",
@@ -24514,6 +24794,9 @@
    "pack": "renault",
    "messages": [
     "Message 0x21",
+    "Message 0x22",
+    "Message 0x23",
+    "Message 0x24",
     "Message 0x25",
     "Message 0x28",
     "Message 0x30",
@@ -24957,6 +25240,7 @@
    "box": "hiworld",
    "pack": "renault",
    "messages": [
+    "Message 0x41",
     "Wheel key"
    ],
    "cars": [
@@ -24996,6 +25280,8 @@
    "pack": "renault",
    "messages": [
     "Message 0x21",
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x28",
     "Message 0x30",
     "Message 0x81",
@@ -25027,6 +25313,9 @@
    "pack": "renault",
    "messages": [
     "Message 0x21",
+    "Message 0x22",
+    "Message 0x23",
+    "Message 0x24",
     "Message 0x25",
     "Message 0x28",
     "Message 0x30",
@@ -25671,6 +25960,7 @@
    "pack": "renault",
    "messages": [
     "Message 0x21",
+    "Message 0x22",
     "Message 0x24",
     "Message 0x27",
     "Message 0x29",
@@ -25910,6 +26200,8 @@
    "pack": "renault",
    "messages": [
     "Message 0x21",
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Message 0x27",
     "Message 0x28",
@@ -25974,6 +26266,7 @@
    "pack": "roewe",
    "messages": [
     "Message 0x21",
+    "Message 0x22",
     "Message 0x24",
     "Message 0x67",
     "Wheel key"
@@ -26008,6 +26301,7 @@
    "pack": "roewe",
    "messages": [
     "Message 0x03",
+    "Message 0x22",
     "Message 0x24",
     "Wheel key"
    ],
@@ -26236,6 +26530,8 @@
     "Message 0x0A",
     "Message 0x0B",
     "Message 0x0C",
+    "Message 0x2A",
+    "Message 0x2B",
     "Wheel key"
    ],
    "cars": [
@@ -26272,6 +26568,8 @@
    "pack": "roewe",
    "messages": [
     "Message 0x21",
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Message 0x29",
     "Wheel key"
@@ -26362,6 +26660,8 @@
    "pack": "senova",
    "messages": [
     "Message 0x21",
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Wheel key"
    ],
@@ -26504,6 +26804,8 @@
    "pack": "sitech",
    "messages": [
     "Message 0x23",
+    "Message 0x24",
+    "Message 0x25",
     "Message 0x28",
     "Wheel key"
    ],
@@ -26547,6 +26849,8 @@
    "box": "raise",
    "pack": "skyworth",
    "messages": [
+    "Message 0x1D",
+    "Message 0x1E",
     "Message 0x24",
     "Message 0x28",
     "Message 0x29",
@@ -26565,6 +26869,8 @@
    "box": "raise",
    "pack": "skyworth",
    "messages": [
+    "Message 0x1D",
+    "Message 0x1E",
     "Message 0x24",
     "Message 0x28",
     "Message 0x29",
@@ -26583,6 +26889,8 @@
    "box": "raise",
    "pack": "southeast",
    "messages": [
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Message 0x25",
     "Message 0x33",
@@ -26626,6 +26934,8 @@
    "box": "raise",
    "pack": "southeast",
    "messages": [
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Message 0x25",
     "Message 0x28",
@@ -26657,6 +26967,8 @@
    "box": "raise",
    "pack": "southeast",
    "messages": [
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Message 0x25",
     "Message 0x29",
@@ -26782,6 +27094,8 @@
    "pack": "subaru",
    "messages": [
     "Message 0x21",
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Message 0x27",
     "Wheel key"
@@ -26942,6 +27256,8 @@
    "pack": "suzuki",
    "messages": [
     "Message 0x21",
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Message 0x29",
     "Wheel key"
@@ -26994,6 +27310,8 @@
    "messages": [
     "Message 0x01",
     "Message 0x03",
+    "Message 0x04",
+    "Message 0x05",
     "Message 0x06",
     "Message 0x35",
     "Wheel key"
@@ -27040,6 +27358,8 @@
     "Message 0x03",
     "Message 0x04",
     "Message 0x06",
+    "Message 0x22",
+    "Message 0x23",
     "Wheel key"
    ],
    "cars": [
@@ -27139,6 +27459,8 @@
    "box": "raise",
    "pack": "tata",
    "messages": [
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x27",
     "Message 0x29",
     "Wheel key"
@@ -27168,6 +27490,7 @@
    "box": "raise",
    "pack": "toyota",
    "messages": [
+    "Message 0x1D",
     "Message 0x1E",
     "Message 0x22",
     "Message 0x23",
@@ -27194,6 +27517,7 @@
    "box": "raise",
    "pack": "toyota",
    "messages": [
+    "Message 0x1D",
     "Message 0x1E",
     "Message 0x22",
     "Message 0x23",
@@ -27337,6 +27661,7 @@
    "box": "raise",
    "pack": "toyota",
    "messages": [
+    "Message 0x1D",
     "Message 0x1E",
     "Message 0x22",
     "Message 0x23",
@@ -27366,8 +27691,10 @@
    "box": "raise",
    "pack": "toyota",
    "messages": [
+    "Message 0x19",
     "Message 0x1A",
     "Message 0x1B",
+    "Message 0x1E",
     "Message 0x24",
     "Message 0x28",
     "Wheel key"
@@ -27423,6 +27750,7 @@
    "messages": [
     "Message 0x1A",
     "Message 0x1B",
+    "Message 0x1D",
     "Message 0x1E",
     "Message 0x24",
     "Message 0x28",
@@ -28222,6 +28550,7 @@
    "pack": "toyota",
    "messages": [
     "Message 0x16",
+    "Message 0x1D",
     "Message 0x1E",
     "Message 0x24",
     "Message 0x28",
@@ -28337,6 +28666,7 @@
    "box": "raise",
    "pack": "toyota",
    "messages": [
+    "Message 0x1D",
     "Message 0x1E",
     "Message 0x24",
     "Message 0x28",
@@ -28356,6 +28686,7 @@
    "box": "raise",
    "pack": "toyota",
    "messages": [
+    "Message 0x1D",
     "Message 0x1E",
     "Message 0x22",
     "Message 0x23",
@@ -29457,6 +29788,7 @@
    "box": "raise",
    "pack": "toyota",
    "messages": [
+    "Message 0x1D",
     "Message 0x1E",
     "Message 0x24",
     "Message 0x29",
@@ -29751,6 +30083,8 @@
    "messages": [
     "Message 0x03",
     "Message 0x07",
+    "Message 0x0A",
+    "Message 0x1D",
     "Message 0x1E",
     "Message 0x22",
     "Message 0x23",
@@ -29932,7 +30266,6 @@
    "messages": [
     "Message 0x10",
     "Message 0x24",
-    "Message 0x32",
     "Wheel key"
    ],
    "cars": [
@@ -29977,7 +30310,8 @@
     "Message 0x18",
     "Message 0x31",
     "Message 0x32",
-    "Message 0x3E"
+    "Message 0x3E",
+    "Message 0x41"
    ],
    "cars": [
     {
@@ -30087,8 +30421,6 @@
     "Message 0x10",
     "Message 0x11",
     "Message 0x24",
-    "Message 0x32",
-    "Message 0x33",
     "Wheel key"
    ],
    "cars": [
@@ -30449,7 +30781,8 @@
     "Message 0x11",
     "Message 0x12",
     "Message 0x31",
-    "Message 0x32"
+    "Message 0x32",
+    "Message 0x41"
    ],
    "cars": [
     {
@@ -30492,6 +30825,8 @@
    "pack": "venucia",
    "messages": [
     "Message 0x21",
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Wheel key"
    ],
@@ -30509,6 +30844,8 @@
    "pack": "venucia",
    "messages": [
     "Message 0x23",
+    "Message 0x24",
+    "Message 0x25",
     "Message 0x28",
     "Wheel key"
    ],
@@ -30605,6 +30942,7 @@
     "Message 0x01",
     "Message 0x03",
     "Message 0x04",
+    "Message 0x06",
     "Wheel key"
    ],
    "cars": [
@@ -30726,8 +31064,12 @@
    "messages": [
     "Message 0x16",
     "Message 0x21",
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Message 0x26",
+    "Message 0x32",
+    "Message 0x33",
     "Wheel key"
    ],
    "cars": [
@@ -30861,6 +31203,8 @@
    "messages": [
     "Message 0x16",
     "Message 0x21",
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Message 0x29",
     "Wheel key"
@@ -31026,6 +31370,8 @@
    "messages": [
     "Message 0x16",
     "Message 0x21",
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Message 0x26",
     "Wheel key"
@@ -31044,8 +31390,12 @@
    "pack": "volkswagen",
    "messages": [
     "Message 0x16",
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Message 0x29",
+    "Message 0x32",
+    "Message 0x33",
     "Wheel key"
    ],
    "cars": [
@@ -31338,6 +31688,8 @@
    "pack": "volkswagen",
    "messages": [
     "Message 0x21",
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Message 0x26",
     "Wheel key"
@@ -31439,8 +31791,8 @@
    "box": "hiworld-aa55",
    "pack": "volvo",
    "messages": [
-    "Message 0x82",
-    "Wheel key"
+    "Message 0x81",
+    "Message 0x82"
    ],
    "cars": [
     {
@@ -31495,6 +31847,8 @@
    "box": "raise",
    "pack": "volvo",
    "messages": [
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x25",
     "Message 0x28",
     "Message 0x30",
@@ -31532,6 +31886,8 @@
    "pack": "volvo",
    "messages": [
     "Message 0x21",
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Message 0x6B",
     "Wheel key"
@@ -31550,6 +31906,8 @@
    "pack": "volvo",
    "messages": [
     "Message 0x21",
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Message 0x66",
     "Message 0x67",
@@ -32534,6 +32892,7 @@
     "Message 0x12",
     "Message 0x1A",
     "Message 0x31",
+    "Message 0x41",
     "Wheel key"
    ],
    "cars": [
@@ -32601,7 +32960,8 @@
    "messages": [
     "Message 0x11",
     "Message 0x12",
-    "Message 0x31"
+    "Message 0x31",
+    "Message 0x41"
    ],
    "cars": [
     {
@@ -32632,6 +32992,8 @@
    "box": "raise",
    "pack": "wuling",
    "messages": [
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Message 0x28",
     "Message 0x29",
@@ -32663,6 +33025,8 @@
    "pack": "yema",
    "messages": [
     "Message 0x10",
+    "Message 0x13",
+    "Message 0x14",
     "Message 0x15",
     "Message 0x19",
     "Wheel key"
@@ -32686,6 +33050,8 @@
    "messages": [
     "Message 0x21",
     "Message 0x24",
+    "Message 0x25",
+    "Message 0x26",
     "Message 0x27",
     "Wheel key"
    ],
@@ -32733,7 +33099,8 @@
    "messages": [
     "Message 0x11",
     "Message 0x12",
-    "Message 0x31"
+    "Message 0x31",
+    "Message 0x41"
    ],
    "cars": [
     {
@@ -32762,6 +33129,7 @@
    "messages": [
     "Message 0x03",
     "Message 0x06",
+    "Message 0x22",
     "Wheel key"
    ],
    "cars": [
@@ -32899,6 +33267,8 @@
    "box": "raise",
    "pack": "zotye",
    "messages": [
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Message 0x28",
     "Message 0x29",
@@ -32919,6 +33289,8 @@
    "pack": "zotye",
    "messages": [
     "Message 0x21",
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Message 0x27",
     "Message 0x38",
@@ -32959,6 +33331,8 @@
    "pack": "zotye",
    "messages": [
     "Message 0x21",
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Message 0x27",
     "Message 0x38",
@@ -32978,6 +33352,8 @@
    "pack": "zotye",
    "messages": [
     "Message 0x21",
+    "Message 0x22",
+    "Message 0x23",
     "Message 0x24",
     "Message 0x27",
     "Message 0x38",

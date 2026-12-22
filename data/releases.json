@@ -15,12 +15,12 @@
      "branch": "main",
      "label": null,
      "url": "https://github.com/LibreHU/LibreHU-service/releases/download/latest-main/LibreHU-service-main.apk",
-     "versionCode": 280,
-     "versionName": "6dcea15-main",
-     "date": "2026-12-13T12:57:38Z",
+     "versionCode": 281,
+     "versionName": "9b64413-main",
+     "date": "2026-12-22T08:53:01Z",
      "size": 8228806,
-     "commit": "6dcea15be13fc352ae00aefeea46a085da3a77ce",
-     "summary": "Headlights: ask the MCU, unknown until told, off debounced"
+     "commit": "9b644130a03e738a515e07b7411053c152b9bab5",
+     "summary": "clock: ignore the MCU's date while it was never set (2000 after a power cut)"
     }
    ]
   },
@@ -717,7 +717,7 @@
     "group": "boot32",
     "group_name": "Partition boot 32 Mio",
     "variant": "Agrandir à 32 Mio",
-    "version": "20261201-205e7fd5",
+    "version": "20261222-e748a92d",
     "order": 300,
     "restore": "boot32-restore",
     "url": "https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/boot32.zip",
@@ -731,7 +731,7 @@
     "group": "boot32",
     "group_name": "Partition boot 32 Mio",
     "variant": "Revenir à 10 Mio",
-    "version": "20261201-8e10c89e",
+    "version": "20261222-5b6d1fe7",
     "order": 301,
     "url": "https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/boot32-restore.zip",
     "size": 16391
@@ -744,11 +744,11 @@
     "group": "linux-stable-4.9.337",
     "group_name": "Noyau linux-stable 4.9.337",
     "variant": "Modules seuls (noyau déjà flashé)",
-    "version": "r253-086ddcb8d",
+    "version": "r280-b73db0ec8",
     "order": 1327,
     "restore": "conn-modules-stable-restore",
     "url": "https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/conn-modules-stable-4.9.337.zip",
-    "size": 2322229
+    "size": 2322375
    },
    {
     "id": "conn-modules-stable-restore",
@@ -836,11 +836,11 @@
     "group": "linux-stable-4.9.337",
     "group_name": "Noyau linux-stable 4.9.337",
     "variant": "Noyau + modules (avec menu de démarrage)",
-    "version": "r253-086ddcb8d",
+    "version": "r280-b73db0ec8",
     "order": 1326,
     "restore": "conn-modules-stable-restore",
     "url": "https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/kernel-stable-4.9.337.zip",
-    "size": 12102640
+    "size": 12102673
    },
    {
     "id": "usb-net",
@@ -925,11 +925,11 @@
     "group": "jancar-settings",
     "group_name": "Réglages Jancar remplacés",
     "variant": "Installer le fournisseur LibreHU",
-    "version": "6dcea15-main",
+    "version": "9b64413-main",
     "order": 500,
     "restore": "jancar-settings-provider-restore",
     "url": "https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/jancar-settings-provider.zip",
-    "size": 25204
+    "size": 25213
    },
    {
     "id": "jancar-settings-provider-restore",
@@ -3255,8 +3255,8 @@
  "files": {
   "car-tool": {
    "url": "https://github.com/LibreHU/LibreHU-service/releases/download/latest-main/librehu-car-tool.jar",
-   "size": 3359142,
-   "date": "2026-12-13T12:57:40Z"
+   "size": 3359280,
+   "date": "2026-12-22T08:53:03Z"
   }
  },
  "community": {

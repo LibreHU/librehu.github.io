@@ -647,7 +647,7 @@
     "order": 200,
     "restore": "ecnr-webrtc-restore",
     "url": "https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/ecnr-webrtc.zip",
-    "size": 967876
+    "size": 968778
    },
    {
     "id": "ecnr-webrtc-restore",
@@ -658,7 +658,7 @@
     "order": 201,
     "hidden": true,
     "url": "https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/ecnr-webrtc-restore.zip",
-    "size": 3609
+    "size": 4507
    },
    {
     "id": "viper4android-re",
@@ -669,7 +669,7 @@
     "order": 100,
     "restore": "viper4android-re-restore",
     "url": "https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/viper4android-re.zip",
-    "size": 613411
+    "size": 614289
    },
    {
     "id": "viper4android-re-restore",
@@ -680,7 +680,7 @@
     "order": 101,
     "hidden": true,
     "url": "https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/viper4android-re-restore.zip",
-    "size": 3510
+    "size": 4414
    },
    {
     "id": "wifi-wpa3",
@@ -748,7 +748,7 @@
     "order": 1327,
     "restore": "conn-modules-stable-restore",
     "url": "https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/conn-modules-stable-4.9.337.zip",
-    "size": 2322375
+    "size": 2323219
    },
    {
     "id": "conn-modules-stable-restore",
@@ -761,7 +761,7 @@
     "version": "2",
     "order": 300,
     "url": "https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/conn-modules-stable-restore.zip",
-    "size": 3824
+    "size": 4703
    },
    {
     "id": "conn-modules-stock-4.9.117",
@@ -774,7 +774,7 @@
     "version": "4.9.117-stock",
     "order": 301,
     "url": "https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/conn-modules-stock-4.9.117.zip",
-    "size": 1462922
+    "size": 1463758
    },
    {
     "id": "kernel-connectivity",
@@ -787,7 +787,7 @@
     "version": "r106-652a80d00",
     "order": 110,
     "url": "https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/kernel-connectivity.zip",
-    "size": 10059263
+    "size": 10060165
    },
    {
     "id": "kernel-connectivity-bootmenu",
@@ -800,7 +800,7 @@
     "version": "r106-652a80d00",
     "order": 111,
     "url": "https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/kernel-connectivity-bootmenu.zip",
-    "size": 10124324
+    "size": 10125228
    },
    {
     "id": "kernel-librehu",
@@ -813,7 +813,7 @@
     "version": "r105-aab700159",
     "order": 100,
     "url": "https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/kernel-librehu.zip",
-    "size": 9913026
+    "size": 9913928
    },
    {
     "id": "kernel-librehu-bootmenu",
@@ -826,7 +826,7 @@
     "version": "r105-aab700159",
     "order": 101,
     "url": "https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/kernel-librehu-bootmenu.zip",
-    "size": 9962072
+    "size": 9962974
    },
    {
     "id": "kernel-stable-4.9.337",
@@ -840,7 +840,7 @@
     "order": 1326,
     "restore": "conn-modules-stable-restore",
     "url": "https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/kernel-stable-4.9.337.zip",
-    "size": 12102673
+    "size": 12103512
    },
    {
     "id": "usb-net",
@@ -851,7 +851,7 @@
     "order": 400,
     "restore": "usb-net-restore",
     "url": "https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/usb-net.zip",
-    "size": 196451
+    "size": 197347
    },
    {
     "id": "usb-net-restore",
@@ -862,7 +862,7 @@
     "order": 401,
     "hidden": true,
     "url": "https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/usb-net-restore.zip",
-    "size": 3174
+    "size": 4080
    },
    {
     "id": "twrp-ujc201",
@@ -875,7 +875,7 @@
     "version": "v18",
     "order": 100,
     "url": "https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/twrp-ujc201.zip",
-    "size": 29701642
+    "size": 29702542
    },
    {
     "id": "twrp-ujc201-beta",
@@ -888,7 +888,7 @@
     "version": "b22",
     "order": 101,
     "url": "https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/twrp-ujc201-beta.zip",
-    "size": 29733852
+    "size": 29734754
    },
    {
     "id": "gapps-remove",
@@ -902,7 +902,7 @@
     "order": 300,
     "restore": "gapps-restore",
     "url": "https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/gapps-remove.zip",
-    "size": 6658
+    "size": 7539
    },
    {
     "id": "gapps-restore",
@@ -915,7 +915,7 @@
     "version": "1",
     "order": 301,
     "url": "https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/gapps-restore.zip",
-    "size": 3816
+    "size": 4715
    },
    {
     "id": "jancar-settings-provider",
@@ -929,7 +929,7 @@
     "order": 500,
     "restore": "jancar-settings-provider-restore",
     "url": "https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/jancar-settings-provider.zip",
-    "size": 25213
+    "size": 26108
    },
    {
     "id": "jancar-settings-provider-restore",
@@ -942,7 +942,7 @@
     "version": "1",
     "order": 501,
     "url": "https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/jancar-settings-provider-restore.zip",
-    "size": 3233
+    "size": 4132
    },
    {
     "id": "no-deep-buffer",
@@ -953,7 +953,7 @@
     "order": 100,
     "restore": "no-deep-buffer-restore",
     "url": "https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/no-deep-buffer.zip",
-    "size": 3782
+    "size": 4667
    },
    {
     "id": "no-deep-buffer-restore",
@@ -964,7 +964,7 @@
     "order": 101,
     "hidden": true,
     "url": "https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/no-deep-buffer-restore.zip",
-    "size": 3111
+    "size": 4014
    },
    {
     "id": "qb-whitelist",
@@ -978,7 +978,7 @@
     "order": 400,
     "restore": "qb-whitelist-restore",
     "url": "https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/qb-whitelist.zip",
-    "size": 4602
+    "size": 5488
    },
    {
     "id": "qb-whitelist-restore",
@@ -991,7 +991,7 @@
     "version": "1",
     "order": 401,
     "url": "https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/qb-whitelist-restore.zip",
-    "size": 3281
+    "size": 4183
    },
    {
     "id": "supersu-remove",
@@ -1005,7 +1005,7 @@
     "order": 200,
     "restore": "supersu-restore",
     "url": "https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/supersu-remove.zip",
-    "size": 5191
+    "size": 6054
    },
    {
     "id": "supersu-restore",
@@ -1018,7 +1018,7 @@
     "version": "1",
     "order": 201,
     "url": "https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/supersu-restore.zip",
-    "size": 3813
+    "size": 4711
    },
    {
     "id": "usb-tethering",
@@ -1029,7 +1029,7 @@
     "order": 600,
     "restore": "usb-tethering-restore",
     "url": "https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/usb-tethering.zip",
-    "size": 7938
+    "size": 8840
    },
    {
     "id": "usb-tethering-restore",
@@ -1040,7 +1040,7 @@
     "order": 601,
     "hidden": true,
     "url": "https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/usb-tethering-restore.zip",
-    "size": 3144
+    "size": 4047
    }
   ]
  },

@@ -33,7 +33,7 @@
   "LibreHU/android_device_alps_8227l_demo@lineage-17.1": "2026-12-22T01:52:08Z",
   "LibreHU/android_device_alps_ac8257_demo@ccr-eca2d7b0-vz26un": "2026-11-06T22:42:20Z",
   "LibreHU/android_device_alps_ac8257_demo@lineage-16.0": "2026-12-22T07:54:48Z",
-  "LibreHU/android_device_alps_ac8257_demo@lineage-17.1": "2026-12-22T07:54:48Z",
+  "LibreHU/android_device_alps_ac8257_demo@lineage-17.1": "2026-12-22T11:35:06Z",
   "LibreHU/android_device_alps_ac8257_demo@twrp": "2026-12-14T12:15:42Z",
   "LibreHU/android_kernel_autochips_AC8227L@ac8257-parity": "2026-12-22T08:46:47Z",
   "LibreHU/android_kernel_autochips_AC8227L@main": "2026-12-22T08:46:47Z",
@@ -47,6 +47,12 @@
   "events"
  ],
  "entries": [
+{"a":"2026-12-22T11:35:06Z","b":["lineage-17.1"],"c":"lineage","d":"2026-12-22T11:35:06Z","k":"commit","m":"lineage-17.1: the zip ends with an error when the Vulkan package is missing; install guide","s":"7358c17eba8213b0874b2b6f76565329e5fa5798","u":"https://github.com/LibreHU/android_device_alps_ac8257_demo/commit/7358c17eba8213b0874b2b6f76565329e5fa5798"},
+{"c":"lineage","d":"2026-12-22T11:32:23Z","id":"rom:lineage-17.1-20261222-0911-22387d4","k":"release","n":"LineageOS 17.1","pre":true,"u":"https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-17.1-20261222-0911-22387d4","v":"22387d4"},
+{"c":"lineage","d":"2026-12-22T11:32:14Z","id":"rom:lineage-16.0-20261222-0904-6239e55","k":"release","n":"LineageOS 16.0","pre":true,"u":"https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261222-0904-6239e55","v":"6239e55"},
+{"c":"lineage-8227l","d":"2026-12-22T11:30:22Z","id":"rom:lineage-16.0-8227l-20261222-0907-dd73d03","k":"release","n":"LineageOS 16.0","pre":true,"u":"https://github.com/LibreHU/android_device_alps_8227l_demo/releases/tag/lineage-16.0-8227l-20261222-0907-dd73d03","v":"dd73d03"},
+{"c":"lineage-8227l","d":"2026-12-22T11:29:38Z","id":"rom:lineage-15.1-8227l-20261222-0903-5c308e5","k":"release","n":"LineageOS 15.1","pre":true,"u":"https://github.com/LibreHU/android_device_alps_8227l_demo/releases/tag/lineage-15.1-8227l-20261222-0903-5c308e5","v":"5c308e5"},
+{"c":"lineage-8227l","d":"2026-12-22T11:29:30Z","id":"rom:lineage-17.1-8227l-20261222-0905-845c610","k":"release","n":"LineageOS 17.1","pre":true,"u":"https://github.com/LibreHU/android_device_alps_8227l_demo/releases/tag/lineage-17.1-8227l-20261222-0905-845c610","v":"845c610"},
 {"c":"kernel","d":"2026-12-22T09:10:21Z","g":"linux-stable-4.9.337","id":"zip:linux-stable-4.9.337:r280-b73db0ec8","k":"release","n":"Noyau linux-stable 4.9.337","quiet":false,"u":"https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/conn-modules-stable-4.9.337.zip","v":"r280-b73db0ec8"},
 {"c":"zips","d":"2026-12-22T09:10:21Z","g":"jancar-settings","id":"zip:jancar-settings:9b64413-main","k":"release","n":"Réglages Jancar remplacés","quiet":false,"u":"https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/jancar-settings-provider.zip","v":"9b64413-main"},
 {"c":"kernel","d":"2026-12-22T09:10:21Z","g":"boot32","id":"zip:boot32:20261222-e748a92d","k":"release","n":"Partition boot 32 Mio","quiet":false,"u":"https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/boot32.zip","v":"20261222-e748a92d"},

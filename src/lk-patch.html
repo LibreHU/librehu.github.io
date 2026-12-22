@@ -1,4 +1,4 @@
-{{head:Patch the LK (JCAC10003, JCAC10S08) – LibreHU|Patcher le LK (JCAC10003, JCAC10S08) – LibreHU|Make a patched bootloader for your Jancar JCAC10003 or JCAC10S08 from your own backup, in your browser: no reboot loop, fastboot with adb.}}
+{{head:Patch the LK (JCAC10003, JCAC10S08, UJC201) – LibreHU|Patcher le LK (JCAC10003, JCAC10S08, UJC201) – LibreHU|Make a patched bootloader for your Jancar JCAC10003, JCAC10S08 or UJC201 from your own backup, in your browser: no reboot loop, fastboot with adb.}}
 {{bar:lk-patch.html}}
 
 <main class="wrap doc">
@@ -7,6 +7,7 @@
     <summary><t>Contents<fr>Sommaire</t></summary>
     <ol>
       <li><a href="#what"><t>What it changes<fr>Ce que ça change</t></a></li>
+      <li><a href="#uj"><t>UJC201 (AC8257)<fr>UJC201 (AC8257)</t></a></li>
       <li><a href="#make"><t>Make your LK<fr>Fabriquer votre LK</t></a></li>
       <li><a href="#flash"><t>Write it<fr>L'écrire</t></a></li>
       <li><a href="#use"><t>Use it<fr>S'en servir</t></a></li>
@@ -17,11 +18,11 @@
 </aside>
 
 <article>
-<h1 bi>Patch the LK (JCAC10003, JCAC10S08)<fr>Patcher le LK (JCAC10003, JCAC10S08)</h1>
-<p class="lead" bi>The LK is the bootloader that starts Android. This page makes a patched copy of <strong>your own</strong> LK, from the backup of tutorial 5: no more reboot loop into recovery, and fastboot with a simple <code>adb reboot bootloader</code>. For the Jancar JCAC10003 (Autochips AC8227L) only.<fr>Le LK est le chargeur de démarrage qui lance Android. Cette page fabrique une copie patchée de <strong>votre</strong> LK, à partir de la sauvegarde du tuto 5 : plus de boucle de redémarrage en recovery, et fastboot avec un simple <code>adb reboot bootloader</code>. Pour la Jancar JCAC10003 (Autochips AC8227L) seulement.</p>
-<p class="note warn" bi><strong>Experimental.</strong> The patched LK has not started on a unit yet: it is checked on three stock LKs (V1.1.21R7 and V1.1.80R6 of the JCAC10003, the 2020 one of the JCAC10S08) by comparing it with an LK patched by hand that works, and by running its new code in an emulator. Keep your backup: if the unit does not start, the <a href="#back">way back</a> takes five minutes with SP Flash Tool (the preloader is never touched).<fr><strong>Expérimental.</strong> Le LK patché n'a pas encore démarré sur une unité : il est vérifié sur trois LK d'origine (V1.1.21R7 et V1.1.80R6 de la JCAC10003, celui de 2020 de la JCAC10S08) en le comparant à un LK patché à la main qui marche, et en faisant tourner son nouveau code dans un émulateur. Gardez votre sauvegarde : si l'unité ne démarre pas, le <a href="#back">retour en arrière</a> prend cinq minutes avec SP Flash Tool (le preloader n'est jamais touché).</p>
+<h1 bi>Patch the LK (JCAC10003, JCAC10S08, UJC201)<fr>Patcher le LK (JCAC10003, JCAC10S08, UJC201)</h1>
+<p class="lead" bi>The LK is the bootloader that starts Android. This page makes a patched copy of <strong>your own</strong> LK, from the backup of tutorial 5: no more reboot loop into recovery, and fastboot with a simple <code>adb reboot bootloader</code>. For the Jancar JCAC10003 and JCAC10S08 (Autochips AC8227L); the <a href="#uj">UJC201</a> (AC8257) needs much less.<fr>Le LK est le chargeur de démarrage qui lance Android. Cette page fabrique une copie patchée de <strong>votre</strong> LK, à partir de la sauvegarde du tuto 5 : plus de boucle de redémarrage en recovery, et fastboot avec un simple <code>adb reboot bootloader</code>. Pour les Jancar JCAC10003 et JCAC10S08 (Autochips AC8227L) ; l'<a href="#uj">UJC201</a> (AC8257) a besoin de beaucoup moins.</p>
+<p class="note warn" bi><strong>Experimental.</strong> The patched LK starts on one unit so far: a JCAC10003 with V1.1.80R6. The others (V1.1.21R7, JCAC10S08, UJC201) are checked on their stock LK, and the new code is run in an emulator. Keep your backup: if the unit does not start, the <a href="#back">way back</a> takes five minutes with SP Flash Tool (the preloader is never touched).<fr><strong>Expérimental.</strong> Le LK patché démarre sur une unité pour l'instant : une JCAC10003 en V1.1.80R6. Les autres (V1.1.21R7, JCAC10S08, UJC201) sont vérifiés sur leur LK d'origine, et le nouveau code est exécuté dans un émulateur. Gardez votre sauvegarde : si l'unité ne démarre pas, le <a href="#back">retour en arrière</a> prend cinq minutes avec SP Flash Tool (le preloader n'est jamais touché).</p>
 
-<h2 id="what" bi>What it changes<fr>Ce que ça change</h2>
+<h2 id="what" bi>What it changes (JCAC10003, JCAC10S08)<fr>Ce que ça change (JCAC10003, JCAC10S08)</h2>
 <div class="table">
   <table>
     <thead><tr><th lang="en">Stock LK</th><th lang="fr">LK d'origine</th><th lang="en">Patched LK</th><th lang="fr">LK patché</th></tr></thead>
@@ -36,6 +37,14 @@
   </table>
 </div>
 
+<h2 id="uj" bi>UJC201 (AC8257)<fr>UJC201 (AC8257)</h2>
+<p bi>Its bootloader is already unlocked, already opens fastboot and recovery once with adb, and has no "Orange State" screen. Two things are left:<fr>Son bootloader est déjà déverrouillé, ouvre déjà fastboot et le recovery une seule fois avec adb, et n'a pas d'écran « Orange State ». Il reste deux choses :</p>
+<ul>
+  <li bi><strong>Boot counter off.</strong> After 5 starts that Jancar's Android did not confirm, the stock LK looks for a Jancar update (<code>jac.upd</code>) on the SD card, then on the USB stick. LineageOS never confirms: one start in six is slower, and a stick with that file would put Jancar's system back by itself. With Jancar's Android, this search is a rescue: do not patch, or tick "Keep the boot counter".<fr><strong>Compteur de démarrages coupé.</strong> Après 5 démarrages que l'Android de Jancar n'a pas confirmés, le LK d'origine cherche une mise à jour Jancar (<code>jac.upd</code>) sur la carte SD, puis sur la clé USB. LineageOS ne confirme jamais : un démarrage sur six est plus lent, et une clé avec ce fichier remettrait toute seule le système de Jancar. Avec l'Android de Jancar, cette recherche est un secours : ne pas patcher, ou cocher « Garder le compteur de démarrages ».</li>
+  <li bi><strong><code>fastboot flashing unlock</code> / <code>lock</code></strong> work without a volume key and keep your data.<fr><strong><code>fastboot flashing unlock</code> / <code>lock</code></strong> marchent sans touche volume et gardent vos données.</li>
+</ul>
+<p class="note warn" bi><strong>Not tested on a UJC201.</strong> The LK partition also holds a certificate with the hash of the stock LK. The first bootloader (preloader) decides whether a modified LK starts, and we have not read its setting on a UJC201. If it refuses, the unit does not start: the <a href="#back">way back</a> is then SP Flash Tool with your stock LK. Write <strong>LK only</strong> and leave <code>lk2</code> as it is.<fr><strong>Pas essayé sur une UJC201.</strong> La partition LK contient aussi un certificat avec l'empreinte du LK d'origine. C'est le premier chargeur (preloader) qui décide si un LK modifié démarre, et son réglage n'a pas été lu sur une UJC201. S'il refuse, l'unité ne démarre pas : le <a href="#back">retour en arrière</a> est alors SP Flash Tool avec votre LK d'origine. Écrire <strong>seulement LK</strong> et laisser <code>lk2</code> tel quel.</p>
+
 <h2 id="make" bi>Make your LK<fr>Fabriquer votre LK</h2>
 <ol class="steps">
   <li bi>Do <a href="tutorials.html#t-backup">tutorial 5</a> first (full backup with SP Flash Tool). You need its <code>emmc_user.bin</code>.<fr>Faire d'abord le <a href="tutorials.html#t-backup">tuto 5</a> (sauvegarde complète avec SP Flash Tool). Il faut son <code>emmc_user.bin</code>.</li>
@@ -46,6 +55,8 @@
     <fieldset class="lk-opts">
       <legend><t>Options<fr>Options</t></legend>
       <label class="lk-opt"><input type="checkbox" id="lk-keep" aria-describedby="lk-keep-help"><span><t>Keep the "Orange State" screen<fr>Garder l'écran « Orange State »</t><small id="lk-keep-help"><t>The 5 s warning shown at each start once unlocked (<code>--keep-orange</code>).<fr>L'avertissement de 5 s affiché à chaque démarrage une fois déverrouillé (<code>--keep-orange</code>).</t></small></span></label>
+      <label class="lk-opt"><input type="checkbox" id="lk-counter" aria-describedby="lk-counter-help"><span><t>Keep the boot counter<fr>Garder le compteur de démarrages</t><small id="lk-counter-help"><t>Only if you stay on Jancar's Android, which resets it (<code>--keep-counter</code>).<fr>Seulement si vous restez sur l'Android de Jancar, qui le remet à zéro (<code>--keep-counter</code>).</t></small></span></label>
+      <label class="lk-opt"><input type="checkbox" id="lk-logo" aria-describedby="lk-logo-help"><span><t>Wait for the boot logo (trial, not for the UJC201)<fr>Attendre le logo de démarrage (essai, pas pour l'UJC201)</t><small id="lk-logo-help"><t>For a screen that is lit but black at some restarts: the LK waits 2 s at most for the logo and notes what it saw in <code>/proc/cmdline</code> (<code>--logo-wait</code>).<fr>Pour un écran allumé mais noir à certains redémarrages : le LK attend le logo 2 s au plus et note ce qu'il a vu dans <code>/proc/cmdline</code> (<code>--logo-wait</code>).</t></small></span></label>
       <label class="lk-opt"><input type="checkbox" id="lk-check" aria-describedby="lk-check-help"><span><t>Only check my LK<fr>Seulement vérifier mon LK</t><small id="lk-check-help"><t>Shows whether every change is found, without making a file (<code>--check</code>).<fr>Montre si chaque modification est trouvée, sans fabriquer de fichier (<code>--check</code>).</t></small></span></label>
       <div class="lk-name"><label for="lk-name"><t>Name of the patched file<fr>Nom du fichier patché</t></label><input type="text" id="lk-name" value="lk-librehu.bin" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="lk-name-help"><small id="lk-name-help"><t>Keep <code>lk-librehu.bin</code> to follow this page (<code>-o</code>).<fr>Gardez <code>lk-librehu.bin</code> pour suivre cette page (<code>-o</code>).</t></small></div>
     </fieldset>
@@ -66,6 +77,7 @@
   <li bi><strong>Fastboot</strong>: <code>adb reboot bootloader</code>, then <code>fastboot devices</code>. Leave with <code>fastboot reboot</code> (or switch off: the next start is normal).<fr><strong>Fastboot</strong> : <code>adb reboot bootloader</code>, puis <code>fastboot devices</code>. Sortir avec <code>fastboot reboot</code> (ou éteindre : le démarrage suivant est normal).</li>
   <li bi><strong>Unlock</strong> (to write partitions with fastboot, e.g. TWRP): Android, Developer options, <em>OEM unlocking</em> on; then <code>adb reboot bootloader</code> and <code>fastboot flashing unlock</code>. Your data stays.<fr><strong>Déverrouiller</strong> (pour écrire des partitions avec fastboot, par ex. TWRP) : Android, Options pour les développeurs, <em>Déverrouillage OEM</em> activé ; puis <code>adb reboot bootloader</code> et <code>fastboot flashing unlock</code>. Vos données restent.</li>
   <li bi><strong>Recovery</strong>: <code>adb reboot recovery</code> opens it once; the following start is Android again.<fr><strong>Recovery</strong> : <code>adb reboot recovery</code> l'ouvre une fois ; le démarrage suivant revient à Android.</li>
+  <li bi><strong>Lit but black screen, no logo</strong> (JCAC10003): with a file made with "Wait for the boot logo", send us the output of <code>adb shell cat /proc/cmdline</code> after a start without the logo: <code>librehu.logo=</code> at the end says what the LK saw. Remove the serial number (<code>androidboot.serialno=</code>) first.<fr><strong>Écran allumé mais noir, sans logo</strong> (JCAC10003) : avec un fichier fait avec « Attendre le logo de démarrage », envoyez-nous la sortie de <code>adb shell cat /proc/cmdline</code> après un démarrage sans logo : <code>librehu.logo=</code> à la fin dit ce que le LK a vu. Retirez d'abord le numéro de série (<code>androidboot.serialno=</code>).</li>
 </ul>
 
 <h2 id="back" bi>Way back<fr>Revenir en arrière</h2>

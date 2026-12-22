@@ -1,9 +1,11 @@
-// LibreHU LK patcher for Autochips AC8227L head units (Jancar JCAC10003), in the browser.
+// LibreHU LK patcher for Autochips AC8227L (Jancar JCAC10003, JCAC10S08) and AC8257 (UJC201) head units, in the browser.
 // Same logic and same output as tools/lkpatch/lkpatch.py of android_device_alps_8227l_demo (AGPL-3.0-or-later).
 // The file never leaves the computer: it is read with the File API, patched in memory and given back as a download.
 (function (root) {
   "use strict";
-  var BASE = 0x81E00000, HDR = 0x200, MAGIC = 0x58881688;
+  // SoC -> LK load address. The SoC is found by the name of its platform source file, present in every LK.
+  var SOCS = { ac8227l: 0x81E00000, ac8257: 0x48000000 };
+  var HDR = 0x200, MAGIC = 0x58881688;
   var MARKER = "LibreHU-LK-patch-";
   var CAVE_HEX =
     "ac46f0b46746022628b1384626a12b4b9847f8b9632600200021785004312029fbdb2748274b984778b10268" +
@@ -14,6 +16,17 @@
     "00000000000000000000000000004c6962726548552d4c4b2d70617463682d310000";
   var CAVE_BCB = 0x00, CAVE_RTC = 0x5C, CAVE_FAST = 0x70, LIT_BASE = 0xBC, CAVE_ENTRY_INDEX = 90;
   var LITERALS = ["strcmp", "miscstr", "lookup", "write", "bootmode", "bcbret", "reccheck", "recset", "next", "rtcread", "fastset"];
+  // Code of --logo-wait (logo.S), placed after CAVE.
+  var LOGO_HEX =
+    "f0b585b00446284b98474ff01045d5f8045905f58065002607ee3e5fbff34f8faf6840f29a239f4207d0b6f5" +
+    "fa6f04d20a201e4b98470a36eee71d481d4b9847b0f5407f1fd80021002240f29a239f4205d147f20003c1f2" +
+    "0043d96a1a6c0291039245f22053c1f200031b88c3f3c023019300963b4605a2c82120460e4fb8472046094b" +
+    "984705b0f0bd00bf6c6962726568752e6c6f676f3d25782c25642c25642c25782c2578000000000000000000" +
+    "000000000000000000000000";
+  var LOGO_LITERALS = ["append", "mdelay", "cmdline", "strlen", "snprintf"], LOGO_LIT_BASE = 0xA8;
+  var NOTE_8257 = "note    AC8257: experimental, no patched LK of this SoC has started on a unit yet. The LK partition also holds " +
+    "a certificate with the hash of the stock LK: a unit with secure boot on would refuse this file. Write LK " +
+    "only, leave LK2 as it is, and keep SP Flash Tool and your stock LK ready.";
 
   function hex(s) {
     var b = new Uint8Array(s.length / 2);
@@ -28,6 +41,15 @@
   function sext(v, bits) { return v & (1 << (bits - 1)) ? v - (1 << bits) : v; }
   function ascii(s) { var b = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) b[i] = s.charCodeAt(i); return b; }
 
+  function indexOf(img, needle, from) {
+    for (var o = img.indexOf(needle[0], from); o >= 0 && o + needle.length <= img.length; o = img.indexOf(needle[0], o + 1)) {
+      var k = 1;
+      while (k < needle.length && img[o + k] === needle[k]) k++;
+      if (k === needle.length) return o;
+    }
+    return -1;
+  }
+
   function LK(data) {
     if (data.length < HDR + 0x1000) fail("file too small for an LK image", "fichier trop petit pour un LK");
     var dv = new DataView(data.buffer, data.byteOffset, data.byteLength);
@@ -39,13 +61,17 @@
     this.data = new Uint8Array(data);          // copy: the input stays untouched
     this.size = size;
     this.img = this.data.subarray(HDR, HDR + size);
-    this.end = BASE + size;
+    var img = this.img, socs = Object.keys(SOCS).filter(function (k) { return indexOf(img, ascii(k + "/platform.c"), 0) >= 0; });
+    if (socs.length !== 1) fail("not the LK of an AC8227L or an AC8257", "ce n'est pas le LK d'un AC8227L ou d'un AC8257");
+    this.soc = socs[0];
+    this.base = SOCS[this.soc];
+    this.end = this.base + size;
     this.edits = [];
   }
   var P = LK.prototype;
   P.off = function (va) {
-    if (va < BASE || va >= this.end) fail("address " + h32(va) + " outside the image", "adresse " + h32(va) + " hors de l'image");
-    return va - BASE;
+    if (va < this.base || va >= this.end) fail("address " + h32(va) + " outside the image", "adresse " + h32(va) + " hors de l'image");
+    return va - this.base;
   };
   P.u16 = function (va) { var o = this.off(va); return this.img[o] | (this.img[o + 1] << 8); };
   P.u32 = function (va) { var o = this.off(va); return (this.img[o] | (this.img[o + 1] << 8) | (this.img[o + 2] << 16) | (this.img[o + 3] << 24)) >>> 0; };
@@ -59,7 +85,7 @@
     for (var s = lo; s <= hi; s++) {
       var ok = true;
       for (var k = 0; k < fixed.length; k++) if (img[s + fixed[k][0]] !== fixed[k][1]) { ok = false; break; }
-      if (ok) out.push(BASE + s);
+      if (ok) out.push(this.base + s);
     }
     return out;
   };
@@ -126,7 +152,7 @@
       if (img[o] !== needle[0]) continue;
       var ok = true;
       for (var k = 1; k < needle.length; k++) if (img[o + k] !== needle[k]) { ok = false; break; }
-      if (ok && (o === 0 || img[o - 1] === 0)) out.push(BASE + o);
+      if (ok && (o === 0 || img[o - 1] === 0)) out.push(this.base + o);
     }
     if (out.length !== 1) fail("string " + pyrepr(s) + ": expected 1, found " + out.length);
     return out[0];
@@ -141,10 +167,10 @@
     for (var o = 0; o + 1 < img.length; o += 2) {
       var h = img[o] | (img[o + 1] << 8);
       if ((h & 0xFF78) !== 0x4478) continue;
-      var add = BASE + o, rd = h & 7;
+      var add = this.base + o, rd = h & 7;
       for (var k = 1; k < 13; k++) {
         var a = add - 2 * k;
-        if (a < BASE) break;
+        if (a < this.base) break;
         var g = this.u16(a);
         if ((g & 0xF800) === 0x4800 && ((g >> 8) & 7) === rd) {
           var lit = litAddr(a, g);
@@ -168,7 +194,7 @@
     return out;
   };
   P.cstrIs = function (va, s) {
-    if (va < BASE || va + s.length + 1 > this.end) return false;
+    if (va < this.base || va + s.length + 1 > this.end) return false;
     return this.eq(va, ascii(s + "\0"));
   };
   P.refOne = function (s, what) {
@@ -279,7 +305,54 @@
     if (!lk.findAll("00 f0 30 00 a0 f1 10 00", reccheck, reccheck + 0x40).length) fail("RTC recovery flag check: unexpected code");
     return { recset: rs[0], fastset: fs[0], rtcread: rs[1] };
   }
-  function cavePlace(lk) {
+  // --logo-wait: the call of boot_linux that adds "bootprof.lk_t=NNN" to the kernel command line, and the functions the
+  // added code needs (see lkpatch.py and logo.S)
+  function logoWait(lk) {
+    var ready = lk.findOne("4f f4 80 60 08 b5 0c 21 c9 f2 00 00 ?? ?? ?? ?? ?? 4b 40 f2 9a 21", "boot logo state check");
+    var waits = lk.findAll("32 20 ?? ?? ?? ?? ?? ?? ?? ??").filter(function (a) {
+      return lk.isBL(a + 2) && lk.isBL(a + 6) && lk.blTarget(a + 6) === ready;
+    });
+    if (waits.length !== 1) fail("boot logo wait: expected 1, found " + waits.length);
+    var text = lk.stringVA("bootprof.lk_t="), sites = [];
+    lk.findAll("7b 44").forEach(function (add) {                                   // add r3, pc
+      if (add & 1) return;
+      for (var ldr = add - 4; ldr > Math.max(add - 0x18, lk.base); ldr -= 2)       // ldr.w r3, [pc, #imm12]
+        if (lk.u16(ldr) === 0xF8DF && lk.u16(ldr + 2) >> 12 === 3) {
+          var lit = (((ldr + 4) & ~3) >>> 0) + (lk.u16(ldr + 2) & 0xFFF);
+          if (lit + 4 <= lk.end && ((lk.u32(lit) + add + 4) >>> 0) === text) sites.push(add);
+          break;
+        }
+    });
+    if (sites.length !== 1) fail("kernel command line \"bootprof.lk_t=\": expected 1, found " + sites.length);
+    // movs r1, #0xc8 (size of the buffer) ; bl snprintf ; mov r0, <buffer> ; bl append
+    var seq = lk.findAll("c8 21 ?? ?? ?? ?? ?? 46 ?? ?? ?? ??", sites[0] + 2, sites[0] + 0x12);
+    if (seq.length !== 1 || !(lk.isBL(seq[0] + 2) && lk.isBL(seq[0] + 8)) || (lk.u16(seq[0] + 6) & 0xFF87) !== 0x4600)
+      fail("kernel command line \"bootprof.lk_t=\": unexpected code");
+    var call = seq[0] + 8, append = lk.blTarget(call), calls = [];
+    var pairs = lk.pcPairs(append, append + 0x12).filter(function (r) { return r[2] >= lk.base && r[2] < lk.end - 8; });
+    for (var a = append; a < append + 0x14; a += 2) if (lk.isBL(a)) calls.push(a);
+    if (pairs.length !== 1 || !lk.eq(pairs[0][2], ascii("console=")) || !calls.length
+        || !lk.findAll("c0 f5 80 65", append, append + 0x20).length)                // rsb r5, r0, #0x400
+      fail("kernel command line append: unexpected code");
+    return { call: call, append: append | 1, mdelay: lk.blTarget(waits[0] + 2) | 1, cmdline: pairs[0][2],
+      strlen: lk.blTarget(calls[0]) | 1, snprintf: lk.blTarget(seq[0] + 2) | 1 };
+  }
+  // AC8257: "if (counter > 4) look for an update; else counter + 1" becomes a jump to what follows
+  function bootCounter(lk) {
+    var add = lk.refOne("INTO_RECOVERY_COUNT_INDEX = %d\n", "boot counter")[1], p = add + 6;
+    if (!lk.isBL(add + 2) || (lk.u16(p) & 0xFF00) !== 0x9B00 || lk.u16(p + 2) !== 0x2B04) fail("boot counter: unexpected code");
+    var b = p + 4, h = lk.u16(b), inc;
+    if ((h & 0xFF00) === 0xDC00) inc = b + 2;                                       // bgt
+    else if ((h & 0xFBC0) === 0xF300 && (lk.u16(b + 2) & 0xD000) === 0x8000) inc = b + 4;   // bgt.w
+    else fail("boot counter: test not found");
+    // adds r3, #1 ; write entry 0x101a2 ; flush
+    lk.findOne("01 33 4f f4 d1 70 19 46 c0 f2 01 00 ?? 93 ?? ?? ?? ?? 01 20 ?? ?? ?? ??", "boot counter", inc, inc + 24);
+    if (!(lk.isBL(inc + 14) && lk.isBL(inc + 20))) fail("boot counter: unexpected code");
+    lk.edit(b, inc === b + 2 ? encB16(b, 0xE000, inc + 24) : encT32(b, inc + 24, false),
+      "MetaZone boot counter off (no jac.upd search after 5 boots)", "compteur de démarrages MetaZone coupé (plus de recherche de jac.upd après 5 démarrages)");
+  }
+
+  function cavePlace(lk, need) {
     var img = lk.img, found = [], pre = ascii("preloader\0");
     for (var o = 0; o + pre.length <= img.length; o++) {
       var ok = true;
@@ -292,32 +365,44 @@
         var zero = true;
         for (var z = o + n * 0x50; z < end; z++) if (img[z]) { zero = false; break; }
         if (zero) {
-          var addr = (BASE + o) >>> 0, ref = false;
+          var addr = (lk.base + o) >>> 0, ref = false;
           for (var j = 0; j + 4 <= img.length; j++) if (lk.word(j) === addr) { ref = true; break; }
           if (ref) found.push([o, n]);
         }
       }
     }
     if (found.length !== 1) fail("partition name table: expected 1, found " + found.length);
-    var lo = BASE + found[0][0] + found[0][1] * 0x50, hi = BASE + found[0][0] + 128 * 0x50;
+    var lo = lk.base + found[0][0] + found[0][1] * 0x50, hi = lk.base + found[0][0] + 128 * 0x50;
     for (var q = 0; q + 4 <= img.length; q += 2) { var v = lk.word(q); if (v >= lo && v < hi) fail("partition name table: its free tail is referenced"); }
-    var cave = ((BASE + found[0][0] + CAVE_ENTRY_INDEX * 0x50 + 15) & ~15) >>> 0;
-    if (cave + CAVE_HEX.length / 2 > hi) fail("partition name table: no room for the added code");
+    var cave = ((lk.base + found[0][0] + CAVE_ENTRY_INDEX * 0x50 + 15) & ~15) >>> 0;
+    if (cave + need > hi) fail("partition name table: no room for the added code");
     return cave;
   }
 
-  function patch(lk, keepOrange) {
+  // o: { keepOrange: --keep-orange, keepCounter: --keep-counter, logoWait: --logo-wait }
+  function patch(lk, o) {
+    o = o || {};
     var txt = ""; for (var i = 0; i < lk.img.length; i++) if (lk.img[i] === 0x4c && String.fromCharCode.apply(null, lk.img.subarray(i, i + MARKER.length)) === MARKER) txt = MARKER;
     if (txt) fail("this LK is already patched by lkpatch.py (use the stock LK from your backup)", "ce LK est déjà patché par lkpatch (prendre le LK d'origine de la sauvegarde)");
+    if (o.logoWait && lk.soc !== "ac8227l")
+      fail("--logo-wait is for the AC8227L only (the AC8257 LK draws the boot logo itself)",
+        "l'attente du logo ne sert que sur l'AC8227L (le LK de l'AC8257 dessine le logo lui-même)");
     var unlock = keyLoop(lk, "Start unlock flow\n", "unlock", "unlock: confirm without volume keys", "déverrouillage : confirmé sans les touches volume");
     var lock = keyLoop(lk, "Start lock flow\n", "lock", "lock: confirm without volume keys", "verrouillage : confirmé sans les touches volume");
     var e1 = noErase(lk, unlock, "unlock", "unlock: keep userdata", "déverrouillage : données gardées");
     var e2 = noErase(lk, lock, "lock", "lock: keep userdata", "verrouillage : données gardées");
     if (e1 !== e2) fail("unlock and lock erase different functions");
-    if (!keepOrange) orange(lk);
+    if (lk.soc === "ac8257") {
+      if (!o.keepCounter) bootCounter(lk);
+      lk.edits.sort(function (a, b) { return a.va - b.va; });
+      return { cave: null, size: lk.size };
+    }
+    if (!o.keepOrange) orange(lk);
     var bms = bootModeSelect(lk), bcb = bcbCheck(lk);
     if (bms.bootmodeGot !== bcb.bootmodeGot) fail("two different boot mode variables");
-    var io = miscIO(lk), rtc = rtcFuncs(lk, bms.reccheck), cave = cavePlace(lk);
+    var io = miscIO(lk), rtc = rtcFuncs(lk, bms.reccheck);
+    var wait = o.logoWait ? logoWait(lk) : null, logoOff = (CAVE_HEX.length / 2 + 15) & ~15;
+    var cave = cavePlace(lk, wait ? logoOff + LOGO_HEX.length / 2 : CAVE_HEX.length / 2);
     var code = hex(CAVE_HEX), dv = new DataView(code.buffer);
     dv.setUint16(CAVE_BCB, 0x4684 | (bcb.bufreg << 3), true);
     var lits = { strcmp: bcb.strcmp | 1, miscstr: io.miscstr, lookup: io.lookup | 1, write: io.write | 1, bootmode: bcb.bootmodeGot,
@@ -327,8 +412,15 @@
     lk.edit(bcb.detour, encT32(bcb.detour, cave + CAVE_BCB, false), "MISC: \"bootonce-bootloader\" opens fastboot, command cleared once read",
       "MISC : « bootonce-bootloader » ouvre fastboot, commande effacée une fois lue");
     lk.edit(bms.rtcCall, encT32(bms.rtcCall, cave + CAVE_RTC, true), "\"reboot recovery\" flag cleared once read", "drapeau « reboot recovery » effacé une fois lu");
-    if (bms.counterCall !== null) lk.edit(bms.counterCall, hex("002000bf"), "MetaZone boot counter off", "compteur de démarrages MetaZone coupé");
+    if (bms.counterCall !== null && !o.keepCounter) lk.edit(bms.counterCall, hex("002000bf"), "MetaZone boot counter off", "compteur de démarrages MetaZone coupé");
     lk.edit(bms.tail, encT32(bms.tail, cave + CAVE_FAST, false), "\"reboot bootloader\" opens fastboot (once)", "« reboot bootloader » ouvre fastboot (une fois)");
+    if (wait) {
+      var lcode = hex(LOGO_HEX), lv = new DataView(lcode.buffer);
+      LOGO_LITERALS.forEach(function (k, i) { lv.setUint32(LOGO_LIT_BASE + 4 * i, wait[k] >>> 0, true); });
+      lk.edit(cave + logoOff, lcode, "added code (wait for the boot logo)", "code ajouté (attente du logo de démarrage)");
+      lk.edit(wait.call, encT32(wait.call, cave + logoOff, true), "boot logo: wait for the display processor (2 s at most), report in /proc/cmdline",
+        "logo de démarrage : attente du processeur d'affichage (2 s au plus), compte rendu dans /proc/cmdline");
+    }
     lk.edits.sort(function (a, b) { return a.va - b.va; });
     return { cave: cave, size: lk.size };
   }
@@ -340,12 +432,14 @@
     lines.push("input   " + o.input + ": " + (inp.kind === "lk" ? "LK image"
       : "LK partition of the eMMC backup (offset " + hx(inp.offset, 0) + ", size " + hx(inp.size, 0) + ")"));
     lines.push("        stock LK sha256 " + o.stockSha);
-    lines.push("LK image size " + hx(o.lk.size, 0) + ", added code at " + hx(o.info.cave, 0));
+    if (inp.lk2 === true || inp.lk2 === false) lines.push("        LK2 partition: " + (inp.lk2 ? "same as LK" : "NOT the same as LK"));
+    lines.push("LK image size " + hx(o.lk.size, 0) + ", " + (o.info.cave ? "added code at " + hx(o.info.cave, 0) : "no added code (" + o.lk.soc.toUpperCase() + ")"));
     o.lk.edits.forEach(function (e) {
       var shown = e.bytes.length <= 8 ? Array.prototype.map.call(e.bytes, function (b) { return (b < 16 ? "0" : "") + b.toString(16); }).join("")
         : e.bytes.length + " bytes";
-      lines.push("  " + hx(e.va, 10) + " (file " + hx(HDR + e.va - BASE, 7) + ")  " + e.en + "  [" + shown + "]");
+      lines.push("  " + hx(e.va, 10) + " (file " + hx(HDR + e.va - o.lk.base, 7) + ")  " + e.en + "  [" + shown + "]");
     });
+    if (o.lk.soc === "ac8257") lines.push(NOTE_8257);
     if (o.check) {
       lines.push("check OK: every patch site found once. Nothing written (--check).");
     } else {
@@ -378,6 +472,7 @@
       // as Python: a table cut by the end of the file is read as far as it goes
       var tabLen = Math.max(0, Math.min(nEnt * entSize, total - entLba * 512));
       return (tabLen ? read(entLba * 512, tabLen) : Promise.resolve(new Uint8Array(0))).then(function (tab) {
+        var parts = {};
         for (var i = 0; i < nEnt; i++) {
           var e = tab.subarray(Math.min(i * entSize, tab.length), Math.min((i + 1) * entSize, tab.length)), name = "";
           for (var c = 0x38; c < Math.min(0x80, e.length); c += 2) {
@@ -386,22 +481,37 @@
             if (!ch) break;
             name += String.fromCharCode(ch);
           }
-          if (name.toUpperCase() === "LK") {
+          name = name.toUpperCase();
+          if ((name === "LK" || name === "LK2") && !parts[name]) {
             var tv = new DataView(e.buffer, e.byteOffset, e.byteLength);
             var first = tv.getUint32(0x20, true) + tv.getUint32(0x24, true) * 4294967296;
             var last = tv.getUint32(0x28, true) + tv.getUint32(0x2C, true) * 4294967296;
-            var size = (last - first + 1) * 512;
-            if (size < 0x1000 || size > 0x800000) fail("LK partition size " + hx(size, 0) + " is not plausible", "taille de la partition LK " + hx(size, 0) + " invraisemblable");
-            if (first * 512 + size > total) fail("backup file is shorter than the LK partition", "fichier de sauvegarde plus court que la partition LK");
-            return read(first * 512, size).then(function (d) { return { data: d, kind: "backup", offset: first * 512, size: size }; });
+            var size = (last - first + 1) * 512, sane = size >= 0x1000 && size <= 0x800000;
+            if (name === "LK") {
+              if (!sane) fail("LK partition size " + hx(size, 0) + " is not plausible", "taille de la partition LK " + hx(size, 0) + " invraisemblable");
+              if (first * 512 + size > total) fail("backup file is shorter than the LK partition", "fichier de sauvegarde plus court que la partition LK");
+            }
+            parts[name] = { offset: first * 512, size: size, ok: sane && first * 512 + size <= total };
           }
+        }
+        if (parts.LK) {
+          return read(parts.LK.offset, parts.LK.size).then(function (d) {
+            var out = { data: d, kind: "backup", offset: parts.LK.offset, size: parts.LK.size, lk2: null }, two = parts.LK2;
+            if (!two) return out;
+            out.lk2 = false;
+            if (!two.ok || two.size !== d.length) return out;
+            return read(two.offset, two.size).then(function (d2) {
+              out.lk2 = d2.every(function (v, n) { return v === d[n]; });
+              return out;
+            });
+          });
         }
         fail("no LK partition in the GPT of this backup", "pas de partition LK dans la table GPT de cette sauvegarde");
       });
     });
   }
 
-  var api = { LK: LK, patch: patch, readInput: readInput, report: report, PatchError: PatchError, BASE: BASE, HDR: HDR };
+  var api = { LK: LK, patch: patch, readInput: readInput, report: report, PatchError: PatchError, HDR: HDR };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.LKPatch = api;
 })(typeof self !== "undefined" ? self : this);

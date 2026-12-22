@@ -15,7 +15,7 @@ shared = [
 modules = [
     "README.md", "DEPLOYMENT.md", "build.mjs", "shell.py", "package.json", "package-lock.json",
     "reports-page.mjs", "tests.mjs", "relay.mjs", "relay-test.mjs", "usb-test.cjs", "package.py",
-    "wrangler.jsonc", "worker.mjs", "worker-test.mjs", "src/envelope.mjs", "desktop.mjs", "src/github.mjs", "desktop-test.mjs", "src/captcha.mjs", "src/app.mjs", "src/boot.mjs", "src/core.mjs", "src/logs.mjs", "src/page.html",
+    "wrangler.jsonc", "worker.mjs", "worker-test.mjs", "src/envelope.mjs", "desktop.mjs", "src/github.mjs", "desktop-test.mjs", "src/captcha.mjs", "src/app.mjs", "src/boot.mjs", "src/lk-builds.mjs", "src/core.mjs", "src/logs.mjs", "src/page.html",
     "src/private.mjs", "src/report.mjs", "src/style.css", "src/usb.mjs",
 ]
 entries = {name: repo / name for name in shared}

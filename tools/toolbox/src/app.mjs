@@ -304,20 +304,27 @@ function adbView(){
   }
 }
 let checkingFile=false,patching=false,patchGen=0
-// Options of lkpatch.py: --keep-orange, --check, -o (file name only: the browser saves into its download folder).
-const lkOpt={keep:false,only:false,name:defaultName}
+// Options of lkpatch.py: --keep-orange, --keep-counter, --logo-wait, --check, -o (file name only: the browser saves
+// into its download folder).
+const lkOpt={keep:false,counter:false,logo:false,only:false,name:defaultName}
 function lkView(){
-  const known=lk?.build
-  const tick=(id,on,label,arg)=>'<label class="tick"><input id="'+id+'" type="checkbox" '+(on?'checked':'')+'><span>'+label+' <code>'+arg+'</code></span></label>'
+  const known=lk?.build,uj=lk?.soc==='ac8257'
+  // An option that changes nothing in the loaded LK is greyed, with the reason.
+  const tick=(id,on,label,arg,letter)=>{
+    const off=known&&letter&&!lk.opts.includes(letter)
+    return '<label class="tick"><input id="'+id+'" type="checkbox" '+(on&&!off?'checked':'')+(off?' disabled':'')+'><span>'+label+' <code>'+arg+'</code>'+(off?' <span class="small">('+t('sans effet sur ce LK','no effect on this LK')+')</span>':'')+'</span></label>'
+  }
   const edits=patched?'<ul class="lk-edits">'+patched.edits.map(e=>'<li>'+t(esc(e.fr),esc(e.en))+'</li>').join('')+'</ul>':''
   const log=patched?'<details class="lk-log"><summary>'+t('Détails pour une demande d’aide (les lignes de lkpatch.py)','Details for a help request (the lines of lkpatch.py)')+'</summary><pre tabindex="0">'+esc(patched.log)+'</pre></details>':''
-  $('main').innerHTML=title(t('Patch du LK','LK patch'),t('Créez un LK modifié à partir de la sauvegarde de votre JCAC10003, avec les options du script lkpatch.py.','Create a modified LK from your JCAC10003 backup, with the options of the lkpatch.py script.'))+
+  $('main').innerHTML=title(t('Patch du LK','LK patch'),t('Créez un LK modifié à partir de la sauvegarde de votre JCAC10003, JCAC10S08 ou UJC201, avec les options du script lkpatch.py.','Create a modified LK from the backup of your JCAC10003, JCAC10S08 or UJC201, with the options of the lkpatch.py script.'))+
   '<div class="columns"><section class="card">'+panel(t('Image d’origine','Original image'))+
   '<div id="drop" class="drop"><h3>'+t('Déposez un fichier ici','Drop a file here')+'</h3><p>lk.bin · lk.img · emmc_user.bin</p>'+
   fileButton('lk',t('Choisir un fichier','Choose file'),'.bin,.img','primary')+'</div>'+
-  '<p class="small">'+t('LK de 384 Kio ou sauvegarde EMMC_USER commençant à 0x0 (la partition LK est trouvée par la table GPT). Seule la tranche utile est lue.','384 KiB LK or EMMC_USER backup starting at 0x0 (the LK partition is found through the GPT). Only the required slices are read.')+'</p>'+
+  '<p class="small">'+t('LK de 384 Kio (AC8227L) ou 2 Mio (AC8257), ou sauvegarde EMMC_USER commençant à 0x0 (la partition LK est trouvée par la table GPT). Seule la tranche utile est lue.','384 KiB (AC8227L) or 2 MiB (AC8257) LK, or EMMC_USER backup starting at 0x0 (the LK partition is found through the GPT). Only the required slices are read.')+'</p>'+
   '</section><section class="card lk-options">'+panel(t('Options (celles de lkpatch.py)','Options (those of lkpatch.py)'))+
-  tick('lkKeep',lkOpt.keep,t('Garder l’écran « Orange State » de 5 s','Keep the 5 s “Orange State” screen'),'--keep-orange')+
+  tick('lkKeep',lkOpt.keep,t('Garder l’écran « Orange State » de 5 s','Keep the 5 s “Orange State” screen'),'--keep-orange','o')+
+  tick('lkCounter',lkOpt.counter,t('Garder le compteur de démarrages (seulement avec l’Android de Jancar)','Keep the boot counter (only with Jancar’s Android)'),'--keep-counter','c')+
+  tick('lkLogo',lkOpt.logo,t('Essai : attendre le logo de démarrage, 2 s au plus, et noter le résultat dans /proc/cmdline','Trial: wait for the boot logo, 2 s at most, and note the result in /proc/cmdline'),'--logo-wait','w')+
   tick('lkOnly',lkOpt.only,t('Vérifier seulement : lister les modifications, ne fabriquer aucun fichier','Check only: list the changes, make no file'),'--check')+
   '<label for="lkName">'+t('Nom du fichier produit','Output file name')+' <code>-o</code></label>'+
   '<input id="lkName" maxlength="96" autocomplete="off" spellcheck="false" placeholder="'+defaultName+'" value="'+esc(lkOpt.name===defaultName?'':lkOpt.name)+'"'+(lkOpt.only?' disabled':'')+'>'+
@@ -332,11 +339,15 @@ function lkView(){
     '<p>'+t('L’empreinte SHA-256 du LK doit correspondre à une version d’origine.','The LK’s SHA-256 digest must match a stock version.')+'</p>'+
     '<dl class="builds">'+supportedBuilds.map(({name,hash})=>'<dt>'+esc(name)+'</dt><dd><span class="sr">SHA-256 </span>'+hash+'</dd>').join('')+'</dl>'):''))+
   '</section><section class="card tablecard">'+panel(t('Portée du patch','Patch scope'))+
+  (uj?'<ul class="lk-scope"><li>'+t('Le compteur de démarrages MetaZone ne fait plus chercher une mise à jour Jancar (jac.upd) sur SD ou USB après 5 démarrages.','The MetaZone boot counter no longer makes the LK look for a Jancar update (jac.upd) on SD or USB after 5 boots.')+'</li>'+
+  '<li>'+t('« fastboot flashing unlock » / « lock » marchent sans les touches de volume et sans effacer userdata.','“fastboot flashing unlock” / “lock” work without the volume keys and without erasing userdata.')+'</li>'+
+  '<li>'+t('Fastboot et recovery par adb servent déjà une seule fois dans ce LK, et il n’a pas d’écran « Orange State ».','Fastboot and recovery through adb are already one-shot in this LK, and it has no “Orange State” screen.')+'</li></ul>'+
+  note(t('AC8257 : pas essayé sur une unité. La partition LK contient aussi un certificat avec l’empreinte du LK d’origine : si le preloader de votre unité vérifie le LK, il refusera ce fichier et l’unité ne démarrera pas. Écrivez seulement LK, laissez lk2 tel quel.','AC8257: not tested on a unit. The LK partition also holds a certificate with the hash of the stock LK: if your unit’s preloader checks the LK, it will refuse this file and the unit will not start. Write LK only, leave lk2 as it is.')+(lk.lk2===false?' '+t('Dans cette sauvegarde, lk2 n’est pas identique à LK.','In this backup, lk2 is not the same as LK.'):''),true):
   '<ul class="lk-scope"><li>'+t('« adb reboot bootloader » ouvre fastboot (une fois).','“adb reboot bootloader” opens fastboot (once).')+'</li>'+
   '<li>'+t('« adb reboot recovery » et la commande « boot-recovery » de MISC ne servent qu’une fois : plus de boucle de recovery.','“adb reboot recovery” and the “boot-recovery” command in MISC are one-shot: no recovery loop.')+'</li>'+
-  '<li>'+t('Le compteur de démarrages MetaZone ne force plus le recovery après 5 démarrages.','The MetaZone boot counter no longer forces recovery after 5 boots.')+'</li>'+
+  '<li>'+t('Le compteur de démarrages MetaZone ne force plus le recovery après 5 démarrages, sauf avec --keep-counter.','The MetaZone boot counter no longer forces recovery after 5 boots, unless --keep-counter.')+'</li>'+
   '<li>'+t('« fastboot flashing unlock » / « lock » marchent sans les touches de volume et sans effacer userdata.','“fastboot flashing unlock” / “lock” work without the volume keys and without erasing userdata.')+'</li>'+
-  '<li>'+t('L’écran « Orange State » de 5 s est sauté, sauf avec --keep-orange.','The 5 s “Orange State” screen is skipped, unless --keep-orange.')+'</li></ul>'+
+  '<li>'+t('L’écran « Orange State » de 5 s est sauté, sauf avec --keep-orange.','The 5 s “Orange State” screen is skipped, unless --keep-orange.')+'</li></ul>')+
   note(t('Le fichier produit est celui de lkpatch.py avec les mêmes options (empreinte contrôlée). Une erreur de bootloader peut empêcher le démarrage : gardez votre sauvegarde complète et le LK d’origine. Cet outil ne flashe rien.','The output is the file lkpatch.py makes with the same options (digest checked). A bootloader error can prevent startup: keep your full backup and the stock LK. This tool performs no flashing.'),true)+'</section></div>'
   async function load(file){
     if(!file)return
@@ -354,6 +365,8 @@ function lkView(){
   // An option changed: the result shown no longer matches it.
   const changed=()=>{patched=null;if(lkError!=='unknown'&&!lkDetail)lkError='';patchGen++;patching=false;render()}
   $('#lkKeep').onchange=e=>{lkOpt.keep=e.target.checked;changed()}
+  $('#lkCounter').onchange=e=>{lkOpt.counter=e.target.checked;changed()}
+  $('#lkLogo').onchange=e=>{lkOpt.logo=e.target.checked;changed()}
   $('#lkOnly').onchange=e=>{lkOpt.only=e.target.checked;changed()}
   $('#lkName').onchange=e=>{lkOpt.name=e.target.value.trim()||defaultName;changed()}
   $('#lk').onclick=()=>$('#lkFile').click()
@@ -371,7 +384,7 @@ function lkView(){
       try{name=lkOpt.only?defaultName:outputName(lkOpt.name,lk)}catch(e){lkError=e.message;render();return}
       patching=true;render()
       const generation=loadGen,run=++patchGen,live=()=>generation===loadGen&&run===patchGen
-      try{const data=await patch(lk,{keep:lkOpt.keep,only:lkOpt.only,name});if(live())patched=data}
+      try{const data=await patch(lk,{keep:lkOpt.keep,counter:lkOpt.counter,logo:lkOpt.logo,only:lkOpt.only,name});if(live())patched=data}
       catch(e){if(live()){lkError=e.message==='engine'?'engine':'output';lkDetail=e.detail||null}}
       if(live())patching=false
       if(tab==='lk')render()

@@ -28,6 +28,7 @@ dialog h2 svg, .tiny { color:var(--md-primary) }
 .card .steps li { background:var(--md-surface-container); font-size:14px; line-height:20px }
 .card .steps li::before { background:var(--md-primary-container); color:var(--md-on-primary-container) }
 .tablecard { margin-top:16px }
+.columns + .columns { margin-top:16px } .columns + .columns > .tablecard { margin-top:0 }
 label { display:block; font-size:14px; font-weight:600; color:var(--md-on-surface-variant); line-height:20px; letter-spacing:.1px; margin:16px 0 8px }
 .field.select>select { appearance:none; padding-right:44px; cursor:pointer }
 .field.select>svg { left:auto; right:16px }

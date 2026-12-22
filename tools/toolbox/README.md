@@ -33,13 +33,15 @@ Les valeurs initiales et la sélection d’un profil chargent un **exemple**, ja
   les données du site. Si l’ouverture du fichier local ne permet pas WebUSB, servir ce dossier sur localhost
   ou utiliser le relevé manuel dans adb shell. L’accès USB réel et les pilotes restent à valider sur matériel.
 - **LK** — Le moteur de `lkpatch.py` (`assets/lkpatch.js` du site, mêmes fichiers que le script) avec ses
-  options en cases à cocher : `--keep-orange` (garder l’écran « Orange State » de 5 s), `--check` (lister les
-  modifications sans rien fabriquer) et `-o` (nom du fichier produit, `lk-librehu.bin` par défaut, mêmes refus que
-  le script). Uniquement les LK stock JCAC10003 JAC_829C1 21R7 et JAC_8229C2 80R6 reconnus par SHA-256 ; l’empreinte
-  du fichier produit est contrôlée pour chaque option (calculée avec `lkpatch.py`). Accepte un LK ou une sauvegarde
-  EMMC_USER commençant à zéro (partition LK trouvée par la table GPT). Le patch : fastboot une fois, recovery une
-  fois, compteur MetaZone coupé, `fastboot flashing unlock / lock` sans les touches ni effacement, écran Orange
-  sauté. L’empreinte vérifie la reproductibilité, elle ne garantit pas le démarrage. Aucun LK n’est fourni.
+  options en cases à cocher : `--keep-orange` (garder l’écran « Orange State » de 5 s), `--keep-counter` (garder le
+  compteur de démarrages, utile seulement avec l’Android de Jancar), `--logo-wait` (essai : attendre le logo, 2 s au
+  plus), `--check` (lister les modifications sans rien fabriquer) et `-o` (nom du fichier produit, `lk-librehu.bin`
+  par défaut, mêmes refus que le script). Une option sans effet sur le LK chargé est grisée. Uniquement les LK stock
+  reconnus par SHA-256 (`src/lk-builds.mjs`) : JCAC10003 21R7 et 80R6, JCAC10S08 « CMLPLAY 9010A », deux LK UJC201
+  (AC8257). L’empreinte du fichier produit est contrôlée pour chaque combinaison d’options (calculée avec
+  `lkpatch.py`). Accepte un LK ou une sauvegarde EMMC_USER commençant à zéro (partition LK trouvée par la table GPT).
+  L’empreinte vérifie la reproductibilité, elle ne garantit pas le démarrage. UJC201 : pas essayé sur une unité, voir
+  l’avertissement affiché. Aucun LK n’est fourni.
 
 ## English
 
@@ -56,10 +58,11 @@ stores an ADB key locally. Revoke USB debugging permissions and clear site data 
 Use localhost or the manual adb shell report if local file mode lacks USB support. Real hardware is untested.
 
 The optional LK patch runs the engine of `lkpatch.py` (the site's `assets/lkpatch.js`, the same files as the
-script) with its options as checkboxes: `--keep-orange`, `--check` and `-o` (output name, same refusals). It is
-restricted to the two known stock JCAC10003 builds, 21R7 and 80R6, and the output digest of each option is pinned
-(computed with `lkpatch.py`). Checksum matching does not guarantee a successful boot. Keep a complete backup. No
-firmware is distributed.
+script) with its options as checkboxes: `--keep-orange`, `--keep-counter`, `--logo-wait`, `--check` and `-o` (output
+name, same refusals). An option that changes nothing in the loaded LK is greyed. It is restricted to the known stock
+LKs of `src/lk-builds.mjs` (JCAC10003 21R7 and 80R6, JCAC10S08, two UJC201 / AC8257 ones), and the output digest of
+each option set is pinned (computed with `lkpatch.py`). A digest checks that the file is reproducible, not that it
+starts: no patched UJC201 LK has been tried on a unit. No LK is provided.
 
 ## Logs LibreHU
 

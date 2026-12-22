@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {report,plan,devices,number,scatter,xml,csv,verifyFiles} from './src/core.mjs'
 import {identify,patch,outputName,defaultName} from './src/boot.mjs'
+import {builds} from './src/lk-builds.mjs'
 function example(id){
  const {start,total,tail}=devices[id]
  return {id,start,total,length:total-start-tail}
@@ -66,10 +67,22 @@ test('reject truncated dumps and unknown LK',async()=>{
  // an LK image of no known build: identified, never patched
  const lk=new Uint8Array(0x60000),dv=new DataView(lk.buffer)
  dv.setUint32(0,0x58881688,true);dv.setUint32(4,0x5fe00,true);lk.set([0x6c,0x6b],8)
+ lk.set(new TextEncoder().encode('ac8227l/platform.c'),0x300)
  const result=await identify(new Blob([lk]))
  assert.equal(result.build,undefined)
  await assert.rejects(patch(result),/unknown/)
  await assert.rejects(patch(result,{keep:true,only:true}),/unknown/)
+})
+test('LK builds: one pinned digest per option set, all different',()=>{
+ for(const [hash,b] of Object.entries(builds)){
+  assert.match(hash,/^[0-9a-f]{64}$/)
+  assert.equal(b.opts.includes('w'),b.soc==='ac8227l')
+  const sets=Object.keys(b.out),digests=Object.values(b.out)
+  assert.equal(sets.length,2**b.opts.length)
+  assert.ok(sets.every(s=>[...s].every(c=>b.opts.includes(c))))
+  assert.equal(new Set([hash,...digests]).size,digests.length+1)
+  assert.ok(digests.every(d=>/^[0-9a-f]{64}$/.test(d)))
+ }
 })
 test('LK options: -o refusals of lkpatch.py',()=>{
  assert.equal(outputName('',{name:'lk.bin',kind:'lk'}),defaultName)

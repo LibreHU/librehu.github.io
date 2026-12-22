@@ -501,8 +501,8 @@
         ],
         "no": [
           [
-            "LineageOS 15.1 to 17.1: built, not started on a unit yet",
-            "LineageOS 15.1 à 17.1 : construites, pas encore démarrées sur un autoradio"
+            "LineageOS 15.1 to 17.1: not started on a unit yet, do not install the builds up to 22/12/2026",
+            "LineageOS 15.1 à 17.1 : pas encore démarrées sur un autoradio, ne pas installer les builds jusqu'au 22/12/2026"
           ],
           [
             "LibreHU apps need Android 9: they come with LineageOS 16.0 or 17.1",
@@ -621,14 +621,14 @@
         ],
         "totry": [
           [
-            "LineageOS 15.1, 16.0 and 17.1 on the LibreHU kernel, with the TWRP of this unit",
-            "LineageOS 15.1, 16.0 et 17.1 sur le noyau LibreHU, avec la TWRP de cet autoradio"
+            "LineageOS 15.1, 16.0 and 17.1 on the LibreHU kernel, with the TWRP of this unit: builds newer than 22/12/2026",
+            "LineageOS 15.1, 16.0 et 17.1 sur le noyau LibreHU, avec la TWRP de cet autoradio : builds plus récents que le 22/12/2026"
           ]
         ],
         "issues": [
           [
-            "LineageOS not started on a unit yet: make the full SP Flash Tool backup first (<a href=\"tutorials.html#t-backup\">tutorial 5</a>)",
-            "LineageOS pas encore démarré sur un autoradio : faites d'abord la sauvegarde complète SP Flash Tool (<a href=\"tutorials.html#t-backup\">tuto 5</a>)"
+            "LineageOS not started on a unit yet; the builds up to 22/12/2026 lack vendor libraries, do not install them. Make the full SP Flash Tool backup first (<a href=\"tutorials.html#t-backup\">tutorial 5</a>)",
+            "LineageOS pas encore démarré sur un autoradio ; il manque des bibliothèques du vendor aux builds jusqu'au 22/12/2026, ne les installez pas. Faites d'abord la sauvegarde complète SP Flash Tool (<a href=\"tutorials.html#t-backup\">tuto 5</a>)"
           ],
           [
             "system.img alone does not start (the stock boot stays): write boot.img with it",

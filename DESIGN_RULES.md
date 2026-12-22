@@ -25,7 +25,7 @@ says why (spec value, loading indicator, editorial moment).
 | `two-languages` | Every `<t>` and every `bi` element has its `<fr>` part | the site is English and French everywhere |
 | `img-alt`, `img-size` | Every image has `alt`, `width` and `height` (a badge of unknown width: `height`) | screen readers; no layout shift |
 
-## Checked by hand (or by `tools/site/checkall.js` of the vault)
+## Checked by hand (or with a script)
 
 - **Contrast**: text on its `on-*` role only; axe reports 0 violation (WCAG 2.2 AA) on every page, light and dark,
   desktop and mobile, before a push.

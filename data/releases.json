@@ -447,12 +447,12 @@
      "branch": "main",
      "label": null,
      "url": "https://github.com/LibreHU/LibreHU-dashcam-app/releases/download/latest-main/LibreHU-Dashcam-main.apk",
-     "versionCode": 12,
-     "versionName": "543850e-main",
-     "date": "2026-12-15T01:13:17Z",
+     "versionCode": 14,
+     "versionName": "3820418-main",
+     "date": "2026-12-24T23:10:58Z",
      "size": 4014420,
-     "commit": "543850ecb6c91f9e4f002d826a1f169f4d934821",
-     "summary": "Racing: peaks text over the full width, reset button below"
+     "commit": "3820418597ce862afc2e6eaf72848023a0c1262e",
+     "summary": "G-force meter: right axes on a tablet whose natural orientation is portrait"
     }
    ]
   },

@@ -15,12 +15,12 @@
      "branch": "main",
      "label": null,
      "url": "https://github.com/LibreHU/LibreHU-service/releases/download/latest-main/LibreHU-service-main.apk",
-     "versionCode": 282,
-     "versionName": "ab3f7cb-main",
-     "date": "2026-12-22T13:22:00Z",
+     "versionCode": 283,
+     "versionName": "e01e18b-main",
+     "date": "2026-12-24T23:54:45Z",
      "size": 8228806,
-     "commit": "ab3f7cb15742d3f1874b65c018d294ad5236243b",
-     "summary": "Metazone: a refused read is not a 0, a refused write is an error; safer root file write"
+     "commit": "e01e18bb65b2357150ed9f0a71ad2a43ccb87daf",
+     "summary": "32-bit units (AC8227L): front buttons read, LibreHU's KernelSU Next recognised"
     }
    ]
   },
@@ -41,34 +41,34 @@
      "branch": "librehu-service",
      "label": null,
      "url": "https://github.com/LibreHU/LibreHU-Launcher-App/releases/download/latest-librehu-service/LibreHU-Launcher-librehu-service.apk",
-     "versionCode": 194,
-     "versionName": "73ccd59-librehu-service",
-     "date": "2026-12-24T12:02:33Z",
+     "versionCode": 195,
+     "versionName": "fa44c47-librehu-service",
+     "date": "2026-12-24T23:50:38Z",
      "size": 5581312,
-     "commit": "73ccd599084bb9fe5b5a575b6daaeefd320952d2",
-     "summary": "First start assistant: no crash when Next is tapped several times on a slow screen"
+     "commit": "fa44c47d24f50107cc3dda62d34f39096416761f",
+     "summary": "Root manager: LibreHU's 32-bit KernelSU Next recognised (AC8227L units)"
     },
     {
      "branch": "ivi",
      "label": null,
      "url": "https://github.com/LibreHU/LibreHU-Launcher-App/releases/download/latest-ivi/LibreHU-Launcher-ivi.apk",
-     "versionCode": 196,
-     "versionName": "8f6c2a9-ivi",
-     "date": "2026-12-24T12:01:58Z",
+     "versionCode": 197,
+     "versionName": "c2b1eec-ivi",
+     "date": "2026-12-24T23:50:58Z",
      "size": 5581312,
-     "commit": "8f6c2a9992447c6bfa5682588db8f94cafb2097a",
-     "summary": "First start assistant: no crash when Next is tapped several times on a slow screen"
+     "commit": "c2b1eec6ee98ecaecb0980d29def8a9c4f95c08a",
+     "summary": "Root manager: LibreHU's 32-bit KernelSU Next recognised (AC8227L units)"
     },
     {
      "branch": "main",
      "label": null,
      "url": "https://github.com/LibreHU/LibreHU-Launcher-App/releases/download/latest-main/LibreHU-Launcher-main.apk",
-     "versionCode": 107,
-     "versionName": "78c3ef3-main",
-     "date": "2026-12-24T12:02:23Z",
+     "versionCode": 108,
+     "versionName": "7f59e96-main",
+     "date": "2026-12-24T23:50:52Z",
      "size": 5581312,
-     "commit": "78c3ef36c88c3738fdf79b3ccd6368a283585687",
-     "summary": "First start assistant: no crash when Next is tapped several times on a slow screen"
+     "commit": "7f59e96899a3499faf7620676a44523d2f87bb3b",
+     "summary": "Root manager: LibreHU's 32-bit KernelSU Next recognised (AC8227L units)"
     }
    ]
   },
@@ -375,12 +375,12 @@
      "branch": "main",
      "label": null,
      "url": "https://github.com/LibreHU/LibreHU-helper-app/releases/download/latest-main/LibreHU-Helper-main.apk",
-     "versionCode": 29,
-     "versionName": "c9f7e8d-main",
-     "date": "2026-12-22T13:18:20Z",
+     "versionCode": 30,
+     "versionName": "efd6042-main",
+     "date": "2026-12-24T23:50:31Z",
      "size": 2682813,
-     "commit": "c9f7e8d2771e105632fc454c77c364e9c640e2cd",
-     "summary": "Anonymised report: Wi-Fi names and Internet addresses masked too"
+     "commit": "efd6042c7ccd86e750f260a7851ddff6ecbbaaf6",
+     "summary": "32-bit head unit (JCAC10003): supported, no longer a problem; its KernelSU Next recognised"
     }
    ]
   },
@@ -471,12 +471,12 @@
      "branch": "main",
      "label": null,
      "url": "https://github.com/LibreHU/LibreHU-OTA-app/releases/download/latest-main/LibreHU-OTA-main.apk",
-     "versionCode": 92,
-     "versionName": "e089454-main",
-     "date": "2026-12-22T13:17:05Z",
+     "versionCode": 95,
+     "versionName": "70b0817-main",
+     "date": "2026-12-24T23:50:16Z",
      "size": 4515120,
-     "commit": "e0894547a74cb238157c420e885b54b3ade345c9",
-     "summary": "Kernel image written by the app: keep the LineageOS boot option, copy the AVB footer"
+     "commit": "70b081727e94f00500645c688c8c9b47ab71ac3d",
+     "summary": "First setup: several taps on Next or Back move one page only"
     }
    ]
   },
@@ -925,11 +925,11 @@
     "group": "jancar-settings",
     "group_name": "Réglages Jancar remplacés",
     "variant": "Installer le fournisseur LibreHU",
-    "version": "ab3f7cb-main",
+    "version": "e01e18b-main",
     "order": 500,
     "restore": "jancar-settings-provider-restore",
     "url": "https://github.com/LibreHU/LibreHU-flashablesZips/releases/download/zips/jancar-settings-provider.zip",
-    "size": 26734
+    "size": 26732
    },
    {
     "id": "jancar-settings-provider-restore",
@@ -1308,6 +1308,92 @@
   }
  ],
  "builds": [
+  {
+   "source": "rom-jcac10003",
+   "version": "17.1",
+   "tag": "lineage-17.1-8227l-20261224-2345-949a78c",
+   "name": "LineageOS 17.1 JCAC10003 (AC8227L), 24/12/2026 (949a78c)",
+   "pre": true,
+   "date": "2026-12-25T00:59:57Z",
+   "commit": "949a78c50ca1ee17ff5b18b8f5d3841165ef22c2",
+   "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/tag/lineage-17.1-8227l-20261224-2345-949a78c",
+   "body": "LineageOS 17.1 EXPERIMENTALE pour la Jancar JCAC10003 (Autochips AC8227L), arbre 949a78c (branche lineage-17.1). Noyau LibreHU AC8227L (branche main, r96-b46585204), partition vendor de l'unite.\n\nPAS ENCORE ESSAYEE SUR UN AUTORADIO : construite et controlee hors de l'unite seulement (bibliotheques, politique SELinux et montages du vendor stock). Garder une sauvegarde complete et un moyen de retour. Les images de cette branche publiees avant le 23/12/2026 ne demarrent pas : ne pas les installer.\n\nKernelSU : le noyau et l'appli KernelSU Next 32 bits (installee au premier demarrage) donnent le root appli par appli. Comme sur l'UJC201, les applis LibreHU et ViPER4Android l'ont d'office ; toute autre appli se l'autorise dans KernelSU Next. Un refus fait dans KernelSU Next est garde.\n\nInstallation : sauvegarde TWRP (system, boot, data) puis, dans TWRP, Installer le zip LibreHU-LineageOS-17.1-8227l_demo-20261225-949a78c.zip. Il ecrit system (ANDROID), boot (BOOTIMG, noyau LibreHU et menu de demarrage LibreHU : TWRP / Android / Fastboot, Android au bout de 3 s) et la TWRP du zip (8227L-b16-1db2a89) dans RECOVERY seulement si elle est plus recente que celle installee (sauf LibreHU/keep-recovery dans la memoire interne). Sauvegardes de boot et recovery dans LibreHU/backup. Premiere installation : Wipe > Format Data. Mises a jour ensuite : appli Mises a jour de LineageOS (flux lineage-17.1-8227l-ota).\n\nSignee avec les release-keys de LibreHU (memes cles que les ROM de l'UJC201), zip compris. Images a part : boot-bootmenu.img (BOOTIMG), system.img.zst (ANDROID, zstd -d). Si le noyau LibreHU ne demarre pas : boot-bootmenu-stockkernel.img (meme boot avec le noyau stock V1.1.21R7) sur BOOTIMG depuis TWRP ; apres plusieurs demarrages rates, le LK lance seul la recovery (compteur MetaZone 0x101A2, remis a zero par mtz_bootok quand Android demarre). Jamais Format All ni Firmware Upgrade dans SP Flash Tool.",
+   "assets": [
+    {
+     "name": "boot-bootmenu-stockkernel.img",
+     "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/download/lineage-17.1-8227l-20261224-2345-949a78c/boot-bootmenu-stockkernel.img",
+     "size": 16777216
+    },
+    {
+     "name": "boot-bootmenu.img",
+     "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/download/lineage-17.1-8227l-20261224-2345-949a78c/boot-bootmenu.img",
+     "size": 16777216
+    },
+    {
+     "name": "build.prop",
+     "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/download/lineage-17.1-8227l-20261224-2345-949a78c/build.prop",
+     "size": 4657
+    },
+    {
+     "name": "LibreHU-LineageOS-17.1-8227l_demo-20261225-949a78c.zip",
+     "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/download/lineage-17.1-8227l-20261224-2345-949a78c/LibreHU-LineageOS-17.1-8227l_demo-20261225-949a78c.zip",
+     "size": 627480329
+    },
+    {
+     "name": "SHA256SUMS",
+     "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/download/lineage-17.1-8227l-20261224-2345-949a78c/SHA256SUMS",
+     "size": 459
+    },
+    {
+     "name": "system.img.zst",
+     "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/download/lineage-17.1-8227l-20261224-2345-949a78c/system.img.zst",
+     "size": 549597752
+    }
+   ]
+  },
+  {
+   "source": "rom-jcac10003",
+   "version": "16.0",
+   "tag": "lineage-16.0-8227l-20261224-2342-6971769",
+   "name": "LineageOS 16.0 JCAC10003 (AC8227L), 24/12/2026 (6971769)",
+   "pre": true,
+   "date": "2026-12-25T00:13:59Z",
+   "commit": "697176949f6f5f430a4ca600ecaa5715c8d68f91",
+   "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/tag/lineage-16.0-8227l-20261224-2342-6971769",
+   "body": "LineageOS 16.0 EXPERIMENTALE pour la Jancar JCAC10003 (Autochips AC8227L), arbre 6971769 (branche lineage-16.0). Noyau LibreHU AC8227L (branche main, r96-b46585204), partition vendor de l'unite.\n\nPAS ENCORE ESSAYEE SUR UN AUTORADIO : construite et controlee hors de l'unite seulement (bibliotheques, politique SELinux et montages du vendor stock). Garder une sauvegarde complete et un moyen de retour. Les images de cette branche publiees avant le 23/12/2026 ne demarrent pas : ne pas les installer.\n\nKernelSU : le noyau et l'appli KernelSU Next 32 bits (installee au premier demarrage) donnent le root appli par appli. Comme sur l'UJC201, les applis LibreHU et ViPER4Android l'ont d'office ; toute autre appli se l'autorise dans KernelSU Next. Un refus fait dans KernelSU Next est garde.\n\nInstallation : sauvegarde TWRP (system, boot, data) puis, dans TWRP, Installer le zip LibreHU-LineageOS-16.0-8227l_demo-20261225-6971769.zip. Il ecrit system (ANDROID), boot (BOOTIMG, noyau LibreHU et menu de demarrage LibreHU : TWRP / Android / Fastboot, Android au bout de 3 s) et la TWRP du zip (8227L-b16-1db2a89) dans RECOVERY seulement si elle est plus recente que celle installee (sauf LibreHU/keep-recovery dans la memoire interne). Sauvegardes de boot et recovery dans LibreHU/backup. Premiere installation : Wipe > Format Data. Mises a jour ensuite : appli Mises a jour de LineageOS (flux lineage-16.0-8227l-ota).\n\nSignee avec les release-keys de LibreHU (memes cles que les ROM de l'UJC201), zip compris. Images a part : boot-bootmenu.img (BOOTIMG), system.img.zst (ANDROID, zstd -d). Si le noyau LibreHU ne demarre pas : boot-bootmenu-stockkernel.img (meme boot avec le noyau stock V1.1.21R7) sur BOOTIMG depuis TWRP ; apres plusieurs demarrages rates, le LK lance seul la recovery (compteur MetaZone 0x101A2, remis a zero par mtz_bootok quand Android demarre). Jamais Format All ni Firmware Upgrade dans SP Flash Tool.",
+   "assets": [
+    {
+     "name": "boot-bootmenu-stockkernel.img",
+     "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/download/lineage-16.0-8227l-20261224-2342-6971769/boot-bootmenu-stockkernel.img",
+     "size": 16777216
+    },
+    {
+     "name": "boot-bootmenu.img",
+     "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/download/lineage-16.0-8227l-20261224-2342-6971769/boot-bootmenu.img",
+     "size": 16777216
+    },
+    {
+     "name": "build.prop",
+     "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/download/lineage-16.0-8227l-20261224-2342-6971769/build.prop",
+     "size": 4378
+    },
+    {
+     "name": "LibreHU-LineageOS-16.0-8227l_demo-20261225-6971769.zip",
+     "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/download/lineage-16.0-8227l-20261224-2342-6971769/LibreHU-LineageOS-16.0-8227l_demo-20261225-6971769.zip",
+     "size": 521293230
+    },
+    {
+     "name": "SHA256SUMS",
+     "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/download/lineage-16.0-8227l-20261224-2342-6971769/SHA256SUMS",
+     "size": 459
+    },
+    {
+     "name": "system.img.zst",
+     "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/download/lineage-16.0-8227l-20261224-2342-6971769/system.img.zst",
+     "size": 458544493
+    }
+   ]
+  },
   {
    "source": "rom-jcac10003",
    "version": "17.1",
@@ -3421,6 +3507,24 @@
  "roms": [
   {
    "component": "lineage-8227l",
+   "tag": "lineage-17.1-8227l-20261224-2345-949a78c",
+   "name": "LineageOS 17.1",
+   "commit": "949a78c",
+   "pre": true,
+   "date": "2026-12-25T00:59:57Z",
+   "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/tag/lineage-17.1-8227l-20261224-2345-949a78c"
+  },
+  {
+   "component": "lineage-8227l",
+   "tag": "lineage-16.0-8227l-20261224-2342-6971769",
+   "name": "LineageOS 16.0",
+   "commit": "6971769",
+   "pre": true,
+   "date": "2026-12-25T00:13:59Z",
+   "url": "https://github.com/LibreHU/android_device_alps_8227l_demo/releases/tag/lineage-16.0-8227l-20261224-2342-6971769"
+  },
+  {
+   "component": "lineage-8227l",
    "tag": "lineage-17.1-8227l-20261224-1216-4773f1e",
    "name": "LineageOS 17.1",
    "commit": "4773f1e",
@@ -4062,8 +4166,8 @@
  "files": {
   "car-tool": {
    "url": "https://github.com/LibreHU/LibreHU-service/releases/download/latest-main/librehu-car-tool.jar",
-   "size": 3359280,
-   "date": "2026-12-22T13:22:02Z"
+   "size": 3359320,
+   "date": "2026-12-24T23:54:48Z"
   }
  },
  "community": {

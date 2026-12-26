@@ -18,6 +18,7 @@ Run from the repository root: python3 tools/build.py   (writes <name>.html next 
 """
 
 import datetime
+import collections
 import html
 import hashlib
 import json
@@ -392,7 +393,7 @@ def car_display(name: str, c: dict):
     if not kept:
         return brand, ALL_MODELS  # "兼容 兼容": the profile is for every model of the make
     glued = re.sub(r"[^a-z]", "", brand.lower())
-    if len(glued) >= 3 and kept[0].lower().startswith(glued) and len(kept[0]) - len(glued) >= 2:
+    if len(glued) >= 3 and kept[0].lower().startswith(glued) and len(kept[0]) - len(glued) >= 2 and kept[0].lower() != "gazelle":
         kept[0] = kept[0][len(glued):]
     words = []
     for w in kept:
@@ -547,6 +548,14 @@ def can_data(can: dict, conf: dict) -> dict:
     c = conf["can"]
     tried = set(c.get("tried", []))
     rows, total, makes = [], 0, set()
+    # One spelling per make ("LADA" and "Lada" are one): the most frequent one, as LibreHU Apps' filters show it.
+    seen = {}
+    for p in can["profiles"]:
+        for car in p["cars"]:
+            b = (car_display(car["name"], c) or [None])[0]
+            if b:
+                seen.setdefault(b.lower(), collections.Counter())[b] += 1
+    spelling = {k: n.most_common(1)[0][0] for k, n in seen.items()}
     for p in sorted(can["profiles"], key=lambda p: (min([x["since"] for x in p["cars"]] or [0]), p["id"])):
         proto = re.search(r"\(([^()]+)\)\s*$", p["name"])
         proto = proto.group(1) if proto else p.get("box", "")
@@ -560,7 +569,7 @@ def can_data(can: dict, conf: dict) -> dict:
             shown = car_display(car["name"], c)
             if not shown:
                 continue
-            brand, model = shown
+            brand, model = spelling[shown[0].lower()], shown[1]
             m = brands.setdefault(brand, {}).setdefault(model, {"since": car["since"], "tried": False})
             m["since"] = min(m["since"], car["since"])
             m["tried"] = m["tried"] or f'{p["id"]}|{car["name"]}' in tried
@@ -647,7 +656,7 @@ def dynamic(text: str) -> str:
     text = DYN.sub(box, text)
     if "{{can_n_" in text:
         c = can_numbers(load(ROOT / "data" / "can.json"))
-        for k in ("profiles", "cars", "generated", "guessed", "same_protocol", "own", "models"):
+        for k in ("profiles", "cars", "generated", "guessed", "same_protocol", "own", "models", "beyond"):
             n = c.get(k, 0)
             for lang, v in (("en", f"{n:,}"), ("fr", f"{n:,}".replace(",", " "))):
                 text = text.replace("{{can_n_" + k + "_" + lang + "}}", f'<span data-can="{k}" data-fmt="{lang}">{v}</span>')

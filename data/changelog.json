@@ -28,8 +28,8 @@
   "LibreHU/LibreHU-xcertplay-app@master": "2026-12-05T18:42:07Z",
   "LibreHU/MCU-tools-app@main": "2026-12-01T14:27:49Z",
   "LibreHU/android_device_alps_8227l_demo@TWRP": "2026-12-23T13:11:14Z",
-  "LibreHU/android_device_alps_8227l_demo@lineage-15.1": "2026-12-27T21:02:45Z",
-  "LibreHU/android_device_alps_8227l_demo@lineage-16.0": "2026-12-27T21:02:50Z",
+  "LibreHU/android_device_alps_8227l_demo@lineage-15.1": "2026-12-27T23:04:25Z",
+  "LibreHU/android_device_alps_8227l_demo@lineage-16.0": "2026-12-27T23:04:28Z",
   "LibreHU/android_device_alps_8227l_demo@lineage-17.1": "2026-12-27T21:02:53Z",
   "LibreHU/android_device_alps_ac8257_demo@ccr-eca2d7b0-vz26un": "2026-11-06T22:42:20Z",
   "LibreHU/android_device_alps_ac8257_demo@lineage-16.0": "2026-12-27T21:02:45Z",
@@ -47,6 +47,8 @@
   "events"
  ],
  "entries": [
+{"a":"2026-12-27T23:04:28Z","b":["lineage-16.0"],"c":"lineage-8227l","d":"2026-12-27T23:04:28Z","k":"commit","m":"CI: stop the build when init has no tolerant fs_mgr","s":"b20307818f5a9f0a47325edfd74a53325d3b860a","u":"https://github.com/LibreHU/android_device_alps_8227l_demo/commit/b20307818f5a9f0a47325edfd74a53325d3b860a"},
+{"a":"2026-12-27T23:04:25Z","b":["lineage-15.1"],"c":"lineage-8227l","d":"2026-12-27T23:04:25Z","k":"commit","m":"CI: stop the build when init has no tolerant fs_mgr","s":"25f5d352f38d3b7488cb3215f13ba8f85fa2bf62","u":"https://github.com/LibreHU/android_device_alps_8227l_demo/commit/25f5d352f38d3b7488cb3215f13ba8f85fa2bf62"},
 {"c":"lineage","d":"2026-12-27T22:57:37Z","id":"rom:lineage-16.0-20261227-2117-72fdf15","k":"release","n":"LineageOS 16.0","pre":true,"u":"https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-16.0-20261227-2117-72fdf15","v":"72fdf15"},
 {"c":"lineage","d":"2026-12-27T22:52:36Z","id":"rom:lineage-17.1-20261227-2119-f7d1278","k":"release","n":"LineageOS 17.1","pre":true,"u":"https://github.com/LibreHU/android_device_alps_ac8257_demo/releases/tag/lineage-17.1-20261227-2119-f7d1278","v":"f7d1278"},
 {"c":"lineage-8227l","d":"2026-12-27T22:06:51Z","id":"rom:lineage-17.1-8227l-20261227-2118-aa33891","k":"release","n":"LineageOS 17.1","pre":true,"u":"https://github.com/LibreHU/android_device_alps_8227l_demo/releases/tag/lineage-17.1-8227l-20261227-2118-aa33891","v":"aa33891"},

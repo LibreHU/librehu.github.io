@@ -28,9 +28,9 @@
   "LibreHU/LibreHU-xcertplay-app@master": "2026-12-05T18:42:07Z",
   "LibreHU/MCU-tools-app@main": "2026-12-01T14:27:49Z",
   "LibreHU/android_device_alps_8227l_demo@TWRP": "2026-12-23T13:11:14Z",
-  "LibreHU/android_device_alps_8227l_demo@lineage-15.1": "2027-01-01T04:55:32Z",
-  "LibreHU/android_device_alps_8227l_demo@lineage-16.0": "2027-01-01T04:55:34Z",
-  "LibreHU/android_device_alps_8227l_demo@lineage-17.1": "2027-01-01T04:55:35Z",
+  "LibreHU/android_device_alps_8227l_demo@lineage-15.1": "2027-01-02T04:59:17Z",
+  "LibreHU/android_device_alps_8227l_demo@lineage-16.0": "2027-01-02T04:59:18Z",
+  "LibreHU/android_device_alps_8227l_demo@lineage-17.1": "2027-01-02T04:59:20Z",
   "LibreHU/android_device_alps_ac8257_demo@ccr-eca2d7b0-vz26un": "2026-11-06T22:42:20Z",
   "LibreHU/android_device_alps_ac8257_demo@lineage-16.0": "2026-12-27T21:02:45Z",
   "LibreHU/android_device_alps_ac8257_demo@lineage-17.1": "2026-12-27T21:02:48Z",
@@ -47,6 +47,9 @@
   "events"
  ],
  "entries": [
+{"a":"2027-01-02T04:59:20Z","b":["lineage-17.1"],"c":"lineage-8227l","d":"2027-01-02T04:59:20Z","k":"commit","m":"dumpstate: collect with current privileges when xbin su is missing","s":"9ffc76b610446613424ef697d70cd88646e52704","u":"https://github.com/LibreHU/android_device_alps_8227l_demo/commit/9ffc76b610446613424ef697d70cd88646e52704"},
+{"a":"2027-01-02T04:59:18Z","b":["lineage-16.0"],"c":"lineage-8227l","d":"2027-01-02T04:59:18Z","k":"commit","m":"dumpstate: collect with current privileges when xbin su is missing","s":"f85c1cc72c3905284dd04176b0689dd8827fdb77","u":"https://github.com/LibreHU/android_device_alps_8227l_demo/commit/f85c1cc72c3905284dd04176b0689dd8827fdb77"},
+{"a":"2027-01-02T04:59:17Z","b":["lineage-15.1"],"c":"lineage-8227l","d":"2027-01-02T04:59:17Z","k":"commit","m":"dumpstate: collect with current privileges when xbin su is missing","s":"e314dc44e57eb0f370b6c761b0fd4649ca07d6b7","u":"https://github.com/LibreHU/android_device_alps_8227l_demo/commit/e314dc44e57eb0f370b6c761b0fd4649ca07d6b7"},
 {"c":"lineage-8227l","d":"2027-01-01T05:18:12Z","id":"rom:lineage-17.1-8227l-20270101-0402-aa33891","k":"release","n":"LineageOS 17.1","pre":true,"u":"https://github.com/LibreHU/android_device_alps_8227l_demo/releases/tag/lineage-17.1-8227l-20270101-0402-aa33891","v":"aa33891"},
 {"a":"2027-01-01T04:55:35Z","b":["lineage-17.1"],"c":"lineage-8227l","d":"2027-01-01T04:55:35Z","k":"commit","m":"AC8227L: fix connected settings, Wi-Fi retries and first boot profile storage","s":"461a1f21acd87615d42573b5dd5905c4cb8484ee","u":"https://github.com/LibreHU/android_device_alps_8227l_demo/commit/461a1f21acd87615d42573b5dd5905c4cb8484ee"},
 {"a":"2027-01-01T04:55:34Z","b":["lineage-16.0"],"c":"lineage-8227l","d":"2027-01-01T04:55:34Z","k":"commit","m":"AC8227L: fix connected settings, Wi-Fi retries and first boot profile storage","s":"c9491f2caf80ff8778ce19b769a3fabed1f9d349","u":"https://github.com/LibreHU/android_device_alps_8227l_demo/commit/c9491f2caf80ff8778ce19b769a3fabed1f9d349"},
